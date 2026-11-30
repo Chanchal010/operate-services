@@ -39,11 +39,11 @@ export interface OfficeLocation {
   specialties: string[];
 }
 
-export const HERO_IMAGE = '/images/hero_workforce_team_1794749051365.jpg';
-export const WELDING_IMAGE = '/images/welding_sparks_industrial_1794749052787.jpg';
-export const VIDEO_POSTER_IMAGE = '/images/rise_video_poster_1794749055176.jpg';
-export const WAREHOUSE_IMAGE = '/images/partnership_warehouse_1794749053094.jpg';
-export const ENGINEERING_IMAGE = '/images/partnership_engineering_1794749054885.jpg';
+export const HERO_IMAGE = '/images/hero_workforce_team_1794749051365.webp';
+export const WELDING_IMAGE = '/images/welding_sparks_industrial_1794749052787.webp';
+export const VIDEO_POSTER_IMAGE = '/images/rise_video_poster_1794749055176.webp';
+export const WAREHOUSE_IMAGE = '/images/partnership_warehouse_1794749053094.webp';
+export const ENGINEERING_IMAGE = '/images/partnership_engineering_1794749054885.webp';
 
 export const QUICK_SEARCH_ROLES = [
   'Maintenance Mechanic',

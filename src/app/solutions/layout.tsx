@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Workforce & Industrial Staffing Solutions | OperateServices',
+  title: 'Workforce & Industrial Staffing Solutions',
   description:
     'Custom workforce management, on-premise coordination, and specialized skilled trades staffing solutions tailored to industrial facility operations.',
   alternates: {

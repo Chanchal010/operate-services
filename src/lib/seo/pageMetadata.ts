@@ -14,7 +14,7 @@ export function buildRoleCorridorMetadata(role: IndustrialRole, corridor: Indust
   const maxWage = Math.max(role.baseHourlyRange.max, corridor.wageBenchmark.maxHourly);
   const canonicalUrl = `${SITE_URL}/careers/${role.slug}/${corridor.slug}`;
 
-  const title = `${role.title} Jobs in ${corridor.name} | $${minWage}–$${maxWage}/hr | OperateServices`;
+  const title = `${role.title} Jobs in ${corridor.name} | $${minWage}–$${maxWage}/hr`;
   const description = `Immediate openings for ${role.title} in ${corridor.name}, ${corridor.stateCode}. Deploy with leading industrial facilities across ${corridor.keyZones.slice(0, 2).join(' and ')}. Guaranteed pay rates from $${minWage} to $${maxWage}/hr with weekly pay and full health benefits.`;
   const keywords = `${role.title} jobs in ${corridor.name}, ${role.shortTitle} hiring ${corridor.stateCode}, industrial ${role.shortTitle} ${corridor.metroArea}, ${corridor.slug} welding mechanic jobs`;
 
@@ -45,9 +45,9 @@ export function buildRoleCorridorMetadata(role: IndustrialRole, corridor: Indust
       type: 'website',
       images: [
         {
-          url: `${SITE_URL}/operateservices_logo.png`,
-          width: 1200,
-          height: 630,
+          url: `${SITE_URL}/images/operateservices_logo.webp`,
+          width: 512,
+          height: 512,
           alt: `${role.title} in ${corridor.name}`,
         },
       ],
@@ -66,7 +66,7 @@ export function buildRoleCorridorMetadata(role: IndustrialRole, corridor: Indust
 
 export function buildServiceCorridorMetadata(service: IndustrialService, corridor: IndustrialCorridor): Metadata {
   const canonicalUrl = `${SITE_URL}/solutions/${service.slug}/${corridor.slug}`;
-  const title = `${service.name} in ${corridor.name} | Enterprise Workforce | OperateServices`;
+  const title = `${service.name} in ${corridor.name} | Enterprise Workforce`;
   const description = `Deploy verified ${service.shortName} across ${corridor.name}, ${corridor.stateCode}. Rapid ${corridor.deploymentSlaHours}h SLA response, guaranteed OSHA compliance, and dedicated on-premise coordination for facilities in ${corridor.keyZones.slice(0, 2).join(' and ')}.`;
   const keywords = `${service.name} ${corridor.name}, ${service.shortName} supplier ${corridor.stateCode}, industrial staffing ${corridor.metroArea}, workforce solutions ${corridor.slug}`;
 
@@ -97,9 +97,9 @@ export function buildServiceCorridorMetadata(service: IndustrialService, corrido
       type: 'website',
       images: [
         {
-          url: `${SITE_URL}/operateservices_logo.png`,
-          width: 1200,
-          height: 630,
+          url: `${SITE_URL}/images/operateservices_logo.webp`,
+          width: 512,
+          height: 512,
           alt: `${service.name} in ${corridor.name}`,
         },
       ],

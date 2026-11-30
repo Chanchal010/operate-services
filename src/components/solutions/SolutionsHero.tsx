@@ -18,6 +18,11 @@ export function SolutionsHero({ onFindSolution }: SolutionsHeroProps) {
       <img
         src={HERO_IMAGE}
         alt="Industrial engineers in white hard hats and safety vests reviewing operations on a tablet"
+        width={1376}
+        height={768}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
         referrerPolicy="no-referrer"
         className="absolute inset-0 w-full h-full object-cover object-center"
       />

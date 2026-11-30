@@ -27,6 +27,10 @@ export function PartnershipSection() {
               <img
                 src={current.image}
                 alt={current.imageAlt}
+                width={1200}
+                height={896}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 onError={() =>
                   setFailedImages((prev) => ({ ...prev, [current.id]: true }))

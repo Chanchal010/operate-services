@@ -46,6 +46,10 @@ export function ExpertiseSection({ onLearnMore, onPlayVideo }: ExpertiseSectionP
               <img
                 src={VIDEO_POSTER_IMAGE}
                 alt="RISE: OperateServices Staffing & Services documentary video preview"
+                width={1376}
+                height={768}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -60,8 +64,12 @@ export function ExpertiseSection({ onLearnMore, onPlayVideo }: ExpertiseSectionP
               <div className="flex items-center gap-3.5">
                 <div className="w-11 h-11 rounded-full bg-white p-1.5 flex items-center justify-center shadow-md overflow-hidden shrink-0">
                   <img
-                    src="/images/operateservices_logo.png"
+                    src="/images/operateservices_logo.webp"
                     alt="OperateServices"
+                    width={44}
+                    height={44}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-contain"
                   />
                 </div>

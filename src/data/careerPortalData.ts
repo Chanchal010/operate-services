@@ -11,11 +11,11 @@ import {
 } from '@/types/career';
 
 export const CAREER_IMAGES = {
-  heroCareer: '/images/hero_career_opportunities_1794756223530.jpg',
-  aviationHangar: '/images/spec_aviation_hangar_1794756223076.jpg',
-  manufacturingCnc: '/images/spec_manufacturing_cnc_1794756224138.jpg',
-  logisticsWarehouse: '/images/spec_logistics_warehouse_1794756223524.jpg',
-  aboutTeam: '/images/about_team_collaboration_1794756224720.jpg',
+  heroCareer: '/images/hero_career_opportunities_1794756223530.webp',
+  aviationHangar: '/images/spec_aviation_hangar_1794756223076.webp',
+  manufacturingCnc: '/images/spec_manufacturing_cnc_1794756224138.webp',
+  logisticsWarehouse: '/images/spec_logistics_warehouse_1794756223524.webp',
+  aboutTeam: '/images/about_team_collaboration_1794756224720.webp',
 } as const;
 
 export const OPERATESERVICES_IMAGES = CAREER_IMAGES;

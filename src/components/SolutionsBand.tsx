@@ -20,6 +20,10 @@ export function SolutionsBand({ onExploreSolutions }: SolutionsBandProps) {
               <img
                 src={WELDING_IMAGE}
                 alt="Industrial welder fabricating structural steel with bright sparks"
+                width={1200}
+                height={896}
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}
                 className="w-full h-full object-cover"

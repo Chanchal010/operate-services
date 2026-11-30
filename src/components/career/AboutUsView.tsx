@@ -63,6 +63,11 @@ export const AboutUsView: React.FC = () => {
                 <img
                   src={CAREER_IMAGES.aboutTeam}
                   alt="OperateServices recruiting and workforce leadership collaborating in a bright office"
+                  width={1376}
+                  height={768}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => setTeamImgFailed(true)}
                   className="w-full h-full object-cover min-h-[320px]"

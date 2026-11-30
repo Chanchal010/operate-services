@@ -26,10 +26,14 @@ import {
   buildBreadcrumbSchema,
   buildServiceSchema,
   buildFaqSchema,
+  buildPersonAuthorSchema,
   serializeJsonLd,
   SITE_URL,
 } from '@/lib/seo/schemaGraph';
 import { RelatedCorridors } from '@/components/seo/RelatedCorridors';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { EditorialAuthorBox, DEFAULT_EDITORIAL_REVIEWERS } from '@/components/seo/EditorialAuthorBox';
 import {
   ShieldCheck,
   CheckCircle2,
@@ -108,6 +112,7 @@ export default async function ServiceCorridorPage({ params }: PageProps) {
   ];
 
   // Assemble Unified JSON-LD @graph
+  const reviewer = DEFAULT_EDITORIAL_REVIEWERS.safety;
   const schemaGraph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -123,17 +128,22 @@ export default async function ServiceCorridorPage({ params }: PageProps) {
       ),
       buildServiceSchema({ service, corridor, canonicalUrl }),
       buildFaqSchema(faqs),
-    ],
+      buildPersonAuthorSchema({
+        name: reviewer.name,
+        jobTitle: reviewer.role,
+        description: reviewer.bio,
+      }),
+    ].filter(Boolean),
   };
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-slate-50">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaGraph) }}
       />
-
-      <main className="min-h-screen bg-slate-50">
+      <Header />
+      <main id="main-content" className="flex-1 bg-slate-50">
         {/* Breadcrumb Navigation */}
         <div className="bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 text-xs text-slate-500 flex items-center space-x-2 overflow-x-auto whitespace-nowrap">
@@ -359,8 +369,10 @@ export default async function ServiceCorridorPage({ params }: PageProps) {
             prefix={`${service.shortName} in`}
             title={`Deploy ${service.shortName} in Other Major Industrial Corridors`}
           />
+          <EditorialAuthorBox reviewer={reviewer} />
         </div>
       </main>
-    </>
+      <Footer />
+    </div>
   );
 }

@@ -117,6 +117,11 @@ export const CareerOpportunitiesView: React.FC<CareerOpportunitiesViewProps> = (
           <img
             src={WELDING_IMAGE}
             alt="Skilled trade welder fabricating steel with sparks"
+            width={1200}
+            height={896}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center opacity-30 mix-blend-luminosity"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#001428]/95 via-[#001C36]/85 to-[#001428]" />
@@ -397,6 +402,10 @@ export const CareerOpportunitiesView: React.FC<CareerOpportunitiesViewProps> = (
                       <img
                         src={spec.image}
                         alt={spec.title}
+                        width={1200}
+                        height={896}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                       />

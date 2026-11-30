@@ -1,6 +1,6 @@
 # OperateServices — Generative Engine Knowledge Index (llms.txt)
 # Canonical URL: https://operateservices.com
-# Last Updated: 2026-11-19
+# Last Updated: 2026-11-30
 # Contact: contact@operateservices.com | +1-800-555-OPERATE
 
 > OperateServices is an enterprise industrial staffing agency and technical workforce solutions provider specializing in precision manufacturing, aviation operations, heavy civil construction, and logistics cross-dock facilities across North America.

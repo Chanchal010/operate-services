@@ -1,8 +1,10 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowUp } from 'lucide-react';
 import { OperateServicesLogo } from './OperateServicesLogo';
+import { INDUSTRIAL_CORRIDORS } from '@/data/industrialCorridors';
 
 export interface FooterProps {
   onOpenLocations?: () => void;
@@ -104,40 +106,84 @@ export function Footer({
             </h3>
             <ul className="mt-5 space-y-3.5 text-[15px] text-slate-200">
               <li>
-                <button
-                  type="button"
-                  onClick={handleLocationsClick}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer text-left"
+                <Link
+                  href="/careers"
+                  className="hover:text-white hover:underline underline-offset-4 text-left"
+                >
+                  Career Opportunities
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/jobs"
+                  className="hover:text-white hover:underline underline-offset-4 text-left"
+                >
+                  Search Open Jobs
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/solutions"
+                  className="hover:text-white hover:underline underline-offset-4 text-left"
+                >
+                  Workforce Solutions
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/locations"
+                  onClick={(e) => {
+                    if (onOpenLocations) {
+                      e.preventDefault();
+                      handleLocationsClick();
+                    }
+                  }}
+                  className="hover:text-white hover:underline underline-offset-4 text-left"
                 >
                   Locations
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={handleNewsClick}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer text-left"
+                <Link
+                  href="/about-us#news"
+                  onClick={(e) => {
+                    if (onNavigateSection) {
+                      e.preventDefault();
+                      handleNewsClick();
+                    }
+                  }}
+                  className="hover:text-white hover:underline underline-offset-4 text-left"
                 >
                   News &amp; Events
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={handleContractorResourcesClick}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer text-left"
+                <Link
+                  href="/careers#contractors"
+                  onClick={(e) => {
+                    if (onOpenPolicy) {
+                      e.preventDefault();
+                      handleContractorResourcesClick();
+                    }
+                  }}
+                  className="hover:text-white hover:underline underline-offset-4 text-left"
                 >
                   Contractor Resources
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={handleAboutClick}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer text-left"
+                <Link
+                  href="/about-us"
+                  onClick={(e) => {
+                    if (onOpenAbout) {
+                      e.preventDefault();
+                      handleAboutClick();
+                    }
+                  }}
+                  className="hover:text-white hover:underline underline-offset-4 text-left"
                 >
                   About OperateServices
-                </button>
+                </Link>
               </li>
             </ul>
           </div>
@@ -228,6 +274,24 @@ export function Footer({
                 </button>
               </li>
             </ul>
+          </div>
+        </div>
+
+        {/* Regional Industrial Corridors Crawl Hub (Zero-Orphan Internal Mesh) */}
+        <div className="py-10 border-b border-white/10">
+          <h3 className="text-xs font-bold tracking-[0.16em] uppercase text-[#F09200] mb-4">
+            Regional Industrial Corridors &amp; Staffing Hubs
+          </h3>
+          <div className="flex flex-wrap gap-x-5 gap-y-2.5 text-xs text-slate-300">
+            {INDUSTRIAL_CORRIDORS.map((corridor) => (
+              <Link
+                key={corridor.slug}
+                href={`/corridors/${corridor.slug}`}
+                className="hover:text-white hover:underline underline-offset-4 transition-colors"
+              >
+                {corridor.name} ({corridor.stateCode})
+              </Link>
+            ))}
           </div>
         </div>
 

@@ -22,6 +22,11 @@ export function HeroSection({ onExploreSolutions, onFindJob }: HeroSectionProps)
           <img
             src={HERO_IMAGE}
             alt="OperateServices industrial technician smiling in front of a modern manufacturing facility team"
+            width={1376}
+            height={768}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
             className="w-full h-full object-cover object-[75%_20%] lg:object-[70%_25%]"

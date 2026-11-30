@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { OperateServicesLogo } from '@/components/OperateServicesLogo';
+import { INDUSTRIAL_CORRIDORS } from '@/data/industrialCorridors';
 
 interface SolutionsFooterProps {
   onNavigate: (pageId: string) => void;
@@ -36,31 +37,36 @@ export function SolutionsFooter({ onNavigate }: SolutionsFooterProps) {
             </p>
             <ul className="space-y-2.5 text-[14px] text-slate-200">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('locations')}
-                  className="hover:text-[#F09200] transition-colors cursor-pointer"
+                <Link
+                  href="/locations"
+                  className="hover:text-[#F09200] transition-colors inline-block"
                 >
                   Locations
-                </button>
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('news-and-events')}
-                  className="hover:text-[#F09200] transition-colors cursor-pointer"
+                <Link
+                  href="/careers"
+                  className="hover:text-[#F09200] transition-colors inline-block"
                 >
-                  News &amp; Events
-                </button>
+                  Career Opportunities
+                </Link>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contractor-login')}
-                  className="hover:text-[#F09200] transition-colors cursor-pointer"
+                <Link
+                  href="/jobs"
+                  className="hover:text-[#F09200] transition-colors inline-block"
                 >
-                  Contractor Resources
-                </button>
+                  Search Open Jobs
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/about-us"
+                  className="hover:text-[#F09200] transition-colors inline-block"
+                >
+                  About Us
+                </Link>
               </li>
               <li>
                 <Link
@@ -138,13 +144,12 @@ export function SolutionsFooter({ onNavigate }: SolutionsFooterProps) {
                   </button>
                 </div>
                 <div>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('solutions-home')}
-                    className="hover:text-[#F09200] transition-colors cursor-pointer text-left"
+                  <Link
+                    href="/sitemap.xml"
+                    className="hover:text-[#F09200] transition-colors inline-block text-left"
                   >
                     Sitemap
-                  </button>
+                  </Link>
                 </div>
                 <div>
                   <button
@@ -216,7 +221,21 @@ export function SolutionsFooter({ onNavigate }: SolutionsFooterProps) {
           </div>
         </div>
 
-        <div className="mt-14 pt-8 border-t border-white/10 text-center text-[13px] text-slate-400 font-medium">
+        {/* Regional Corridors Links */}
+        <div className="mt-12 pt-8 border-t border-white/10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400 mb-3">
+            INDUSTRIAL CORRIDORS
+          </p>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-300">
+            {INDUSTRIAL_CORRIDORS.map((c) => (
+              <Link key={c.slug} href={`/corridors/${c.slug}`} className="hover:text-[#F09200] transition-colors">
+                {c.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-white/10 text-center text-[13px] text-slate-400 font-medium">
           &copy; 2026 OperateServices, Inc. All rights reserved.
         </div>
       </div>

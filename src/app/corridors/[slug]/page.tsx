@@ -19,10 +19,14 @@ import {
   buildOrganizationSchema,
   buildBreadcrumbSchema,
   buildFaqSchema,
+  buildPersonAuthorSchema,
   serializeJsonLd,
   SITE_URL,
 } from '@/lib/seo/schemaGraph';
 import { RelatedCorridors } from '@/components/seo/RelatedCorridors';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { EditorialAuthorBox, DEFAULT_EDITORIAL_REVIEWERS } from '@/components/seo/EditorialAuthorBox';
 import {
   ShieldCheck,
   Building2,
@@ -51,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const corridor = getCorridorBySlug(slug);
   if (!corridor) return {};
 
-  const title = `${corridor.name} Industrial Workforce & Staffing Hub | OperateServices`;
+  const title = `${corridor.name} Industrial Workforce & Staffing Hub`;
   const description = `Comprehensive industrial staffing, certified trades, and workforce solutions across ${corridor.name} (${corridor.stateCode}). Serving ${corridor.keyZones.slice(0, 3).join(', ')} with high-capacity staffing and 24h turnaround SLAs.`;
   const canonicalUrl = `${SITE_URL}/corridors/${corridor.slug}`;
 
@@ -95,6 +99,7 @@ export default async function CorridorHubPage({ params }: PageProps) {
     },
   ];
 
+  const reviewer = DEFAULT_EDITORIAL_REVIEWERS.executive;
   const schemaGraph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -108,17 +113,22 @@ export default async function CorridorHubPage({ params }: PageProps) {
         canonicalUrl
       ),
       buildFaqSchema(faqs),
-    ],
+      buildPersonAuthorSchema({
+        name: reviewer.name,
+        jobTitle: reviewer.role,
+        description: reviewer.bio,
+      }),
+    ].filter(Boolean),
   };
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-slate-50">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaGraph) }}
       />
-
-      <main className="min-h-screen bg-slate-50">
+      <Header />
+      <main id="main-content" className="flex-1 bg-slate-50">
         <div className="bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 text-xs text-slate-500 flex items-center space-x-2">
             <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
@@ -259,8 +269,10 @@ export default async function CorridorHubPage({ params }: PageProps) {
             prefix="Corridor:"
             title="Explore Other Major North American & Global Corridors"
           />
+          <EditorialAuthorBox reviewer={reviewer} />
         </div>
       </main>
-    </>
+      <Footer />
+    </div>
   );
 }

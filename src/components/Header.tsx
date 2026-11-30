@@ -310,53 +310,64 @@ export function Header({
           >
             {/* Top Utility Row */}
             <div className="flex items-center gap-6">
-              <button
-                type="button"
-                onClick={() => handleUtilityAction('locations')}
+              <Link
+                href="/locations"
+                onClick={(e) => {
+                  if (onOpenLocations) {
+                    e.preventDefault();
+                    setOpenMenuId(null);
+                    onOpenLocations();
+                  }
+                }}
                 className="text-[11px] font-semibold tracking-wider uppercase text-[#081C31] underline underline-offset-4 decoration-[#081C31]/60 hover:text-[#00558C] hover:decoration-[#00558C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 LOCATIONS
-              </button>
-              <button
-                type="button"
-                onClick={() => handleUtilityAction('contact')}
+              </Link>
+              <Link
+                href="/solutions#contactus"
+                onClick={(e) => {
+                  if (onOpenContact) {
+                    e.preventDefault();
+                    setOpenMenuId(null);
+                    onOpenContact();
+                  }
+                }}
                 className="text-[11px] font-semibold tracking-wider uppercase text-[#081C31] underline underline-offset-4 decoration-[#081C31]/60 hover:text-[#00558C] hover:decoration-[#00558C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 CONTACT US
-              </button>
-              <button
-                type="button"
-                onClick={() => handleUtilityAction('contractor-login')}
+              </Link>
+              <Link
+                href="/careers#contractors"
+                onClick={() => setOpenMenuId(null)}
                 className="text-[11px] font-semibold tracking-wider uppercase text-[#081C31] underline underline-offset-4 decoration-[#081C31]/60 hover:text-[#00558C] hover:decoration-[#00558C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 CONTRACTOR LOGIN
-              </button>
-              <button
-                type="button"
-                onClick={() => handleUtilityAction('employer')}
+              </Link>
+              <Link
+                href="/solutions"
+                onClick={() => setOpenMenuId(null)}
                 className="ml-1 px-4 py-1.5 rounded-full bg-[#F3F4F6] hover:bg-slate-200 text-[#475569] hover:text-[#081C31] text-[11px] font-semibold tracking-wider uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 I&apos;M AN EMPLOYER
-              </button>
+              </Link>
             </div>
 
             {/* Bottom Main Navigation Row */}
             <div className="flex items-center gap-8">
               {/* SEARCH JOBS */}
-              <button
-                type="button"
-                onClick={() => {
+              <Link
+                href="/jobs"
+                onClick={(e) => {
                   setOpenMenuId(null);
                   if (onOpenSearchJobs) {
+                    e.preventDefault();
                     onOpenSearchJobs();
-                  } else {
-                    router.push('/jobs');
                   }
                 }}
                 className="py-1 text-[14px] font-bold tracking-wide uppercase text-[#081C31] hover:text-[#00558C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 SEARCH JOBS
-              </button>
+              </Link>
 
               {/* CAREER PATHS Dropdown */}
               <button

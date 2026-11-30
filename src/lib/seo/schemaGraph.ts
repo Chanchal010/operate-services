@@ -32,11 +32,11 @@ export function buildOrganizationSchema() {
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
-      url: `${SITE_URL}/operateservices_logo.png`,
-      width: 1200,
-      height: 630,
+      url: `${SITE_URL}/images/operateservices_logo.webp`,
+      width: 512,
+      height: 512,
     },
-    image: `${SITE_URL}/operateservices_logo.png`,
+    image: `${SITE_URL}/images/operateservices_logo.webp`,
     description: 'Premier industrial staffing, skilled trades placement, and operational workforce solutions across North American manufacturing belts, logistics corridors, and aviation complexes.',
     email: 'contact@operateservices.com',
     telephone: '+1-800-555-OPERATE',
@@ -165,7 +165,7 @@ export function buildJobPostingSchema({
       '@id': ENTITY_ORG_ID,
       name: 'OperateServices',
       sameAs: SITE_URL,
-      logo: `${SITE_URL}/operateservices_logo.png`,
+      logo: `${SITE_URL}/images/operateservices_logo.webp`,
     },
     jobLocation: {
       '@type': 'Place',
@@ -232,6 +232,31 @@ export function buildServiceSchema({
         },
         position: idx + 1,
       })),
+    },
+  };
+}
+
+/** E-E-A-T Person Author / Editorial Reviewer Schema */
+export function buildPersonAuthorSchema({
+  name,
+  jobTitle,
+  description,
+  url = `${SITE_URL}/about-us#leadership`,
+}: {
+  name: string;
+  jobTitle: string;
+  description: string;
+  url?: string;
+}) {
+  return {
+    '@type': 'Person',
+    '@id': `${url}#author-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+    name,
+    jobTitle,
+    description,
+    url,
+    worksFor: {
+      '@id': ENTITY_ORG_ID,
     },
   };
 }

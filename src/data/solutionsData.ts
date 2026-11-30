@@ -68,11 +68,11 @@ export interface PageDetailContent {
   rolesOrCapabilities: string[];
 }
 
-export const HERO_IMAGE = '/images/hero_aerotek_workers_1794754110578.jpg';
-export const IMG_MANUFACTURING_SUPPLY = '/images/industry_manufacturing_supply_1794754112500.jpg';
-export const IMG_CONSTRUCTION_SHIPYARD = '/images/industry_construction_shipyard_1794754109302.jpg';
-export const IMG_AVIATION_AUTO = '/images/industry_aviation_automotive_1794754112580.jpg';
-export const IMG_HEALTHCARE_SCIENCE = '/images/industry_healthcare_lifesciences_1794754117210.jpg';
+export const HERO_IMAGE = '/images/hero_aerotek_workers_1794754110578.webp';
+export const IMG_MANUFACTURING_SUPPLY = '/images/industry_manufacturing_supply_1794754112500.webp';
+export const IMG_CONSTRUCTION_SHIPYARD = '/images/industry_construction_shipyard_1794754109302.webp';
+export const IMG_AVIATION_AUTO = '/images/industry_aviation_automotive_1794754112580.webp';
+export const IMG_HEALTHCARE_SCIENCE = '/images/industry_healthcare_lifesciences_1794754117210.webp';
 
 export const TOP_UTILITY_LINKS = [
   { id: 'search-jobs', label: 'SEARCH JOBS', href: '#search-jobs' },

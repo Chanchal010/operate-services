@@ -82,6 +82,10 @@ export function WorkforceExpertiseSection({ onNavigate }: WorkforceExpertiseSect
                 <img
                   src={card.image}
                   alt={card.title}
+                  width={1200}
+                  height={896}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className={`absolute inset-0 w-full h-full object-cover ${
                     cropClassMap[card.id] || 'object-center'

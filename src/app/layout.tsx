@@ -1,5 +1,20 @@
 import type { Metadata } from 'next';
+import { Barlow_Condensed, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+});
 
 const siteBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://operateservices.com';
 
@@ -60,9 +75,9 @@ export const metadata: Metadata = {
       'Recruiting & Staffing Agency — Powering Businesses & Advancing Careers across manufacturing, engineering, logistics, and skilled trades.',
     images: [
       {
-        url: '/images/hero_workforce_team_1794749051365.jpg',
-        width: 1200,
-        height: 630,
+        url: '/images/hero_workforce_team_1794749051365.webp',
+        width: 1376,
+        height: 768,
         alt: 'OperateServices Staffing & Workforce Solutions',
       },
     ],
@@ -72,7 +87,7 @@ export const metadata: Metadata = {
     title: 'OperateServices Staffing & Services',
     description:
       'Powering Businesses & Advancing Careers across manufacturing, engineering, logistics, and skilled trades.',
-    images: ['/images/hero_workforce_team_1794749051365.jpg'],
+    images: ['/images/hero_workforce_team_1794749051365.webp'],
   },
   robots: {
     index: true,
@@ -100,7 +115,7 @@ export default function RootLayout({
         '@id': `${siteBaseUrl}/#organization`,
         name: 'OperateServices',
         url: siteBaseUrl,
-        logo: `${siteBaseUrl}/images/operateservices_logo.png`,
+        logo: `${siteBaseUrl}/images/operateservices_logo.webp`,
         description:
           'Recruiting & Staffing Agency — Powering Businesses & Advancing Careers across manufacturing, engineering, logistics, and skilled trades.',
         telephone: '(888) 237-6835',
@@ -126,24 +141,18 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${barlowCondensed.variable} ${plusJakartaSans.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-white text-[#081C31] antialiased selection:bg-[#F09200]/20 selection:text-[#001C36]">
+      <body className="font-sans bg-white text-[#081C31] antialiased selection:bg-[#F09200]/20 selection:text-[#001C36]">
         {children}
       </body>
     </html>

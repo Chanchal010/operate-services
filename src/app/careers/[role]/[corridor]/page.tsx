@@ -20,10 +20,14 @@ import {
   buildBreadcrumbSchema,
   buildJobPostingSchema,
   buildFaqSchema,
+  buildPersonAuthorSchema,
   serializeJsonLd,
   SITE_URL,
 } from '@/lib/seo/schemaGraph';
 import { RelatedCorridors, RelatedTrades } from '@/components/seo/RelatedCorridors';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { EditorialAuthorBox, DEFAULT_EDITORIAL_REVIEWERS } from '@/components/seo/EditorialAuthorBox';
 import {
   ShieldCheck,
   MapPin,
@@ -103,6 +107,7 @@ export default async function RoleCorridorPage({ params }: PageProps) {
   ];
 
   // Assemble Unified JSON-LD @graph
+  const reviewer = DEFAULT_EDITORIAL_REVIEWERS.careers;
   const schemaGraph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -118,18 +123,23 @@ export default async function RoleCorridorPage({ params }: PageProps) {
       ),
       buildJobPostingSchema({ role, corridor, canonicalUrl }),
       buildFaqSchema(faqs),
-    ],
+      buildPersonAuthorSchema({
+        name: reviewer.name,
+        jobTitle: reviewer.role,
+        description: reviewer.bio,
+      }),
+    ].filter(Boolean),
   };
 
   return (
-    <>
+    <div className="min-h-screen flex flex-col bg-slate-50">
       {/* Inject Unified Schema Graph */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaGraph) }}
       />
-
-      <main className="min-h-screen bg-slate-50">
+      <Header />
+      <main id="main-content" className="flex-1 bg-slate-50">
         {/* Breadcrumb Navigation */}
         <div className="bg-white border-b border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 text-xs text-slate-500 flex items-center space-x-2 overflow-x-auto whitespace-nowrap">
@@ -362,8 +372,10 @@ export default async function RoleCorridorPage({ params }: PageProps) {
             prefix={`${role.shortTitle} in`}
             title={`Find ${role.shortTitle} Jobs in Other Industrial Corridors`}
           />
+          <EditorialAuthorBox reviewer={reviewer} />
         </div>
       </main>
-    </>
+      <Footer />
+    </div>
   );
 }
