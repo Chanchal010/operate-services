@@ -74,7 +74,7 @@ export default function HireWorkersHubPage() {
           {wbHubs.map((hub) => (
             <Link
               key={hub.slug}
-              href={`/hire-workers/loader-unloader/${hub.slug}`}
+              href={`/hire-workers/loading-unloading/${hub.slug}`}
               className="p-3 rounded-xl bg-[#F8FAFC] hover:bg-[#001C36] hover:text-white border border-slate-200 text-xs font-bold text-[#001C36] flex items-center justify-between transition-colors"
             >
               <span className="inline-flex items-center gap-1.5 truncate">
