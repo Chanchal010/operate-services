@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
     >
       <div className="bg-white rounded-2xl border border-slate-200 p-8 prose max-w-none text-slate-700 space-y-5">
         <p>
-          OperateServices collects corporate inquiry details and statutory workforce onboarding records solely for the purpose of delivering PSARA security guarding, Integrated Facility Management (IFM), and CLRA-compliant manpower deployments across India.
+          OperateServices collects corporate inquiry details and statutory workforce onboarding records solely for the purpose of delivering Certified MIG/TIG Welders & Fittersing, Integrated Facility Management (IFM), and CLRA-compliant manpower deployments across India.
         </p>
         <h2 className="text-xl font-bold text-[#001C36]">1. Statutory KYC &amp; Compliance Records</h2>
         <p>

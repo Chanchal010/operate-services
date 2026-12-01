@@ -7,16 +7,16 @@ import { BreadcrumbBar } from '@/components/seo/BreadcrumbBar';
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd, SITE_URL } from '@/lib/seo/schemaGraph';
 
 export const metadata: Metadata = {
-  title: 'PSARA Security, IFM & Warehouse Workforce Roles',
+  title: 'CLRA Form-VI Industrial Manpower, IFM & Warehouse Workforce Roles',
   description:
-    'Search active deployments for PSARA guards, loader gangs, ITI HT/LT electricians, HVAC techs, and IFM supervisors across Kolkata, Dankuni, Haldia, Pune & Bengaluru.',
+    'Search active deployments for CLRA Form-VI workmen, loader gangs, ITI HT/LT electricians, HVAC techs, and IFM supervisors across Kolkata, Dankuni, Haldia, Pune & Bengaluru.',
   alternates: {
     canonical: 'https://operateservices.com/jobs',
   },
   openGraph: {
-    title: 'PSARA Security, IFM & Warehouse Workforce Roles | OperateServices',
+    title: 'CLRA Form-VI Industrial Manpower, IFM & Warehouse Workforce Roles | OperateServices',
     description:
-      'Search active deployments for PSARA guards, loader gangs, ITI HT/LT electricians, HVAC techs, and IFM supervisors across Kolkata, Dankuni, Haldia, Pune & Bengaluru.',
+      'Search active deployments for CLRA Form-VI workmen, loader gangs, ITI HT/LT electricians, HVAC techs, and IFM supervisors across Kolkata, Dankuni, Haldia, Pune & Bengaluru.',
     url: 'https://operateservices.com/jobs',
     siteName: 'OperateServices',
     type: 'website',

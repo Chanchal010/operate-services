@@ -27,7 +27,13 @@ export interface FaqContext {
 
 export function generateServiceCityFaqs(ctx: FaqContext): FAQ[] {
   const { cityName, stateName, serviceName, serviceShortName, serviceSlug } = ctx;
-  const isSecurityService = ctx.schemaType === 'SecurityService';
+  const isFabricationOrShutdown = [
+    'mig-tig-arc-welder-supply',
+    'millwright-fitter-fabricator-supply',
+    'khalasi-rigger-crew-supply',
+    'plant-shutdown-turnaround-manpower',
+    'industrial-safety-engineering-supervision',
+  ].includes(serviceSlug);
   const isFacility = [
     'housekeeping',
     'janitorial',
@@ -51,44 +57,61 @@ export function generateServiceCityFaqs(ctx: FaqContext): FAQ[] {
   ].includes(serviceSlug);
 
   const baseFaqs: FAQ[] = [
-    // FAQ 1 — PSARA / Licensing (Security) OR ISO (Facility/Manpower)
-    isSecurityService ? {
-      question: `Are OperateServices's security guards in ${cityName} PSARA licensed?`,
-      answer: `Yes. All OperateServices security personnel deployed in ${cityName}, ${stateName} strictly adhere to PSARA guidelines. Guards are background-verified, police-cleared, and trained per Ministry of Home Affairs standards. OperateServices holds state PSARA Form-V licenses in core operational jurisdictions (West Bengal, Delhi NCR, Jharkhand) and deploys nationwide under compliant partner frameworks.`
+    isFabricationOrShutdown ? {
+      question: `Are OperateServices ${serviceShortName} personnel in ${cityName} trade-tested & CLRA licensed?`,
+      answer: `Yes. Every welder, millwright fitter, fabricator, rigger, and Khalasi deployed in ${cityName}, ${stateName} undergoes workshop coupon/skill testing, Form 35 medical clearance, and Aadhaar KYC verification. OperateServices operates under valid CLRA Form-VI licenses, ISO 45001:2018 safety protocols, and 100% EPF/ESIC statutory coverage.`
     } : {
-      question: `Is OperateServices ISO 9001:2015 certified for ${serviceName} in ${cityName}?`,
-      answer: `Yes. OperateServices is ISO 9001:2015 certified, ensuring that all ${serviceName} delivered in ${cityName}, ${stateName} meet internationally recognized quality management standards. Our service delivery follows documented SOPs with regular internal audits, ensuring consistent quality for every client.`
+      question: `Is OperateServices ISO 45001 & ISO 9001 certified for ${serviceName} in ${cityName}?`,
+      answer: `Yes. OperateServices is ISO 45001:2018 and ISO 9001:2015 certified, ensuring that all ${serviceName} delivered in ${cityName}, ${stateName} meet documented industrial quality and safety management standards.`
     },
     // FAQ 2 — Deployment speed
     {
-      question: `How quickly can OperateServices deploy ${serviceShortName} personnel in ${cityName}?`,
-      answer: `OperateServices can typically mobilize trained ${serviceShortName} staff in ${cityName} within 24–72 hours for standard contracts. For urgent requirements or critical infrastructure in ${stateName}, emergency deployment can often be arranged within 12–24 hours through our 24x7 control room operations. Contact us to discuss your specific timeline.`
+      question: `How quickly can OperateServices mobilize ${serviceShortName} personnel in ${cityName}?`,
+      answer: `OperateServices mobilizes trade-tested ${serviceShortName} teams in ${cityName} within 48–72 hours for planned contracts. For urgent plant shutdowns, rotary kiln outages, or line ramp-ups in ${stateName}, rapid deployment squads mobilize within 24–48 hours with pre-cleared gate-pass dossiers.`
     },
     // FAQ 3 — Cost / Pricing
     {
-      question: `What is the cost of ${serviceName} in ${cityName}?`,
-      answer: `The cost of ${serviceName} in ${cityName} depends on the number of personnel required, shift timings (day/night/24x7), site complexity, and contract duration. OperateServices provides transparent, all-inclusive monthly quotations covering staff salaries, PF, ESIC, uniform, and equipment costs. Contact us for a free site assessment and customized quotation.`
+      question: `What is the monthly cost of ${serviceName} in ${cityName}?`,
+      answer: `The monthly cost of ${serviceName} in ${cityName} depends on skill tier, shift timings, statutory ${stateName} minimum wage zones, and contract duration. OperateServices provides transparent itemized quotations covering basic wages, VDA, EPF (13.00%), ESIC (3.25% or WC), Bonus (8.33%), PPE kits, and 100% GST-ITC eligible invoicing.`
     },
     // FAQ 4 — Statutory compliance
     {
-      question: `Does OperateServices handle PF, ESIC, and Minimum Wage compliance for staff in ${cityName}?`,
-      answer: `Absolutely. OperateServices fully manages all statutory compliances including Provident Fund (PF), Employee State Insurance (ESIC), Professional Tax, Bonus Act, and ${stateName} state minimum wage regulations for all staff deployed in ${cityName}. OperateServices assumes complete employer-of-record responsibility with 100% statutory adherence and documented contractual indemnification.`
+      question: `Does OperateServices handle PF, ESIC, and Minimum Wage compliance in ${cityName}?`,
+      answer: `Absolutely. OperateServices serves as complete Employer-of-Record under CLRA Act, managing Provident Fund (EPF TRRN/ECR), ESIC, Labour Welfare Fund, Bonus Act, and ${stateName} statutory minimum wages in ${cityName}, protecting the Principal Employer from Section 7A and Section 21(4) liability.`
     },
     // FAQ 5 — Service-specific / industries
     {
-      question: `Which industries does OperateServices serve with ${serviceName} in ${cityName}?`,
-      answer: `OperateServices provides ${serviceName} in ${cityName} to a wide range of sectors including corporate offices, IT parks, hospitals, banks, government establishments, educational institutions, manufacturing plants, warehouses, shopping malls, hotels, and residential complexes across ${stateName}. We serve both public sector and private enterprise clients.`
+      question: `Which industrial sectors does OperateServices serve with ${serviceName} in ${cityName}?`,
+      answer: `OperateServices serves integrated steel plants, captive power stations, refineries, cement kilns, engineering foundries, automotive OEMs, 3PL warehouses, Grade-A IT parks, and NABH hospitals across ${cityName} and ${stateName}.`
     },
   ];
 
-  // Suppress unused variable warnings for isFacility (used implicitly via serviceSlug checks)
   void isFacility;
 
-  // Add service-specific FAQ 6
-  if (isSecurityService && serviceSlug === 'security-guard') {
+  if (serviceSlug === 'mig-tig-arc-welder-supply') {
     baseFaqs.push({
-      question: `Can OperateServices provide armed security guards for industrial sites near ${cityName}?`,
-      answer: `Yes. OperateServices provides PSARA-licensed armed security guards specifically trained for industrial environments, banks, and high-value asset protection in and around ${cityName}. Our armed guard teams include ex-servicemen with licensed firearms training and hazmat awareness for plant environments.`
+      question: `What welding positions and alloys can your welders in ${cityName} execute?`,
+      answer: `OperateServices deploys 3G, 4G, and 6G IBR / ASME Sec IX tested MIG (CO2), TIG (GTAW), FCAW, and SMAW welders experienced in carbon steel, SS 304/316, Corten steel, and boiler tubes with <2% radiography rework SLAs in ${cityName}.`
+    });
+  } else if (serviceSlug === 'millwright-fitter-fabricator-supply') {
+    baseFaqs.push({
+      question: `Do your Millwright Fitters & Fabricators in ${cityName} read isometric and GA drawings?`,
+      answer: `Yes. Our Millwright Fitters handle dial-gauge turbine, pump, and gearbox alignment, whereas our Structural Fabricators and Pipe Fitters execute blueprint layout, beveling, and spool fit-up in ${cityName}.`
+    });
+  } else if (serviceSlug === 'khalasi-rigger-crew-supply') {
+    baseFaqs.push({
+      question: `Can OperateServices deploy 50 to 100+ Khalasis and certified Riggers in ${cityName}?`,
+      answer: `Yes. We mobilize high-volume Khalasi & SWL Rigger gangs (up to 75–100+ workmen per site) across ${cityName} for heavy machinery shifting, EOT crane slinging, chain-pulley erection, and furnace roll changes.`
+    });
+  } else if (serviceSlug === 'plant-shutdown-turnaround-manpower') {
+    baseFaqs.push({
+      question: `Can you bundle Welders, Fitters, Khalasis & Safety Supervisors for a shutdown in ${cityName}?`,
+      answer: `Yes. We deploy turnkey Annual Turnaround (TAR) teams combining 6G Welders, MW Fitters, Pipe Fitters, Riggers, Khalasis, Helpers, Foremen, and NEBOSH/DISH Safety Supervisors across ${cityName} on 24x7 back-to-back shifts.`
+    });
+  } else if (serviceSlug === 'industrial-safety-engineering-supervision') {
+    baseFaqs.push({
+      question: `What qualifications do your Site & Safety Supervisors in ${cityName} hold?`,
+      answer: `We deploy BE/BTech Engineer Supervisors, Mechanical/Electrical Diploma Supervisors, experienced Erection Foremen, and DISH/NEBOSH/IOSH Safety Officers enforcing PTW, LOTO, toolbox talks, and daily DPRs in ${cityName}.`
     });
   } else if (serviceSlug === 'housekeeping') {
     baseFaqs.push({
@@ -171,38 +194,34 @@ export function generateServiceCityFaqs(ctx: FaqContext): FAQ[] {
 }
 
 export function generateCityHubFaqs(cityName: string, stateName: string): FAQ[] {
-  const isDirectPsaraState = ["West Bengal", "Delhi", "Jharkhand"].includes(stateName);
-
   return [
     {
-      question: `What services does OperateServices provide in ${cityName}?`,
-      answer: `In ${cityName}, OperateServices provides an end-to-end suite of B2B workforce solutions: PSARA-compliant Security Guard Services (armed sentries, corporate security, industrial gatekeepers, lady guards), Integrated Facility Management (deep corporate housekeeping, janitorial sanitation, MEP electrical/plumbing maintenance, pest eradication, facade cleaning), Manpower Outsourcing & Contract Staffing, and Payroll & Statutory Compliance Management. Every deployment is managed under ISO 9001:2015 certified standard operating procedures with dedicated field supervisory rounds.`
+      question: `What industrial & manpower services does OperateServices provide in ${cityName}?`,
+      answer: `In ${cityName}, OperateServices provides dedicated B2B industrial manpower: Trade-Tested MIG/TIG/6G Welders, Millwright & Pipe Fitters, Structural Fabricators, SWL Riggers, Khalasi Crews, Plant Shutdown & Turnaround Squads, Engineer/Diploma/Safety Supervisors, Integrated Facility Management (housekeeping, MEP electrical/plumbing/HVAC), Warehouse Hamali Loaders, and CLRA Statutory Payroll Management across ${stateName}.`
     },
     {
-      question: `How does OperateServices maintain PSARA compliance and security licensing in ${stateName}?`,
-      answer: isDirectPsaraState
-        ? `In ${stateName}, OperateServices holds direct Form-V PSARA licenses granted by the State Controlling Authority under the Private Security Agencies (Regulation) Act, 2005. All security guards deployed in ${cityName} undergo mandatory antecedent verification, police clearance, and 160 hours of training in physical defense, gatepass management, and emergency response per MHA Model Rules.`
-        : `Across ${stateName}, OperateServices delivers enterprise security solutions under a fully compliant regulatory framework, partnering with empanelled, state-licensed PSARA agencies and operating direct facility management and contract staffing under the Contract Labour (R&A) Act, 1970. All deployed personnel carry comprehensive police verification and ISO 9001:2015 quality assurance.`
+      question: `How does OperateServices maintain CLRA Form-VI, Factories Act & ISO 45001 compliance in ${stateName}?`,
+      answer: `Across ${stateName}, OperateServices deploys under valid State/Central CLRA Form-VI registration, Factories Act 1948 safety guidelines, BOCW compliance for civil/erection works, and ISO 45001:2018 & ISO 9001:2015 management systems. All workmen carry Aadhaar KYC, Form 35 medical fitness clearances, and PPE safety kits.`
     },
     {
-      question: `What are the minimum wage, EPF, and ESIC statutory requirements for security & facility staff in ${cityName}, ${stateName}?`,
-      answer: `All staff deployed by OperateServices in ${cityName} are billed with 100% adherence to the statutory wage notifications of ${stateName} (or Central Sphere rates for PSUs, mines, banking, and defence establishments). Quotations incorporate statutory employer contributions: EPF at 13.00% (12% EPF + 0.5% EDLI + 0.5% Admin), ESIC at 3.25% for gross monthly wages up to ₹21,000, statutory bonus accrual at 8.33% under the Payment of Bonus Act, 1965, Gratuity at 4.81%, and State Labour Welfare Fund (LWF) contributions. Clients receive monthly verifiable ECR challans and TRRN bank receipts.`
+      question: `What are the minimum wage, EPF, and ESIC statutory contributions in ${cityName}, ${stateName}?`,
+      answer: `All workmen deployed by OperateServices in ${cityName} are paid 100% compliant ${stateName} state minimum wages (or Central Sphere rates for PSUs/railways/power utilities) plus 13.00% EPF, 3.25% ESIC (or Workmen Compensation where gross exceeds ₹21,000), 8.33% Statutory Bonus, 4.81% Gratuity, and State LWF. Monthly site-wise TRRN/ECR challans accompany every GST invoice.`
     },
     {
-      question: `What is OperateServices' deployment SLA and emergency supervisory response time in ${cityName}?`,
-      answer: `OperateServices operates a standard 24–48 hour deployment SLA for full guard detachments and facility teams in ${cityName}. For critical industrial incidents or unexpected requirements, our Rapid Deployment Squads can mobilize within 12–24 hours. Regional Field Security Officers conduct routine day/night surprise inspections and maintain a 30–60 minute physical response time in the event of an on-site security escalation. A dedicated 10–15% reliever pool ensures zero vacant guard posts.`
+      question: `What is OperateServices' mobilization SLA for Welders, Fitters, and Shutdown Crews in ${cityName}?`,
+      answer: `OperateServices mobilizes verified Welder, Fitter, Rigger, Khalasi, and IFM teams in ${cityName} within 48–72 hours for planned engagements, with rapid 24–48 hour turnaround mobilization backed by a 1/6th trained reliever pool and 1:18 site supervision.`
     },
     {
-      question: `How does OperateServices conduct site risk assessments and enforce security SOPs in ${cityName}?`,
-      answer: `Prior to deployment in ${cityName}, OperateServices operational managers conduct an on-site physical security audit evaluating perimeter boundaries, entry/exit choke points, lighting, and vehicular flows. Deployments follow four strict standard operating procedures: (1) Biometric & digital visitor management (VMS) with ID capture, (2) Dual-signoff material gatepass verification for Returnable and Non-Returnable consignments, (3) Timed electronic RFID wand checkpoint patrols every 45 minutes, and (4) Structured emergency escalation protocols with direct liaison to local ${cityName} police and fire stations.`
+      question: `How does OperateServices execute pre-deployment trade testing and site safety assessments in ${cityName}?`,
+      answer: `Prior to deployment in ${cityName}, OperateServices conducts four verified checks: (1) Workshop 3G/4G/6G coupon testing for welders and blueprint/gauge trials for MW fitters & fabricators, (2) Digital Aadhaar KYC, Police clearance & Form 35 medical screening, (3) ISO 45001 Permit-to-Work (PTW) & LOTO safety inductions, and (4) Biometric attendance linked directly to transparent bank payroll.`
     },
     {
-      question: `Does OperateServices provide corporate housekeeping, facility management, and MEP maintenance in ${cityName}?`,
-      answer: `Yes. In addition to security guarding, OperateServices manages corporate housekeeping and facility upkeep for corporate offices, healthcare facilities, warehouses, and IT parks across ${cityName}, ${stateName}. Our facility management teams deploy mechanized cleaning equipment (scrubber-driers, high-pressure washers), hospital-grade disinfectants, and skilled technicians for MEP (Mechanical, Electrical, and Plumbing) preventative maintenance.`
+      question: `Does OperateServices also provide warehouse loading gangs, MEP technicians, and housekeeping in ${cityName}?`,
+      answer: `Yes. Alongside industrial fabrication and shutdown trades, OperateServices manages Grade-A warehouse Hamali loaders, licensed forklift/reach-truck operators, HT/LT industrial electricians, HVAC/chiller MEP mechanics, and mechanized corporate housekeeping in ${cityName}, ${stateName}.`
     },
     {
-      question: `How can commercial enterprises and procurement committees in ${cityName} request an on-site survey and quotation?`,
-      answer: `Enterprise procurement officers in ${cityName} can request a comprehensive on-site survey and transparent B2B cost matrix by calling our 24×7 helpdesk at +91 33 4000 8900 / +91 33 4000 8901 or emailing contact@operateservices.com. OperateServices delivers itemized commercial proposals within 24–48 hours, complete with state minimum wage reconciliations, statutory compliance dossiers, and client reference letters.`
+      question: `How can procurement teams in ${cityName} request a statutory rate card and deployment plan?`,
+      answer: `Enterprise procurement officers in ${cityName} can request a custom trade rate card and site manpower audit by calling +91 33 4000 8900 or emailing contact@operateservices.com. Proposals are delivered within 24–48 hours with zone wage sheets and statutory credential dossiers.`
     },
   ];
 }
@@ -264,7 +283,7 @@ export function getStateWageFramework(stateName: string): StateWageFramework {
   };
 }
 
-export interface SecuritySopItem {
+export interface IndustrialSopItem {
   code: string;
   name: string;
   objective: string;
@@ -279,7 +298,7 @@ export interface CityRiskAssessment {
   economicArchetype: string;
   riskRating: 'Moderate' | 'Elevated' | 'High';
   primaryVulnerabilities: string[];
-  recommendedSops: SecuritySopItem[];
+  recommendedSops: IndustrialSopItem[];
   mobilizationSla: string;
   supervisoryResponseTime: string;
   relieverPoolBuffer: string;
@@ -290,92 +309,92 @@ export function getCityRiskAssessment(cityName: string, stateName: string, tier:
   const normCity = cityName.toLowerCase().trim();
 
   let tierLabel = `Tier-${tier} Commercial & Industrial Hub`;
-  let economicArchetype = "Mixed Industrial, Commercial & Institutional Hub";
+  let economicArchetype = "Industrial Manufacturing, Engineering, Logistics & Commercial Hub";
   let riskRating: 'Moderate' | 'Elevated' | 'High' = 'Elevated';
   let primaryVulnerabilities: string[] = [];
-  let supervisoryResponseTime = "30–45 Minutes Field Officer On-Site";
+  let supervisoryResponseTime = "30–45 Minutes Field Operations Response";
 
   if (tier === 1 || ['kolkata', 'mumbai', 'delhi', 'bengaluru', 'hyderabad', 'chennai', 'pune', 'ahmedabad'].includes(normCity)) {
-    tierLabel = "Tier-1 Metro / Primary Economic Hub";
-    economicArchetype = "Multinational Corporate HQs, IT/ITES Tech Corridors, Banking & Commercial Complexes";
+    tierLabel = "Tier-1 Metro / Primary Industrial & Enterprise Hub";
+    economicArchetype = "IT/ITES Tech Corridors, Heavy Manufacturing, Logistics Parks & Grade-A Commercial Hubs";
     riskRating = "Elevated";
     primaryVulnerabilities = [
-      "High-volume visitor and contractor throughput with impersonation and unauthorized floor-access risks",
-      "Corporate IP, digital assets, and sensitive computing equipment pilferage or exfiltration",
-      "Multi-tenant vehicle congestion and executive transit bottlenecks during peak operational hours",
-      "High-rise commercial fire safety, emergency evacuation bottlenecks, and false-alarm containment"
+      "Strict Zone-A minimum wage & EPF Section 7A audit scrutiny across third-party vendor rosters",
+      "Shortage of coupon-tested MIG/TIG welders, licensed HT/LT electricians & HVAC/BMS chiller techs",
+      "High worker churn in multi-shift 3PL loading docks lacking statutory 1/6th reliever buffers",
+      "Fragmented IFM, utility MEP & industrial maintenance billing overhead across corporate campuses"
     ];
-    supervisoryResponseTime = "20–30 Minutes Field Inspection Dispatch";
-  } else if (['asansol', 'durgapur', 'haldia', 'jamshedpur', 'dhanbad', 'rourkela', 'bokaro'].includes(normCity)) {
-    tierLabel = "Tier-2 Heavy Industrial & Metallurgical Corridor";
-    economicArchetype = "Integrated Steel Manufacturing, Heavy Engineering, Thermal Power & Mining Support";
+    supervisoryResponseTime = "20–30 Minutes Regional Operations Desk Response";
+  } else if (['asansol', 'durgapur', 'haldia', 'jamshedpur', 'dhanbad', 'rourkela', 'bokaro', 'angul', 'paradip', 'korba', 'raigarh', 'sonbhadra', 'bellary', 'jamnagar'].includes(normCity)) {
+    tierLabel = "Heavy Metallurgy, Power & Shutdown Super-Corridor";
+    economicArchetype = "Integrated Steel Plants, Thermal Power Stations, Refineries, Aluminium Smelters & Cement Kilns";
     riskRating = "High";
     primaryVulnerabilities = [
-      "Expansive factory perimeter intrusions, scrap-metal theft, and night-shift raw material pilferage",
-      "Heavy commercial vehicle logistics, weighbridge manipulation, and bulk material inward/outward gate fraud",
-      "Industrial labor disputes, union gate picketing, and unscheduled plant shift disruptions",
-      "High-temperature production zones, hazmat storage vulnerabilities, and factory act safety enforcement"
+      "Radiography/UT weld rework and turbine/kiln alignment delays during tight annual turnaround (TAR) windows",
+      "High-heat & furnace fatigue causing Monday morning shift deficits among Khalasi & helper squads",
+      "ISO 45001 Permit-to-Work (PTW), confined-space & height-work gaps without DISH/NEBOSH supervision",
+      "Incomplete Form 35 medical clearances & KYC files delaying Day-1 plant gate-pass issuance"
     ];
-    supervisoryResponseTime = "30–45 Minutes Field Supervisory Dispatch";
+    supervisoryResponseTime = "30–45 Minutes Field Supervisor Mobilization";
   } else if (['dankuni', 'howrah', 'siliguri', 'barrackpore', 'noida', 'gurgaon', 'gurugram', 'ghaziabad', 'faridabad'].includes(normCity)) {
-    tierLabel = "Tier-2 Multi-Modal Logistics & Industrial Freight Corridor";
-    economicArchetype = "Supply Chain Warehousing, Light Manufacturing, Auto Ancillary & Freight Terminals";
+    tierLabel = "Tier-2 Multi-Modal Logistics & Engineering Karkhana Corridor";
+    economicArchetype = "Supply Chain Warehousing, Foundries, Auto Ancillary & 3PL Freight Terminals";
     riskRating = "High";
     primaryVulnerabilities = [
-      "Warehouse loading-dock pilferage, carton tampering, and transit consignment shortages",
-      "Perimeter fencing vulnerability along national highway corridors and unlit logistics belts",
-      "Temporary contract worker turnover without antecedent police clearance or biometric verification",
-      "Heavy container traffic congestion, weighbridge verification discrepancies, and fire hazard in dry packaging storage"
+      "Container detention penalties triggered by unreliable Hamali dock loaders or MHE forklift shortages",
+      "Export foundry social-audit failures arising from cash-paid informal sardar labour gangs",
+      "Shopfloor absenteeism in strenuous foundry fettling & sheet-metal fabrication units",
+      "Delayed emergency breakdown staffing for plant cranes, welding sets, and utility lines"
     ];
-    supervisoryResponseTime = "30–45 Minutes Field Supervisory Dispatch";
+    supervisoryResponseTime = "30–45 Minutes Field Coordinator Dispatch";
   } else if (tier === 2) {
     tierLabel = "Tier-2 Regional Commercial Hub & Manufacturing Center";
-    economicArchetype = "State Capital Commercial Belt, MSME Manufacturing, Healthcare & Education Clusters";
+    economicArchetype = "MSME Manufacturing Belts, Cold Storages, Healthcare & Institutional Campuses";
     riskRating = "Elevated";
     primaryVulnerabilities = [
-      "Commercial premise intrusion, retail/banking footfall management, and cash-in-transit coordination",
-      "Perimeter boundary breaches in sprawling educational campuses or healthcare complexes",
-      "Unverified casual labor engagement leading to asset loss and lack of statutory record-keeping",
-      "Emergency medical or fire escalation delays requiring dedicated on-site first-responder guard units"
+      "Principal Employer EPFO/ESIC exposure across peri-urban industrial estates and cold storages",
+      "Scarcity of trade-tested welders, MW fitters & licensed utility technicians outside metro belts",
+      "Unstructured contractor attendance and lack of documented safety & PPE inductions",
+      "Emergency plant utilities & refrigeration downtime lacking dedicated shift mechanics"
     ];
-    supervisoryResponseTime = "30–60 Minutes Field Supervisory Dispatch";
+    supervisoryResponseTime = "30–60 Minutes Field Coordinator Dispatch";
   } else {
-    tierLabel = "Tier-3 Emerging Industrial & District Resource Hub";
-    economicArchetype = "Agro-Processing, Cold Chain Warehousing, District Administration & Regional Distribution";
+    tierLabel = "Tier-3 Emerging Industrial & Agro-Processing Hub";
+    economicArchetype = "Agro-Processing, Cold Chain Storage, Cement Grinding & District Infra Projects";
     riskRating = "Moderate";
     primaryVulnerabilities = [
-      "Isolated rural/semi-urban perimeter vulnerability with extended local police response latency",
-      "Nighttime theft of agricultural produce, solar assets, generators, and distribution wiring",
-      "Absence of formal gate logging and manual entry registers susceptible to record falsification",
-      "Seasonal power outages disrupting lighting and CCTV perimeter coverage"
+      "Limited local pool of coupon-tested welders, SWL riggers & utility MEP operators",
+      "Informal contractor attendance lacking biometric tracking or statutory ESIC medical cover",
+      "Zone B wage schedule discrepancies and missing Form 35 pre-deployment medicals",
+      "Peak harvest or greenfield construction surges requiring rapid outsourced trade crews"
     ];
-    supervisoryResponseTime = "45–60 Minutes Field Supervisory Dispatch";
+    supervisoryResponseTime = "45–60 Minutes Field Coordinator Dispatch";
   }
 
-  const recommendedSops: SecuritySopItem[] = [
+  const recommendedSops: IndustrialSopItem[] = [
     {
-      code: "SOP-SEC-01",
-      name: "Biometric & Digital Visitor Management (VMS)",
-      objective: "Eliminate unauthorized pedestrian access and impersonation at perimeter gates.",
-      implementation: `Mandatory digital photo capture, government ID scanning, host authorization via OTP/phone confirmation, and time-stamped barcode visitor badges for all external contractors and visitors in ${cityName}.`
+      code: "SOP-KYC-01",
+      name: "Biometric Muster & Form 35 Medical Screening",
+      objective: "Ensure 100% gate-pass readiness, Aadhaar KYC verification & zero proxy attendance.",
+      implementation: `Mandatory Aadhaar KYC, Police PCC checks, ESIC Pehchan onboarding, and statutory Form 35 medical fitness screening for every welder, fitter, Khalasi, helper, and IFM associate deployed in ${cityName}.`
     },
     {
-      code: "SOP-SEC-02",
-      name: "Dual-Signoff Material Gatepass Control",
-      objective: "Prevent inventory shrinkage, tool-crib losses, and unauthorized asset egress.",
-      implementation: `Strict enforcement of Returnable (RGP) and Non-Returnable (NRGP) gate passes. Every vehicle and consignment undergoes physical seal verification, invoice cross-matching, and digital gate log entry prior to barrier release in ${cityName}.`
+      code: "SOP-EHS-02",
+      name: "ISO 45001 Permit-to-Work (PTW) & LOTO Supervision",
+      objective: "Zero lost-time injuries across hot-work welding, height rigging & electrical bays.",
+      implementation: `Shift Foremen and DISH/NEBOSH Safety Supervisors lead daily Toolbox Talks (TBT), enforce positive isolation LOTO locks, SWL crane rigging checks, and mandatory FR/harness PPE compliance in ${cityName}.`
     },
     {
-      code: "SOP-SEC-03",
-      name: "Timed RFID Perimeter Patrol Checks",
-      objective: "Ensure 100% active guard surveillance along vulnerable boundaries and blind spots.",
-      implementation: `Field guards scan electronic RFID checkpoints at 45-minute intervals throughout night shifts. Patrol data synchronizes to the OperateServices Central Control Room, triggering immediate supervisory escalation if any checkpoint is skipped.`
+      code: "SOP-QA-03",
+      name: "Trade Coupon Testing & Daily Progress DPR Tracking",
+      objective: "Maintain <2% radiography weld rework and consistent shopfloor throughput.",
+      implementation: `Skilled 3G/4G/6G MIG/TIG/ARC welders, Millwright fitters & fabricators pass workshop coupon/blueprint evaluations, with Engineer/Diploma Supervisors logging daily inch-dia & Hamali tonnage DPRs in ${cityName}.`
     },
     {
-      code: "SOP-SEC-04",
-      name: "Emergency & Incident Response Protocol",
-      objective: "Provide immediate containment and structured multi-tier escalation during site emergencies.",
-      implementation: `Deployment of certified First Aid & Fire-Safety trained guards. 24×7 direct line to OperateServices Quick Reaction Teams (QRT), client security coordinators, and local ${cityName} police, fire, and trauma care facilities.`
+      code: "SOP-STAT-04",
+      name: "1/6th Reliever Bench & Verifiable CLRA Payroll Binder",
+      objective: "Guarantee uninterrupted 24x7 shift fill-rates and zero Principal Employer statutory risk.",
+      implementation: `A dedicated 10–15% trained reliever reserve eliminates weekly-off post vacancies, while monthly GST invoices in ${cityName} include UAN-wise EPF TRRN/ECR schedules, ESIC challans, and NEFT salary proofs.`
     }
   ];
 
@@ -388,10 +407,10 @@ export function getCityRiskAssessment(cityName: string, stateName: string, tier:
     riskRating,
     primaryVulnerabilities,
     recommendedSops,
-    mobilizationSla: "24–48 Hours for full guard detachment mobilization",
+    mobilizationSla: "48–72 Hours for trade-tested crew mobilization",
     supervisoryResponseTime,
-    relieverPoolBuffer: "10–15% Dedicated Reliever Reserve ensuring zero post vacancy",
-    controlRoomSupport: "24×7 Pan-India Control Room (+91 33 4000 8900 / +91 33 4000 8901)"
+    relieverPoolBuffer: "1/6th Dedicated Reliever Reserve ensuring zero shift vacancy",
+    controlRoomSupport: "24×7 Pan-India Operations Desk (+91 33 4000 8900 / +91 33 4000 8901)"
   };
 }
 

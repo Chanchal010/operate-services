@@ -2,7 +2,7 @@
 // OperateServices — JSON-LD Schema Engine
 // Centralised entity graph for Google & AI search engines
 // (Perplexity, ChatGPT Search, Google AI Overviews, Gemini)
-// B2B Schema types: SecurityService, B2BBusiness, GovernmentPermit
+// B2B Schema types: EmploymentAgency, ProfessionalService, GovernmentPermit
 // ============================================================
 
 import { siteConfig } from "./config";
@@ -23,7 +23,7 @@ export function buildOrganizationSchema() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["Organization", "EmploymentAgency", "LocalBusiness", "SecurityService"],
+        "@type": ["Organization", "EmploymentAgency", "ProfessionalService"],
         "@id": siteConfig.entityId,
         name: siteConfig.name,
         alternateName: siteConfig.shortName,
@@ -45,13 +45,13 @@ export function buildOrganizationSchema() {
           jobTitle: "Founder & Managing Director",
         },
         knowsAbout: [
-          "Private Security Agencies (Regulation) Act 2005 (PSARA Form-V)",
+          "Contract Labour (Regulation & Abolition) Act 1970 (CLRA Form-VI) & BOCW Act",
           "Contract Labour (Regulation and Abolition) Act 1970 (CLRA)",
           "Employees' Provident Funds Act 1952 (Section 7A Principal Employer Liability Shield)",
           "Employees' State Insurance Act 1948 (ESIC 3.25%)",
           "West Bengal Minimum Wages Act 1948 (Zone A & Zone B Jan/Jul VDA Cycles)",
           "West Bengal Labour Welfare Fund (LWF)",
-          "Government e-Marketplace (GeM 4.0) Security & Manpower Procurement Guidelines",
+          "Government e-Marketplace (GeM 4.0) Manpower & Fabrication Procurement Guidelines",
           "Warehouse Loading, Unloading, Hamali & Container Stuffing Contracting",
           "Industrial HT/LT Panel Electricians, DG Operators & MEP Maintenance",
           "Factory, Karkhana & Manufacturing Floor Workforce Supply (Helpers, Welders, CNC Operators)",
@@ -59,7 +59,7 @@ export function buildOrganizationSchema() {
           "HVAC, Chiller Plant & Cold Storage Refrigeration Maintenance Staffing",
           "Mechanized Housekeeping, Commercial Cleaning & Corporate Office Support (Peon/Pantry)",
           "Commercial Office Shifting, Warehouse Rack Dismantling & Heavy Machinery Rigging",
-          "Grade-A Logistics & Industrial Park Security Protocols",
+          "ISO 45001:2018 Hot-Work Welding, LOTO & SWL Rigging Safety Protocols",
         ],
         areaServed: [
           { "@type": "AdministrativeArea", name: "West Bengal" },
@@ -132,16 +132,25 @@ export function buildOrganizationSchema() {
             return false;
           }
         }),
-        // PSARA License — critical for B2G/B2B trust signals
+        // Statutory CLRA, ISO 45001 & BOCW Credentials — critical for B2G/B2B procurement trust signals
         hasCredential: [
           {
             "@type": "EducationalOccupationalCredential",
-            name: "PSARA License",
-            credentialCategory: "Government License",
+            name: "CLRA Form-VI Contract Labour License",
+            credentialCategory: "Government Statutory Permit",
             recognizedBy: {
               "@type": "GovernmentOrganization",
-              name: "Government of India",
-              url: "https://www.india.gov.in",
+              name: "Office of the Labour Commissioner (State & Central Sphere)",
+              url: "https://shramsuvidha.gov.in",
+            },
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            name: "ISO 45001:2018 Occupational Health & Safety Certification",
+            credentialCategory: "Safety Management Certification",
+            recognizedBy: {
+              "@type": "Organization",
+              name: "International Organization for Standardization",
             },
           },
           {
@@ -156,7 +165,7 @@ export function buildOrganizationSchema() {
         ],
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "West Bengal & Pan-India B2B Manpower, Technical MEP & Security Solutions",
+          name: "West Bengal & Pan-India Industrial Fabrication, Shutdown, IFM & Manpower Solutions",
           itemListElement: [
             {
               "@type": "OfferCatalog",
@@ -201,11 +210,13 @@ export function buildOrganizationSchema() {
             },
             {
               "@type": "OfferCatalog",
-              name: "Pillar F: PSARA Security, Armed Guards & Event Protection",
+              name: "Pillar F: Certified Welders, Millwright Fitters, Fabricators, Riggers & Shutdown Crews",
               itemListElement: [
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "PSARA Licensed Security Guards", url: `${siteConfig.url}/services/security-guard` } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Armed Security & Industrial Perimeter Sentries", url: `${siteConfig.url}/services/armed-guard` } },
-                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Corporate Event Bouncers & Crowd Marshals", url: `${siteConfig.url}/services/event-security` } },
+                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Certified MIG, TIG & 6G IBR Welder Supply", url: `${siteConfig.url}/services/mig-tig-arc-welder-supply` } },
+                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Millwright Fitters, Pipe Fitters & Structural Fabricators", url: `${siteConfig.url}/services/millwright-fitter-fabricator-supply` } },
+                { "@type": "Offer", itemOffered: { "@type": "Service", name: "SWL Certified Riggers & Bulk Khalasi Erection Crews", url: `${siteConfig.url}/services/khalasi-rigger-crew-supply` } },
+                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Plant Shutdown & Annual Turnaround (TAR) Manpower", url: `${siteConfig.url}/services/plant-shutdown-turnaround-manpower` } },
+                { "@type": "Offer", itemOffered: { "@type": "Service", name: "Engineer, Diploma & NEBOSH Safety Supervisors & Foremen", url: `${siteConfig.url}/services/industrial-safety-engineering-supervision` } },
               ],
             },
             {
@@ -228,7 +239,7 @@ export function buildOrganizationSchema() {
         publisher: { "@id": siteConfig.entityId },
       },
       {
-        "@type": ["LocalBusiness", "EmploymentAgency", "SecurityService"],
+        "@type": ["LocalBusiness", "EmploymentAgency", "ProfessionalService"],
         "@id": `${siteConfig.url}/#localbusiness`,
         name: siteConfig.name,
         image: `${siteConfig.url}/images/operateservices_logo.webp`,
@@ -239,7 +250,7 @@ export function buildOrganizationSchema() {
         currenciesAccepted: "INR",
         paymentAccepted: "Cash, Bank Transfer, Cheque, NEFT/RTGS",
         taxID: siteConfig.gstin,
-        foundingDate: "2000",
+        foundingDate: "2018",
         address: {
           "@type": "PostalAddress",
           streetAddress: siteConfig.address.streetAddress,
@@ -333,7 +344,7 @@ export function buildFaqSchema(
   };
 }
 
-/** Service schema — SecurityService / ProfessionalService / EmploymentAgency */
+/** Service schema — ProfessionalService / ProfessionalService / EmploymentAgency */
 export function buildServiceSchema(service: {
   name: string;
   description: string;
@@ -352,7 +363,7 @@ export function buildServiceSchema(service: {
 
   return {
     "@context": "https://schema.org",
-    "@type": type === "SecurityService" ? ["SecurityService", "ProfessionalService"] : type,
+    "@type": type === "ProfessionalService" ? ["ProfessionalService", "ProfessionalService"] : type,
     name: service.cityName ? `${service.name} in ${service.cityName}` : service.name,
     description: service.description,
     url,
@@ -360,12 +371,12 @@ export function buildServiceSchema(service: {
     areaServed: service.cityName
       ? { "@type": "City", name: service.cityName }
       : { "@type": "Country", name: "India" },
-    // PSARA credential on security services
-    ...(type === "SecurityService"
+    // CLRA credential on industrial & facility services
+    ...(type === "ProfessionalService"
       ? {
           hasCredential: {
             "@type": "GovernmentPermit",
-            name: "PSARA License",
+            name: "CLRA License",
             issuedBy: {
               "@type": "GovernmentOrganization",
               name: "Government of India",
@@ -431,7 +442,7 @@ export function buildCityLocalBusinessSchema({
 
   return {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "SecurityService"],
+    "@type": ["LocalBusiness", "ProfessionalService"],
     "@id": `${pageUrl}#localbusiness`,
     name: serviceName
       ? `OperateServices - ${serviceName} in ${cityName}`
@@ -467,11 +478,11 @@ export function buildCityLocalBusinessSchema({
     hasCredential: [
       {
         "@type": "EducationalOccupationalCredential",
-        name: `PSARA License (${stateName} Jurisdiction)`,
-        credentialCategory: "Government Security License",
+        name: `CLRA Form-VI Labour License (${stateName} Jurisdiction)`,
+        credentialCategory: "Government Statutory Labour License",
         recognizedBy: {
           "@type": "GovernmentOrganization",
-          name: `Controlling Authority, Private Security Agencies, ${stateName}`,
+          name: `Labour Commissionerate & Regional Labour Office, ${stateName}`,
         },
       },
       {
@@ -500,7 +511,7 @@ export function buildCityLocalBusinessSchema({
  * Uses areaServed instead of a physical address to accurately represent
  * a service-area business operating across West Bengal.
  * Embeds WB-specific statutory compliance knowsAbout signals for
- * PSARA, Minimum Wages Act Zones, and LWF.
+ * CLRA Form-VI, Minimum Wages Act Zones, and LWF.
  */
 export function buildWBServiceAreaSchema({
   cityName,
@@ -524,7 +535,7 @@ export function buildWBServiceAreaSchema({
 
   return {
     '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'EmploymentAgency', 'SecurityService'],
+    '@type': ['LocalBusiness', 'EmploymentAgency', 'ProfessionalService'],
     '@id': `${pageUrl}#servicearea`,
     name: serviceName
       ? `OperateServices — ${serviceName} in ${cityName}`
@@ -548,7 +559,7 @@ export function buildWBServiceAreaSchema({
     },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cityName + ', West Bengal, India')}`,
     knowsAbout: [
-      'PSARA License West Bengal Jurisdiction',
+      'CLRA Form-VI Contract Labour License — West Bengal',
       `West Bengal Minimum Wages Act Zone ${wageZone || 'A'} Compliance`,
       'West Bengal Labour Welfare Fund (LWF) Statutory Compliance',
       'Contract Labour (Regulation & Abolition) Act 1970',
@@ -560,11 +571,11 @@ export function buildWBServiceAreaSchema({
     hasCredential: [
       {
         '@type': 'EducationalOccupationalCredential',
-        name: 'PSARA License — West Bengal Jurisdiction',
-        credentialCategory: 'Government Security Regulatory License',
+        name: 'CLRA Form-VI License — West Bengal Jurisdiction',
+        credentialCategory: 'Government Statutory Labour License',
         recognizedBy: {
           '@type': 'GovernmentOrganization',
-          name: 'Controlling Authority, Private Security Agencies, West Bengal',
+          name: 'Office of the Labour Commissioner, Government of West Bengal',
         },
       },
       {
@@ -646,7 +657,7 @@ export function buildMHServiceAreaSchema({
 
   return {
     '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'EmploymentAgency', 'SecurityService'],
+    '@type': ['LocalBusiness', 'EmploymentAgency', 'ProfessionalService'],
     '@id': `${pageUrl}#servicearea`,
     name: serviceName
       ? `OperateServices — ${serviceName} in ${cityName}`
@@ -669,19 +680,19 @@ export function buildMHServiceAreaSchema({
     },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cityName + ', Maharashtra, India')}`,
     knowsAbout: [
-      'PSARA License Maharashtra Controlling Authority (ADGP Special Operations)',
+      'CLRA Form-VI & Factories Act Compliance — Maharashtra',
       `Maharashtra Minimum Wages Act Zone ${wageZone || 'I'} Compliance`,
       'Maharashtra Mathadi, Hamal and Other Manual Workers Act 1969 Mechanized Exemption Section 5 & 22',
       'Maharashtra Labour Welfare Fund (MLWF ₹25/₹75) Compliance',
       'Contract Labour (Regulation & Abolition) Act 1970',
-      'MIDC Industrial Parks Manpower & Guarding Protocols',
+      'MIDC Industrial Parks Fabrication, MEP & Warehouse Manpower Protocols',
       'ESIC (3.25%) & EPF (13.00%) Statutory Deposit Management',
     ],
     hasCredential: [
       {
         '@type': 'EducationalOccupationalCredential',
-        name: 'PSARA License — Maharashtra Jurisdiction',
-        credentialCategory: 'Government Security Regulatory License',
+        name: 'CLRA License — Maharashtra Jurisdiction',
+        credentialCategory: 'Government Statutory Labour License',
         recognizedBy: {
           '@type': 'GovernmentOrganization',
           name: 'Controlling Authority & ADGP (Special Operations), Maharashtra Police',
@@ -765,7 +776,7 @@ export function buildKAServiceAreaSchema({
 
   return {
     '@context': 'https://schema.org',
-    '@type': ['LocalBusiness', 'EmploymentAgency', 'SecurityService'],
+    '@type': ['LocalBusiness', 'EmploymentAgency', 'ProfessionalService'],
     '@id': `${pageUrl}#servicearea`,
     name: serviceName
       ? `OperateServices — ${serviceName} in ${cityName}`
@@ -788,7 +799,7 @@ export function buildKAServiceAreaSchema({
     },
     hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cityName + ', Karnataka, India')}`,
     knowsAbout: [
-      'PSARA License Karnataka Controlling Authority & ADGP (Internal Security Division)',
+      'CLRA Form-VI & Factories Act Compliance — Karnataka',
       `Karnataka Minimum Wages Consolidated Notification No. KAE 411 LWA 2023 Zone ${wageZone || 1} Compliance`,
       'Karnataka Labour Welfare Fund (KLWF ₹50/₹100) Annual Remittance',
       'Contract Labour (Regulation & Abolition) Act 1970',
@@ -798,11 +809,11 @@ export function buildKAServiceAreaSchema({
     hasCredential: [
       {
         '@type': 'EducationalOccupationalCredential',
-        name: 'PSARA License — Karnataka Jurisdiction',
-        credentialCategory: 'Government Security Regulatory License',
+        name: 'CLRA Form-VI License — Karnataka Jurisdiction',
+        credentialCategory: 'Government Statutory Labour License',
         recognizedBy: {
           '@type': 'GovernmentOrganization',
-          name: 'Controlling Authority & ADGP (Internal Security Division), Karnataka Police',
+          name: 'Department of Labour, Government of Karnataka',
         },
       },
       {

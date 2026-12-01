@@ -8,7 +8,7 @@ const DOSSIER_DOCS = [
   { id: 'esic', code: 'ESIC Form-5 / Challan', name: 'IP-wise ESIC 3.25% + 0.75% Remittance & Active Pehchan Verification', frequency: 'Monthly (By 15th)' },
   { id: 'neft', code: 'NEFT Bank UTR', name: 'Signed Wage Register (Form XVII) + Bank Transfer UTR Proof', frequency: 'Monthly (By 7th)' },
   { id: 'clra', code: 'CLRA Form V / XIII', name: 'Contract Labour License Register & Half-Yearly Return Proof', frequency: 'Bi-Annual' },
-  { id: 'psara', code: 'PSARA + PCC', name: 'Police Character Certificate & PSARA 160-hr Guard Dossiers', frequency: 'Pre-Deployment' },
+  { id: 'clra-form-vi', code: 'CLRA Form-VI + Form 35', name: 'CLRA Form-VI License, Form 35 Medicals & Police PCC Dossiers', frequency: 'Pre-Deployment' },
   { id: 'gst', code: 'GSTR-1 Tax Invoice', name: 'SAC 998525 Compliant GST Invoice Matching Approved Biometric Muster', frequency: 'Monthly' },
 ];
 

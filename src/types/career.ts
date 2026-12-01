@@ -6,7 +6,7 @@ export type RoutePath =
   | '/solutions';
 
 export type SpecializationCategory =
-  | 'PSARA Security & Safety'
+  | 'Welding, Fabrication & Shutdowns'
   | 'Facility Management & IFM'
   | 'Warehouse & Logistics'
   | 'Industrial Factory & MEP'

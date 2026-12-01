@@ -4,9 +4,9 @@ import AuditRequestForm from '@/components/forms/AuditRequestForm';
 import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: 'Book Zero-Cost Site Security & CLRA Compliance Audit',
+  title: 'Book Zero-Cost Site industrial manpower & CLRA Compliance Audit',
   description:
-    'Schedule an on-site vulnerability survey, gate security audit, or existing manpower vendor EPF/ESIC compliance inspection across West Bengal and Pan-India.',
+    'Schedule an on-site vulnerability survey, Plant Gate & Turnaround Coordination audit, or existing manpower vendor EPF/ESIC compliance inspection across West Bengal and Pan-India.',
   alternates: { canonical: `${siteConfig.url}/request-audit` },
 };
 

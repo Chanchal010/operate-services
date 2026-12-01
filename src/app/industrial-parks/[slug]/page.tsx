@@ -20,7 +20,7 @@ export async function generateMetadata({
   const park = getIndustrialParkBySlug(slug);
   if (!park) return {};
   return {
-    title: `${park.name} — Security, IFM & Warehouse Manpower`,
+    title: `${park.name} — Industrial Manpower, IFM & Logistics Staffing`,
     description: park.overview,
     alternates: { canonical: `${siteConfig.url}/industrial-parks/${park.slug}` },
   };
@@ -68,8 +68,8 @@ export default async function IndustrialParkDetailPage({
 
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
-          <h2 className="text-xl font-extrabold text-[#001C36]">Gate Security &amp; Weighbridge SOPs</h2>
-          {park.gateSecuritySOPs.map((sop) => (
+          <h2 className="text-xl font-extrabold text-[#001C36]">Site EHS, Biometric &amp; Logistics SOPs</h2>
+          {park.siteSafetyAndEhsSOPs.map((sop) => (
             <div key={sop.step} className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
               <div className="text-xs font-bold text-[#F09200]">{sop.step}</div>
               <p className="text-sm text-[#081C31] font-medium mt-1">{sop.procedure}</p>

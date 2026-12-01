@@ -39,7 +39,7 @@ export const AboutUsView: React.FC = () => {
               Our People Are Everything
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
-              OperateServices brings PSARA-licensed industrial security, Integrated Facility Management (IFM), and bulk statutory CLRA manpower solutions to factories, IT parks, and logistics hubs across West Bengal and 852+ Indian cities.
+              OperateServices brings CLRA Form-VI compliant Industrial Fabrication & Plant Trades, Integrated Facility Management (IFM), and bulk statutory CLRA manpower solutions to factories, IT parks, and logistics hubs across West Bengal and 852+ Indian cities.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
@@ -160,7 +160,7 @@ export const AboutUsView: React.FC = () => {
               Skilled work thrives when every qualified candidate has equitable access to apprenticeships, certifications, and leadership growth. Our regional Employee Resource Groups and bias-free skills evaluations widen talent pipelines across manufacturing and skilled trades.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm text-[#081C31] font-medium">
-              <li>· PSARA Police PCC verification, Aadhaar KYC, and trade skill benchmarking</li>
+              <li>· CLRA Form-VI Police PCC verification, Aadhaar KYC, and trade skill benchmarking</li>
               <li>· Partnerships with NSDC Skill India centers &amp; ITI institutes across West Bengal</li>
               <li>· Transparent WB Zone A/B, Maharashtra &amp; Karnataka statutory pay structures</li>
             </ul>
@@ -179,7 +179,7 @@ export const AboutUsView: React.FC = () => {
             <ul className="mt-6 space-y-2.5 text-sm text-[#081C31] font-medium">
               <li>· Annual skilled trades scholarship fund for technical school graduates</li>
               <li>· Zero-incident workplace safety mentorship with client EHS leaders</li>
-              <li>· Local food security and habitat construction volunteer days</li>
+              <li>· Local food distribution and habitat construction volunteer days</li>
             </ul>
           </div>
         </div>
@@ -197,7 +197,7 @@ export const AboutUsView: React.FC = () => {
               Translating Military Discipline &amp; Technical MOS Experience Into Civilian Careers
             </h2>
             <p className="text-slate-300 mt-4 leading-relaxed max-w-2xl text-base">
-              Transitioning service members, National Guard and Reserve personnel, and military spouses bring unmatched readiness in aircraft maintenance, power generation, logistics, and electronics. Our dedicated military recruiters help map military occupational specialties directly to high-paying civilian trades.
+              Transitioning service members, Technical &amp; Defence Trade personnel, and military spouses bring unmatched readiness in aircraft maintenance, power generation, logistics, and electronics. Our dedicated military recruiters help map military occupational specialties directly to high-paying civilian trades.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link

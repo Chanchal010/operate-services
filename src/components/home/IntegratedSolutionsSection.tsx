@@ -17,12 +17,12 @@ interface ServiceItem {
 
 const SERVICES: ServiceItem[] = [
   {
-    id: 'security',
-    title: 'PSARA Industrial Security',
+    id: 'welding-fabrication',
+    title: 'MIG/TIG Welders & Fitters',
     description:
-      'Licensed unarmed & armed guarding, gate weighbridge access control, night QRT patrols, and Police PCC verified officers.',
-    href: '/services/security-safety',
-    image: '/images/hero_career_opportunities_1794756223530.webp',
+      'Coupon-tested 3G/4G/6G IBR welders, Millwright Fitters, Structural Fabricators, SWL Riggers & Khalasi turnaround squads.',
+    href: '/services/mig-tig-arc-welder-supply',
+    image: '/images/welding_sparks_industrial_1794749052787.webp',
     iconType: 'shield',
     ringColor: 'navy',
   },
@@ -40,7 +40,7 @@ const SERVICES: ServiceItem[] = [
     id: 'manpower',
     title: 'Warehouse & Factory Manpower',
     description:
-      'CLRA-compliant blue-collar trades: Hamali loading/unloading gangs, factory operators, HT/LT electricians, plumbers & HVAC.',
+      'CLRA-compliant blue-collar trades: Hamali loading/unloading gangs, factory helpers, HT/LT electricians, plumbers & HVAC.',
     href: '/services/warehouse-manpower-supply',
     image: '/images/spec_logistics_warehouse_1794756223524.webp',
     iconType: 'users',
@@ -50,7 +50,7 @@ const SERVICES: ServiceItem[] = [
     id: 'ifm',
     title: 'Integrated Facility Management',
     description:
-      'Single-vendor IFM consolidating guarding, Soft FM, MEP utilities, horticulture & 100% EPF/ESIC pass-through governance.',
+      'Single-vendor IFM consolidating Soft FM, MEP utilities, horticulture & 100% EPF/ESIC pass-through governance.',
     href: '/services/integrated-facility-management',
     image: '/images/about_team_collaboration_1794756224720.webp',
     iconType: 'leaf',
@@ -78,7 +78,7 @@ export function IntegratedSolutionsSection() {
               id="integrated-solutions-heading"
               className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#001C36] tracking-tight"
             >
-              Integrated Security, IFM &amp; Bulk Workforce
+              Industrial Trades, IFM &amp; Bulk Workforce
             </h2>
           </div>
           <Link

@@ -1,222 +1,188 @@
 // src/lib/compliance.ts
 // ============================================================
-// OperateServices Statutory Compliance Data Library
-// Central source of truth for PSARA license status, minimum wages, and state compliance
-// Used across programmatic pages to serve accurate, state-specific compliance data
+// OperateServices Statutory Compliance Library (CLRA, EPF, ESIC, Factories Act, BOCW)
+// Pure B2B Industrial, Fabrication, Shutdown & Statutory CLRA/Factories Act Focus
 // ============================================================
 
 export interface StateComplianceData {
   state: string;
   stateSlug: string;
-  psaraStatus: 'licensed' | 'operational' | 'compliant';
-  psaraNote: string;
+  clraStatus: 'licensed' | 'operational' | 'compliant';
+  complianceNote: string;
   minWageUnskilled: number; // per day in INR
   minWageSemiSkilled: number;
   minWageSkilled: number;
-  minWageEffectiveDate: string; // '1 Jan 2026 – 30 Jun 2026' format
+  minWageEffectiveDate: string;
   gazetteNotificationRef: string;
   labourCommissionerUrl: string;
   keyStatutoryActs: string[];
 }
 
-// State-wise PSARA and minimum wage data
-// Source: State Labour Department Gazette notifications and PSARA records
 export const STATE_COMPLIANCE_DATA: StateComplianceData[] = [
   {
     state: 'West Bengal',
     stateSlug: 'west-bengal',
-    psaraStatus: 'licensed',
-    psaraNote: 'Primary PSARA License State — OperateServices Head Office & Registered Entity',
-    minWageUnskilled: 462,
-    minWageSemiSkilled: 498,
-    minWageSkilled: 537,
-    minWageEffectiveDate: '1 Jan 2026 – 30 Jun 2026',
-    gazetteNotificationRef: 'Circular No. 12/Stat/2RW/29/16/LCS/JLC (Labour Commissionerate, Govt of WB)',
-    labourCommissionerUrl: 'https://wblabour.gov.in/',
-    keyStatutoryActs: ['PSARA 2005', 'Contract Labour (R&A) Act 1970', 'Minimum Wages Act 1948', 'EPF & MP Act 1952', 'ESI Act 1948'],
-  },
-  {
-    state: 'Delhi',
-    stateSlug: 'delhi',
-    psaraStatus: 'licensed',
-    psaraNote: 'PSARA Licensed — NCR Operations Hub',
-    minWageUnskilled: 676,
-    minWageSemiSkilled: 746,
-    minWageSkilled: 824,
-    minWageEffectiveDate: '1 Oct 2025 – 31 Mar 2026',
-    gazetteNotificationRef: 'Order F.No.12(142)/02/MW/VII/Partfile/5826 (Office of Addl Labour Commissioner, NCT Delhi)',
-    labourCommissionerUrl: 'https://labour.delhi.gov.in/',
-    keyStatutoryActs: ['PSARA 2005', 'Delhi Contract Labour Rules', 'Minimum Wages Act 1948', 'EPF & MP Act 1952'],
-  },
-  {
-    state: 'Jharkhand',
-    stateSlug: 'jharkhand',
-    psaraStatus: 'licensed',
-    psaraNote: 'PSARA Licensed — Eastern Zone Operations',
-    minWageUnskilled: 395,
-    minWageSemiSkilled: 435,
-    minWageSkilled: 478,
-    minWageEffectiveDate: '1 Oct 2025 – 31 Mar 2026',
-    gazetteNotificationRef: 'Notification No. 2/MW-2071/2021-L&T-1845 (Department of Labour, Govt of Jharkhand)',
-    labourCommissionerUrl: 'https://labour.jharkhand.gov.in/',
-    keyStatutoryActs: ['PSARA 2005', 'Contract Labour Act', 'Minimum Wages Act 1948', 'EPF & MP Act 1952'],
-  },
-  {
-    state: 'Bihar',
-    stateSlug: 'bihar',
-    psaraStatus: 'operational',
-    psaraNote: 'OperateServices operational via Bihar-registered partner entities with full statutory compliance',
-    minWageUnskilled: 365,
-    minWageSemiSkilled: 400,
-    minWageSkilled: 440,
-    minWageEffectiveDate: '1 Oct 2025 – 31 Mar 2026',
-    gazetteNotificationRef: 'Gazette Notification No. 5/MW-403/2020-L&R-2305 (Labour Resources Dept, Bihar)',
-    labourCommissionerUrl: 'https://labour.bihar.gov.in/',
-    keyStatutoryActs: ['PSARA 2005', 'Contract Labour Act', 'Minimum Wages Act 1948'],
+    clraStatus: 'licensed',
+    complianceNote: 'Primary HQ State — CLRA Form-VI Labour License, WB Factories Act & Zone A/B VDA Compliance',
+    minWageUnskilled: 448,
+    minWageSemiSkilled: 493,
+    minWageSkilled: 543,
+    minWageEffectiveDate: '1 Jul 2026 – 31 Dec 2026',
+    gazetteNotificationRef: 'WB Labour Commissioner Semi-Annual Minimum Wage & VDA Circular',
+    labourCommissionerUrl: 'https://wblc.gov.in/',
+    keyStatutoryActs: ['CLRA Act 1970 (Form-VI)', 'Factories Act 1948', 'EPF Act 1952 (Sec 7A Shield)', 'ESIC 3.25% & WB LWF'],
   },
   {
     state: 'Odisha',
     stateSlug: 'odisha',
-    psaraStatus: 'operational',
-    psaraNote: 'OperateServices operational via Odisha-compliant deployment framework',
-    minWageUnskilled: 380,
-    minWageSemiSkilled: 415,
-    minWageSkilled: 450,
-    minWageEffectiveDate: '1 Oct 2025 – 31 Mar 2026',
-    gazetteNotificationRef: 'Notification No. 3450/LC (Labour Commissioner, Odisha, Bhubaneswar)',
-    labourCommissionerUrl: 'https://labdirodisha.gov.in/',
-    keyStatutoryActs: ['PSARA 2005', 'Odisha Contract Labour Rules', 'Minimum Wages Act 1948'],
-  },
-  {
-    state: 'Haryana',
-    stateSlug: 'haryana',
-    psaraStatus: 'compliant',
-    psaraNote: 'State-compliant deployment with full PF/ESIC statutory coverage across NCR/Haryana',
-    minWageUnskilled: 435,
-    minWageSemiSkilled: 480,
-    minWageSkilled: 528,
-    minWageEffectiveDate: '1 Jul 2025 – 31 Dec 2025',
-    gazetteNotificationRef: 'Notification No. 11/12/2025-2Lab (Labour Department, Haryana)',
-    labourCommissionerUrl: 'https://hrylabour.gov.in/',
-    keyStatutoryActs: ['PSARA 2005', 'Contract Labour Act', 'Minimum Wages Act 1948', 'EPF & MP Act 1952'],
-  },
-  {
-    state: 'Uttar Pradesh',
-    stateSlug: 'uttar-pradesh',
-    psaraStatus: 'compliant',
-    psaraNote: 'State-compliant deployment with full PF/ESIC statutory coverage',
-    minWageUnskilled: 442,
-    minWageSemiSkilled: 485,
-    minWageSkilled: 525,
-    minWageEffectiveDate: '1 Oct 2025 – 31 Mar 2026',
-    gazetteNotificationRef: 'Notification No. 1205/36-2-2025-MW (Labour Section-2, Govt of Uttar Pradesh)',
-    labourCommissionerUrl: 'https://uplabour.gov.in/',
-    keyStatutoryActs: ['Contract Labour Act', 'Minimum Wages Act 1948', 'EPF & MP Act 1952'],
-  },
-  {
-    state: 'Maharashtra',
-    stateSlug: 'maharashtra',
-    psaraStatus: 'compliant',
-    psaraNote: 'Deployment via Maharashtra-compliant statutory framework',
-    minWageUnskilled: 525,
-    minWageSemiSkilled: 575,
-    minWageSkilled: 630,
-    minWageEffectiveDate: '1 Jan 2026 – 30 Jun 2026',
-    gazetteNotificationRef: 'Circular No. MWA-2026/CR-14/Labour-7 (Industries, Energy & Labour Dept, Maharashtra)',
-    labourCommissionerUrl: 'https://mahakamgar.gov.in/',
-    keyStatutoryActs: ['PSARA 2005', 'Contract Labour Act', 'Minimum Wages Act 1948', 'EPF & MP Act 1952'],
-  },
-  {
-    state: 'Karnataka',
-    stateSlug: 'karnataka',
-    psaraStatus: 'compliant',
-    psaraNote: 'Deployment via Karnataka-compliant statutory framework',
-    minWageUnskilled: 510,
-    minWageSemiSkilled: 555,
-    minWageSkilled: 605,
-    minWageEffectiveDate: '1 Apr 2025 – 31 Mar 2026',
-    gazetteNotificationRef: 'Gazette Notification No. KAE 28 LMW 2025 (Labour Department, Karnataka)',
-    labourCommissionerUrl: 'https://labour.kar.nic.in/',
-    keyStatutoryActs: ['PSARA 2005', 'Contract Labour Act', 'Minimum Wages Act 1948'],
-  },
-  {
-    state: 'Tamil Nadu',
-    stateSlug: 'tamil-nadu',
-    psaraStatus: 'compliant',
-    psaraNote: 'Deployment via Tamil Nadu statutory compliance framework',
-    minWageUnskilled: 468,
+    clraStatus: 'operational',
+    complianceNote: 'Steel, Aluminium, Refinery & Port Belt Compliance (Rourkela, Kalinganagar, Angul, Jharsuguda, Paradip)',
+    minWageUnskilled: 462,
     minWageSemiSkilled: 512,
     minWageSkilled: 562,
-    minWageEffectiveDate: '1 Apr 2025 – 31 Mar 2026',
-    gazetteNotificationRef: 'G.O. (2D) No. 42 (Labour Welfare and Skill Development Dept, Tamil Nadu)',
-    labourCommissionerUrl: 'https://labour.tn.gov.in/',
-    keyStatutoryActs: ['PSARA 2005', 'Contract Labour Act', 'Minimum Wages Act 1948'],
+    minWageEffectiveDate: 'April 2026 – September 2026',
+    gazetteNotificationRef: 'Govt. of Odisha Labour & ESI Department VDA Notification',
+    labourCommissionerUrl: 'https://labour.odisha.gov.in/',
+    keyStatutoryActs: ['CLRA Act 1970', 'Inter-State Migrant Workmen Act (ISMW)', 'Factories Act 1948', 'BOCW & Workmen Comp Act'],
+  },
+  {
+    state: 'Jharkhand',
+    stateSlug: 'jharkhand',
+    clraStatus: 'operational',
+    complianceNote: 'Tata / SAIL / Coal Belt Statutory Compliance (Jamshedpur, Bokaro, Dhanbad, Ranchi)',
+    minWageUnskilled: 460,
+    minWageSemiSkilled: 495,
+    minWageSkilled: 635,
+    minWageEffectiveDate: 'April 2026 – September 2026',
+    gazetteNotificationRef: 'Jharkhand Labour, Employment & Training Dept Minimum Wage Revision',
+    labourCommissionerUrl: 'https://shramadhan.jharkhand.gov.in/',
+    keyStatutoryActs: ['CLRA Act 1970', 'Factories Act 1948', 'EPF & ESIC 3.25%', 'Workmen Compensation Act 1923'],
+  },
+  {
+    state: 'Chhattisgarh',
+    stateSlug: 'chhattisgarh',
+    clraStatus: 'operational',
+    complianceNote: 'Steel, Thermal Power & Cement Turnaround Compliance (Bhilai, Raipur, Korba, Raigarh)',
+    minWageUnskilled: 425,
+    minWageSemiSkilled: 460,
+    minWageSkilled: 505,
+    minWageEffectiveDate: 'April 2026 – September 2026',
+    gazetteNotificationRef: 'Chhattisgarh Labour Commissioner Zone-Wise Industrial VDA Order',
+    labourCommissionerUrl: 'https://cglabour.nic.in/',
+    keyStatutoryActs: ['CLRA Act 1970', 'Indian Boiler Regulations (IBR Support)', 'EPF Sec 7A Shield', 'ESIC & BOCW Cess'],
   },
   {
     state: 'Gujarat',
     stateSlug: 'gujarat',
-    psaraStatus: 'compliant',
-    psaraNote: 'Gujarat statutory deployment with full compliance',
-    minWageUnskilled: 418,
-    minWageSemiSkilled: 458,
-    minWageSkilled: 500,
-    minWageEffectiveDate: '1 Oct 2025 – 31 Mar 2026',
-    gazetteNotificationRef: 'Notification No. KHR/2025/112/L.B. (Labour and Employment Dept, Gujarat)',
+    clraStatus: 'operational',
+    complianceNote: 'Petrochemical, Refinery & Heavy Engineering Hub Compliance (Jamnagar, Hazira, Dahej, Vadodara, Sanand)',
+    minWageUnskilled: 474,
+    minWageSemiSkilled: 486,
+    minWageSkilled: 499,
+    minWageEffectiveDate: 'April 2026 – September 2026',
+    gazetteNotificationRef: 'Govt. of Gujarat Labour & Employment Department Special Allowance Notification',
     labourCommissionerUrl: 'https://labour.gujarat.gov.in/',
-    keyStatutoryActs: ['Contract Labour Act', 'Minimum Wages Act 1948', 'EPF & MP Act 1952'],
+    keyStatutoryActs: ['CLRA Act 1970', 'Gujarat Factories Rules', 'PESO / Hot-Work Safety', 'EPF, ESIC & GLWF'],
   },
   {
-    state: 'Rajasthan',
-    stateSlug: 'rajasthan',
-    psaraStatus: 'compliant',
-    psaraNote: 'Rajasthan statutory deployment with full compliance',
-    minWageUnskilled: 385,
-    minWageSemiSkilled: 420,
-    minWageSkilled: 460,
-    minWageEffectiveDate: '1 Jan 2026 – 31 Dec 2026',
-    gazetteNotificationRef: 'Order F.8(5)Labour/MW/2025/Part/4320 (Labour Department, Rajasthan)',
-    labourCommissionerUrl: 'https://labour.rajasthan.gov.in/',
-    keyStatutoryActs: ['Contract Labour Act', 'Minimum Wages Act 1948'],
+    state: 'Maharashtra',
+    stateSlug: 'maharashtra',
+    clraStatus: 'compliant',
+    complianceNote: 'MIDC Engineering & Automotive Zone I–III Compliance (Chakan Pune, Taloja, Aurangabad, Nagpur)',
+    minWageUnskilled: 646,
+    minWageSemiSkilled: 685,
+    minWageSkilled: 740,
+    minWageEffectiveDate: '1 Jul 2026 – 31 Dec 2026',
+    gazetteNotificationRef: 'Maharashtra Labour Commissionerate Engineering Industry VDA (Zone I)',
+    labourCommissionerUrl: 'https://mahakamgar.maharashtra.gov.in/',
+    keyStatutoryActs: ['MH Minimum Wages (Engineering Schedule)', 'CLRA Act Form V', 'MLWF & ESIC 3.25%', 'Factories Act'],
+  },
+  {
+    state: 'Karnataka',
+    stateSlug: 'karnataka',
+    clraStatus: 'compliant',
+    complianceNote: 'Bengaluru Peenya Engineering & Ballari Steel Belt Compliance (Zone 1–3)',
+    minWageUnskilled: 783,
+    minWageSemiSkilled: 857,
+    minWageSkilled: 939,
+    minWageEffectiveDate: 'April 2026 – March 2027',
+    gazetteNotificationRef: 'Govt. of Karnataka Labour Dept Notification No. KAE 411 LWA 2023',
+    labourCommissionerUrl: 'https://labour.karnataka.gov.in/',
+    keyStatutoryActs: ['Karnataka Minimum Wages Act', 'CLRA Form V', 'Karnataka LWF & Bonus Act', 'ISO 45001 Safety'],
+  },
+  {
+    state: 'Tamil Nadu',
+    stateSlug: 'tamil-nadu',
+    clraStatus: 'compliant',
+    complianceNote: 'Sriperumbudur, Oragadam, Hosur & Ennore Auto/Power/Port Compliance',
+    minWageUnskilled: 485,
+    minWageSemiSkilled: 525,
+    minWageSkilled: 575,
+    minWageEffectiveDate: 'April 2026 – March 2027',
+    gazetteNotificationRef: 'Govt. of Tamil Nadu Labour Welfare & Skill Development Dept VDA',
+    labourCommissionerUrl: 'https://labour.tn.gov.in/',
+    keyStatutoryActs: ['CLRA Act 1970', 'TN Factories Act', 'EPF & ESIC 3.25%', 'TN Labour Welfare Fund'],
+  },
+  {
+    state: 'Uttar Pradesh',
+    stateSlug: 'uttar-pradesh',
+    clraStatus: 'compliant',
+    complianceNote: 'Singrauli/Sonbhadra Power Belt & Noida Manufacturing Zone Compliance',
+    minWageUnskilled: 432,
+    minWageSemiSkilled: 475,
+    minWageSkilled: 532,
+    minWageEffectiveDate: 'April 2026 – September 2026',
+    gazetteNotificationRef: 'UP Labour Commissioner Semi-Annual VDA Revision',
+    labourCommissionerUrl: 'https://uplabour.gov.in/',
+    keyStatutoryActs: ['CLRA Act 1970', 'UP Factories Act', 'EPF Sec 7A & ESIC', 'BOCW Safety Compliance'],
+  },
+  {
+    state: 'Delhi',
+    stateSlug: 'delhi',
+    clraStatus: 'compliant',
+    complianceNote: 'NCR Industrial & Logistics Compliance under Delhi Labour Dept Gazette',
+    minWageUnskilled: 709,
+    minWageSemiSkilled: 782,
+    minWageSkilled: 860,
+    minWageEffectiveDate: 'April 2026 – September 2026',
+    gazetteNotificationRef: 'Office of Labour Commissioner Govt. of NCT Delhi Minimum Wage Order',
+    labourCommissionerUrl: 'https://labour.delhi.gov.in/',
+    keyStatutoryActs: ['Minimum Wages Act 1948', 'CLRA Act 1970', 'EPF & ESIC', 'Workmen Compensation Act'],
   },
   {
     state: 'Telangana',
     stateSlug: 'telangana',
-    psaraStatus: 'compliant',
-    psaraNote: 'Telangana statutory deployment with full compliance',
-    minWageUnskilled: 485,
-    minWageSemiSkilled: 530,
-    minWageSkilled: 580,
-    minWageEffectiveDate: '1 Oct 2025 – 31 Mar 2026',
-    gazetteNotificationRef: 'G.O.Ms.No. 18 (Labour Employment Training & Factories Dept, Telangana)',
+    clraStatus: 'compliant',
+    complianceNote: 'Hyderabad Industrial, Pharma & Aerospace Engineering Compliance',
+    minWageUnskilled: 490,
+    minWageSemiSkilled: 545,
+    minWageSkilled: 620,
+    minWageEffectiveDate: 'April 2026 – September 2026',
+    gazetteNotificationRef: 'Labour Employment Training & Factories Dept, Telangana VDA Circular',
     labourCommissionerUrl: 'https://labour.telangana.gov.in/',
-    keyStatutoryActs: ['PSARA 2005', 'Contract Labour Act', 'Minimum Wages Act 1948'],
+    keyStatutoryActs: ['CLRA Act 1970', 'Telangana Factories Rules', 'EPF & ESIC', 'Minimum Wages Act 1948'],
   },
 ];
 
-// Helper: Get compliance data for a state by name
 export function getStateCompliance(stateName: string): StateComplianceData | undefined {
-  return STATE_COMPLIANCE_DATA.find(
-    (s) => s.state.toLowerCase() === stateName.toLowerCase()
-  );
+  return STATE_COMPLIANCE_DATA.find((s) => s.state.toLowerCase() === stateName.toLowerCase());
 }
 
-// Helper: Get PSARA badge text for a state
-export function getPsaraBadge(stateName: string): string {
+export function getComplianceBadge(stateName: string): string {
   const data = getStateCompliance(stateName);
-  if (!data) return 'PSARA Compliant Deployment';
-  switch (data.psaraStatus) {
+  if (!data) return 'CLRA Form-VI Compliant';
+  switch (data.clraStatus) {
     case 'licensed':
-      return `PSARA Licensed — ${stateName}`;
+      return `CLRA Form-VI Licensed — ${stateName}`;
     case 'operational':
-      return `PSARA Operational — ${stateName}`;
+      return `CLRA & EPF Active — ${stateName}`;
     default:
       return `Statutory Compliant — ${stateName}`;
   }
 }
 
-// Helper: Get minimum wage display for a state
 export function getMinWageDisplay(stateName: string): string {
   const data = getStateCompliance(stateName);
-  if (!data) return '₹340–₹550 per day (state-specific, Minimum Wages Act)';
+  if (!data) return '₹425–₹750 per day (state-specific, Minimum Wages Act)';
   return `₹${data.minWageUnskilled}–₹${data.minWageSkilled}/day (${stateName} Minimum Wages Act, effective ${data.minWageEffectiveDate})`;
 }

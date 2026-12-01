@@ -32,14 +32,14 @@ test('filterJobs returns all jobs sorted by featured/newest on default filters',
 test('filterJobs filters by keyword, location, and specialization accurately', () => {
   const filtered = filterJobs(JOBS_DATA, {
     ...DEFAULT_FILTERS,
-    keyword: 'PSARA',
+    keyword: 'Supervisor',
     location: 'Dankuni',
-    specialization: 'PSARA Security & Safety',
+    specialization: 'Welding, Fabrication & Shutdowns',
   });
 
   assert.ok(filtered.length >= 1);
   assert.equal(filtered[0].city, 'Dankuni');
-  assert.equal(filtered[0].specialization, 'PSARA Security & Safety');
+  assert.equal(filtered[0].specialization, 'Welding, Fabrication & Shutdowns');
 });
 
 test('filterJobs filters by hourly pay equivalent and sorts highest pay first', () => {

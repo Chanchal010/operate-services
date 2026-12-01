@@ -1,7 +1,6 @@
 // ============================================================
 // OperateServices — Buyer Intent Copywriting & Dynamic Meta Engine
-// Generates intent-targeted H1, Meta Tags, Value Propositions,
-// and Call-to-Actions for B2B procurement audiences
+// Pure B2B Industrial, Fabrication, Shutdown & IFM Manpower Focus
 // ============================================================
 
 export type BuyerIntentType = 'transactional' | 'investigative' | 'compliance' | 'operational';
@@ -22,49 +21,57 @@ export const BUYER_INTENTS: Record<BuyerIntentType, BuyerIntentProfile> = {
   transactional: {
     id: 'transactional',
     label: 'Direct Deployment & Quotation',
-    badgeText: 'Instant Mobilization & Quotation Desk',
-    angleDescription: 'Rapid turnaround for urgent operational requirements with immediate price estimation and guaranteed deployment readiness.',
-    heroHeadlineFormula: 'Hire {serviceName} for {industryName} in {cityName}, West Bengal',
-    valuePropTitle: 'Rapid Deployment & Zero Lead-Time Mobilization',
+    badgeText: 'Rapid Trade Mobilization & Rate Desk',
+    angleDescription:
+      'Fast mobilization of trade-tested welders, fitters, Khalasis, riggers, and plant helpers with transparent statutory cost breakdowns.',
+    heroHeadlineFormula: 'Hire {serviceName} for {industryName} in {cityName}',
+    valuePropTitle: 'Rapid 48-Hour Trade Mobilization & Transparent Rate Cards',
     primaryCtaText: 'Request Immediate Rate Card',
-    secondaryCtaText: 'Speak to Deployment Officer',
-    trustHighlight: 'Guaranteed On-Site Guard Deployment within 24 to 48 Hours across West Bengal.',
+    secondaryCtaText: 'Speak to Deployment Desk',
+    trustHighlight:
+      'Guaranteed deployment of coupon-tested welders, fitters, Khalasis & factory teams within 48 to 72 hours.',
   },
 
   investigative: {
     id: 'investigative',
-    label: 'Top-Rated & ISO Certified',
-    badgeText: 'ISO 9001:2015 Certified Enterprise Vendor',
-    angleDescription: 'Comprehensive vendor vetting, verifiable institutional credentials, and 25-year operational stability across Eastern India.',
-    heroHeadlineFormula: 'Best {serviceName} Agency for {industryName} in {cityName}',
-    valuePropTitle: 'Audited Track Record with Government & Enterprise Giants',
-    primaryCtaText: 'Download Credential Dossier',
-    secondaryCtaText: 'Schedule Technical Presentation',
-    trustHighlight: 'Trusted by Indian Air Force, Border Security Force (BSF), HAL, and Leading Fortune 500 Enterprises.',
+    label: 'ISO 45001 & Trade-Tested Quality',
+    badgeText: 'ISO 45001:2018 & ISO 9001:2015 Certified Partner',
+    angleDescription:
+      'Audited industrial credentials, <2% radiography rework SLA, and proven shutdown turnarounds across India’s core manufacturing belts.',
+    heroHeadlineFormula: 'Trusted {serviceName} Partner for {industryName} in {cityName}',
+    valuePropTitle: 'Pre-Tested Fabrication, Rigging & Plant Engineering Teams',
+    primaryCtaText: 'Download Technical Capability Dossier',
+    secondaryCtaText: 'Schedule Site Assessment',
+    trustHighlight:
+      'Backed by 226+ verified active workmen & engineering supervisors deployed across Steel, Power, Refinery & EPC plants.',
   },
 
   compliance: {
     id: 'compliance',
-    label: '100% Statutory & Wage Zone Compliant',
-    badgeText: 'PSARA Licensed & 100% Statutory Compliant',
-    angleDescription: 'Absolute legal indemnification for Principal Employers. Full adherence to West Bengal Minimum Wage Zone A/B, LWF, EPF, and ESIC.',
-    heroHeadlineFormula: 'PSARA Licensed & Wage Compliant {serviceName} in {cityName}',
-    valuePropTitle: 'Zero Legal Liability & 100% Statutory Transparency',
+    label: '100% CLRA Form-VI & Statutory Compliant',
+    badgeText: 'CLRA Form-VI Licensed & 100% Statutory Compliant',
+    angleDescription:
+      'Complete legal indemnification for Principal Employers under CLRA Act, Factories Act, BOCW, State Minimum Wages, EPF & ESIC.',
+    heroHeadlineFormula: 'CLRA Compliant {serviceName} in {cityName} for {industryName}',
+    valuePropTitle: 'Zero Principal Employer Liability & 100% Statutory Transparency',
     primaryCtaText: 'Request Compliance & Wage Audit',
-    secondaryCtaText: 'Verify PSARA License Details',
-    trustHighlight: 'Zero Principal Employer Liability: 100% verifiable bank transfers, ECR deposits, and LWF clearance.',
+    secondaryCtaText: 'Verify CLRA & ISO Credentials',
+    trustHighlight:
+      'Zero Principal Employer Liability: 100% electronic bank wage transfers, Form 35 medicals, EPF TRRN & ESIC ECR.',
   },
 
   operational: {
     id: 'operational',
-    label: 'SLA Guaranteed & Managed Workforce',
-    badgeText: 'Contractual SLA & 24x7 Field Supervision',
-    angleDescription: 'Guaranteed performance metrics, 4-hour guard replacement SLA, and dedicated 24x7 roving supervisory coverage.',
-    heroHeadlineFormula: 'Managed {serviceName} Solutions with SLAs for {industryName} in {cityName}',
-    valuePropTitle: 'Rigorous Field Oversight & Guaranteed Replacement SLAs',
+    label: 'SLA Managed & Reliever-Backed Rosters',
+    badgeText: 'Contractual SLAs & On-Site Foreman Supervision',
+    angleDescription:
+      'Dedicated Engineer/Diploma/Safety Supervisors, mandatory 1/6th weekly-off relievers, and <4-hour replacement SLAs.',
+    heroHeadlineFormula: 'Managed {serviceName} with SLAs for {industryName} in {cityName}',
+    valuePropTitle: 'On-Site Supervision, Safety PTW & Uninterrupted Shift Continuity',
     primaryCtaText: 'Review Service Level Agreement',
-    secondaryCtaText: 'Book Site Security Survey',
-    trustHighlight: 'Uncompromising 4-Hour Replacement SLA with Dedicated Mobile Patrol Supervisors on 24x7 Duty.',
+    secondaryCtaText: 'Book Plant Manpower Audit',
+    trustHighlight:
+      'Disciplined shift continuity with bundled Foremen, DISH/NEBOSH Safety Supervisors, and 1/6th reliever pools.',
   },
 };
 
@@ -99,24 +106,24 @@ export function generatePageMetadata({
 
   switch (intent) {
     case 'compliance':
-      title = `PSARA Licensed ${serviceName} in ${cityName} for ${industryName} | Zone ${wageZone} Compliant - OperateServices`;
-      description = `Hire 100% statutory compliant ${serviceName} in ${cityName}, ${districtName}. Full adherence to West Bengal Minimum Wages Act (Zone ${wageZone}), LWF, EPF, and ESIC. Protect your enterprise from principal employer liability.`;
+      title = `CLRA Licensed ${serviceName} in ${cityName} for ${industryName} | Zone ${wageZone} Compliant - OperateServices`;
+      description = `Hire 100% statutory compliant ${serviceName} in ${cityName}, ${districtName}. Full adherence to Minimum Wages (Zone ${wageZone}), CLRA Form-VI, Factories Act, EPF, and ESIC with zero Principal Employer risk.`;
       break;
 
     case 'investigative':
-      title = `Best ${serviceName} Company for ${industryName} in ${cityName} | ISO 9001 Certified - OperateServices`;
-      description = `Looking for the top-rated ${serviceName} provider in ${cityName}? OperateServices brings 25+ years of battle-tested security leadership, trusted by PSUs, heavy industries, and commercial parks across ${districtName}.`;
+      title = `Best ${serviceName} Contractor for ${industryName} in ${cityName} | ISO 45001 Certified - OperateServices`;
+      description = `Looking for trade-tested ${serviceName} in ${cityName}? OperateServices deploys ISO 45001 certified industrial crews with <2% NDT rework rates for manufacturing, steel, power, and logistics sites in ${districtName}.`;
       break;
 
     case 'operational':
-      title = `${serviceName} with Guaranteed SLAs for ${industryName} in ${cityName} | OperateServices`;
-      description = `Managed ${serviceName} for ${industryName} in ${cityName}, West Bengal. Features 4-hour guard replacement SLA, GPS-tracked patrol rounds, and 24x7 mobile supervisor audits across ${districtName}.`;
+      title = `${serviceName} with SLA Supervision for ${industryName} in ${cityName} | OperateServices`;
+      description = `Managed ${serviceName} for ${industryName} in ${cityName}, ${districtName}. Includes dedicated Foremen, NEBOSH/DISH Safety Supervisors, 1/6th relievers, and 48-hour mobilization SLAs.`;
       break;
 
     case 'transactional':
     default:
-      title = `Hire ${serviceName} for ${industryName} in ${cityName}, West Bengal | OperateServices`;
-      description = `Professional ${serviceName} deployment for ${industryName} in ${cityName}. Fast mobilization, background-verified personnel, and competitive rates across ${districtName}. Request instant rate quotation.`;
+      title = `Hire ${serviceName} for ${industryName} in ${cityName}, ${districtName} | OperateServices`;
+      description = `Deploy vetted ${serviceName} for ${industryName} in ${cityName}. Rapid 48–72 hour mobilization, Form 35 medical clearances, and competitive third-party payroll rates across ${districtName}.`;
       break;
   }
 

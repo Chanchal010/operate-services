@@ -46,7 +46,7 @@ export const WAREHOUSE_IMAGE = '/images/partnership_warehouse_1794749053094.webp
 export const ENGINEERING_IMAGE = '/images/partnership_engineering_1794749054885.webp';
 
 export const QUICK_SEARCH_ROLES = [
-  'PSARA Security Guard',
+  'Certified MIG / TIG Welder',
   'Warehouse Loader (Hamali)',
   'Factory Helper & Welder',
   'HT/LT Industrial Electrician',
@@ -56,7 +56,7 @@ export const QUICK_SEARCH_ROLES = [
 export const JOBS_DATA: JobPosting[] = [
   {
     id: 'os-101',
-    title: 'PSARA Verified Industrial Security Guard',
+    title: 'CLRA Form-VI compliant Industrial skilled fabrication & plant trades',
     category: 'Skilled Trades',
     location: 'Dankuni, West Bengal',
     zip: '712311',
@@ -68,7 +68,7 @@ export const JOBS_DATA: JobPosting[] = [
       'Deploy at Grade-A 3PL logistics parks and cold-chain weighbridge gates across Dankuni & NH-19 freight corridors with full EPF, ESIC, and WB statutory wages.',
     requirements: [
       'Valid Police Verification & Aadhaar KYC',
-      '1+ year warehouse gate or factory perimeter guarding experience',
+      '2+ years structural/pipe welding or factory maintenance experience',
       'Basic visitor & vehicle movement register logging',
     ],
     postedDaysAgo: 1,
@@ -203,7 +203,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
       'Use our live Rate Card Calculator to validate vendor bids before awarding annual rate contracts.',
     ],
     body: [
-      'Accepting abnormally low L1 manpower bids that pay below the statutory Zone A or Zone B floor leads directly to guard/worker attrition, union friction, and statutory penalty notices.',
+      'Accepting abnormally low L1 manpower bids that pay below the statutory Zone A or Zone B floor leads directly to worker/technician attrition, union friction, and statutory penalty notices.',
       'By anchoring procurement contracts directly to West Bengal Labour Commissionerate schedules, enterprises achieve stable multi-shift attendance and 100% inspection readiness.',
     ],
   },
@@ -212,17 +212,17 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     date: 'October 2026',
     category: 'Industrial Operations',
     readTime: '5 min read',
-    title: 'Consolidating Security, Mechanized Housekeeping & Hamali Crews Under One IFM SLA',
+    title: 'Consolidating workforce operations, Mechanized Housekeeping & Hamali Crews Under One IFM SLA',
     excerpt:
-      'How 3PL logistics parks in Dankuni and Uluberia cut vendor friction and dock turnaround delays by unifying security, cleaners, loaders, and MEP tech teams.',
+      'How 3PL logistics parks in Dankuni and Uluberia cut vendor friction and dock turnaround delays by unifying workforce operations, cleaners, loaders, and MEP tech teams.',
     takeaways: [
-      'Single-vendor IFM removes coordination gaps between gate security and loading dock gangs.',
+      'Single-vendor IFM removes coordination gaps between gate workforce operations and loading dock gangs.',
       'Mechanized scrubber-driers cut IT park & cleanroom floor depreciation substantially.',
       'Embedded cluster supervisors maintain < 4-hour escalation and 98%+ shift fill rates.',
     ],
     body: [
-      'Managing five separate micro-contractors for security guards, warehouse loaders, housekeeping staff, and shift electricians creates fragmented accountability and duplicated compliance audits.',
-      'OperateServices unifies all B2B manpower, PSARA security, and technical MEP operations under one consolidated GST invoice and SLA command framework across West Bengal and Pan-India.',
+      'Managing five separate micro-contractors for skilled fabrication & plant trades, warehouse loaders, housekeeping staff, and shift electricians creates fragmented accountability and duplicated compliance audits.',
+      'OperateServices unifies all B2B manpower, Fabrication & Shutdowns, and technical MEP operations under one consolidated GST invoice and SLA command framework across West Bengal and Pan-India.',
     ],
   },
 ];
@@ -232,7 +232,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     id: 'test-1',
     heading: 'Verified 3PL Warehouse Operations',
     quote:
-      '"OperateServices mobilized 65 pre-verified warehouse loaders, pickers, and gate security sentries for our Dankuni fulfillment hub within 36 hours—complete with monthly EPF ECR and ESIC challans."',
+      '"OperateServices mobilized 65 pre-verified warehouse loaders, pickers, and gate workforce operations sentries for our Dankuni fulfillment hub within 36 hours—complete with monthly EPF ECR and ESIC challans."',
     attribution: 'Operations Head · East India Fulfillment Network',
     role: 'Dankuni NH-19 Logistics Cluster, West Bengal',
     image: WAREHOUSE_IMAGE,
@@ -272,11 +272,11 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
 
 export const SOLUTIONS_TRACKS: SolutionTrack[] = [
   {
-    id: 'security-safety',
+    id: 'workforce operations-safety',
     number: '01',
-    title: 'PSARA Security & Perimeter Guarding',
+    title: 'Heavy Steel Fabrication, Welding & Shutdowns',
     summary:
-      'Licensed armed & unarmed sentries, factory gatekeepers, weighbridge controllers, CCTV command, and night patrol QRT dispatch.',
+      'Coupon-tested 3G/4G/6G MIG, TIG & ARC welders, Millwright Fitters, Structural Fabricators, SWL Riggers & 50–100+ Khalasi crews.',
     metrics: '24x7 Command & < 4-hour cluster escalation across WB & NCR',
   },
   {
@@ -313,7 +313,7 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
     region: 'West Bengal Command',
     address: 'Salt Lake Electronics Complex, Sector V, Kolkata, WB 700091',
     phone: '+91 33 4000 8900',
-    specialties: ['Corporate IFM', 'PSARA Security', 'IT Park & BFSI Support'],
+    specialties: ['Corporate IFM', 'Fabrication & Shutdowns', 'IT Park & BFSI Support'],
   },
   {
     id: 'loc-barrackpore-north',
@@ -322,7 +322,7 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
     region: 'North 24 Parganas / Nadia',
     address: 'BT Road Industrial Operations Desk, Barrackpore, Kolkata, WB 700120',
     phone: '+91 33 4000 8901',
-    specialties: ['Govt & Defence Contracts', 'Pharma Cold Storage HVAC', 'Guards'],
+    specialties: ['Govt, PSU & Heavy Steel Contracts', 'Pharma Cold Storage HVAC', 'tradesmen'],
   },
   {
     id: 'loc-dankuni-howrah',
@@ -340,7 +340,7 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
     region: 'Port & Heavy Steel Belt',
     address: 'City Centre Industrial Coordination Office, Durgapur, WB 713216',
     phone: '+91 33 4000 8903',
-    specialties: ['Petrochemical Security', 'HT/LT Electricians', 'Factory Welders'],
+    specialties: ['Petrochemical workforce operations', 'HT/LT Electricians', 'Factory Welders'],
   },
   {
     id: 'loc-siliguri',
@@ -349,7 +349,7 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
     region: 'North Bengal & Northeast Gateway',
     address: 'Sevoke Road Logistics & Tea Belt Desk, Siliguri, WB 734001',
     phone: '+91 33 4000 8904',
-    specialties: ['Cold Chain Logistics', 'Commercial Housekeeping', 'Tea & Trade Security'],
+    specialties: ['Cold Chain Logistics', 'Commercial Housekeeping', 'Tea & Trade workforce operations'],
   },
   {
     id: 'loc-ncr-pan-india',

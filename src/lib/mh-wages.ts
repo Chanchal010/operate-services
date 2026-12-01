@@ -12,7 +12,7 @@ export type MHSkillLevel = 'unskilled' | 'semiSkilled' | 'skilled' | 'highlySkil
 export type MHWageZone = 'I' | 'II' | 'III';
 export type MHIndustrySchedule = 'shopsAndCommercial' | 'engineering';
 
-// ─── Shops & Commercial Establishments (Security, Housekeeping, Logistics, Office) ──
+// ─── Shops & Commercial Establishments (Housekeeping, Logistics, IFM, Office) ──
 // VDA: ₹4,134.00 per month across all zones (Jul–Dec 2026)
 export const MH_WAGES_ZONE_I = {
   unskilled:     { basic: 10021, vda: 4134, monthly: 14155, daily: 544 },

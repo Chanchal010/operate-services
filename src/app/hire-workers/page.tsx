@@ -10,7 +10,7 @@ import { ArrowRight, MapPin, ShieldCheck } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Hire Bulk Verified Blue-Collar Workers & Trade Crews (B2B)',
   description:
-    'Mobilize Aadhaar-KYC verified warehouse loaders, factory helpers, electricians, plumbers, security guards, and cleaners across 575+ Indian hubs with EPF & ESIC compliance.',
+    'Mobilize Aadhaar-KYC verified warehouse loaders, factory helpers, electricians, plumbers, welder, fitter & Khalasi, and cleaners across 575+ Indian hubs with EPF & ESIC compliance.',
   alternates: { canonical: `${siteConfig.url}/hire-workers` },
 };
 

@@ -4,18 +4,18 @@ import { siteConfig } from '@/lib/config';
 import { CheckCircle2, XCircle } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Security & Manpower Agency Comparison Matrix — Enterprise Vendor Audit',
+  title: 'industrial manpower & Manpower Agency Comparison Matrix — Enterprise Vendor Audit',
   description:
-    'Side-by-side vendor evaluation scorecard comparing compliant B2B PSARA & CLRA partners against unorganized brokers on EPF 7A, relievers, and wage compliance.',
+    'Side-by-side vendor evaluation scorecard comparing compliant B2B CLRA Form-VI & CLRA partners against unorganized brokers on EPF 7A, relievers, and wage compliance.',
   alternates: { canonical: `${siteConfig.url}/procurement/agency-comparison` },
 };
 
 const MATRIX_ROWS = [
-  { metric: 'Valid State PSARA License & Police PCC', os: '100% Gate-Site File + PCC Before Entry', broker: 'Often expired or subcontracted' },
+  { metric: 'Valid State CLRA Form-VI & ISO 45001 compliant & Police PCC', os: '100% Gate-Site File + PCC Before Entry', broker: 'Often expired or subcontracted' },
   { metric: 'EPF 13% & ESIC 3.25% Remittance Proof', os: 'Monthly Employee-Wise UAN ECR & TRRN', broker: 'Bundled / delayed / absent' },
   { metric: 'Weekly-Off Reliever (1/6th Rule)', os: 'Built cleanly into 30/31-day roster', broker: 'Hidden overtime or unmanned gaps' },
   { metric: 'Direct Bank NEFT Wages (By 7th)', os: '100% Electronic UTR Traceability', broker: 'Cash disbursals with deduction disputes' },
-  { metric: 'Night Surprise Checks & QRT Desk', os: 'GPS patrol wands + 24x7 Field Officers', broker: 'Zero post-deployment night audits' },
+  { metric: 'Night Surprise Checks & QRT Desk', os: 'GPS Supervisory Audits wands + 24x7 Field Officers', broker: 'Zero post-deployment night audits' },
   { metric: 'Principal Employer CLRA Sec 21(4) Risk', os: 'Zero Risk — Full Form V & XIII Compliance', broker: 'Direct PE prosecution exposure' },
 ];
 
@@ -28,8 +28,8 @@ export default function AgencyComparisonPage() {
         { name: 'Agency Comparison Matrix', url: '/procurement/agency-comparison' },
       ]}
       badge="Enterprise Vendor Due Diligence"
-      title="PSARA Security & Manpower Agency Comparison Matrix"
-      subtitle="Evaluate shortlisted B2B security guards, IFM, and bulk labour vendors using statutory and operational criteria."
+      title="CLRA Form-VI industrial manpower & Manpower Agency Comparison Matrix"
+      subtitle="Evaluate shortlisted B2B welder, fitter & Khalasi, IFM, and bulk labour vendors using statutory and operational criteria."
       ctaPrimary={{ label: 'Calculate Fair CTC Floor', href: '/rate-card-calculator' }}
     >
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">

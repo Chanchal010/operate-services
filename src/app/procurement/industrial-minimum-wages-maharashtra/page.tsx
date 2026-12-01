@@ -1,36 +1,36 @@
 import type { Metadata } from 'next';
 import { PageShell } from '@/components/layout/PageShell';
-import { KA_CURRENT_PERIOD, computeKAEmployerCost } from '@/lib/ka-wages';
+import { MH_CURRENT_PERIOD, computeMHEmployerCost } from '@/lib/mh-wages';
 import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: `Karnataka Minimum Wages (${KA_CURRENT_PERIOD}) — Zone 1, 2 & 3 CTC`,
+  title: `Maharashtra Industrial Minimum Wages (${MH_CURRENT_PERIOD}) — Shops & Engineering Schedules`,
   description:
-    'Karnataka Labour Department Zone 1/2/3 minimum wages and employer statutory CTC breakdown for Bengaluru Peenya, Whitefield, Hoskote & Mysuru facilities.',
-  alternates: { canonical: `${siteConfig.url}/procurement/security-minimum-wages-karnataka` },
+    'Maharashtra Labour Commissionerate Zone I–III minimum wage rates for MIG/TIG Welders, Millwright Fitters, IFM staff, and Chakan/Bhiwandi factory & warehouse workers.',
+  alternates: { canonical: `${siteConfig.url}/procurement/industrial-minimum-wages-maharashtra` },
 };
 
 const SKILLS = ['unskilled', 'semiSkilled', 'skilled', 'highlySkilled'] as const;
 
-export default function KAMinimumWagesPage() {
+export default function MHMinimumWagesPage() {
   return (
     <PageShell
       crumbs={[
         { name: 'Home', url: '/' },
         { name: 'Procurement', url: '/procurement' },
-        { name: 'Karnataka Minimum Wages', url: '/procurement/security-minimum-wages-karnataka' },
+        { name: 'Maharashtra Minimum Wages', url: '/procurement/industrial-minimum-wages-maharashtra' },
       ]}
-      badge={`Govt. of Karnataka Labour Dept · Effective ${KA_CURRENT_PERIOD}`}
-      title="Karnataka Minimum Wages & Employer Statutory CTC Breakdown"
-      subtitle="Consolidated Zone 1 (Bengaluru BBMP/Peenya/Whitefield) and Zone 2 municipal schedules including EPF 13%, ESIC/WC, Bonus, Gratuity & Karnataka LWF."
-      ctaPrimary={{ label: 'Calculate Karnataka Quote', href: '/rate-card-calculator' }}
+      badge={`Maharashtra Labour Commissionerate · Effective ${MH_CURRENT_PERIOD}`}
+      title="Maharashtra Industrial Minimum Wages (Shops vs Engineering Schedules)"
+      subtitle="Statutory monthly Basic + VDA and full Employer CTC across Mumbai MMR, Bhiwandi, Thane, Pune Chakan MIDC, and Nashik/Nagpur."
+      ctaPrimary={{ label: 'Open Interactive Cost Sheet', href: '/rate-card-calculator' }}
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {([1, 2] as const).map((zone) => (
-          <div key={zone} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        {(['shopsAndCommercial', 'engineering'] as const).map((schedule) => (
+          <div key={schedule} className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
             <div className="bg-[#001C36] text-white p-5">
               <h2 className="text-lg font-extrabold">
-                Zone {zone} — {zone === 1 ? 'Greater Bengaluru (Peenya, Whitefield, Bommasandra)' : 'Mysuru, Mangaluru & Hubballi Corporations'}
+                Zone I — {schedule === 'shopsAndCommercial' ? 'Shops & Commercial (IFM / 3PL Logistics / Office)' : 'Engineering Industry (MIDC Factory, Welding & MEP)'}
               </h2>
             </div>
             <div className="p-5 overflow-x-auto">
@@ -39,19 +39,19 @@ export default function KAMinimumWagesPage() {
                   <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
                     <th className="py-2">Skill</th>
                     <th className="py-2">Basic + VDA</th>
-                    <th className="py-2">EPF + WC/ESIC + Bonus</th>
+                    <th className="py-2">EPF + ESIC + Gratuity</th>
                     <th className="py-2">Employer CTC</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {SKILLS.map((sk) => {
-                    const res = computeKAEmployerCost(zone, sk);
+                    const res = computeMHEmployerCost('I', sk, schedule);
                     return (
                       <tr key={sk}>
                         <td className="py-3 font-bold capitalize text-[#001C36]">{sk}</td>
                         <td className="py-3 font-mono">₹{res.basicWage.toLocaleString('en-IN')}</td>
                         <td className="py-3 font-mono text-slate-600">
-                          ₹{(res.epf + res.esicOrWc + res.bonus + res.gratuity + res.lwfPerMonth).toLocaleString('en-IN')}
+                          ₹{(res.epf + res.esic + res.bonus + res.gratuity + res.lwfPerMonth).toLocaleString('en-IN')}
                         </td>
                         <td className="py-3 font-mono font-bold text-[#00558C]">
                           ₹{res.totalCTC.toLocaleString('en-IN')}

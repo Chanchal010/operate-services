@@ -20,8 +20,8 @@ export default function AuditRequestForm({
     presetMode === 'contractor'
       ? 'Masons, Electricians, Fitters & Site Helpers'
       : presetMode === 'bulk-company'
-        ? 'Warehouse Loaders, Guards & IFM Crews'
-        : 'EPF / ESIC / CLRA Form V & PSARA Gate Audit'
+        ? 'Welders, MW Fitters, Khalasis, Loaders & IFM Crews'
+        : 'EPF / ESIC / CLRA Form V & CLRA Form-VI Gate Audit'
   );
   const [notes, setNotes] = useState('');
 
@@ -161,7 +161,7 @@ export default function AuditRequestForm({
 
       <div>
         <label className="block text-xs font-bold uppercase tracking-wider text-[#001C36] mb-1.5">
-          Shift Timings, Guard Posts or Audit Details
+          Shift Timings, Trade Work Stations or Audit Details
         </label>
         <textarea
           rows={3}

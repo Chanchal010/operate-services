@@ -19,9 +19,9 @@ export const dynamicParams = true;
 
 export async function generateStaticParams() {
   return [
-    { slug: 'security-guard', city: 'kolkata', industry: 'manufacturing-heavy-engineering' },
-    { slug: 'loading-unloading-labour', city: 'dankuni', industry: 'warehousing-3pl-logistics' },
-    { slug: 'integrated-facility-management', city: 'kolkata', industry: 'it-ites-corporate-campuses' },
+    { slug: 'mig-tig-arc-welder-supply', city: 'durgapur', industry: 'steel-rolling-mills' },
+    { slug: 'loading-unloading-labour', city: 'dankuni', industry: 'warehouses' },
+    { slug: 'integrated-facility-management', city: 'kolkata', industry: 'corporate' },
   ];
 }
 

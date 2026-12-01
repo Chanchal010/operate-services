@@ -7,7 +7,7 @@ const GEM_CHECKS = [
   'Minimum Wage Gazette Verification (Central Sphere / WB Zone A or B)',
   'Employer EPF @ 13.00% & ESIC @ 3.25% Mandatory Line Items Verified',
   'Bonus Provision (8.33%) & Weekly Reliever Allocation (1/6th Post)',
-  'Valid State PSARA License Coverage for Target Deployment District',
+  'Valid State CLRA Form-VI compliant Coverage for Target Deployment District',
   'Non-Zero Service Charge Compliance (>= 3.85% GeM Norm / Practical SLA Margin)',
   'Past 12-Month Zero-Default UAN ECR & ESIC Remittance Undertakings',
   'Active ISO 9001:2015 / ISO 45001 Certificates & CA Audited Turnover',
@@ -24,7 +24,7 @@ export default function GemTenderChecklistInteractive() {
     <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-extrabold text-[#001C36]">
-          Interactive GeM &amp; PSU Security / Manpower Bid Checklist
+          Interactive GeM &amp; PSU Industrial Fabrication / Manpower Bid Checklist
         </h3>
         <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#001C36] text-[#F09200]">
           {checked.length} / {GEM_CHECKS.length} Verified

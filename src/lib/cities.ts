@@ -887,7 +887,8 @@ export const ACS_CITIES: ACSCity[] = [
     "stateSlug": "karnataka",
     "tier": 2,
     "id": "in-karnataka-bellary",
-    "placeId": "in-karnataka-bellary"
+    "placeId": "in-karnataka-bellary",
+    "aliases": ["Ballari", "Toranagallu"]
   },
   {
     "name": "Bijapur",
@@ -1235,7 +1236,8 @@ export const ACS_CITIES: ACSCity[] = [
     "stateSlug": "maharashtra",
     "tier": 2,
     "id": "in-maharashtra-aurangabad",
-    "placeId": "in-maharashtra-aurangabad"
+    "placeId": "in-maharashtra-aurangabad",
+    "aliases": ["Chhatrapati Sambhajinagar", "Waluj", "Shendra"]
   },
   {
     "name": "Pimpri-Chinchwad",
@@ -2609,7 +2611,8 @@ export const ACS_CITIES: ACSCity[] = [
     "stateSlug": "west-bengal",
     "tier": 2,
     "id": "in-west-bengal-puruliya",
-    "placeId": "in-west-bengal-puruliya"
+    "placeId": "in-west-bengal-puruliya",
+    "aliases": ["Purulia", "Raghunathpur Steel Belt"]
   },
   {
     "name": "Raniganj",
@@ -7062,7 +7065,8 @@ export const ACS_CITIES: ACSCity[] = [
     "stateSlug": "odisha",
     "tier": 2,
     "id": "in-odisha-kalinganagar",
-    "placeId": "in-odisha-kalinganagar"
+    "placeId": "in-odisha-kalinganagar",
+    "aliases": ["Kalinga Nagar", "Jajpur Road"]
   },
   {
     "name": "Rayagada",
@@ -7932,6 +7936,60 @@ export const ACS_CITIES: ACSCity[] = [
     "region": "Eastern India",
     "id": "in-west-bengal-baruipur",
     "placeId": "in-west-bengal-baruipur"
+  },
+  {
+    "name": "Vidyasagar Industrial Park",
+    "slug": "vidyasagar",
+    "state": "West Bengal",
+    "stateSlug": "west-bengal",
+    "tier": 2,
+    "region": "Eastern India",
+    "id": "in-west-bengal-vidyasagar",
+    "placeId": "in-west-bengal-vidyasagar",
+    "aliases": ["Vidyasagar", "Kharagpur Vidyasagar Park"]
+  },
+  {
+    "name": "Farakka",
+    "slug": "farakka",
+    "state": "West Bengal",
+    "stateSlug": "west-bengal",
+    "tier": 2,
+    "region": "Eastern India",
+    "id": "in-west-bengal-farakka",
+    "placeId": "in-west-bengal-farakka",
+    "aliases": ["NTPC Farakka", "Farakka Super Thermal"]
+  },
+  {
+    "name": "Tollygunge",
+    "slug": "tollygunge",
+    "state": "West Bengal",
+    "stateSlug": "west-bengal",
+    "tier": 2,
+    "region": "Eastern India",
+    "id": "in-west-bengal-tollygunge",
+    "placeId": "in-west-bengal-tollygunge"
+  },
+  {
+    "name": "Paradip",
+    "slug": "paradip",
+    "state": "Odisha",
+    "stateSlug": "odisha",
+    "tier": 2,
+    "region": "Eastern India",
+    "id": "in-odisha-paradip",
+    "placeId": "in-odisha-paradip",
+    "aliases": ["Paradeep", "Paradip Refinery", "Paradip Port"]
+  },
+  {
+    "name": "Sonbhadra",
+    "slug": "sonbhadra",
+    "state": "Uttar Pradesh",
+    "stateSlug": "uttar-pradesh",
+    "tier": 2,
+    "region": "Northern India",
+    "id": "in-uttar-pradesh-sonbhadra",
+    "placeId": "in-uttar-pradesh-sonbhadra",
+    "aliases": ["Rihand", "Anpara", "Obra", "Singrauli UP"]
   }
 ];
 

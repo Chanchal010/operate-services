@@ -9,7 +9,7 @@ import { ArrowRight, Calculator, FileCheck2, ShieldCheck } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Govt, PSU & Enterprise B2B Procurement Hub',
   description:
-    'Audit-verified B2B procurement center for PSARA security, Integrated Facility Management (IFM), and bulk manpower tenders. Includes WB/MH/KA wage schedules, GeM checklist, and vendor evaluation matrix.',
+    'Audit-verified B2B procurement center for industrial fabrication manpower, Integrated Facility Management (IFM), and bulk contract staffing. Includes WB/MH/KA/Pan-India wage schedules, GeM checklist, and vendor evaluation matrix.',
   alternates: { canonical: `${siteConfig.url}/procurement` },
 };
 
@@ -17,12 +17,12 @@ const PROCUREMENT_GUIDES = [
   {
     href: '/procurement/agency-comparison',
     title: 'Agency Comparison Matrix',
-    desc: 'Side-by-side audit rubric contrasting compliant B2B vendors against unorganized brokers on EPF 7A, PSARA, and SLA fill rates.',
+    desc: 'Side-by-side audit rubric contrasting compliant B2B vendors against unorganized contractors on EPF 7A, CLRA Form-VI, and SLA fill rates.',
   },
   {
-    href: '/procurement/gem-security-tender-checklist',
-    title: 'GeM Security & Manpower Tender Checklist',
-    desc: 'SAC 998525 statutory evaluation checklist covering service charge floors, minimum wages, and EMD/PBG norms.',
+    href: '/procurement/gem-manpower-tender-checklist',
+    title: 'GeM Industrial & Facility Manpower Tender Checklist',
+    desc: 'SAC 998519 / 998525 statutory evaluation checklist covering 3.85% service charge floor, minimum wages, and EMD/PBG norms.',
   },
   {
     href: '/procurement/how-to-read-a-manpower-cost-sheet',
@@ -35,29 +35,29 @@ const PROCUREMENT_GUIDES = [
     desc: 'Mandatory 6-document audit binder (EPF TRRN, ESIC Challan, NEFT UTR, CLRA Register) attached to every billing cycle.',
   },
   {
-    href: '/procurement/psara-license-verification-checklist',
-    title: 'PSARA License Verification Checklist',
-    desc: 'Step-by-step Controlling Authority & Home Dept verification checks before awarding security contracts.',
+    href: '/procurement/clra-license-verification-checklist',
+    title: 'CLRA Form-VI License Verification Checklist',
+    desc: 'Step-by-step State & Central Labour Commissioner verification checks before awarding plant manpower contracts.',
   },
   {
-    href: '/procurement/security-minimum-wages-west-bengal',
+    href: '/procurement/industrial-minimum-wages-west-bengal',
     title: 'West Bengal Minimum Wages Guide (Zone A & B)',
     desc: 'Official WB Labour Commissioner Basic + VDA circulars, EPF 13%, ESIC 3.25%, Bonus & WB LWF breakdowns.',
   },
   {
-    href: '/procurement/security-minimum-wages-maharashtra',
+    href: '/procurement/industrial-minimum-wages-maharashtra',
     title: 'Maharashtra Minimum Wages (Shops & Engineering)',
     desc: 'Zone I/II/III minimum wage schedules for Pune Chakan, Mumbai Bhiwandi, Thane & Nagpur industrial belts.',
   },
   {
-    href: '/procurement/security-minimum-wages-karnataka',
+    href: '/procurement/industrial-minimum-wages-karnataka',
     title: 'Karnataka Minimum Wages & KLWF Schedule',
-    desc: 'Zone 1/2/3 gazetted rates for Bengaluru Peenya, Whitefield, Hoskote, Mysuru & Mangaluru establishments.',
+    desc: 'Zone 1/2/3 gazetted rates for Bengaluru Peenya, Whitefield, Hoskote, Ballari & Mysuru establishments.',
   },
   {
     href: '/procurement/workforce-capacity-and-payroll-model',
     title: 'Workforce Capacity & 60-Day Float Model',
-    desc: 'Interactive post-to-headcount sizing engine accounting for 1/6th statutory relievers and working capital.',
+    desc: 'Interactive station-to-headcount sizing engine accounting for 1/6th statutory relievers and working capital.',
   },
 ];
 
@@ -70,7 +70,7 @@ export default function ProcurementPage() {
       ]}
       badge="Enterprise & PSU Vendor Due Diligence"
       title="Enterprise, PSU & GeM Procurement Governance Hub"
-      subtitle="Tools, Gazette wage tables, compliance packs, and tender checklists engineered for facility heads, CHROs, and procurement directors."
+      subtitle="Tools, Gazette wage tables, compliance packs, and tender checklists engineered for plant heads, CHROs, and procurement directors."
       ctaPrimary={{ label: 'Launch Statutory CTC Calculator', href: '/rate-card-calculator' }}
       ctaSecondary={{ label: 'Book Zero-Cost Compliance Audit', href: '/request-audit' }}
     >
@@ -79,7 +79,7 @@ export default function ProcurementPage() {
           <Calculator className="w-7 h-7 text-[#F09200] mb-3" />
           <h2 className="text-lg font-bold text-[#001C36]">Exact Statutory CTC Engine</h2>
           <p className="text-sm text-slate-600 mt-2">
-            Verify per-guard and per-worker monthly billing across West Bengal Zone A/B, Maharashtra &amp; Karnataka with CSV exports.
+            Verify per-welder, per-fitter, and per-helper monthly billing across West Bengal Zone A/B, Maharashtra, Karnataka &amp; Pan-India with CSV exports.
           </p>
           <Link href="/rate-card-calculator" className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#00558C] hover:underline">
             Open Calculator <ArrowRight className="w-3.5 h-3.5" />
@@ -90,7 +90,7 @@ export default function ProcurementPage() {
           <ShieldCheck className="w-7 h-7 text-[#00558C] mb-3" />
           <h2 className="text-lg font-bold text-[#001C36]">CLRA &amp; EPF Sec 7A Shield</h2>
           <p className="text-sm text-slate-600 mt-2">
-            Eliminate Principal Employer vicarious liability with 100% digital TRRN, ESIC Challan &amp; Police PCC verification.
+            Eliminate Principal Employer vicarious liability with 100% digital TRRN, ESIC Challan &amp; Form 35 medical verification.
           </p>
           <Link href="/compliance" className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-[#00558C] hover:underline">
             Inspect Indemnity Model <ArrowRight className="w-3.5 h-3.5" />

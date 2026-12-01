@@ -8,7 +8,7 @@ export default function ContactForm() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [subject, setSubject] = useState('Enterprise PSARA Security / IFM Proposal');
+  const [subject, setSubject] = useState('Enterprise Industrial Manpower / Shutdown / IFM Proposal');
   const [message, setMessage] = useState('');
 
   if (sent) {

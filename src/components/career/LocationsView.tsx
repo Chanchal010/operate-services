@@ -58,7 +58,7 @@ export const LocationsView: React.FC = () => {
               OperateServices Deployment Hubs Across West Bengal &amp; India
             </h1>
             <p className="text-slate-300 mt-4 leading-relaxed text-base">
-              With 147+ West Bengal deployment zones and 852+ Indian hubs, OperateServices local teams oversee PSARA guards, IFM crews, and bulk warehouse manpower directly inside key industrial corridors.
+              With 147+ West Bengal deployment zones and 852+ Indian hubs, OperateServices local teams oversee CLRA Form-VI tradesmen, IFM crews, and bulk warehouse manpower directly inside key industrial corridors.
             </p>
           </div>
 

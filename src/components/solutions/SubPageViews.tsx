@@ -14,9 +14,9 @@ interface SubPageViewsProps {
 const SAMPLE_JOBS = [
   {
     id: 'j1',
-    title: 'PSARA Industrial Security Guard — Gate Control',
+    title: 'CLRA Form-VI Industrial skilled fabrication & plant trades — Gate Control',
     location: 'Dankuni, WB',
-    category: 'PSARA Security',
+    category: 'Fabrication & Shutdowns',
     pay: '₹14,500–₹18,500/mo',
   },
   {
@@ -124,7 +124,7 @@ export function SubPageViews({
                 className="rounded-full bg-white text-[#081C31] px-5 py-3.5 text-sm font-semibold focus:outline-2 focus:outline-[#F09200] cursor-pointer"
               >
                 <option value="All">All Verticals</option>
-                <option value="PSARA Security">PSARA Security</option>
+                <option value="Fabrication & Shutdowns">Fabrication & Shutdowns</option>
                 <option value="Facility Management & IFM">Facility Management &amp; IFM</option>
                 <option value="Warehouse & Logistics">Warehouse &amp; Logistics</option>
                 <option value="Industrial Factory & MEP">Industrial Factory &amp; MEP</option>

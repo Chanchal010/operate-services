@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: `West Bengal (147 Hubs) & Pan-India (${ACS_CITIES.length}+ Cities) Deployment Directory`,
-  description: `Browse ${ACS_CITIES.length}+ Indian cities and West Bengal district industrial belts where OperateServices deploys PSARA security guards, IFM housekeeping, and statutory bulk manpower.`,
+  description: `Browse ${ACS_CITIES.length}+ Indian cities and West Bengal district industrial belts where OperateServices deploys Certified MIG/TIG Welders & Fitters, IFM housekeeping, and statutory bulk manpower.`,
   alternates: { canonical: `${siteConfig.url}/location` },
 };
 

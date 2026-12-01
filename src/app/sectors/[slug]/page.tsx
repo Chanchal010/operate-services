@@ -20,7 +20,7 @@ export async function generateMetadata({
   const ind = getIndustryBySlug(slug);
   if (!ind) return {};
   return {
-    title: `${ind.name} — Security, IFM & Bulk Staffing`,
+    title: `${ind.name} — Industrial Manpower, IFM & Bulk Staffing`,
     description: ind.description,
     keywords: ind.keywords.join(', '),
     alternates: { canonical: `${siteConfig.url}/sectors/${ind.slug}` },

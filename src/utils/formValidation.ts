@@ -17,7 +17,8 @@ export interface WorkWithUsFormValues {
 export type FormFieldErrors = Partial<Record<keyof WorkWithUsFormValues, string>>;
 
 export const STAFFING_NEEDS_AREAS: string[] = [
-  'PSARA Security & Gate Guarding',
+  'Certified MIG/TIG/6G Welders & Millwright Fitters',
+  'SWL Certified Riggers & Bulk Khalasi Crews',
   'Warehouse Loading & Hamali Crews',
   'Industrial Factory & Karkhana Workers',
   'Commercial Housekeeping & Office Support',
@@ -25,12 +26,13 @@ export const STAFFING_NEEDS_AREAS: string[] = [
 ];
 
 export const OUTSOURCED_SERVICES_AREAS: string[] = [
+  'Plant Shutdown & Annual Turnaround (TAR) Manpower',
   'Integrated Facility Management (IFM)',
   'Mechanized Corporate Housekeeping (Soft FM ROI)',
   'Third-Party CLRA Payroll & Statutory Compliance',
   'On-Premise Warehouse Workforce Management',
   'Commercial Shifting & Machinery Rigging',
-  'GeM & Govt/PSU Security Tender Deployment',
+  'GeM & Govt/PSU Manpower Tender Deployment',
   'Horticulture & Industrial Campus Upkeep',
 ];
 

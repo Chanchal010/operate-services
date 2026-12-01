@@ -15,7 +15,7 @@ const validForm: WorkWithUsFormValues = {
   postalCode: '712311',
   businessEmail: 'subhajit.sen@bengallogistics.in',
   contactPhone: '9830012345',
-  comments: 'Need 25 second-shift loaders and 4 gate security guards at Dankuni.',
+  comments: 'Need 25 second-shift loaders and 4 MIG/TIG welders at Dankuni.',
   emailOptIn: true,
   humanVerified: true,
 };
@@ -23,11 +23,11 @@ const validForm: WorkWithUsFormValues = {
 test('getAreaOfNeedOptions cascades dynamically based on Inquiry Type', () => {
   assert.deepEqual(getAreaOfNeedOptions(''), []);
   const staffing = getAreaOfNeedOptions('Staffing Needs');
-  assert.equal(staffing.length, 5);
-  assert.ok(staffing.includes('PSARA Security & Gate Guarding'));
+  assert.equal(staffing.length, 6);
+  assert.ok(staffing.includes('Certified MIG/TIG/6G Welders & Millwright Fitters'));
 
   const services = getAreaOfNeedOptions('Outsourced Services');
-  assert.equal(services.length, 7);
+  assert.equal(services.length, 8);
   assert.ok(services.includes('Integrated Facility Management (IFM)'));
 });
 

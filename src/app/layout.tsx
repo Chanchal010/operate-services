@@ -21,24 +21,24 @@ const siteBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://operateservices
 export const metadata: Metadata = {
   metadataBase: new URL(siteBaseUrl),
   title: {
-    default: 'OperateServices | PSARA Security, IFM & Bulk B2B Workforce (West Bengal & Pan-India)',
+    default: 'OperateServices | Certified Industrial & Manufacturing Manpower Supply (West Bengal & Pan-India)',
     template: '%s | OperateServices',
   },
   description:
-    'PSARA industrial security guards, Integrated Facility Management (IFM), and CLRA-compliant bulk warehouse/factory staffing across West Bengal (Kolkata, Dankuni, Uluberia, Haldia, Durgapur) and 852+ Indian cities.',
+    'Certified MIG/TIG/6G Welders, Millwright & Pipe Fitters, Fabricators, SWL Riggers, Khalasi Crews, Soft IFM & CLRA-compliant bulk factory/warehouse manpower across West Bengal and 852+ Indian industrial hubs.',
   keywords: [
     'OperateServices',
-    'PSARA security guard agency West Bengal',
-    'security guard company Kolkata',
-    'Integrated Facility Management IFM Kolkata',
+    'industrial manpower supply West Bengal',
+    'MIG TIG 6G welder contractor Kolkata Durgapur Haldia',
+    'millwright fitter fabricator supplier India',
+    'khalasi rigger shutdown crew contractor',
     'warehouse loading unloading hamali labour Dankuni',
-    'bulk factory manpower staffing India',
+    'Integrated Facility Management IFM Kolkata',
     'CLRA EPF ESIC statutory contractor',
-    'GeM security manpower vendor West Bengal',
     'WB Zone A Zone B minimum wage calculator',
     'HT LT electrician HVAC technician staffing',
   ],
-  authors: [{ name: 'OperateServices Enterprise Workforce & Security' }],
+  authors: [{ name: 'OperateServices Industrial Workforce & Manpower Supply' }],
   creator: 'OperateServices',
   publisher: 'OperateServices',
   formatDetection: {
@@ -68,24 +68,24 @@ export const metadata: Metadata = {
     locale: 'en_IN',
     url: siteBaseUrl,
     siteName: 'OperateServices',
-    title: 'OperateServices | PSARA Security, IFM & Bulk B2B Workforce',
+    title: 'OperateServices | Certified Industrial & Manufacturing Manpower Supply',
     description:
-      'Enterprise PSARA security guards, Integrated Facility Management (IFM), and bulk CLRA warehouse/factory staffing across West Bengal & 852+ Indian cities.',
+      'Coupon-tested MIG/TIG/6G Welders, Millwright Fitters, Fabricators, Khalasis, Shutdown Teams, Soft IFM & bulk CLRA warehouse/factory staffing across West Bengal & 852+ Indian cities.',
     images: [
       {
-        url: '/images/hero_workforce_team_1794749051365.webp',
+        url: '/images/hero_aerotek_workers_1794754110578.webp',
         width: 1376,
         height: 768,
-        alt: 'OperateServices PSARA Security, IFM & B2B Workforce',
+        alt: 'OperateServices Certified Industrial & Manufacturing Manpower Team',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'OperateServices | PSARA Security, IFM & Bulk B2B Workforce',
+    title: 'OperateServices | Certified Industrial & Manufacturing Manpower Supply',
     description:
-      'PSARA security guards, Integrated Facility Management, and bulk B2B staffing across West Bengal & Pan-India.',
-    images: ['/images/hero_workforce_team_1794749051365.webp'],
+      'MIG/TIG/6G Welders, Millwright Fitters, Fabricators, Khalasis, IFM & bulk B2B industrial staffing across West Bengal & Pan-India.',
+    images: ['/images/hero_aerotek_workers_1794754110578.webp'],
   },
   robots: {
     index: true,
@@ -115,7 +115,7 @@ export default function RootLayout({
         url: siteBaseUrl,
         logo: `${siteBaseUrl}/images/operateservices_logo.webp`,
         description:
-          'Enterprise PSARA industrial security, Integrated Facility Management (IFM), and bulk CLRA warehouse/factory staffing across West Bengal & 852+ Indian cities.',
+          'Pan-India B2B Industrial & Manufacturing Manpower Supply: MIG/TIG/6G Welders, Millwright Fitters, Fabricators, Riggers, Khalasi Crews, Soft IFM & CLRA staffing across West Bengal & 852+ Indian cities.',
         telephone: '+91-33-4000-8900',
         address: {
           '@type': 'PostalAddress',

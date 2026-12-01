@@ -132,7 +132,7 @@ export const CareerOpportunitiesView: React.FC<CareerOpportunitiesViewProps> = (
             Workforce &amp; Deployment Opportunities
           </p>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight max-w-4xl mx-auto leading-tight mb-4">
-            Industrial Security, IFM &amp; Factory Workforce Roles Across India
+            Industrial Fabrication & Plant Trades, IFM &amp; Factory Workforce Roles Across India
           </h1>
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
             Direct bank NEFT salary by the 7th, Day-1 EPF (13%) &amp; ESIC (3.25%) medical protection, and steady industrial deployment across West Bengal &amp; 852+ hubs.
@@ -236,10 +236,10 @@ export const CareerOpportunitiesView: React.FC<CareerOpportunitiesViewProps> = (
       {/* Main Section Heading (Exact Screenshot Typography) */}
       <section className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-12 pt-6 pb-12 text-center">
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#001C36] tracking-tight">
-          PSARA Security, IFM &amp; Warehouse Roles With OperateServices
+          Fabrication & Shutdowns, IFM &amp; Warehouse Roles With OperateServices
         </h2>
         <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto mt-4 leading-relaxed">
-          From PSARA gate guarding and mechanized IFM housekeeping to Dankuni warehouse loading and HT/LT electrical engineering, our deployments enforce strict statutory minimum wages.
+          From CLRA Form-VI industrial tradesmaning and mechanized IFM housekeeping to Dankuni warehouse loading and HT/LT electrical engineering, our deployments enforce strict statutory minimum wages.
         </p>
       </section>
 
@@ -495,7 +495,7 @@ export const CareerOpportunitiesView: React.FC<CareerOpportunitiesViewProps> = (
                 401(k) Retirement Savings
               </h3>
               <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-                Invest in your long-term financial security with traditional and Roth 401(k) retirement savings plan eligibility.
+                Invest in your long-term long-term financial savings with 100% Statutory EPF, ESIC, Bonus & Workmen Compensation coverage.
               </p>
             </div>
             <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs">

@@ -6,9 +6,9 @@ import { siteConfig } from '@/lib/config';
 import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'All B2B Security, IFM & Industrial Manpower Services',
+  title: 'All B2B Industrial Manpower, IFM & Industrial Manpower Services',
   description:
-    'Complete B2B service catalog: PSARA armed & unarmed security guards, Integrated Facility Management (IFM), warehouse loading gangs, factory helpers, HT/LT electricians, and horticulture across India.',
+    'Complete B2B service catalog: CLRA Form-VI armed & unarmed welder, fitter & Khalasi, Integrated Facility Management (IFM), warehouse loading gangs, factory helpers, HT/LT electricians, and horticulture across India.',
   alternates: { canonical: `${siteConfig.url}/services` },
 };
 
@@ -20,7 +20,7 @@ export default function ServicesIndexPage() {
         { name: 'B2B Services', url: '/services' },
       ]}
       badge="26+ Turnkey Enterprise Deployments"
-      title="PSARA Security, IFM & Blue-Collar Manpower Catalog"
+      title="CLRA Form-VI Industrial Manpower, IFM & Blue-Collar Manpower Catalog"
       subtitle="Audit-ready deployment services structured around WB Zone A/B, Maharashtra & Karnataka minimum wages with 100% EPF, ESIC, and CLRA statutory pass-through."
       ctaPrimary={{ label: 'Calculate Cost Sheet', href: '/rate-card-calculator' }}
       ctaSecondary={{ label: 'Hire Bulk Workforce', href: '/hire-workers' }}

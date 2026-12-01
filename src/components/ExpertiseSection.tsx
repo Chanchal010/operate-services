@@ -20,7 +20,7 @@ export function ExpertiseSection({ onLearnMore, onPlayVideo }: ExpertiseSectionP
             Workforce Expertise Across India
           </p>
           <h2 className="mt-4 text-4xl sm:text-5xl lg:text-[52px] xl:text-[58px] font-bold leading-[1.05] text-[#001C36]">
-            The Standard for PSARA Security, IFM &amp; Bulk Manpower
+            The Standard for Industrial Trades, IFM &amp; Bulk Manpower
           </h2>
           <p className="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed font-normal">
             Operating across <span className="font-bold text-[#001C36] tabular-nums">147</span> West Bengal industrial hubs and{' '}

@@ -1,65 +1,68 @@
-/**
- * OperateServices Enterprise Workforce Capacity & Operating Float Model
- *
- * Implements the mathematical workforce supply capacity and financial float
- * constraints defined in Section 12 of the OperateServices Enterprise Blueprint:
- *
- * Operational Capacity = Active Approved Supervisors * Sites per Supervisor * Available Verified Staff * Affordable Payroll Float
- *
- * Unlike hotel inventory (fixed physical room counts), enterprise security and facility
- * management capacity is strictly constrained by human supervisory span-of-control,
- * statutory reliever rosters (1/6th rule), and working capital (60-day payroll float).
- */
+// ============================================================
+// OperateServices — Workforce Operational Capacity, Reliever & Payroll Float Model
+// Pure B2B Industrial, Fabrication, Shutdown & Manufacturing Manpower Sizing
+// ============================================================
 
-export interface SourcingTier {
-  category: "standard_unarmed" | "armed_ex_servicemen" | "fire_safety_first_aid" | "executive_protection" | "facility_housekeeping";
+export interface SourcingLeadTimeRule {
+  category:
+    | 'welders_ibr_mig_tig'
+    | 'millwright_pipe_fitters'
+    | 'khalasi_riggers'
+    | 'site_supervisors_hse'
+    | 'factory_plant_helpers';
   name: string;
   sourcingLeadTimeDays: { min: number; max: number };
   sourcingLeadTimeLabel: string;
-  averageMonthlyGrossCTC: number; // INR per worker (Basic + VDA + EPF + ESIC + Bonus + Reliever)
-  minTrainingHours: number; // MHA/PSARA mandated
+  averageMonthlyGrossCTC: number;
+  minTrainingHours: number;
 }
 
-export const SOURCING_TIERS: Record<string, SourcingTier> = {
-  standard_unarmed: {
-    category: "standard_unarmed",
-    name: "Standard Unarmed Security Guard (PSARA Certified)",
-    sourcingLeadTimeDays: { min: 1, max: 2 },
-    sourcingLeadTimeLabel: "24–48 Hours Rapid Mobilisation",
-    averageMonthlyGrossCTC: 19500,
+export const CAPACITY_RULES = {
+  mandatoryRelieverRatio: 1 / 6, // 1 reliever for every 6 shift posts (for 24x7 weekly-offs)
+  maxWorkmenPerSupervisor: 18, // Industrial span: max 18-20 floor tradesmen per Foreman/Supervisor
+  minPayrollFloatMonths: 2.0, // Minimum 60 days financial liquidity reserve mandatory for SLA continuity
+};
+
+export const SOURCING_TIERS: Record<SourcingLeadTimeRule['category'], SourcingLeadTimeRule> = {
+  welders_ibr_mig_tig: {
+    category: 'welders_ibr_mig_tig',
+    name: 'Certified MIG / TIG / 6G IBR Welders',
+    sourcingLeadTimeDays: { min: 2, max: 5 },
+    sourcingLeadTimeLabel: '2 to 5 Days (Coupon Bench-Tested)',
+    averageMonthlyGrossCTC: 29500,
+    minTrainingHours: 120,
+  },
+  millwright_pipe_fitters: {
+    category: 'millwright_pipe_fitters',
+    name: 'Millwright, Pipe Fitters & Structural Fabricators',
+    sourcingLeadTimeDays: { min: 2, max: 5 },
+    sourcingLeadTimeLabel: '2 to 5 Days (Blueprint & Alignment Tested)',
+    averageMonthlyGrossCTC: 28200,
+    minTrainingHours: 120,
+  },
+  khalasi_riggers: {
+    category: 'khalasi_riggers',
+    name: 'Certified Riggers & Industrial Khalasi Crews',
+    sourcingLeadTimeDays: { min: 1, max: 3 },
+    sourcingLeadTimeLabel: '24 to 72 Hours (Immediate Gang Scale)',
+    averageMonthlyGrossCTC: 21500,
+    minTrainingHours: 72,
+  },
+  site_supervisors_hse: {
+    category: 'site_supervisors_hse',
+    name: 'Engineer, Diploma, Safety Supervisors & Foremen',
+    sourcingLeadTimeDays: { min: 3, max: 7 },
+    sourcingLeadTimeLabel: '3 to 7 Days (DISH/NEBOSH & QA/QC Screened)',
+    averageMonthlyGrossCTC: 36500,
     minTrainingHours: 160,
   },
-  armed_ex_servicemen: {
-    category: "armed_ex_servicemen",
-    name: "Armed Security Guard / Ex-Servicemen (ESM / PBOR)",
-    sourcingLeadTimeDays: { min: 5, max: 7 },
-    sourcingLeadTimeLabel: "5–7 Business Days",
-    averageMonthlyGrossCTC: 28500,
-    minTrainingHours: 200,
-  },
-  fire_safety_first_aid: {
-    category: "fire_safety_first_aid",
-    name: "Industrial Fire Safety & First Responder Marshal",
-    sourcingLeadTimeDays: { min: 5, max: 7 },
-    sourcingLeadTimeLabel: "5–7 Business Days",
-    averageMonthlyGrossCTC: 24500,
-    minTrainingHours: 180,
-  },
-  executive_protection: {
-    category: "executive_protection",
-    name: "Executive Protection Officer / Armed Close Protection (CPO)",
-    sourcingLeadTimeDays: { min: 7, max: 10 },
-    sourcingLeadTimeLabel: "7–10 Business Days",
-    averageMonthlyGrossCTC: 45000,
-    minTrainingHours: 240,
-  },
-  facility_housekeeping: {
-    category: "facility_housekeeping",
-    name: "Corporate Housekeeper & Facility Technical Attendant",
-    sourcingLeadTimeDays: { min: 2, max: 3 },
-    sourcingLeadTimeLabel: "48–72 Hours",
-    averageMonthlyGrossCTC: 16800,
-    minTrainingHours: 80,
+  factory_plant_helpers: {
+    category: 'factory_plant_helpers',
+    name: 'Industrial Plant Helpers, Loaders & IFC Staff',
+    sourcingLeadTimeDays: { min: 1, max: 3 },
+    sourcingLeadTimeLabel: '24 to 72 Hours',
+    averageMonthlyGrossCTC: 17800,
+    minTrainingHours: 64,
   },
 };
 
@@ -68,218 +71,202 @@ export interface OperationalHubCapacity {
   name: string;
   state: string;
   zone: string;
-  psaraJurisdiction: "DIRECT_FORM_V" | "EMPANELLED_NETWORK";
+  clraJurisdiction: 'DIRECT_FORM_VI' | 'CENTRAL_AND_STATE_HUB';
   activeSupervisors: number;
-  maxSitesPerSupervisor: number; // Standard: 8 to 10
+  maxSitesPerSupervisor: number;
   currentDeployedSites: number;
-  activeVerifiedGuards: number;
-  maxGuardsCapacity: number;
+  activeVerifiedWorkmen: number;
+  maxWorkmenCapacity: number;
   currentUtilizationPercentage: number;
   monthlyPayrollReserveHeldINR: number;
 }
 
 /**
- * Operational District Hubs Supply Inventory
- * Represents OperateServices verified ground infrastructure across core operating regions.
+ * Operational Industrial Hub Supply Inventory
+ * Represents OperateServices verified ground workforce capacity across Eastern & Pan-India belts.
  */
 export const OPERATIONAL_HUBS: OperationalHubCapacity[] = [
   {
-    hubId: "wb-kolkata-central",
-    name: "Kolkata Metropolitan & North 24 Parganas (Barrackpore HQ)",
-    state: "West Bengal",
-    zone: "Zone A",
-    psaraJurisdiction: "DIRECT_FORM_V",
+    hubId: 'wb-kolkata-howrah',
+    name: 'Kolkata Sector V, Howrah Foundries & Dankuni NH-16/19 Belt',
+    state: 'West Bengal',
+    zone: 'Zone A',
+    clraJurisdiction: 'DIRECT_FORM_VI',
+    activeSupervisors: 22,
+    maxSitesPerSupervisor: 10,
+    currentDeployedSites: 142,
+    activeVerifiedWorkmen: 1850,
+    maxWorkmenCapacity: 2450,
+    currentUtilizationPercentage: 75.5,
+    monthlyPayrollReserveHeldINR: 68000000, // 6.8 Crore reserve
+  },
+  {
+    hubId: 'wb-durgapur-asansol',
+    name: 'Durgapur-Asansol-Burnpur-Jamuria Steel & Power Belt',
+    state: 'West Bengal',
+    zone: 'Zone B',
+    clraJurisdiction: 'DIRECT_FORM_VI',
     activeSupervisors: 18,
-    maxSitesPerSupervisor: 10,
-    currentDeployedSites: 112,
-    activeVerifiedGuards: 1420,
-    maxGuardsCapacity: 1800,
-    currentUtilizationPercentage: 78.8,
-    monthlyPayrollReserveHeldINR: 58000000, // 5.8 Crore reserve
+    maxSitesPerSupervisor: 8,
+    currentDeployedSites: 94,
+    activeVerifiedWorkmen: 1320,
+    maxWorkmenCapacity: 1800,
+    currentUtilizationPercentage: 73.3,
+    monthlyPayrollReserveHeldINR: 44000000, // 4.4 Crore reserve
   },
   {
-    hubId: "wb-howrah-hooghly",
-    name: "Howrah Logistics & Hooghly Industrial Corridor (NH-16 / NH-19)",
-    state: "West Bengal",
-    zone: "Zone A",
-    psaraJurisdiction: "DIRECT_FORM_V",
+    hubId: 'wb-haldia-purba-medinipur',
+    name: 'Haldia Petrochemical, Refinery & Port Industrial Belt',
+    state: 'West Bengal',
+    zone: 'Zone B',
+    clraJurisdiction: 'DIRECT_FORM_VI',
     activeSupervisors: 14,
-    maxSitesPerSupervisor: 10,
-    currentDeployedSites: 84,
-    activeVerifiedGuards: 980,
-    maxGuardsCapacity: 1400,
-    currentUtilizationPercentage: 70.0,
-    monthlyPayrollReserveHeldINR: 39000000, // 3.9 Crore reserve
-  },
-  {
-    hubId: "wb-durgapur-asansol",
-    name: "Paschim Bardhaman Steel & Mining Belt (Durgapur-Asansol)",
-    state: "West Bengal",
-    zone: "Zone B",
-    psaraJurisdiction: "DIRECT_FORM_V",
-    activeSupervisors: 10,
     maxSitesPerSupervisor: 8,
-    currentDeployedSites: 52,
-    activeVerifiedGuards: 680,
-    maxGuardsCapacity: 1000,
-    currentUtilizationPercentage: 68.0,
-    monthlyPayrollReserveHeldINR: 25000000,
+    currentDeployedSites: 68,
+    activeVerifiedWorkmen: 920,
+    maxWorkmenCapacity: 1350,
+    currentUtilizationPercentage: 68.1,
+    monthlyPayrollReserveHeldINR: 31000000,
   },
   {
-    hubId: "wb-siliguri-north",
-    name: "Siliguri & North Bengal Tea & Logistics Hub",
-    state: "West Bengal",
-    zone: "Zone B",
-    psaraJurisdiction: "DIRECT_FORM_V",
-    activeSupervisors: 8,
+    hubId: 'or-jh-steel-smelter',
+    name: 'Odisha-Jharkhand Steel & Smelter Corridor (Rourkela, Angul, Paradip, Jamshedpur)',
+    state: 'Odisha / Jharkhand',
+    zone: 'Zone B / Central',
+    clraJurisdiction: 'CENTRAL_AND_STATE_HUB',
+    activeSupervisors: 20,
     maxSitesPerSupervisor: 8,
-    currentDeployedSites: 36,
-    activeVerifiedGuards: 420,
-    maxGuardsCapacity: 650,
-    currentUtilizationPercentage: 64.6,
-    monthlyPayrollReserveHeldINR: 16000000,
+    currentDeployedSites: 108,
+    activeVerifiedWorkmen: 1480,
+    maxWorkmenCapacity: 2100,
+    currentUtilizationPercentage: 70.5,
+    monthlyPayrollReserveHeldINR: 52000000,
   },
   {
-    hubId: "ncr-delhi-gurgaon",
-    name: "Delhi NCR Corporate & Warehousing Hub (Gurugram / Manesar / Noida)",
-    state: "Delhi NCR",
-    zone: "Delhi Sphere",
-    psaraJurisdiction: "DIRECT_FORM_V",
+    hubId: 'gj-mh-petro-auto',
+    name: 'Gujarat-Maharashtra Heavy Industrial Corridor (Jamnagar, Dahej, Pune-Chakan)',
+    state: 'Gujarat / Maharashtra',
+    zone: 'Zone A / B',
+    clraJurisdiction: 'CENTRAL_AND_STATE_HUB',
+    activeSupervisors: 16,
+    maxSitesPerSupervisor: 8,
+    currentDeployedSites: 86,
+    activeVerifiedWorkmen: 1140,
+    maxWorkmenCapacity: 1650,
+    currentUtilizationPercentage: 69.1,
+    monthlyPayrollReserveHeldINR: 41000000,
+  },
+  {
+    hubId: 'cg-tn-power-auto',
+    name: 'Chhattisgarh-Tamil Nadu Power & OEM Hub (Raipur, Korba, Sriperumbudur)',
+    state: 'Chhattisgarh / Tamil Nadu',
+    zone: 'Central / Zone A',
+    clraJurisdiction: 'CENTRAL_AND_STATE_HUB',
     activeSupervisors: 12,
     maxSitesPerSupervisor: 8,
-    currentDeployedSites: 60,
-    activeVerifiedGuards: 720,
-    maxGuardsCapacity: 1100,
-    currentUtilizationPercentage: 65.4,
-    monthlyPayrollReserveHeldINR: 32000000,
-  },
-  {
-    hubId: "jh-ranchi-jamshedpur",
-    name: "Jharkhand Heavy Engineering Corridor (Jamshedpur / Adityapur / Ranchi)",
-    state: "Jharkhand",
-    zone: "Area B",
-    psaraJurisdiction: "DIRECT_FORM_V",
-    activeSupervisors: 8,
-    maxSitesPerSupervisor: 8,
-    currentDeployedSites: 44,
-    activeVerifiedGuards: 490,
-    maxGuardsCapacity: 750,
-    currentUtilizationPercentage: 65.3,
-    monthlyPayrollReserveHeldINR: 18000000,
+    currentDeployedSites: 64,
+    activeVerifiedWorkmen: 840,
+    maxWorkmenCapacity: 1250,
+    currentUtilizationPercentage: 67.2,
+    monthlyPayrollReserveHeldINR: 29000000,
   },
 ];
-
-export interface WorkforceCapacityConstraints {
-  maxSitesPerSupervisor: number; // 8 - 10 client sites
-  maxGuardsPerSupervisor: number; // 15 - 20 guards
-  mandatoryRelieverRatio: number; // 0.1667 (1/6th) for 24x7 rosters
-  minPayrollFloatMonths: number; // 2 months (60 days) working capital reserve
-  standardCreditTermsDays: number; // 30, 45, or 60 days
-}
-
-export const CAPACITY_RULES: WorkforceCapacityConstraints = {
-  maxSitesPerSupervisor: 10,
-  maxGuardsPerSupervisor: 18,
-  mandatoryRelieverRatio: 1 / 6, // 16.67%
-  minPayrollFloatMonths: 2.0, // 60 days payroll cash backing
-  standardCreditTermsDays: 45,
-};
 
 export interface DeploymentEvaluationRequest {
   hubId: string;
   numberOfPosts: number;
-  shiftCoverage: "8h_single" | "12h_single" | "12h_dual" | "24x7_continuous";
-  category: keyof typeof SOURCING_TIERS;
-  clientCreditDays: 30 | 45 | 60 | 90;
+  shiftCoverage: '8h_single' | '12h_single' | '12h_dual' | '24x7_continuous';
+  category: SourcingLeadTimeRule['category'];
+  clientCreditDays: 30 | 45 | 60;
 }
 
 export interface DeploymentEvaluationResult {
   feasible: boolean;
-  status: "FEASIBLE_IMMEDIATE" | "FEASIBLE_WITH_SUPERVISOR_ALLOCATION" | "FEASIBLE_WITH_CREDIT_BACKING" | "CAPACITY_CONSTRAINED";
+  status:
+    | 'FEASIBLE_IMMEDIATE'
+    | 'FEASIBLE_WITH_SUPERVISOR_ALLOCATION'
+    | 'FEASIBLE_WITH_CREDIT_BACKING'
+    | 'CAPACITY_CONSTRAINED';
   hubName: string;
-  baseGuardsNeeded: number;
+  baseWorkmenNeeded: number;
   relieversNeeded: number;
   totalHeadcountDeployed: number;
   supervisorsRequired: number;
   sourcingLeadTimeLabel: string;
   estimatedMonthlyWageBillINR: number;
-  requiredPayrollFloatReserveINR: number; // 60-day working capital float
+  requiredPayrollFloatReserveINR: number;
   advisoryNote: string;
   statutoryChecklist: {
-    psaraJurisdictionVerified: boolean;
+    clraJurisdictionVerified: boolean;
     relieverMandateMet: boolean;
     supervisorRatioWithinLimit: boolean;
     floatBackingSatisfied: boolean;
   };
 }
 
-/**
- * Evaluates whether OperateServices operational infrastructure can fulfill an enterprise deployment
- * without violating supervisor span-of-control, weekly-off relievers, or payroll liquidity.
- */
 export function evaluateDeploymentFeasibility(
   request: DeploymentEvaluationRequest
 ): DeploymentEvaluationResult {
   const hub = OPERATIONAL_HUBS.find((h) => h.hubId === request.hubId) || OPERATIONAL_HUBS[0];
-  const tier = SOURCING_TIERS[request.category] || SOURCING_TIERS.standard_unarmed;
+  const tier = SOURCING_TIERS[request.category];
 
-  // 1. Calculate Headcount & Relievers
   let postsMultiplier = 1;
   let isContinuous24x7 = false;
 
   switch (request.shiftCoverage) {
-    case "8h_single":
+    case '8h_single':
       postsMultiplier = 1;
       break;
-    case "12h_single":
+    case '12h_single':
       postsMultiplier = 1.5;
       break;
-    case "12h_dual":
+    case '12h_dual':
       postsMultiplier = 2;
       break;
-    case "24x7_continuous":
+    case '24x7_continuous':
       postsMultiplier = 3;
       isContinuous24x7 = true;
       break;
   }
 
-  const baseGuards = Math.ceil(request.numberOfPosts * postsMultiplier);
-  // Reliever calculation: 1/6th mandatory for 24x7 operations to cover weekly offs without post abandonment
-  const relievers = isContinuous24x7 ? Math.ceil(baseGuards * CAPACITY_RULES.mandatoryRelieverRatio) : 0;
-  const totalHeadcount = baseGuards + relievers;
+  const baseWorkmen = Math.ceil(request.numberOfPosts * postsMultiplier);
+  const relievers = isContinuous24x7
+    ? Math.ceil(baseWorkmen * CAPACITY_RULES.mandatoryRelieverRatio)
+    : 0;
+  const totalHeadcount = baseWorkmen + relievers;
 
-  // 2. Supervisor Span of Control
-  const supervisorsNeeded = Math.max(1, Math.ceil(totalHeadcount / CAPACITY_RULES.maxGuardsPerSupervisor));
+  const supervisorsNeeded = Math.max(
+    1,
+    Math.ceil(totalHeadcount / CAPACITY_RULES.maxWorkmenPerSupervisor)
+  );
 
-  // 3. Financial Float (Payroll float requirement)
-  // Enterprise clients pay in 30 to 60 days. Wages must be paid by 7th/10th. Float = (Gross CTC * headcount) * (creditDays / 30)
   const creditMonths = Math.max(CAPACITY_RULES.minPayrollFloatMonths, request.clientCreditDays / 30);
   const monthlyWageBill = totalHeadcount * tier.averageMonthlyGrossCTC;
   const requiredFloat = Math.round(monthlyWageBill * creditMonths);
 
-  // 4. District Hub Supply Feasibility
-  const availableGuardsCapacity = hub.maxGuardsCapacity - hub.activeVerifiedGuards;
-  const availableSupervisorsCapacity = hub.activeSupervisors * hub.maxSitesPerSupervisor - hub.currentDeployedSites;
+  const availableWorkmenCapacity = hub.maxWorkmenCapacity - hub.activeVerifiedWorkmen;
+  const availableSupervisorsCapacity =
+    hub.activeSupervisors * hub.maxSitesPerSupervisor - hub.currentDeployedSites;
 
-  let status: DeploymentEvaluationResult["status"] = "FEASIBLE_IMMEDIATE";
+  let status: DeploymentEvaluationResult['status'] = 'FEASIBLE_IMMEDIATE';
   let advisoryNote = `Deployment fully feasible within ${hub.name}. Mobilisation SLA: ${tier.sourcingLeadTimeLabel}.`;
 
-  if (totalHeadcount > availableGuardsCapacity) {
-    status = "CAPACITY_CONSTRAINED";
-    advisoryNote = `Requested headcount (${totalHeadcount}) exceeds immediate unallocated reserve (${availableGuardsCapacity}). Requires phased recruitment wave of ${tier.sourcingLeadTimeDays.max + 5} days.`;
+  if (totalHeadcount > availableWorkmenCapacity) {
+    status = 'CAPACITY_CONSTRAINED';
+    advisoryNote = `Requested headcount (${totalHeadcount}) exceeds immediate unallocated bench (${availableWorkmenCapacity}). Requires phased trade recruitment wave of ${tier.sourcingLeadTimeDays.max + 4} days.`;
   } else if (availableSupervisorsCapacity < 1) {
-    status = "FEASIBLE_WITH_SUPERVISOR_ALLOCATION";
-    advisoryNote = `Deployment feasible with assignment of 1 dedicated site supervisor to maintain the 1:18 supervision ratio.`;
+    status = 'FEASIBLE_WITH_SUPERVISOR_ALLOCATION';
+    advisoryNote = `Deployment feasible with assignment of 1 dedicated Foreman / Site Supervisor maintaining the 1:18 supervision ratio.`;
   } else if (request.clientCreditDays > 60) {
-    status = "FEASIBLE_WITH_CREDIT_BACKING";
-    advisoryNote = `Extended enterprise credit terms (${request.clientCreditDays} days) require corporate treasury float allocation of ₹${(requiredFloat / 100000).toFixed(1)} Lakhs.`;
+    status = 'FEASIBLE_WITH_CREDIT_BACKING';
+    advisoryNote = `Extended credit terms (${request.clientCreditDays} days) require corporate treasury float backing of ₹${(requiredFloat / 100000).toFixed(1)} Lakhs.`;
   }
 
   return {
-    feasible: status !== "CAPACITY_CONSTRAINED",
+    feasible: status !== 'CAPACITY_CONSTRAINED',
     status,
     hubName: hub.name,
-    baseGuardsNeeded: baseGuards,
+    baseWorkmenNeeded: baseWorkmen,
     relieversNeeded: relievers,
     totalHeadcountDeployed: totalHeadcount,
     supervisorsRequired: supervisorsNeeded,
@@ -288,25 +275,22 @@ export function evaluateDeploymentFeasibility(
     requiredPayrollFloatReserveINR: requiredFloat,
     advisoryNote,
     statutoryChecklist: {
-      psaraJurisdictionVerified: hub.psaraJurisdiction === "DIRECT_FORM_V",
+      clraJurisdictionVerified: Boolean(hub.clraJurisdiction),
       relieverMandateMet: !isContinuous24x7 || relievers > 0,
-      supervisorRatioWithinLimit: totalHeadcount / supervisorsNeeded <= CAPACITY_RULES.maxGuardsPerSupervisor,
+      supervisorRatioWithinLimit:
+        totalHeadcount / supervisorsNeeded <= CAPACITY_RULES.maxWorkmenPerSupervisor,
       floatBackingSatisfied: hub.monthlyPayrollReserveHeldINR >= requiredFloat,
     },
   };
 }
 
-/**
- * Planning Sensitivity Model from Blueprint Page 6
- * Contrasts Conservative, Base, and Stretch enterprise acquisition trajectories.
- */
 export interface PlanningSensitivityScenario {
-  scenarioName: "Conservative" | "Base" | "Stretch";
+  scenarioName: 'Conservative' | 'Base' | 'Stretch';
   description: string;
   qualifiedLeadsPerMonth: number;
-  proposalSubmissionRate: number; // e.g. 0.40
+  proposalSubmissionRate: number;
   proposalsSubmittedPerMonth: number;
-  contractWinRate: number; // e.g. 0.10
+  contractWinRate: number;
   contractsWonPerMonth: number;
   averageWorkersPerContract: number;
   monthlyNewHeadcount: number;
@@ -319,51 +303,51 @@ export interface PlanningSensitivityScenario {
 
 export const SENSITIVITY_SCENARIOS: PlanningSensitivityScenario[] = [
   {
-    scenarioName: "Conservative",
-    description: "Selective institutional contracts, strict credit vetting, organic inbound only.",
+    scenarioName: 'Conservative',
+    description: 'Single-site fabrication & factory maintenance contracts with 30-day billing cycles.',
     qualifiedLeadsPerMonth: 10,
     proposalSubmissionRate: 0.4,
     proposalsSubmittedPerMonth: 4,
     contractWinRate: 0.1,
-    contractsWonPerMonth: 0.4, // 1 won every 2.5 months (~5 contracts/year)
-    averageWorkersPerContract: 8,
-    monthlyNewHeadcount: 3.2,
-    cumulative12MonthHeadcount: 38,
-    averageMonthlyContractValueINR: 160000,
-    cumulative12MonthARR_INR: 9120000, // ₹91.2 Lakhs ARR
-    requiredPayrollFloatReserveINR: 1520000, // ₹15.2 Lakhs
-    newSupervisorsRequiredPerYear: 3,
+    contractsWonPerMonth: 0.4,
+    averageWorkersPerContract: 12,
+    monthlyNewHeadcount: 4.8,
+    cumulative12MonthHeadcount: 58,
+    averageMonthlyContractValueINR: 280000,
+    cumulative12MonthARR_INR: 15900000,
+    requiredPayrollFloatReserveINR: 2650000,
+    newSupervisorsRequiredPerYear: 4,
   },
   {
-    scenarioName: "Base",
-    description: "Targeted industrial corridor capture, GeM tenders, active outbound sales.",
+    scenarioName: 'Base',
+    description: 'Industrial corridor turnaround crews, GeM contracts & multi-trade factory staffing.',
     qualifiedLeadsPerMonth: 25,
     proposalSubmissionRate: 0.5,
     proposalsSubmittedPerMonth: 12.5,
     contractWinRate: 0.15,
-    contractsWonPerMonth: 1.88, // ~22 won contracts/year
-    averageWorkersPerContract: 15,
-    monthlyNewHeadcount: 28.2,
-    cumulative12MonthHeadcount: 338,
-    averageMonthlyContractValueINR: 300000,
-    cumulative12MonthARR_INR: 81000000, // ₹8.10 Crores ARR
-    requiredPayrollFloatReserveINR: 13500000, // ₹1.35 Crores
-    newSupervisorsRequiredPerYear: 19,
+    contractsWonPerMonth: 1.88,
+    averageWorkersPerContract: 24,
+    monthlyNewHeadcount: 45,
+    cumulative12MonthHeadcount: 540,
+    averageMonthlyContractValueINR: 560000,
+    cumulative12MonthARR_INR: 148000000,
+    requiredPayrollFloatReserveINR: 24600000,
+    newSupervisorsRequiredPerYear: 30,
   },
   {
-    scenarioName: "Stretch",
-    description: "Multi-hub integrated facility management (IFM) contracts, pan-state industrial parks.",
+    scenarioName: 'Stretch',
+    description: 'Large 200+ workmen steel/refinery turnarounds & Pan-India EPC manpower packages.',
     qualifiedLeadsPerMonth: 50,
     proposalSubmissionRate: 0.55,
     proposalsSubmittedPerMonth: 27.5,
     contractWinRate: 0.2,
-    contractsWonPerMonth: 5.5, // ~66 won contracts/year
-    averageWorkersPerContract: 20,
-    monthlyNewHeadcount: 110,
-    cumulative12MonthHeadcount: 1320,
-    averageMonthlyContractValueINR: 420000,
-    cumulative12MonthARR_INR: 316800000, // ₹31.68 Crores ARR
-    requiredPayrollFloatReserveINR: 52800000, // ₹5.28 Crores
-    newSupervisorsRequiredPerYear: 74,
+    contractsWonPerMonth: 5.5,
+    averageWorkersPerContract: 40,
+    monthlyNewHeadcount: 220,
+    cumulative12MonthHeadcount: 2640,
+    averageMonthlyContractValueINR: 950000,
+    cumulative12MonthARR_INR: 627000000,
+    requiredPayrollFloatReserveINR: 104500000,
+    newSupervisorsRequiredPerYear: 147,
   },
 ];

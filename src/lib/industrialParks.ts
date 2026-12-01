@@ -1,7 +1,7 @@
 // ============================================================
 // OperateServices — West Bengal High-Value Industrial Parks Data Layer
 // Dedicated facility intelligence, proximity matrices,
-// gate security SOPs, and Zone A statutory wage compliance.
+// Industrial Muster & Gate Operations SOPs, and Zone A statutory wage compliance.
 // ============================================================
 
 export interface ProximityMetric {
@@ -11,7 +11,7 @@ export interface ProximityMetric {
   significance: string;
 }
 
-export interface GateSecuritySOP {
+export interface IndustrialSiteSOP {
   step: string;
   procedure: string;
   techEnabler: string;
@@ -29,12 +29,12 @@ export interface IndustrialParkData {
   heroHeadline: string;
   overview: string;
   proximities: ProximityMetric[];
-  gateSecuritySOPs: GateSecuritySOP[];
+  siteSafetyAndEhsSOPs: IndustrialSiteSOP[];
   weighbridgeShrinkageControls: {
     protocol: string;
     description: string;
   }[];
-  perimeterPatrolProtocols: {
+  mobilizationProtocols: {
     feature: string;
     detail: string;
   }[];
@@ -60,12 +60,12 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     slug: "esr-uluberia",
     name: "ESR Uluberia Logistics Park",
     parkDeveloper: "ESR India (Asia-Pacific Logistics Real Estate)",
-    tagline: "Grade-A Logistics Security & Automated Gate Management on NH-16",
+    tagline: "Grade-A Logistics & Warehouse Manpower & Automated Gate Management on NH-16",
     location: "Uluberia Industrial Corridor, Howrah, West Bengal",
     district: "Howrah",
     wageZone: "Zone A",
     totalArea: "38+ Acres of Grade-A Pre-Engineered Warehouses",
-    heroHeadline: "Institutional Security & Dock Logistics Management for ESR Uluberia Logistics Park",
+    heroHeadline: "Institutional workforce operations & Dock Logistics Management for ESR Uluberia Logistics Park",
     overview:
       "ESR Uluberia is one of Eastern India's most modern Grade-A institutional logistics parks, strategically located along National Highway 16 in Howrah and directly benefiting from the West Bengal Investment Promotion Policy 2026 (WBIP 2026) logistics and industrial corridor incentives. Hosting multinational 3PL operators, e-commerce distribution centers, and national FMCG supply chains, ESR Uluberia demands rigorous single-vendor governance: rapid freight truck ingress, zero dock queueing, 100% weighbridge integrity, certified warehouse loading/unloading & Hamali manpower, and absolute alignment with West Bengal Zone A statutory labor wages.",
     proximities: [
@@ -100,10 +100,10 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Enables dependable shift commuting for park operational workforce.",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Inbound Freight Staging & OCR Registration",
-        procedure: "Heavy trucks enter designated deceleration lane; guards capture vehicle registration number, driver Aadhaar/DL KYC, and digital seal status.",
+        procedure: "Heavy trucks enter designated deceleration lane; shift technicians capture vehicle registration number, driver Aadhaar/DL KYC, and digital seal status.",
         techEnabler: "OCR Number Plate Recognition & Handheld Tablet Logging",
       },
       {
@@ -133,24 +133,24 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       },
       {
         protocol: "Tamper-Evident Bolt Seal Audits",
-        description: "Checking that high-security bolt seals match bill of lading serial numbers down to the last digit; any cut or scratched seal triggers instant QRT halt.",
+        description: "Checking that tamper-evident numbered bolt seals match bill of lading serial numbers down to the last digit; any cut or scratched seal triggers instant Rapid Breakdown Team halt.",
       },
       {
         protocol: "Dual-Signoff Custody Logs",
         description: "Digital weigh-slip requires cryptographic electronic confirmation from both the weighing officer and tenant shift logistics manager.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Synchronized RFID Patrol Wand Network",
-        detail: "22 geofenced checkpoints stationed every 40 meters along boundary walls, with mandatory guard tours every 45 minutes during night hours.",
+        feature: "Synchronized Biometric Attendance & Digital DPR Tracking System",
+        detail: "22 geofenced checkpoints stationed every 40 meters along boundary walls, with mandatory supervisory shift audit every 45 minutes during night hours.",
       },
       {
         feature: "High-Beam Infrared Perimeter Sweeps",
         detail: "Thermal and night-vision spot checks directed toward low-illumination marshland boundaries adjoining agrarian parcels.",
       },
       {
-        feature: "24/7 Mobile Quick Reaction Vehicle (QRV)",
+        feature: "24/7 Mobile Mobile Maintenance & Supervision Van",
         detail: "Manned 4WD response vehicle equipped with VHF base stations, heavy searchlights, and first-aid kits stationed at the central gatehouse.",
       },
     ],
@@ -162,23 +162,23 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     },
     recommendedPersonnelStructure: [
       {
-        role: "Assistant Security Officer (ASO) / Shift In-Charge",
+        role: "Assistant Site Safety & Operations Supervisor (ASO) / Shift In-Charge",
         ratioOrCount: "1 per shift (3 total)",
         responsibilities: "Overall gatehouse operations, liaison with park facility managers, ERP dispatch reconciliation.",
       },
       {
-        role: "Main Gate Freight & Weighbridge Guards",
-        ratioOrCount: "4 guards per shift",
+        role: "Weighbridge Data & Dock Dispatch Coordinators",
+        ratioOrCount: "4 shift technicians per shift",
         responsibilities: "Heavy vehicle boom barriers, chassis inspection, breathalyzer, weighbridge dual-signoff.",
       },
       {
-        role: "Perimeter RFID Mobile Patrolling Guards",
-        ratioOrCount: "2 guards per shift",
+        role: "Shift Utility & EHS Safety Stewards",
+        ratioOrCount: "2 shift technicians per shift",
         responsibilities: "Continuous wand scanning, boundary fence checks, dock door seal verification.",
       },
       {
-        role: "Turnstile & Visitor Concierge Guard",
-        ratioOrCount: "1 guard per shift",
+        role: "Biometric Turnstile & Muster Coordinator",
+        ratioOrCount: "1 shift technicians per shift",
         responsibilities: "Biometric attendance verification, vendor visitor badges, baggage scanner monitoring.",
       },
     ],
@@ -204,14 +204,14 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     slug: "sfa-dankuni",
     name: "SFA Logistics & Industrial Park, Dankuni",
     parkDeveloper: "SFA Group (Eastern India Logistics & Warehousing)",
-    tagline: "Dedicated Freight Corridor (EDFC) Terminal Security & High-Throughput Warehousing",
+    tagline: "Dedicated Freight Corridor (EDFC) Terminal workforce operations & High-Throughput Warehousing",
     location: "Dankuni Multi-Modal Logistics Belt, Hooghly, West Bengal",
     district: "Hooghly",
     wageZone: "Zone A",
     totalArea: "45+ Acres of High-Throughput Industrial & Distribution Facilities",
-    heroHeadline: "Multi-Modal Freight Security & Anti-Shrinkage Operations for SFA Logistics Park, Dankuni",
+    heroHeadline: "Multi-Modal Freight workforce operations & Anti-Shrinkage Operations for SFA Logistics Park, Dankuni",
     overview:
-      "SFA Logistics & Industrial Park is situated at the epicenter of Eastern India's rail-and-road freight convergence in Dankuni, Hooghly, within the priority expansion belt of the West Bengal Investment Promotion Policy 2026 (WBIP 2026). Located in immediate proximity to the Eastern Dedicated Freight Corridor (EDFC) terminus and National Highway 19, this hub processes massive volumes of consumer electronics, retail apparel, and industrial machinery. OperateServices delivers integrated single-vendor 24/7 gate security, computerized weighbridge management, synchronized RFID perimeter tours, and statutory warehouse pickers, loaders, and electrical/MEP maintenance teams.",
+      "SFA Logistics & Industrial Park is situated at the epicenter of Eastern India's rail-and-road freight convergence in Dankuni, Hooghly, within the priority expansion belt of the West Bengal Investment Promotion Policy 2026 (WBIP 2026). Located in immediate proximity to the Eastern Dedicated Freight Corridor (EDFC) terminus and National Highway 19, this hub processes massive volumes of consumer electronics, retail apparel, and industrial machinery. OperateServices delivers integrated single-vendor 24/7 Industrial Muster & Gate Operations, computerized weighbridge management, synchronized RFID perimeter tours, and statutory warehouse pickers, loaders, and electrical/MEP maintenance teams.",
     proximities: [
       {
         destination: "National Highway 19 (NH-19 / Delhi Highway)",
@@ -244,7 +244,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Direct truck access to Kolkata dock basins via Kona Expressway / Vidyasagar Setu.",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Gate Marshalling & Lane Categorization",
         procedure: "Segregation of inbound traffic into 'Full Truckload Delivery', 'Empty Container Pickup', and 'Staff/Visitor Vehicles'.",
@@ -253,7 +253,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       {
         step: "Driver Biometric KYC & OTP Verification",
         procedure: "Driver mobile number and driving license registered; instant OTP match against tenant advance shipping notice (ASN).",
-        techEnabler: "Cloud-Connected Handheld Security POS Devices",
+        techEnabler: "Cloud-Connected Handheld workforce operations POS Devices",
       },
       {
         step: "Weighbridge Gross Weighing & Video Logging",
@@ -262,8 +262,8 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       },
       {
         step: "Exit Inspection & Seal Tamper Audit",
-        procedure: "OperateServices guard compares tare slip with gate pass, cuts invalid temporary seals, and applies high-security serialized cable seals.",
-        techEnabler: "Tamper-Evident High-Security Barcoded Cable Seals",
+        procedure: "OperateServices shift technicians compares tare slip with gate pass, cuts invalid temporary seals, and applies high-workforce operations serialized cable seals.",
+        techEnabler: "Tamper-Evident Tamper-Evident Numbered Dispatch Seals",
       },
     ],
     weighbridgeShrinkageControls: [
@@ -276,45 +276,45 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         description: "Checking auxiliary diesel fuel tanks and driver toolboxes to prevent hidden contraband or siphoned inventory removal.",
       },
       {
-        protocol: "Independent Security Weighbridge Register",
+        protocol: "Independent workforce operations Weighbridge Register",
         description: "OperateServices maintains an immutable physical logbook alongside digital records to cross-check third-party calibration certificates.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
         feature: "18-Point RFID Perimeter Wand Network",
-        detail: "Guards complete full perimeter circuit every 45 minutes, with electronic verification at railway spur fence lines.",
+        detail: "shift technicians complete full perimeter circuit every 45 minutes, with electronic verification at railway spur fence lines.",
       },
       {
         feature: "Perimeter Solar Floodlight Health Checks",
-        detail: "Guards log any lumen dips or dead lighting zones on the perimeter wall during the 20:00 and 02:00 inspection rounds.",
+        detail: "shift technicians log any lumen dips or dead lighting zones on the perimeter wall during the 20:00 and 02:00 inspection rounds.",
       },
       {
-        feature: "Dedicated QRT Motorcycle Unit",
-        detail: "Rapid response motorcycle patrolling park perimeter and internal roads for immediate intervention.",
+        feature: "Dedicated mobile supervisory & breakdown response unit",
+        detail: "Rapid response motorcycle supervisory inspection park perimeter and internal roads for immediate intervention.",
       },
     ],
     statutoryCompliance: {
       minimumWageZone: "West Bengal Zone A (Dankuni Municipality / Hooghly Belt)",
       applicableSchedule: "Freight Logistics & Warehousing Schedule",
       ecrTransparency: "100% on-time EPFO and ESIC filing by the 15th of each month, with copies attached to monthly client billing.",
-      auditGuarantee: "Zero legal non-compliances across past 10 years of industrial guarding operations in the Dankuni corridor.",
+      auditGuarantee: "Zero legal non-compliances across past 10 years of industrial shift techniciansing operations in the Dankuni corridor.",
     },
     recommendedPersonnelStructure: [
       {
-        role: "Field Security Supervisor (Ex-Serviceman)",
+        role: "Field Operations & Safety Supervisors (Ex-Serviceman)",
         ratioOrCount: "1 per shift (3 total)",
-        responsibilities: "Shift discipline, incident command, QRT dispatch, and client operations liaison.",
+        responsibilities: "Shift discipline, incident command, Rapid Breakdown Team dispatch, and client operations liaison.",
       },
       {
         role: "Weighbridge & Inbound Cargo Controllers",
-        ratioOrCount: "3 guards per shift",
+        ratioOrCount: "3 shift technicians per shift",
         responsibilities: "Gross-tare recording, chassis scanning, driver breathalyzer, and documentation sign-off.",
       },
       {
-        role: "Perimeter Mobile Tour Guards",
-        ratioOrCount: "2 guards per shift",
-        responsibilities: "RFID wand patrol tours, railway boundary security, floodlight integrity.",
+        role: "Shift Utility & EHS Floor Stewards",
+        ratioOrCount: "2 shift technicians per shift",
+        responsibilities: "biometric shift muster & safety inspection rounds, railway boundary workforce operations, floodlight integrity.",
       },
     ],
     faqs: [
@@ -324,14 +324,14 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Dankuni falls directly under West Bengal Zone A. Non-compliant agencies paying Zone B rates risk retrospective penalties, labor commissioner notices, and sudden gate strikes that disrupt supply chains.",
       },
       {
-        question: "How do your guards handle emergency labor friction or strikes?",
+        question: "How do your shift technicians handle emergency labor friction or strikes?",
         answer:
           "Our supervisors are trained in non-violent de-escalation, immediate gate hardening, and coordinated liaison with Dankuni police station to maintain dispatch continuity.",
       },
       {
-        question: "Can OperateServices deploy armed guards at SFA Dankuni?",
+        question: "Can OperateServices deploy certified plant turnaround crew at SFA Dankuni?",
         answer:
-          "Yes, we provide licensed armed guards (retainer gunners) for high-value electronics, pharmaceuticals, and precious cargo warehousing.",
+          "Yes, we provide licensed certified plant turnaround crew for high-value electronics, pharmaceuticals, and precious cargo warehousing.",
       },
     ],
   },
@@ -339,14 +339,14 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     slug: "transindia-dankuni",
     name: "Transindia Logistics Park, Dankuni",
     parkDeveloper: "Transindia Real Estate (Allcargo Group)",
-    tagline: "Grade-A Multimodal Supply Chain Security & Container Logistics Governance",
+    tagline: "Grade-A Multimodal Supply Chain workforce operations & Container Logistics Governance",
     location: "Delhi Road Axis, Dankuni, Hooghly, West Bengal",
     district: "Hooghly",
     wageZone: "Zone A",
     totalArea: "50+ Acres of Grade-A Industrial Real Estate",
-    heroHeadline: "Enterprise Security & Container Integrity for Transindia Logistics Park, Dankuni",
+    heroHeadline: "Enterprise workforce operations & Container Integrity for Transindia Logistics Park, Dankuni",
     overview:
-      "Transindia Logistics Park (developed by Allcargo Group) is an institutional Grade-A distribution hub on the Delhi Road corridor in Dankuni. Housing world-class fulfilment operations for multinational retail, automotive spare parts, and pharmaceuticals, this 50+ acre park requires comprehensive perimeter security, synchronized guard touring, advanced CCTV surveillance monitoring, and absolute statutory cleanliness.",
+      "Transindia Logistics Park (developed by Allcargo Group) is an institutional Grade-A distribution hub on the Delhi Road corridor in Dankuni. Housing world-class fulfilment operations for multinational retail, automotive spare parts, and pharmaceuticals, this 50+ acre park requires comprehensive perimeter workforce operations, synchronized supervisory shift auditing, advanced CCTV surveillance monitoring, and absolute statutory cleanliness.",
     proximities: [
       {
         destination: "National Highway 19 (NH-19 / Delhi Road)",
@@ -379,7 +379,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Direct air freight route via Belghoria Expressway.",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Inbound Manifest Validation",
         procedure: "Cross-checking commercial invoice, e-way bill numbers, and driver authorization before opening vehicle access barriers.",
@@ -415,14 +415,14 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         description: "Instant SMS/email alert sent to park facility management if tare weight varies by more than 25 kg compared to historical registry.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Synchronized Cloud RFID Patrol System",
+        feature: "Synchronized Cloud RFID supervisory inspection System",
         detail: "20 RFID tags scanned sequentially every 40 minutes along the estate's 2.6 km perimeter boundary.",
       },
       {
-        feature: "Night QRT Mobile Patrol Unit",
-        detail: "High-clearance patrol vehicle manned by an armed guard and supervisor conducting continuous sweeps of outer estate roads.",
+        feature: "Night Rapid Breakdown Team Mobile supervisory inspection Unit",
+        detail: "High-clearance supervisory inspection vehicle manned by an certified plant turnaround crew and supervisor conducting continuous sweeps of outer estate roads.",
       },
       {
         feature: "Emergency Siren & Intercom Stations",
@@ -437,26 +437,26 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     },
     recommendedPersonnelStructure: [
       {
-        role: "Security Officer & Compliance Lead",
+        role: "Site Safety & Operations Supervisor & Compliance Lead",
         ratioOrCount: "1 dedicated estate in-charge",
-        responsibilities: "Overall security administration, police liaison, client ECR submissions, and emergency planning.",
+        responsibilities: "Overall workforce operations administration, police liaison, client ECR submissions, and emergency planning.",
       },
       {
         role: "Gatehouse Controllers & Weighbridge Staff",
-        ratioOrCount: "4 guards per shift (12 total)",
+        ratioOrCount: "4 shift technicians per shift (12 total)",
         responsibilities: "Vehicle ingress/egress, e-way bill verification, weighbridge dual-signoff, breathalyzer tests.",
       },
       {
-        role: "Perimeter & Night Armed Patrol Gunners",
-        ratioOrCount: "2 guards + 1 armed guard per shift",
-        responsibilities: "Perimeter wand patrol, QRT escalation, armed protection of high-value transit stock.",
+        role: "Perimeter & Night-Shift Shutdown Millwright & Firewatch Crew",
+        ratioOrCount: "2 shift technicians + 1 certified plant turnaround crew per shift",
+        responsibilities: "Perimeter wand supervisory inspection, Rapid Breakdown Team escalation, armed protection of high-value transit stock.",
       },
     ],
     faqs: [
       {
         question: "How does OperateServices guarantee 100% compliance with West Bengal Zone A minimum wages?",
         answer:
-          "All security personnel deployed at Transindia Dankuni are paid strictly via bank transfer under West Bengal Zone A wage rates. We provide clients with bank transaction logs, ECR receipts, and ESIC schedules prior to every invoice payment.",
+          "All deployed industrial workforce deployed at Transindia Dankuni are paid strictly via bank transfer under West Bengal Zone A wage rates. We provide clients with bank transaction logs, ECR receipts, and ESIC schedules prior to every invoice payment.",
       },
       {
         question: "What measures prevent cargo shrinkage at Transindia Dankuni?",
@@ -464,9 +464,9 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "We enforce a strict 4-point shrinkage control model: computerized weighbridge zero-calibration, driver-out-of-cab weigh rules, ISO 17712 container seal audits, and under-chassis mirror searches.",
       },
       {
-        question: "How fast can you augment guarding manpower for seasonal e-commerce surges (e.g., Durga Puja / Diwali)?",
+        question: "How fast can you augment Industrial & Warehouse Manpower for seasonal e-commerce surges (e.g., Durga Puja / Diwali)?",
         answer:
-          "With our permanent training center in Barrackpore and regional staging bench, we can scale guard strength by 20 to 50 additional verified guards within 48 to 72 hours for peak holiday surges.",
+          "With our permanent training center in Barrackpore and regional staging bench, we can scale shift technicians strength by 20 to 50 additional verified shift technicians within 48 to 72 hours for peak holiday surges.",
       },
     ],
   },
@@ -480,9 +480,9 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Paschim Bardhaman",
     wageZone: "Zone A",
     totalArea: "1,445 Acres of Heavy & Medium Industrial Estate",
-    heroHeadline: "Bulk Factory Workforce, Skilled Industrial Trades & Gate Security for Panagarh Industrial Park",
+    heroHeadline: "Bulk Factory Workforce, Skilled Industrial Trades & Industrial Muster & Gate Operations for Panagarh Industrial Park",
     overview:
-      "Spanning 1,445 acres directly along National Highway 19 (old NH-2) in Paschim Bardhaman, WBIDC's Panagarh Industrial Park hosts anchor fertilizer, chemical, engineering, and textile installations near Kazi Nazrul Islam Airport (Andal). OperateServices provides CLRA-licensed factory floor helpers, ITI welders and fitters, HT/LT electricians, heavy rigging labor, and 24/7 anti-pilferage gate guarding.",
+      "Spanning 1,445 acres directly along National Highway 19 (old NH-2) in Paschim Bardhaman, WBIDC's Panagarh Industrial Park hosts anchor fertilizer, chemical, engineering, and textile installations near Kazi Nazrul Islam Airport (Andal). OperateServices provides CLRA-licensed factory floor helpers, ITI welders and fitters, HT/LT electricians, heavy rigging labor, and 24/7 anti-pilferage gate shift techniciansing.",
     proximities: [
       {
         destination: "National Highway 19 (NH-19 / GT Road)",
@@ -509,7 +509,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Raw material rake handling and rail siding logistics.",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Hazchem & Tanker Safety Inspection",
         procedure: "Checking spark arrestors, Hazchem placards, driver PPE, and breathalyzer clearance before chemical plant ingress.",
@@ -536,10 +536,10 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         description: "Strict gate-pass control over electrical cables, valve scrap, and engineering spares leaving manufacturing blocks.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
         feature: "High-Mast Boundary RFID Sweeps",
-        detail: "Synchronized 45-minute motorized and foot patrols along boundary walls adjoining NH-19 and feeder roads.",
+        detail: "Synchronized 45-minute motorized and foot supervisory inspection along boundary walls adjoining NH-19 and feeder roads.",
       },
       {
         feature: "Plant Night Supervision Audits",
@@ -564,7 +564,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         responsibilities: "Production line assistance, raw material feeding, warehouse palletization, truck loading.",
       },
       {
-        role: "Licensed Industrial Electricians, Welders & Guards",
+        role: "Licensed Industrial Electricians, Welders & shift technicians",
         ratioOrCount: "Scaled to plot acreage",
         responsibilities: "HT/LT panel maintenance, pipe fitting, and 24/7 perimeter & gate control.",
       },
@@ -573,7 +573,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       {
         question: "Can OperateServices mobilize factory floor helpers and ITI trades at Panagarh Industrial Park within 48 hours?",
         answer:
-          "Yes. From our nearby Durgapur-Andal staging hub, OperateServices deploys tested factory helpers, ITI fitters/welders, electricians, and PSARA guards within 24 to 48 hours.",
+          "Yes. From our nearby Durgapur-Andal staging hub, OperateServices deploys tested factory helpers, ITI fitters/welders, electricians, and CLRA & ISO 45001 shift technicians within 24 to 48 hours.",
       },
       {
         question: "Which wage zone applies to Panagarh Industrial Park?",
@@ -591,9 +591,9 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Paschim Medinipur",
     wageZone: "Zone A",
     totalArea: "1,166 Acres of Heavy Industrial & Engineering Estate",
-    heroHeadline: "Skilled Machine Operators, Rigging Labor & Plant Security for Vidyasagar Industrial Park",
+    heroHeadline: "Skilled Machine Operators, Rigging Labor & Plant workforce operations for Vidyasagar Industrial Park",
     overview:
-      "Strategically developed across 1,166 acres along NH-16 (old NH-6) just 60 km from Haldia Port, WBIDC's Vidyasagar Industrial Park hosts earthmoving machinery giants, auto-ancillaries, and heavy engineering plants. OperateServices deploys CNC/lathe helpers, ITI welders, heavy shifting crews, industrial plumbers, and PSARA security forces.",
+      "Strategically developed across 1,166 acres along NH-16 (old NH-6) just 60 km from Haldia Port, WBIDC's Vidyasagar Industrial Park hosts earthmoving machinery giants, auto-ancillaries, and heavy engineering plants. OperateServices deploys CNC/lathe helpers, ITI welders, heavy shifting crews, industrial plumbers, and CLRA & ISO 45001 workforce operations forces.",
     proximities: [
       {
         destination: "National Highway 16 (NH-16 / Bombay Road)",
@@ -614,7 +614,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Major eastern rail logistics hub and IIT Kharagpur talent corridor.",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Heavy ODC Vehicle & Component Manifest Audit",
         procedure: "Escort logging for over-dimensional machinery trailers, spare components, and factory dispatch passes.",
@@ -632,10 +632,10 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         description: "Supervision of high-value steel scrap weighing and certified carrier dispatch to eliminate metal pilferage.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "24/7 Perimeter Boundary Patrols",
-        detail: "RFID checkpoint patrols covering expansive 10+ acre industrial plot perimeters and equipment yards.",
+        feature: "24/7 Perimeter Boundary supervisory inspection",
+        detail: "RFID checkpoint supervisory inspection covering expansive 10+ acre industrial plot perimeters and equipment yards.",
       },
     ],
     statutoryCompliance: {
@@ -651,7 +651,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         responsibilities: "Fabrication support, component assembly, material rigging, and floor maintenance.",
       },
       {
-        role: "PSARA Industrial Guards & Weighbridge Controllers",
+        role: "CLRA & ISO 45001 Industrial shift technicians & Weighbridge Controllers",
         ratioOrCount: "4 per shift",
         responsibilities: "Access screening, tool-room loss prevention, and trailer weighment audit.",
       },
@@ -673,9 +673,9 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "South 24 Parganas",
     wageZone: "Zone A",
     totalArea: "1,150 Acres (400+ Operational Export Units & IT Zones)",
-    heroHeadline: "Bulk Factory Labor, ETP Utility Staff, Loading Gangs & Security for Bantala Leather Complex",
+    heroHeadline: "Bulk Factory Labor, ETP Utility Staff, Loading Gangs & workforce operations for Bantala Leather Complex",
     overview:
-      "Asia's largest integrated leather complex across 1,150 acres on the Basanti Highway corridor east of EM Bypass, Bantala houses hundreds of export-oriented tanneries, footwear manufacturing units, effluent treatment plants (CETPs), and emerging IT parks. OperateServices supplies bulk production helpers, packing/container loading teams, ETP plumbing/mechanical technicians, and 24/7 export gate security.",
+      "Asia's largest integrated leather complex across 1,150 acres on the Basanti Highway corridor east of EM Bypass, Bantala houses hundreds of export-oriented tanneries, footwear manufacturing units, effluent treatment plants (CETPs), and emerging IT parks. OperateServices supplies bulk production helpers, packing/container loading teams, ETP plumbing/mechanical technicians, and 24/7 export Industrial Muster & Gate Operations.",
     proximities: [
       {
         destination: "EM Bypass (Science City – Ruby Crossing)",
@@ -696,7 +696,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Rapid commute corridor for IT & managerial workforce.",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Export Carton Sealing & Customs Manifest Match",
         procedure: "Verification of finished leather & footwear export container seals against factory packing lists.",
@@ -714,10 +714,10 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         description: "Strict gate-pass auditing preventing unauthorized pilferage of finished hides, dyes, and leather accessories.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
         feature: "ETP Utility & Perimeter Night Rounds",
-        detail: "24/7 patrolling covering tannery loading docks, chemical warehouses, and perimeter lanes.",
+        detail: "24/7 supervisory inspection covering tannery loading docks, chemical warehouses, and perimeter lanes.",
       },
     ],
     statutoryCompliance: {
@@ -733,7 +733,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         responsibilities: "Export carton packing, container stuffing, material movement, and floor cleanliness.",
       },
       {
-        role: "ETP Plumbers, Electricians & PSARA Sentries",
+        role: "ETP Plumbers, Electricians & CLRA & ISO 45001 Sentries",
         ratioOrCount: "Tailored per unit shift",
         responsibilities: "Effluent pump operation, electrical switchboard upkeep, and gate access control.",
       },
@@ -755,7 +755,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "South 24 Parganas",
     wageZone: "Zone A",
     totalArea: "275+ Acres of Multi-Product Export Processing SEZ",
-    heroHeadline: "SEZ-Verified Assembly Workforce, Export Loaders & Customs Gate Security for Falta SEZ",
+    heroHeadline: "SEZ-Verified Assembly Workforce, Export Loaders & Customs Industrial Muster & Gate Operations for Falta SEZ",
     overview:
       "Located along the Hooghly Riverfront in South 24 Parganas, Falta SEZ houses leading export-oriented units manufacturing engineering products, food & agro-commodities, apparel, plastics, and pharmaceuticals. Operating inside a Customs-bonded zone requires police-cleared contract personnel, seamless container loading/stuffing labor, HVAC/MEP upkeep, and strict SEZ pass accountability.",
     proximities: [
@@ -778,10 +778,10 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Linked coastal & oil logistics belt.",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "SEZ Customs Gate Pass Reconciliation",
-        procedure: "Verification of temporary contractor passes, bonded cargo shipping bills, and exit security clearance.",
+        procedure: "Verification of temporary contractor passes, bonded cargo shipping bills, and exit Statutory KYC & Safety Clearance.",
         techEnabler: "Digital Visitor & Contractor Pass Register",
       },
       {
@@ -796,10 +796,10 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         description: "End-to-end logging of bottle seal serial numbers and loaded carton tallies at SEZ loading bays.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Riverfront & Warehouse Perimeter Security",
-        detail: "Synchronized guard tours protecting customs bonded godowns and power backup zones.",
+        feature: "Riverfront & Warehouse Perimeter workforce operations",
+        detail: "Synchronized supervisory shift audit protecting customs bonded godowns and power backup zones.",
       },
     ],
     statutoryCompliance: {
@@ -815,9 +815,9 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         responsibilities: "Sorting, shrink-wrapping, palletizing, and bonded container loading.",
       },
       {
-        role: "Technical MEP & Female Frisking / Security Staff",
+        role: "Technical MEP & Female Frisking / workforce operations Staff",
         ratioOrCount: "6 to 20 per shift",
-        responsibilities: "Chiller/electrical maintenance, gate frisking, and round-the-clock unit security.",
+        responsibilities: "Chiller/electrical maintenance, gate frisking, and round-the-clock unit workforce operations.",
       },
     ],
     faqs: [
@@ -837,9 +837,9 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Bankura",
     wageZone: "Zone B",
     totalArea: "300+ Acres of Medium & Heavy Industrial Growth Centre",
-    heroHeadline: "Foundry Helpers, Maintenance Fitters & Loss Prevention Security for Barjora Industrial Park",
+    heroHeadline: "Foundry Helpers, Maintenance Fitters & Loss Prevention workforce operations for Barjora Industrial Park",
     overview:
-      "Located just south of the Damodar River opposite Durgapur, Barjora Industrial Park is Bankura's flagship industrial cluster, anchored by ferro-alloy units, sponge iron plants, rolling mills, polymer factories, and logistics yards. OperateServices extends Durgapur-backed rapid deployment to supply furnace helpers, ITI fitters/electricians, weighbridge auditors, and armed/unarmed guards.",
+      "Located just south of the Damodar River opposite Durgapur, Barjora Industrial Park is Bankura's flagship industrial cluster, anchored by ferro-alloy units, sponge iron plants, rolling mills, polymer factories, and logistics yards. OperateServices extends Durgapur-backed rapid deployment to supply furnace helpers, ITI fitters/electricians, weighbridge auditors, and armed/uncertified plant turnaround crew.",
     proximities: [
       {
         destination: "Durgapur Industrial City (via Durgapur Barrage)",
@@ -860,7 +860,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Industrial power & fly-ash supply synergy.",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Coal, Iron Ore & Finished Alloy Weighbridge Gate Check",
         procedure: "Dual verification of inward mineral trucks and outward steel ingot/alloy dispatches.",
@@ -875,13 +875,13 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     weighbridgeShrinkageControls: [
       {
         protocol: "Ferro-Alloy & Metal Billet Theft Deterrence",
-        description: "Armed patrol supervision and strict driver-out-of-cab weighing protocols minimizing metal shrinkage.",
+        description: "Armed supervisory inspection supervision and strict driver-out-of-cab weighing protocols minimizing metal shrinkage.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Motorized Boundary Patrol & Raw Material Yard Watch",
-        detail: "24/7 watchtowers and patrol circuits protecting bulk mineral dumps and substation transformers.",
+        feature: "Motorized Boundary supervisory inspection & Raw Material Yard Watch",
+        detail: "24/7 watchtowers and supervisory inspection circuits protecting bulk mineral dumps and substation transformers.",
       },
     ],
     statutoryCompliance: {
@@ -897,16 +897,16 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         responsibilities: "Material feeding, finished goods bundling, scrap clearing, and warehouse loading.",
       },
       {
-        role: "Electricians, Fitters & Weighbridge Security",
+        role: "Electricians, Fitters & Weighbridge workforce operations",
         ratioOrCount: "Scaled per furnace shift",
-        responsibilities: "Panel/motor maintenance, weighbridge calibration checks, and 24/7 perimeter guarding.",
+        responsibilities: "Panel/motor maintenance, weighbridge calibration checks, and 24/7 perimeter shift techniciansing.",
       },
     ],
     faqs: [
       {
         question: "How fast can OperateServices deploy factory manpower to Barjora Industrial Park?",
         answer:
-          "Because Barjora is just 20 minutes across the Damodar Barrage from our Durgapur Operations Command, OperateServices mobilizes vetted factory helpers, electricians, and security guards within 24 to 48 hours.",
+          "Because Barjora is just 20 minutes across the Damodar Barrage from our Durgapur Operations Command, OperateServices mobilizes vetted factory helpers, electricians, and skilled industrial workers within 24 to 48 hours.",
       },
     ],
   },
@@ -919,14 +919,14 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     slug: "chakan-midc",
     name: "Chakan MIDC Industrial Area (Phases I–V)",
     parkDeveloper: "Maharashtra Industrial Development Corporation (MIDC)",
-    tagline: "Automotive OEM, EV Powertrains & High-Security Gate Logistics in Chakan",
+    tagline: "Automotive OEM, EV Powertrains & High-workforce operations Gate Logistics in Chakan",
     location: "Chakan Industrial Area, Pune District, Maharashtra",
     district: "Pune",
     wageZone: "Zone I",
     totalArea: "7,500+ Acres across Phases I, II, III, IV & V",
-    heroHeadline: "Integrated Industrial Workforce, Assembly Technicians & PSARA Security for Chakan MIDC",
+    heroHeadline: "Integrated Industrial Workforce, Assembly Technicians & CLRA & ISO 45001 workforce operations for Chakan MIDC",
     overview:
-      "Chakan MIDC is the nerve center of Indian automotive manufacturing, housing global OEMs including Mercedes-Benz, Volkswagen Group, Bajaj Auto, and Mahindra. OperateServices operates as an Integrated B2B Workforce & Facility Partner, deploying automated ANPR gate security, dispute-free loading gangs, licensed HT electricians, and assembly helpers.",
+      "Chakan MIDC is the nerve center of Indian automotive manufacturing, housing global OEMs including Mercedes-Benz, Volkswagen Group, Bajaj Auto, and Mahindra. OperateServices operates as an Integrated B2B Workforce & Facility Partner, deploying automated ANPR Industrial Muster & Gate Operations, dispute-free loading gangs, licensed HT electricians, and assembly helpers.",
     proximities: [
       {
         destination: "Pune City Center / Railway Station",
@@ -953,7 +953,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Precision machining, tooling and press component hub",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Automated ANPR & FASTag Vehicle Gate Logging",
         procedure:
@@ -982,17 +982,17 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       {
         protocol: "Anti-Tampering Magnet & Sensor Scan",
         description:
-          "Inspection of weighbridge load-cells and junction boxes with anti-tamper security seals logged daily.",
+          "Inspection of weighbridge load-cells and junction boxes with anti-tamper workforce operations seals logged daily.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Motorized Highway & Boundary Patrol",
+        feature: "Motorized Highway & Boundary supervisory inspection",
         detail:
-          "Armed ex-servicemen patrols operating along perimeter fences and adjacent highway bottlenecks to suppress BNS Section 112 cargo theft.",
+          "Armed ex-servicemen supervisory inspection operating along perimeter fences and adjacent highway bottlenecks to suppress BNS Section 112 cargo theft.",
       },
       {
-        feature: "GPS Roving Night Quick Reaction Teams (QRT)",
+        feature: "GPS Roving Night Rapid Deployment Breakdown Crews",
         detail:
           "High-speed interceptor vehicles equipped with VHF comms and emergency medical response gear stationed at main industrial junctions.",
       },
@@ -1010,12 +1010,12 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     },
     recommendedPersonnelStructure: [
       {
-        role: "Assistant Security Officer (ASO) / Shift In-Charge",
+        role: "Assistant Site Safety & Operations Supervisor (ASO) / Shift In-Charge",
         ratioOrCount: "1 Per 8-Hour Shift",
         responsibilities: "Gate operations oversight, emergency response coordination, and local police liaison.",
       },
       {
-        role: "Gate & Weighbridge Security Sentries",
+        role: "Gate & Weighbridge workforce operations Sentries",
         ratioOrCount: "4 to 8 Personnel per Gate",
         responsibilities: "Inward/outward material gate passes, UVIS scanning, and driver breathalyzer screening.",
       },
@@ -1047,14 +1047,14 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     slug: "butibori-five-star-midc",
     name: "Butibori Five-Star MIDC Industrial Area",
     parkDeveloper: "Maharashtra Industrial Development Corporation (MIDC)",
-    tagline: "Heavy Metallurgy, Transmission Towers & Multi-Modal Freight Security in Nagpur",
+    tagline: "Heavy Metallurgy, Transmission Towers & Multi-Modal Freight workforce operations in Nagpur",
     location: "Butibori Industrial Area, Nagpur District, Maharashtra",
     district: "Nagpur",
     wageZone: "Zone I",
     totalArea: "2,428 Hectares (~6,000 Acres)",
-    heroHeadline: "Heavy Industry Workforce, Blast Furnace Labor & Security for Butibori 5-Star MIDC",
+    heroHeadline: "Heavy Industry Workforce, Blast Furnace Labor & workforce operations for Butibori 5-Star MIDC",
     overview:
-      "Spanning over 2,428 hectares, Butibori is one of Asia largest industrial estates, housing steel mills, transmission tower fabricators, paper complexes, and textile manufacturers. OperateServices operates as an Integrated Industrial Partner, providing metallurgy helpers, rail-siding labor, weighbridge guards, and 24x7 security.",
+      "Spanning over 2,428 hectares, Butibori is one of Asia largest industrial estates, housing steel mills, transmission tower fabricators, paper complexes, and textile manufacturers. OperateServices operates as an Integrated Industrial Partner, providing metallurgy helpers, rail-siding labor, weighbridge shift technicians, and 24x7 workforce operations.",
     proximities: [
       {
         destination: "Nagpur City Center & Railway Junction",
@@ -1081,7 +1081,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Primary source of thermal coal, lime, and raw cement clinker",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "100-Ton Weighbridge Dual Gross/Tare Screening",
         procedure:
@@ -1107,11 +1107,11 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Random zero-weight calibration checks between consecutive truck weighings to prevent software fraud.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
         feature: "Extensive Boundary Wall Watch",
         detail:
-          "High-mast searchlight sentry posts and roving motorized patrols along Butibori expansive 2,428-hectare perimeter.",
+          "High-mast searchlight sentry posts and roving motorized supervisory inspection along Butibori expansive 2,428-hectare perimeter.",
       },
     ],
     statutoryCompliance: {
@@ -1122,8 +1122,8 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     },
     recommendedPersonnelStructure: [
       {
-        role: "Heavy Metallurgy Security Guard",
-        ratioOrCount: "10 to 30 Guards per Facility",
+        role: "Heavy Metallurgy skilled industrial workers",
+        ratioOrCount: "10 to 30 shift technicians per Facility",
         responsibilities: "Furnace gate access, scrap yard sentry, and weighbridge verification.",
       },
       {
@@ -1154,14 +1154,14 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     slug: "auric-shendra-bidkin",
     name: "AURIC Shendra – Bidkin Smart Industrial City",
     parkDeveloper: "Aurangabad Industrial Township Limited (AITL) / DMIC",
-    tagline: "DMIC 10,000-Acre Greenfield Smart City Workforce & High-Tech Security",
+    tagline: "DMIC 10,000-Acre Greenfield Smart City Workforce & High-Tech workforce operations",
     location: "AURIC City, Chhatrapati Sambhajinagar District, Maharashtra",
     district: "Chhatrapati Sambhajinagar",
     wageZone: "Zone I",
     totalArea: "10,000 Acres (Shendra & Bidkin Nodes)",
-    heroHeadline: "Smart City Workforce, Industrial Electricians & Security for AURIC Shendra-Bidkin",
+    heroHeadline: "Smart City Workforce, Industrial Electricians & workforce operations for AURIC Shendra-Bidkin",
     overview:
-      "AURIC is India first planned greenfield smart industrial city under the Delhi-Mumbai Industrial Corridor (DMIC), featuring 10,000 acres of underground plug-and-play utilities, optical fiber networking, and smart drainage. OperateServices provides high-tech facility management, electrical technicians, and PSARA security.",
+      "AURIC is India first planned greenfield smart industrial city under the Delhi-Mumbai Industrial Corridor (DMIC), featuring 10,000 acres of underground plug-and-play utilities, optical fiber networking, and smart drainage. OperateServices provides high-tech facility management, electrical technicians, and CLRA & ISO 45001 workforce operations.",
     proximities: [
       {
         destination: "Chhatrapati Sambhajinagar Airport / Railway",
@@ -1182,7 +1182,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Two-wheeler and automotive component supplier ecosystem",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Smart City RFID Gate Card Verification",
         procedure:
@@ -1197,11 +1197,11 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Direct electronic transfer of weighbridge readings to corporate cloud ERP with zero manual entry.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Smart City Geofenced Mobile Patrols",
+        feature: "Smart City Geofenced Mobile supervisory inspection",
         detail:
-          "Electric patrol vehicles equipped with real-time GPS tracking and live video feed to OperateServices Command Desk.",
+          "Electric supervisory inspection vehicles equipped with real-time GPS tracking and live video feed to OperateServices Command Desk.",
       },
     ],
     statutoryCompliance: {
@@ -1239,9 +1239,9 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Raigad",
     wageZone: "Zone I",
     totalArea: "2,140+ Acres (Specialty Chemical, Fertilizer & Pharma Zone)",
-    heroHeadline: "Hazchem Trained Blue-Collar Labor, ETP Technicians & Security for Taloja MIDC",
+    heroHeadline: "Hazchem Trained Blue-Collar Labor, ETP Technicians & workforce operations for Taloja MIDC",
     overview:
-      "Taloja MIDC is Maharashtra premier Red Zone chemical and metallurgical estate, housing major fertilizer plants, chemical synthesizers, and cold chain logistics. OperateServices provides certified Hazchem helpers, Effluent Treatment Plant (ETP) operators, fire safety wardens, and PSARA security.",
+      "Taloja MIDC is Maharashtra premier Red Zone chemical and metallurgical estate, housing major fertilizer plants, chemical synthesizers, and cold chain logistics. OperateServices provides certified Hazchem helpers, Effluent Treatment Plant (ETP) operators, fire safety wardens, and CLRA & ISO 45001 workforce operations.",
     proximities: [
       {
         destination: "JNPT Nhava Sheva Sea Port",
@@ -1256,7 +1256,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "New international air cargo and corporate logistics corridor",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Hazchem Tanker Safety Inspection",
         procedure:
@@ -1271,11 +1271,11 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Dual verification of dip-rod liquid levels and electronic weighbridge gross metrics to prevent solvent skimming.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
         feature: "Gas Leak & Fire Hazard Sentry Rounds",
         detail:
-          "Security patrols equipped with multi-gas detectors and thermal imaging cameras to identify chemical leaks early.",
+          "workforce operations supervisory inspection equipped with multi-gas detectors and thermal imaging cameras to identify chemical leaks early.",
       },
     ],
     statutoryCompliance: {
@@ -1313,9 +1313,9 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Pune",
     wageZone: "Zone I",
     totalArea: "2,200+ Acres (Electronics Cluster & Auto Hub)",
-    heroHeadline: "Electronics Assembly Helpers, HT Substation Electricians & Security for Ranjangaon",
+    heroHeadline: "Electronics Assembly Helpers, HT Substation Electricians & workforce operations for Ranjangaon",
     overview:
-      "Ranjangaon Five-Star MIDC is an advanced electronics and white goods manufacturing cluster hosting LG Electronics, Whirlpool, Stellantis/Fiat, and Haier. OperateServices provides assembly line workers, licensed HT electricians, warehouse pickers, and corporate security.",
+      "Ranjangaon Five-Star MIDC is an advanced electronics and white goods manufacturing cluster hosting LG Electronics, Whirlpool, Stellantis/Fiat, and Haier. OperateServices provides assembly line workers, licensed HT electricians, warehouse pickers, and corporate workforce operations.",
     proximities: [
       {
         destination: "Pune City Center",
@@ -1324,7 +1324,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Direct link via Pune-Ahmednagar Highway (SH-27)",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Anti-Static ESD Footwear & Component Scan",
         procedure:
@@ -1339,10 +1339,10 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Barcoded container verification against ERP shipping orders to eliminate shipping discrepancies.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "24x7 Factory Outer Perimeter Guarding",
-        detail: "Roving night security patrols preventing unauthorized access along highway-facing boundaries.",
+        feature: "24x7 Factory Outer Perimeter shift techniciansing",
+        detail: "Roving night workforce operations supervisory inspection preventing unauthorized access along highway-facing boundaries.",
       },
     ],
     statutoryCompliance: {
@@ -1380,9 +1380,9 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Kolhapur",
     wageZone: "Zone II",
     totalArea: "3,500+ Acres (Foundry, Textile & Auto Cluster)",
-    heroHeadline: "Foundry Labor, Heavy Machine Riggers & Security for Kagal 5-Star MIDC",
+    heroHeadline: "Foundry Labor, Heavy Machine Riggers & workforce operations for Kagal 5-Star MIDC",
     overview:
-      "Kagal Five-Star MIDC in Kolhapur is a powerhouse for automotive castings, foundries, and export textiles. OperateServices provides heavy foundry helpers, pattern shop workers, ETP operators, and PSARA security across the Kolhapur-Belagavi industrial corridor.",
+      "Kagal Five-Star MIDC in Kolhapur is a powerhouse for automotive castings, foundries, and export textiles. OperateServices provides heavy foundry helpers, pattern shop workers, ETP operators, and CLRA & ISO 45001 workforce operations across the Kolhapur-Belagavi industrial corridor.",
     proximities: [
       {
         destination: "Kolhapur City Center / Railway",
@@ -1391,7 +1391,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Direct connectivity via NH-48 (Bengaluru-Mumbai Highway)",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Raw Scrap & Metal Pig Iron Gate Audit",
         procedure:
@@ -1406,7 +1406,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Randomized tare weighbridge audits to eliminate internal theft of high-grade alloy scrap.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
         feature: "Foundry Perimeter Sentry Network",
         detail: "Watchtower sentry posts and infrared perimeter lighting covering scrap yards.",
@@ -1437,14 +1437,14 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     slug: "hinjawadi-infotech-park",
     name: "Hinjawadi Rajiv Gandhi Infotech Park",
     parkDeveloper: "Maharashtra Industrial Development Corporation (MIDC)",
-    tagline: "Tier-1 IT/ITES Campus Security, Cleanroom Janitorial & Corporate IFM",
+    tagline: "Tier-1 IT/ITES Campus workforce operations, Cleanroom Janitorial & Corporate IFM",
     location: "Hinjawadi, Pune District, Maharashtra",
     district: "Pune",
     wageZone: "Zone I",
     totalArea: "2,800+ Acres across Phases I, II & III",
-    heroHeadline: "Corporate Security, Office Support & Integrated Facility Management for Hinjawadi",
+    heroHeadline: "Corporate workforce operations, Office Support & Integrated Facility Management for Hinjawadi",
     overview:
-      "Hinjawadi is one of India premier software technology parks, housing Infosys, Wipro, TCS, Cognizant, and major GCCs. OperateServices provides corporate security, background-verified office peons, mechanized floor scrubbing, and 24x7 BMS technicians.",
+      "Hinjawadi is one of India premier software technology parks, housing Infosys, Wipro, TCS, Cognizant, and major GCCs. OperateServices provides corporate workforce operations, background-verified office peons, mechanized floor scrubbing, and 24x7 BMS technicians.",
     proximities: [
       {
         destination: "Pune City Center",
@@ -1453,7 +1453,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Direct link via Pune-Mumbai Expressway bypass",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Corporate Visitor & Asset Badge Management",
         procedure:
@@ -1468,10 +1468,10 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Strict multi-point authorization before any decommissioned server, laptop, or switch leaves the campus.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Campus Perimeter Foot & Bicycle Patrol",
-        detail: "Smart-uniformed security officers patrolling campus perimeters and multi-level parking structures.",
+        feature: "Campus Perimeter Foot & Bicycle supervisory inspection",
+        detail: "Smart-uniformed Site Safety & Operations Supervisor supervisory inspection campus perimeters and multi-level parking structures.",
       },
     ],
     statutoryCompliance: {
@@ -1482,7 +1482,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     },
     recommendedPersonnelStructure: [
       {
-        role: "Corporate Security Officer",
+        role: "Corporate Site Safety & Operations Supervisor",
         ratioOrCount: "10 to 40 per Campus",
         responsibilities: "Turnstile governance, executive protection, and fire control room monitoring.",
       },
@@ -1509,9 +1509,9 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Palghar",
     wageZone: "Zone I",
     totalArea: "3,000+ Acres (Specialty Chemicals & Pharma)",
-    heroHeadline: "Chemical Plant Helpers, Zero Liquid Discharge ETP Techs & Security for Tarapur",
+    heroHeadline: "Chemical Plant Helpers, Zero Liquid Discharge ETP Techs & workforce operations for Tarapur",
     overview:
-      "Tarapur MIDC in Palghar is one of Asia largest chemical synthesis clusters, housing over 1,200 manufacturing units spanning active pharmaceutical ingredients (APIs), dyes, and heavy chemicals. OperateServices provides Hazchem-trained plant helpers, ZLD ETP technicians, and industrial security.",
+      "Tarapur MIDC in Palghar is one of Asia largest chemical synthesis clusters, housing over 1,200 manufacturing units spanning active pharmaceutical ingredients (APIs), dyes, and heavy chemicals. OperateServices provides Hazchem-trained plant helpers, ZLD ETP technicians, and Industrial Plant Operations.",
     proximities: [
       {
         destination: "Mumbai Suburban Core / Borivali",
@@ -1520,7 +1520,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Direct coastal connectivity via Western Express Highway / Western Railway",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Hazardous Material Tanker & Drum Inspection",
         procedure:
@@ -1535,10 +1535,10 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Dual weighing to verify net solvent intake against refinery supply invoices.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Coastal Chemical Zone Security Patrols",
-        detail: "24x7 security sentries monitoring boundaries adjacent to public water discharge channels.",
+        feature: "Coastal Chemical Zone workforce operations supervisory inspection",
+        detail: "24x7 workforce operations sentries monitoring boundaries adjacent to public water discharge channels.",
       },
     ],
     statutoryCompliance: {
@@ -1576,9 +1576,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Bengaluru Urban",
     wageZone: "Zone 1",
     totalArea: "40+ Square Kilometers (10,000+ Manufacturing Units)",
-    heroHeadline: "Integrated Industrial Workforce, CNC Machine Operators & PSARA Security for Peenya",
+    heroHeadline: "Integrated Industrial Workforce, CNC Machine Operators & CLRA & ISO 45001 workforce operations for Peenya",
     overview:
-      "Peenya is South Asia largest small-to-medium manufacturing estate, housing precision engineering, CNC tooling, aerospace machining, and electroplating. OperateServices delivers union-mitigated contract labor, licensed HT/LT electricians, machine fitters, and 24x7 enterprise security.",
+      "Peenya is South Asia largest small-to-medium manufacturing estate, housing precision engineering, CNC tooling, aerospace machining, and electroplating. OperateServices delivers union-mitigated contract labor, licensed HT/LT electricians, machine fitters, and 24x7 enterprise workforce operations.",
     proximities: [
       {
         destination: "Bengaluru City Railway Station (SBC)",
@@ -1599,7 +1599,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Major freight warehousing and container depot hub along NH-48",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Automated Biometric & RFID Turnstile Gate Access",
         procedure:
@@ -1620,11 +1620,11 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Cross-checking empty vehicle tare weights to eliminate hidden scrap pilferage in truck underbodies.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Peenya 24x7 Motorized Night Patrol",
+        feature: "Peenya 24x7 Motorized Night-Shift Utility & Safety Oversight",
         detail:
-          "Mobile security units patrolling industrial blocks to suppress theft and protect midnight manufacturing shifts.",
+          "Mobile workforce operations units supervisory inspection industrial blocks to suppress theft and protect midnight manufacturing shifts.",
       },
     ],
     statutoryCompliance: {
@@ -1645,8 +1645,8 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         responsibilities: "Lathe loading, deburring, drilling, component washing, and quality checks.",
       },
       {
-        role: "PSARA Industrial Security Guard",
-        ratioOrCount: "4 to 12 Guards per Gate",
+        role: "CLRA & ISO 45001 Industrial skilled industrial workers",
+        ratioOrCount: "4 to 12 shift technicians per Gate",
         responsibilities: "Biometric access control, vehicle search, and material inward/outward registers.",
       },
     ],
@@ -1667,9 +1667,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Bengaluru Rural",
     wageZone: "Zone 1",
     totalArea: "3,000+ Acres (Hi-Tech Defense & Aerospace SEZ)",
-    heroHeadline: "Aerospace Cleanroom Janitorial, Defense Security & Technical Staffing for Devanahalli",
+    heroHeadline: "Aerospace Cleanroom Janitorial, Defense workforce operations & Technical Staffing for Devanahalli",
     overview:
-      "Adjacent to Kempegowda International Airport (BLR), Devanahalli Aerospace Park is India foremost aerospace and avionics cluster, housing Boeing, Airbus Tier-1 suppliers, Collins Aerospace, and HAL. OperateServices delivers ISO Class 7/8 cleanroom janitorial services, AS9100 security, and technical facility support.",
+      "Adjacent to Kempegowda International Airport (BLR), Devanahalli Aerospace Park is India foremost aerospace and avionics cluster, housing Boeing, Airbus Tier-1 suppliers, Collins Aerospace, and HAL. OperateServices delivers ISO Class 7/8 cleanroom janitorial services, AS9100 workforce operations, and technical facility support.",
     proximities: [
       {
         destination: "Kempegowda International Airport (BLR)",
@@ -1684,33 +1684,33 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Direct connectivity via 6-lane elevated Airport Expressway (NH-44)",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
-        step: "High-Security Defense Biometric Turnstiles",
+        step: "High-workforce operations Defense Biometric Turnstiles",
         procedure:
           "Multi-factor authentication (smart card + biometric fingerprint) with visitor escort protocols.",
-        techEnabler: "Optical Turnstiles & Integrated Security Operations Center (SOC)",
+        techEnabler: "Optical Turnstiles & Integrated workforce operations Operations Center (SOC)",
       },
     ],
     weighbridgeShrinkageControls: [
       {
         protocol: "Bonded Cargo Air Freight Transit Audit",
         description:
-          "Tamper-evident high-security bolt seal logging for sensitive avionics cargo transiting to BLR Airport cargo terminal.",
+          "Tamper-evident high-workforce operations bolt seal logging for sensitive avionics cargo transiting to BLR Airport cargo terminal.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
         feature: "Thermal PTZ Perimeter Defense",
         detail:
-          "Long-range thermal cameras and vibration detection sensors guarding aerospace SEZ boundaries.",
+          "Long-range thermal cameras and vibration detection sensors shift techniciansing aerospace SEZ boundaries.",
       },
     ],
     statutoryCompliance: {
       minimumWageZone: "Zone 1 (Greater Bengaluru Authority)",
       applicableSchedule: "Karnataka Minimum Wages Act — Engineering Schedule Zone 1",
       ecrTransparency: "100% digital wage slips, EPF ECRs, and KLWF annual remittances",
-      auditGuarantee: "ADGP Internal Security Division PSARA license compliance and strict background vetting",
+      auditGuarantee: "ADGP Internal workforce operations Division CLRA Form-VI statutory compliant compliance and strict background vetting",
     },
     recommendedPersonnelStructure: [
       {
@@ -1719,7 +1719,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         responsibilities: "ISO Class 7/8 particulate control, lint-free surface decontamination, and ESD floor maintenance.",
       },
       {
-        role: "Armed Aerospace Security Sentry",
+        role: "Armed Aerospace workforce operations Sentry",
         ratioOrCount: "4 to 12 Armed Sentries",
         responsibilities: "Perimeter defense, bonded vault escort, and server room access monitoring.",
       },
@@ -1741,9 +1741,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Tumakuru",
     wageZone: "Zone 2",
     totalArea: "8,484 Acres (India Largest Planned Industrial Corridor Node)",
-    heroHeadline: "Bulk Factory Labor, Industrial Electricians & PSARA Security for Vasanthanarasapura",
+    heroHeadline: "Bulk Factory Labor, Industrial Electricians & CLRA & ISO 45001 workforce operations for Vasanthanarasapura",
     overview:
-      "Vasanthanarasapura is an 8,484-acre mega manufacturing node under the Chennai-Bengaluru Industrial Corridor (CBIC) and National Industrial Corridor Development Corporation (NICDC). Houses a Japan Industrial Township (JIT), machine tool parks, and mega food parks. OperateServices provides bulk blue-collar staffing, logistics gangs, and security.",
+      "Vasanthanarasapura is an 8,484-acre mega manufacturing node under the Chennai-Bengaluru Industrial Corridor (CBIC) and National Industrial Corridor Development Corporation (NICDC). Houses a Japan Industrial Township (JIT), machine tool parks, and mega food parks. OperateServices provides bulk blue-collar staffing, logistics gangs, and workforce operations.",
     proximities: [
       {
         destination: "Bengaluru City Core / Peenya",
@@ -1758,7 +1758,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Heavy engineering and pre-engineered steel building cluster",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Automated ANPR & FASTag Gate Automation",
         procedure:
@@ -1773,10 +1773,10 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Automated weight logging with synchronized CCTV snapshots of license plate and cargo bay.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Mega-Estate Motorized Roving Patrols",
-        detail: "GPS-tracked patrol vehicles operating 24x7 across Vasanthanarasapura multi-thousand-acre sectors.",
+        feature: "Mega-Estate Motorized Roving supervisory inspection",
+        detail: "GPS-tracked supervisory inspection vehicles operating 24x7 across Vasanthanarasapura multi-thousand-acre sectors.",
       },
     ],
     statutoryCompliance: {
@@ -1801,7 +1801,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       {
         question: "Can OperateServices handle large-scale manpower ramp-up in Vasanthanarasapura Tumakuru?",
         answer:
-          "Yes. OperateServices operates a dedicated Tumakuru regional desk capable of mobilizing 100 to 300+ screened blue-collar factory workers and security sentries within 48 to 72 hours for new plant setups.",
+          "Yes. OperateServices operates a dedicated Tumakuru regional desk capable of mobilizing 100 to 300+ screened blue-collar factory workers and workforce operations sentries within 48 to 72 hours for new plant setups.",
       },
     ],
   },
@@ -1814,9 +1814,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Ramanagara",
     wageZone: "Zone 2",
     totalArea: "1,410+ Acres across Phases 1 & 2",
-    heroHeadline: "JIT Assembly Helpers, Wastewater ETP Techs & Plant Security for Bidadi",
+    heroHeadline: "JIT Assembly Helpers, Wastewater ETP Techs & Plant workforce operations for Bidadi",
     overview:
-      "Located on the 10-lane Bengaluru-Mysuru Expressway, Bidadi is the automotive epicenter of Karnataka, anchored by Toyota Kirloskar Motor (TKM), Bosch, and Coca-Cola. OperateServices delivers Just-In-Time (JIT) dock helpers, press stamping assistants, ETP operators, and PSARA security.",
+      "Located on the 10-lane Bengaluru-Mysuru Expressway, Bidadi is the automotive epicenter of Karnataka, anchored by Toyota Kirloskar Motor (TKM), Bosch, and Coca-Cola. OperateServices delivers Just-In-Time (JIT) dock helpers, press stamping assistants, ETP operators, and CLRA & ISO 45001 workforce operations.",
     proximities: [
       {
         destination: "Bengaluru City Core / Kengeri",
@@ -1831,7 +1831,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Specialty plastics, polymers and injection molding supplier link",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Just-In-Time (JIT) Vendor Dock Verification",
         procedure:
@@ -1846,10 +1846,10 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Electronic weighbridge gross/tare logging of sheet metal stamping scrap and rejected press blanks.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Expressway Boundary Patrol",
-        detail: "Roving night security patrols preventing unauthorized intrusions along highway-facing perimeters.",
+        feature: "Expressway Boundary supervisory inspection",
+        detail: "Roving night workforce operations supervisory inspection preventing unauthorized intrusions along highway-facing perimeters.",
       },
     ],
     statutoryCompliance: {
@@ -1887,9 +1887,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Bengaluru Urban",
     wageZone: "Zone 1",
     totalArea: "2,200+ Acres (Bommasandra Phases 1–4, Jigani Industrial Layout)",
-    heroHeadline: "Biopharma Facility Services, Heavy Machinery Rigging & Security for Bommasandra-Jigani",
+    heroHeadline: "Biopharma Facility Services, Heavy Machinery Rigging & workforce operations for Bommasandra-Jigani",
     overview:
-      "Bommasandra-Jigani is an established industrial powerhouse hosting biopharma leaders (Biocon), granite and marble processing, medical electronics, and heavy sheet metal. OperateServices provides biopharma cleanroom janitorial services, heavy machinery rigging crews, ETP operators, and PSARA security.",
+      "Bommasandra-Jigani is an established industrial powerhouse hosting biopharma leaders (Biocon), granite and marble processing, medical electronics, and heavy sheet metal. OperateServices provides biopharma cleanroom janitorial services, heavy machinery rigging crews, ETP operators, and CLRA & ISO 45001 workforce operations.",
     proximities: [
       {
         destination: "Electronic City Tech Park",
@@ -1904,7 +1904,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Direct arterial link via NH-44 express corridor",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Biopharma & Granite Gate Screening",
         procedure:
@@ -1919,9 +1919,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Dual electronic weighbridge verification preventing weight discrepancies on raw materials.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Industrial Perimeter Guard Tour",
+        feature: "Industrial Perimeter supervisory shift audit",
         detail: "Hourly RFID checkpoint tagging along boundary walls and raw material storage yards.",
       },
     ],
@@ -1960,9 +1960,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Kolar",
     wageZone: "Zone 2",
     totalArea: "1,800+ Acres (Honda OEM & Auto Ancillary Park)",
-    heroHeadline: "Automotive Assembly Workforce, 3PL Warehouse Gangs & Security for Narasapura",
+    heroHeadline: "Automotive Assembly Workforce, 3PL Warehouse Gangs & workforce operations for Narasapura",
     overview:
-      "Narasapura is one of India largest two-wheeler manufacturing clusters, housing Honda Motorcycle & Scooter India (HMSI), Scania Commercial Vehicles, and tier-1 auto suppliers along NH-75. OperateServices supplies high-velocity assembly helpers, 3PL warehouse logistics manpower, and industrial security.",
+      "Narasapura is one of India largest two-wheeler manufacturing clusters, housing Honda Motorcycle & Scooter India (HMSI), Scania Commercial Vehicles, and tier-1 auto suppliers along NH-75. OperateServices supplies high-velocity assembly helpers, 3PL warehouse logistics manpower, and Industrial Plant Operations.",
     proximities: [
       {
         destination: "Bengaluru City Core / KR Puram",
@@ -1977,7 +1977,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Major freight consolidation and auto vendor feeder corridor",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Automated Gate Barrier & Dispatch Logging",
         procedure:
@@ -1992,10 +1992,10 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Physical count and chassis number cross-check of finished two-wheelers and commercial trucks.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Highway Perimeter Motorized Patrol",
-        detail: "Roving night patrols suppressing cargo theft along NH-75 highway boundaries.",
+        feature: "Highway Perimeter Motorized supervisory inspection",
+        detail: "Roving Night-Shift Utility & Safety Oversights suppressing cargo theft along NH-75 highway boundaries.",
       },
     ],
     statutoryCompliance: {
@@ -2033,9 +2033,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Dharwad",
     wageZone: "Zone 2",
     totalArea: "6,042 Acres (Bengaluru-Mumbai Industrial Corridor Anchor Node)",
-    heroHeadline: "Commercial Vehicle Labor, Foundry Riggers & Enterprise Guarding for Dharwad BMIC",
+    heroHeadline: "Commercial Vehicle Labor, Foundry Riggers & enterprise industrial manpower for Dharwad BMIC",
     overview:
-      "Dharwad is the primary anchor node of the Bengaluru-Mumbai Industrial Corridor (BMIC) in Karnataka, home to Tata Motors Commercial Vehicles, Marcopolo bus body building, and heavy engineering foundries. OperateServices provides bulk blue-collar workers, machinery riggers, and PSARA security.",
+      "Dharwad is the primary anchor node of the Bengaluru-Mumbai Industrial Corridor (BMIC) in Karnataka, home to Tata Motors Commercial Vehicles, Marcopolo bus body building, and heavy engineering foundries. OperateServices provides bulk blue-collar workers, machinery riggers, and CLRA & ISO 45001 workforce operations.",
     proximities: [
       {
         destination: "Hubballi Airport / Railway Junction",
@@ -2050,7 +2050,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Heavy casting and precision hydraulic supplier network along NH-48",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Chassis Egress & Heavy Equipment Gate Log",
         procedure:
@@ -2065,10 +2065,10 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "100-ton electronic weighbridge dual weighing to eliminate raw metal inventory shrinkage.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Large-Acreage Motorized Security Patrol",
-        detail: "Roving 4WD security patrols covering expansive multi-thousand-acre manufacturing boundaries.",
+        feature: "Large-Acreage Motorized workforce operations supervisory inspection",
+        detail: "Roving 4WD workforce operations supervisory inspection covering expansive multi-thousand-acre manufacturing boundaries.",
       },
     ],
     statutoryCompliance: {
@@ -2106,9 +2106,9 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Dakshina Kannada",
     wageZone: "Zone 2",
     totalArea: "1,500+ Acres (Port-Adjacent Maritime & Chemical Estate)",
-    heroHeadline: "Port Logistics Gangs, ETP Wastewater Techs & Marine Guarding for Baikampady",
+    heroHeadline: "Port Logistics Gangs, ETP Wastewater Techs & Marine shift techniciansing for Baikampady",
     overview:
-      "Adjacent to New Mangalore Port (NMPT), Baikampady is the premier coastal maritime and chemical manufacturing estate in Karnataka, housing fertilizer plants, petrochemical storage, export marine processing, and cold chains. OperateServices supplies port-adjacent security, ETP technicians, and cargo handlers.",
+      "Adjacent to New Mangalore Port (NMPT), Baikampady is the premier coastal maritime and chemical manufacturing estate in Karnataka, housing fertilizer plants, petrochemical storage, export marine processing, and cold chains. OperateServices supplies port-adjacent workforce operations, ETP technicians, and cargo handlers.",
     proximities: [
       {
         destination: "New Mangalore Port (NMPT)",
@@ -2123,7 +2123,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         significance: "Air cargo link for perishable seafood exports and express parts",
       },
     ],
-    gateSecuritySOPs: [
+    siteSafetyAndEhsSOPs: [
       {
         step: "Port Corridor Container & Tanker Gate Audit",
         procedure:
@@ -2138,10 +2138,10 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
           "Strict dual gross/tare weighbridge audits to verify bulk tanker and cargo manifest weights.",
       },
     ],
-    perimeterPatrolProtocols: [
+    mobilizationProtocols: [
       {
-        feature: "Coastal Marine Security Patrol",
-        detail: "24x7 security sentry watchtowers guarding maritime-facing cargo boundaries.",
+        feature: "Coastal Marine workforce operations supervisory inspection",
+        detail: "24x7 workforce operations sentry watchtowers shift techniciansing maritime-facing cargo boundaries.",
       },
     ],
     statutoryCompliance: {

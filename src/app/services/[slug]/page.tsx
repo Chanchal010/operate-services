@@ -12,9 +12,10 @@ import { siteConfig } from '@/lib/config';
 import { CheckCircle2, ArrowRight, MapPin } from 'lucide-react';
 
 const CATEGORY_MAP: Record<string, ACSService['category']> = {
-  'security-safety': 'security',
+  'fabrication-welding-shutdown': 'fabrication',
   'facility-management': 'facility',
   'placement-services': 'manpower',
+  'horticulture': 'horticulture',
 };
 
 export async function generateStaticParams() {
@@ -111,7 +112,7 @@ export default async function ServiceDetailPage({
         name: service.name,
         description: service.description,
         slug: service.slug,
-        schemaType: service.category === 'security' ? 'SecurityService' : 'ProfessionalService',
+        schemaType: service.schemaType,
       }),
       ...(detail?.faqs ? [buildFaqSchema(detail.faqs)].filter(Boolean) : []),
     ],

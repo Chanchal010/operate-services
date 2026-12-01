@@ -4,11 +4,11 @@ import React, { useState } from 'react';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
 
-export default function QuotationForm({ defaultService = 'PSARA Industrial Security Guards' }: { defaultService?: string }) {
+export default function QuotationForm({ defaultService = 'CLRA Form-VI Industrial skilled fabrication & plant trades' }: { defaultService?: string }) {
   const [submitted, setSubmitted] = useState(false);
   const [service, setService] = useState(defaultService);
   const [city, setCity] = useState('Kolkata / Dankuni');
-  const [headcount, setHeadcount] = useState('15 Guards / 3 Shifts');
+  const [headcount, setHeadcount] = useState('25 Welders, Fitters & Khalasis / 3 Shifts');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -43,7 +43,7 @@ export default function QuotationForm({ defaultService = 'PSARA Industrial Secur
             onChange={(e) => setService(e.target.value)}
             className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white"
           >
-            <option>PSARA Industrial Security Guards</option>
+            <option>CLRA Form-VI Industrial skilled fabrication & plant trades</option>
             <option>Integrated Facility Management (IFM)</option>
             <option>Warehouse Loading / Unloading (Hamali)</option>
             <option>Factory Production &amp; MEP Technicians</option>

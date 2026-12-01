@@ -8,7 +8,7 @@ import { ArrowRight, MapPin } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Enterprise B2B Deployment Case Studies & SLAs',
   description:
-    'Whitepaper-grade case studies documenting zero-shrinkage gate security, Integrated Facility Management (IFM), and bulk manpower mobilization across West Bengal & India.',
+    'Whitepaper-grade case studies documenting zero-shrinkage Plant Gate & Turnaround Coordination, Integrated Facility Management (IFM), and bulk manpower mobilization across West Bengal & India.',
   alternates: { canonical: `${siteConfig.url}/case-studies` },
 };
 

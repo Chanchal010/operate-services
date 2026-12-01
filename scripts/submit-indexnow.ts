@@ -2,7 +2,7 @@
  * scripts/submit-indexnow.ts
  * ============================================================
  * OperateServices — Instant IndexNow Search Submission Engine
- * Reads generated segmented XML sitemaps and submits priority
+ * Reads priority industrial & fabrication sitemaps and submits
  * canonical URLs in batches of 10,000 to api.indexnow.org.
  * ============================================================
  */
@@ -18,6 +18,8 @@ const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
 
 const PRIORITY_SITEMAPS = [
   'sitemap-core.xml',
+  'sitemap-fabrication-welding.xml',
+  'sitemap-shutdown-rigging.xml',
   'sitemap-corridors.xml',
   'sitemap-industrial-parks.xml',
   'sitemap-west-bengal.xml',

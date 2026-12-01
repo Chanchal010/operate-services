@@ -16,14 +16,14 @@ import {
 export const metadata: Metadata = {
   title: 'Workforce Careers & Statutory Benefits',
   description:
-    'Explore PSARA security guard, mechanized IFM housekeeping, warehouse Hamali loader, and ITI technician deployments across West Bengal & Pan-India with EPF & ESIC.',
+    'Explore Certified MIG/TIG Welders & Fitters, mechanized IFM housekeeping, warehouse Hamali loader, and ITI technician deployments across West Bengal & Pan-India with EPF & ESIC.',
   alternates: {
     canonical: 'https://operateservices.com/careers',
   },
   openGraph: {
     title: 'Workforce Careers & Statutory Benefits | OperateServices',
     description:
-      'Explore PSARA security guard, mechanized IFM housekeeping, warehouse Hamali loader, and ITI technician deployments across West Bengal & Pan-India with EPF & ESIC.',
+      'Explore Certified MIG/TIG Welders & Fitters, mechanized IFM housekeeping, warehouse Hamali loader, and ITI technician deployments across West Bengal & Pan-India with EPF & ESIC.',
     url: 'https://operateservices.com/careers',
     siteName: 'OperateServices',
     type: 'website',

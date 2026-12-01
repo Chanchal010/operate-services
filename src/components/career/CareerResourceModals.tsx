@@ -606,7 +606,7 @@ export const CareerResourceModals: React.FC<CareerResourceModalsProps> = ({
                     onChange={(e) => setTalentForm((f) => ({ ...f, specialization: e.target.value }))}
                     className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-[#00558C]"
                   >
-                    <option value="PSARA Security & Safety">PSARA Security &amp; Safety</option>
+                    <option value="Welding, Fabrication & Shutdowns">Fabrication & Shutdowns &amp; Safety</option>
                     <option value="Facility Management & IFM">Facility Management &amp; IFM</option>
                     <option value="Warehouse & Logistics">Warehouse &amp; Logistics</option>
                     <option value="Industrial Factory & MEP">Industrial Factory &amp; MEP</option>

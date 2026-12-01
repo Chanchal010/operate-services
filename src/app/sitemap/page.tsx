@@ -19,7 +19,7 @@ export default function SitemapPage() {
       ]}
       badge="Complete Indexable Directory"
       title="OperateServices Complete Platform Directory"
-      subtitle="Zero-orphan navigation mesh connecting all PSARA security services, IFM trades, procurement guides, bulk hiring routes, and Indian deployment corridors."
+      subtitle="Zero-orphan navigation mesh connecting all CLRA Form-VI industrial manpower services, IFM trades, procurement guides, bulk hiring routes, and Indian deployment corridors."
     >
       <SitemapDirectoryClient />
     </PageShell>

@@ -25,8 +25,8 @@ export async function generateMetadata({
   if (!sample) return {};
 
   return {
-    title: `PSARA Security, IFM & Bulk Manpower in ${sample.state}`,
-    description: `Explore OperateServices enterprise security guards, Integrated Facility Management (IFM), and bulk warehouse/factory staffing hubs across ${sample.state}.`,
+    title: `CLRA Form-VI Industrial Manpower, IFM & Bulk Manpower in ${sample.state}`,
+    description: `Explore OperateServices enterprise welder, fitter & Khalasi, Integrated Facility Management (IFM), and bulk warehouse/factory staffing hubs across ${sample.state}.`,
     alternates: { canonical: `${siteConfig.url}/location/state/${sample.stateSlug}` },
   };
 }
@@ -52,7 +52,7 @@ export default async function StateHubPage({
         { name: stateName, url: `/location/state/${stateSlug}` },
       ]}
       badge={`${citiesInState.length} Operational Hubs · ${wageFramework.sphere}`}
-      title={`PSARA Security, IFM & B2B Manpower Across ${stateName}`}
+      title={`CLRA Form-VI Industrial Manpower, IFM & B2B Manpower Across ${stateName}`}
       subtitle={`Rapid industrial and commercial deployment across ${citiesInState.length} verified cities, SEZs, and logistics corridors in ${stateName} with statutory ${wageFramework.sphereDescription}.`}
       ctaPrimary={{ label: `Get ${stateName} Quote`, href: '/quote' }}
       ctaSecondary={{ label: 'Calculate State Minimum Wages', href: '/rate-card-calculator' }}

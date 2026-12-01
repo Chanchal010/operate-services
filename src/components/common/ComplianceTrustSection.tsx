@@ -11,9 +11,9 @@ export default function ComplianceTrustSection({ className = '', cityName }: Com
   const compliancePoints = [
     {
       icon: ShieldCheck,
-      title: 'PSARA Act 2005 State License',
-      tag: 'Home Dept Certified',
-      desc: 'Verified security agency operations across West Bengal and key industrial states. Every guard undergoes Aadhaar KYC and Police Character Certificate (PCC) vetting.',
+      title: 'CLRA Form-VI & Factories Act License',
+      tag: 'Labour Dept Certified',
+      desc: 'Active Central & State CLRA Contract Labour registration, Form 35 medical clearances, and verified Aadhaar/Police KYC across all plant & shutdown deployments.',
     },
     {
       icon: Scale,
@@ -25,25 +25,25 @@ export default function ComplianceTrustSection({ className = '', cityName }: Com
       icon: FileCheck,
       title: '100% EPF TRRN & ESIC Proof',
       tag: 'Electronic ECR Verified',
-      desc: 'Line-item UAN ECR receipts, ESIC 3.25% challans, and bank NEFT payroll proof attached monthly to every client GST invoice.',
+      desc: 'Line-item UAN ECR receipts, ESIC 3.25% / Workmen Compensation challans, and bank NEFT payroll proof attached monthly to every client GST invoice.',
     },
     {
       icon: Award,
-      title: 'ISO 9001:2015 & ISO 45001',
-      tag: 'Quality & OH&S Systems',
-      desc: 'Audited standard operating procedures covering gate pass control, mechanized floor care, HT/LT LOTO safety, and night QRT escalations.',
+      title: 'ISO 45001:2018 & ISO 9001:2015',
+      tag: 'OH&S & Quality Systems',
+      desc: 'Audited SOPs covering 3G/4G/6G welding QA/QC, hot-work & LOTO safety interlocks, SWL rigging checks, and mechanized facility upkeep.',
     },
     {
       icon: Building,
       title: 'Zero Wage Undercutting',
-      tag: 'WB Zone A/B · MH · KA Parity',
-      desc: 'Exact VDA wage revisions applied semi-annually (Jan/Jul) or annually (Apr) protecting plants from attrition and labour unrest.',
+      tag: 'WB · OR · JH · GJ · MH Parity',
+      desc: 'Exact VDA wage revisions applied per State & Central CLC gazettes plus 2x Factories Act OT, protecting plants from attrition and labour unrest.',
     },
     {
       icon: Lock,
-      title: '24x7 Central Command Desk',
-      tag: '< 4hr Reliever SLA',
-      desc: 'Dedicated field officers oversee daily muster attendance and dispatch immediate relievers so posts never go unmanned.',
+      title: '1/6th Reliever & 48h Outage SLA',
+      tag: 'Shutdown & Shift Ready',
+      desc: 'Dedicated Foremen, DISH/NEBOSH Safety Supervisors & 10–15% trained trade reliever pools keep furnace, mill, and dispatch lines staffed 24x7.',
     },
   ];
 
@@ -59,7 +59,7 @@ export default function ComplianceTrustSection({ className = '', cityName }: Com
             Zero Legal Liability for {cityName ? `${cityName} Principal Employers` : 'Principal Employers'}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600">
-            In industrial security, IFM, and contract manpower outsourcing, vendor non-compliance triggers direct prosecution under EPF Section 7A and CLRA laws. OperateServices guarantees 100% audit-ready statutory transparency.
+            In fabrication, plant shutdowns, IFM, and contract manpower outsourcing, vendor non-compliance triggers direct prosecution under EPF Section 7A and CLRA laws. OperateServices guarantees 100% audit-ready statutory transparency.
           </p>
         </div>
 

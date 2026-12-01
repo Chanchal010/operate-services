@@ -8,7 +8,7 @@ import { siteConfig } from '@/lib/config';
 export const metadata: Metadata = {
   title: 'For Companies (B2B) — Enterprise Bulk Workforce, SLAs & Payroll Compliance',
   description:
-    'Turnkey corporate blue-collar hiring, warehouse loading gangs, PSARA gate security, and single-vendor IFM contracts for factories, 3PL docks, and IT parks across India.',
+    'Turnkey corporate blue-collar hiring, warehouse loading gangs, CLRA Form-VI Plant Gate & Turnaround Coordination, and single-vendor IFM contracts for factories, 3PL docks, and IT parks across India.',
   alternates: { canonical: `${siteConfig.url}/for-companies` },
 };
 

@@ -19,23 +19,23 @@ import { siteConfig } from '@/lib/config';
 const WHY_CHOOSE = [
   {
     icon: ShieldCheck,
-    title: 'PSARA Licensed & Police PCC',
-    desc: 'Authorized security operations with end-to-end district Police Character Certificates.',
+    title: 'CLRA Form-VI & Form 35 Verified',
+    desc: 'Authorized State & Central CLRA registration with Aadhaar KYC, Police PCC & medical fitness.',
   },
   {
     icon: Award,
-    title: 'ISO 9001 & 45001 Governance',
-    desc: 'Audited safety, quality management, and continuous site-level SLA scoring.',
+    title: 'ISO 45001 & 9001 Governance',
+    desc: 'Audited safety PTW, LOTO interlocks, coupon weld QA/QC & continuous site-level SLA scoring.',
   },
   {
     icon: Building2,
     title: 'Govt, PSU & GeM Ready',
-    desc: 'Compliant technical & financial dossiers structured for GeM tenders and enterprises.',
+    desc: 'Compliant technical & financial dossiers structured for GeM 4.0 tenders and PSU plants.',
   },
   {
     icon: Radio,
-    title: '24x7 Command & Response Desk',
-    desc: 'Sub-4-hour night-patrol QRT escalation and automated biometric shift monitoring.',
+    title: '48–72h Outage & Shift Mobilization',
+    desc: 'Rapid shutdown crew dispatch paired with 1/6th trained relievers and biometric shift monitoring.',
   },
   {
     icon: CheckCircle2,
@@ -44,37 +44,120 @@ const WHY_CHOOSE = [
   },
   {
     icon: Users,
-    title: '147+ WB & 852+ India Hubs',
-    desc: 'Local field officers embedded in Dankuni, Uluberia, Haldia, Durgapur, Pune & Bengaluru.',
+    title: '150+ WB & 857+ India Hubs',
+    desc: 'Local trade desks embedded in Durgapur, Haldia, Dankuni, Rourkela, Jamnagar & Chennai.',
   },
 ];
 
 const PROCESS_STEPS = [
   {
     num: '01',
-    title: 'Site Vulnerability & Shift Audit',
-    desc: 'Field engineering & security lead inspects plant gates, bays, and shift rosters.',
+    title: 'Plant Scope & Trade Assessment',
+    desc: 'Field mechanical & safety lead maps welder/fitter specs, Khalasi counts & shift patterns.',
   },
   {
     num: '02',
-    title: 'Statutory Zone A/B Rate Card',
-    desc: 'Zero-hidden-cost CTC sheet aligned with EPF 13%, ESIC 3.25%, Bonus & LWF.',
+    title: 'Statutory State Wage Rate Card',
+    desc: 'Zero-hidden-cost CTC sheet aligned with EPF 13%, ESIC 3.25%, 2x OT & Bonus.',
   },
   {
     num: '03',
-    title: 'KYC, Police PCC & Safety Induction',
-    desc: 'Aadhaar verification, ESIC Pehchan issue, uniforming & LOTO/gate drills completed.',
+    title: 'Coupon Test, KYC & Form 35 Screening',
+    desc: '3G/4G/6G trade testing, Aadhaar KYC, ESIC Pehchan issue & FR/harness PPE kitting.',
   },
   {
     num: '04',
-    title: '24x7 Supervisor & Challan Dossier',
-    desc: 'Digital muster roll tracking plus monthly GST & EPF/ESIC challan reconciliation.',
+    title: 'Foreman & Challan Reconciliation',
+    desc: 'Digital muster roll tracking plus monthly GST & EPF/ESIC challan binder delivery.',
   },
 ];
+
+const DEPLOYED_ROSTER_ROLES = [
+  { role: 'Khalasi (Heavy Shifting)', count: 75, tier: 'Erection & Mill Crew' },
+  { role: 'Factory & Plant Helper', count: 50, tier: 'Shopfloor Support' },
+  { role: 'Certified Welder (MIG / TIG / 6G)', count: 30, tier: 'Fabrication & Piping' },
+  { role: 'Certified Rigger', count: 25, tier: 'SWL Lifting & Crane' },
+  { role: 'Mechanical / Pipe Fitter', count: 15, tier: 'Fit-Up & Maintenance' },
+  { role: 'Shift Foreman (Forman)', count: 5, tier: 'Frontline Supervision' },
+  { role: 'MW Fitter (Millwright)', count: 4, tier: 'Turbine & Gearbox' },
+  { role: 'Safety Supervisor (HSE)', count: 4, tier: 'PTW, LOTO & TBT' },
+  { role: 'Diploma Supervisor', count: 4, tier: 'QA/QC & DPR Execution' },
+  { role: 'Engineer Supervisor', count: 3, tier: 'Site Planning & Client QA' },
+  { role: 'Structural Fabricator', count: 3, tier: 'Blueprint & Plate Layout' },
+  { role: 'Industrial Electrician', count: 2, tier: 'HT/LT & Welding Rectifier' },
+] as const;
 
 export function CorporateTrustSuite() {
   return (
     <div className="w-full">
+      {/* Verified Site Roster Showcase — 226 Workmen + 6 Staff */}
+      <section className="py-16 bg-white border-t border-slate-200" aria-labelledby="deployed-roster-showcase">
+        <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
+          <div className="rounded-3xl bg-[#001C36] text-white p-8 sm:p-12 shadow-xl border border-white/10">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-white/15">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F09200]">
+                  Sample Verified Site Turnaround &amp; Fabrication Roster
+                </p>
+                <h2 id="deployed-roster-showcase" className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight">
+                  Active Multi-Trade Site Strength: 226 Workmen + 6 Core Staff
+                </h2>
+                <p className="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+                  Turnkey industrial shutdown, erection &amp; plant maintenance capability managed under unified Foreman, Safety &amp; Engineering Supervision.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <div className="px-5 py-3 rounded-2xl bg-white/10 border border-white/15 text-center">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Workmen Deployed</div>
+                  <div className="font-mono text-3xl font-extrabold text-[#F09200] mt-0.5">226</div>
+                </div>
+                <div className="px-5 py-3 rounded-2xl bg-white/10 border border-white/15 text-center">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-300">Core Site Staff</div>
+                  <div className="font-mono text-3xl font-extrabold text-white mt-0.5">6</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+              {DEPLOYED_ROSTER_ROLES.map((item) => (
+                <div
+                  key={item.role}
+                  className="rounded-2xl bg-white/5 border border-white/10 p-4 flex items-center justify-between gap-3"
+                >
+                  <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      {item.tier}
+                    </div>
+                    <div className="text-sm font-bold text-white mt-0.5">{item.role}</div>
+                  </div>
+                  <div className="font-mono text-2xl font-extrabold text-[#F09200] tabular-nums shrink-0">
+                    {item.count}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10 text-xs sm:text-sm text-slate-300">
+              <span>100% Trade-Tested · Form 35 Cleared · CLRA Form-VI, EPF &amp; ESIC Covered</span>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/rate-card-calculator"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition-colors"
+                >
+                  Simulate Crew Wage Sheet →
+                </Link>
+                <Link
+                  href="/quote"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#F09200] hover:bg-[#d98300] text-[#001C36] font-bold transition-colors"
+                >
+                  Request Shutdown / Roster Quote →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Why Choose OperateServices */}
       <section className="py-16 bg-[#F8FAFC] border-t border-slate-200">
         <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
@@ -115,17 +198,17 @@ export function CorporateTrustSuite() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#00558C]">
-                15 Specialized Industry Verticals
+                {ACS_INDUSTRIES.length} Specialized Industry Verticals
               </p>
               <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#001C36]">
-                Industries We Protect &amp; Staff
+                Heavy &amp; Enterprise Industries We Staff
               </h2>
             </div>
             <Link
               href="/sectors"
               className="text-sm font-bold text-[#00558C] hover:text-[#F09200] inline-flex items-center gap-1.5"
             >
-              Explore All 15 Sectors <ArrowRight className="w-4 h-4" />
+              Explore All {ACS_INDUSTRIES.length} Sectors <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
@@ -182,7 +265,7 @@ export function CorporateTrustSuite() {
               Standardized Mobilization Engine
             </p>
             <h2 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#001C36]">
-              From Site Audit to Shift Roll-Call in 4 Steps
+              From Plant Audit to Shift Roll-Call in 4 Steps
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -198,10 +281,10 @@ export function CorporateTrustSuite() {
           <div className="mt-12 rounded-2xl bg-[#00558C] text-white p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div>
               <h3 className="text-2xl font-extrabold">
-                Need PSARA Security, IFM or 50+ Logistics Crew Immediately?
+                Need Trade-Tested Welders, Fitters, Khalasis or IFM Crew Immediately?
               </h3>
               <p className="mt-1 text-slate-100 text-sm">
-                Speak directly with our West Bengal &amp; Pan-India Command Desk or request a zero-cost site audit.
+                Speak directly with our West Bengal &amp; Pan-India Operations Desk or request a zero-cost site audit.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

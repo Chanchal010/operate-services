@@ -83,7 +83,7 @@ export default async function ServiceCityPage({
     serviceName: service.name,
     serviceShortName: service.shortName,
     serviceSlug: service.slug,
-    schemaType: service.category === 'security' ? 'SecurityService' : 'ProfessionalService',
+    schemaType: service.schemaType,
     cityName: city.name,
     stateName: city.state,
   });
@@ -123,7 +123,7 @@ export default async function ServiceCityPage({
         slug: service.slug,
         cityName: city.name,
         citySlug: city.slug,
-        schemaType: service.category === 'security' ? 'SecurityService' : 'ProfessionalService',
+        schemaType: service.schemaType,
       }),
       ...(faqs.length > 0 ? [buildFaqSchema(faqs)].filter(Boolean) : []),
     ],

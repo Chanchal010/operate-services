@@ -1,86 +1,78 @@
 // ============================================================
 // OperateServices — Single Source of Truth Configuration
-// All NAP (Name, Address, Phone), social, domain, and SEO data
-// MUST flow from this file. Never hardcode elsewhere.
-// services / cities are imported from dedicated data files.
+// West Bengal & Pan-India Industrial, Fabrication, Shutdown & Manufacturing Manpower
+// Pure B2B Industrial, Fabrication, Shutdown, IFM & Contract Manpower Supplier
 // ============================================================
 
-import { ACS_SERVICES } from "./services";
-import { ACS_CITIES } from "./cities";
+import { ACS_SERVICES } from './services';
+import { ACS_CITIES } from './cities';
 
 export const siteConfig = {
   // --- Brand Identity ---
-  name: "OperateServices",
-  shortName: "OperateServices",
-  tagline: "West Bengal & Pan-India B2B Security, Facility Management & Blue-Collar Manpower",
+  name: 'OperateServices',
+  shortName: 'OperateServices',
+  tagline: 'Reliable Industrial & Manufacturing Manpower, On Demand',
   description:
-    "OperateServices is a professionally managed, PSARA-compliant and ISO 9001:2015 certified Enterprise Security, Integrated Facility Management (IFM), and B2B Blue-Collar Manpower Outsourcing partner serving West Bengal (Kolkata, Howrah, Dankuni, Haldia, Durgapur, Siliguri) and 850+ cities Pan-India. We deploy Security Guards, Armed Guards, Corporate Housekeeping, Warehouse Loading/Unloading (Hamali), Factory Operators, Industrial Electricians, Commercial Plumbers, HVAC Technicians, and CLRA/EPF/ESIC Payroll Governance.",
+    'OperateServices is a CLRA Form-VI licensed, ISO 45001:2018 & ISO 9001:2015 certified B2B Industrial & Manufacturing Manpower Supplier serving West Bengal (Durgapur, Haldia, Howrah, Dankuni, Asansol, Kolkata) and 855+ industrial hubs across India. We deploy trade-tested MIG/TIG/6G Welders, Millwright Fitters, Mechanical & Pipe Fitters, Structural Fabricators, Certified Riggers, Khalasi Gangs, Foremen, Safety/Diploma/Engineer Supervisors, Industrial Electricians, Factory Helpers, Warehouse Loaders, and zero-liability EPF/ESIC Contract Payroll.',
   foundedYear: 2018,
-  certification: "ISO 9001:2015",
-  founder: "OperateServices Executive Leadership",
-  gstin: "Registered Corporate Entity (West Bengal & Pan-India)",
-  pan: "Corporate Entity",
-  entityType: "Workforce & Facility Operations",
+  certification: 'ISO 45001:2018 & ISO 9001:2015',
+  founder: 'OperateServices Industrial Operations Leadership',
+  gstin: 'Registered Corporate Entity (West Bengal & Pan-India)',
+  pan: 'Corporate Entity',
+  entityType: 'Industrial & Manufacturing Manpower Supply',
   statutoryTimeline:
-    "Operating across West Bengal industrial belts and Pan-India commercial corridors with full CLRA Form-V Principal Employer indemnity, EPF Section 7A audit shield, ESIC 3.25% medical cover, and PSARA-compliant security supervision.",
-  psaraJurisdictions: ["West Bengal", "Delhi NCR", "Jharkhand", "Maharashtra", "Karnataka"] as const,
-  operationalHeadcount: "12,500+",
+    'Operating across West Bengal steel/logistics corridors and Pan-India refinery, power, and heavy engineering belts under CLRA Form-VI Labour Licenses, EPF Section 7A audit protection, ESIC 3.25% medical cover, Workmen Compensation Act 1923 & BOCW compliance.',
+  operatingStates: ['West Bengal', 'Odisha', 'Jharkhand', 'Chhattisgarh', 'Gujarat', 'Maharashtra', 'Karnataka', 'Tamil Nadu', 'Delhi NCR', 'Uttar Pradesh'] as const,
+  operationalHeadcount: '14,500+',
 
   // --- Domain & URLs ---
-  url: "https://operateservices.com",
-  apiUrl: "https://api.operateservices.com",
-  legacyUrl: "https://operateservices.com",
+  url: 'https://operateservices.com',
+  apiUrl: 'https://api.operateservices.com',
+  legacyUrl: 'https://operateservices.com',
 
-  // --- NAP (Name, Address, Phone) — DO NOT change format, used in JSON-LD ---
+  // --- NAP (Name, Address, Phone) ---
   address: {
-    streetAddress: "Sector V, Salt Lake Electronics Complex",
-    addressLocality: "Kolkata",
-    addressRegion: "West Bengal",
-    postalCode: "700091",
-    addressCountry: "IN",
+    streetAddress: 'Plot 14, Block EN, Sector V, Salt Lake Electronics Complex',
+    addressLocality: 'Kolkata',
+    addressRegion: 'West Bengal',
+    postalCode: '700091',
+    addressCountry: 'IN',
   },
-  phone: "+91 33 4000 8900",
+  phone: '+91 33 4000 8900',
   phones: [
-    "+91 33 4000 8900",
-    "+91 33 4000 8901",
-    "+91 33 4000 8902",
+    '+91 33 4000 8900',
+    '+91 33 4000 8901',
+    '+91 33 4000 8902',
   ],
-  phoneDisplay: "+91 33 4000 8900 / +91 33 4000 8901",
-  email: "contact@operateservices.com",
-  adminEmail: "contact@operateservices.com",
+  phoneDisplay: '+91 33 4000 8900 / +91 33 4000 8901',
+  email: 'contact@operateservices.com',
+  adminEmail: 'contact@operateservices.com',
 
-  // --- Social (Official profile URLs only, never raw phone numbers) ---
   social: {
-    facebook: "",
-    linkedin: "",
-    twitter: "",
-    instagram: "",
-    youtube: "",
-    whatsapp: "",
+    facebook: '',
+    linkedin: '',
+    twitter: '',
+    instagram: '',
+    youtube: '',
+    whatsapp: '',
   },
 
-  // --- Geographic Coordinates (for LocalBusiness schema) ---
   geo: {
     lat: 22.5726,
-    lng: 88.4317, // Salt Lake Sector V, Kolkata
+    lng: 88.4317,
   },
 
-  // --- JSON-LD Entity IDs ---
-  entityId: "https://operateservices.com/#organization",
-  websiteId: "https://operateservices.com/#website",
+  entityId: 'https://operateservices.com/#organization',
+  websiteId: 'https://operateservices.com/#website',
 
-  // --- All 17 Services from OperateServices Brochure (imported from services.ts) ---
   services: ACS_SERVICES,
-
-  // --- 580+ Pan-India Cities (imported from cities.ts) ---
   cities: ACS_CITIES,
 
-  // --- Stats (for hero / about section) ---
   stats: [
-    { label: "Years of Excellence", value: "25+" },
-    { label: "Trained Professionals", value: "5000+" },
-    { label: "Pan India Presence", value: "500+" },
-    { label: "Government Clients", value: "50+" },
+    { label: 'Active Workmen & Trade Specialists', value: '14,500+' },
+    { label: 'Industrial Clusters & Cities', value: '855+' },
+    { label: 'West Bengal Manufacturing Hubs', value: '150+' },
+    { label: 'Shutdown & Plant Mobilization SLA', value: '24–72h' },
   ],
 } as const;
 

@@ -8,7 +8,7 @@ import { siteConfig } from '@/lib/config';
 export const metadata: Metadata = {
   title: 'GeM, PSU & Institutional Manpower Tender Readiness',
   description:
-    'Technical & statutory bid readiness for GeM (SAC 998525), central PSUs, state hospitals, and industrial park security/manpower tenders across India.',
+    'Technical & statutory bid readiness for GeM (SAC 998525), central PSUs, state hospitals, and industrial park industrial fabrication & facility manpower tenders across India.',
   alternates: { canonical: `${siteConfig.url}/tenders` },
 };
 
@@ -22,12 +22,12 @@ export default function TendersPage() {
       ]}
       badge="Public Sector & Enterprise RFP Desk"
       title="GeM, PSU & Institutional Manpower Tender Readiness"
-      subtitle="Zero-default technical qualification packs built around Central CLC & WB Zone A/B minimum wages, mandatory EPF/ESIC compliance, and PSARA jurisdiction rules."
+      subtitle="Zero-default technical qualification packs built around Central CLC & WB Zone A/B minimum wages, mandatory EPF/ESIC compliance, and CLRA Form-VI & ISO 45001 compliant rules."
       ctaPrimary={{ label: 'Estimate Tender CTC', href: '/rate-card-calculator' }}
     >
       <GemTenderChecklistInteractive />
       <MonthlyComplianceDossierViewer />
-      <QuotationForm defaultService="PSARA Industrial Security Guards" />
+      <QuotationForm defaultService="Certified MIG/TIG/6G Welders" />
     </PageShell>
   );
 }

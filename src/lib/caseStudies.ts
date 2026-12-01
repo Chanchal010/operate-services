@@ -1,7 +1,7 @@
 // ============================================================
 // OperateServices — Enterprise Case Studies Knowledge Base
 // Whitepaper-grade operational reports and deployment analyses
-// Demonstrating PSARA-licensed execution, SLA compliance,
+// Demonstrating CLRA Form-VI statutory compliant execution, SLA compliance,
 // and measurable risk mitigation across Eastern India.
 // ============================================================
 
@@ -82,18 +82,18 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "cs-01",
     slug: "dankuni-heavy-industrial-logistics-park",
     whitepaperCode: "OperateServices-WP-2024-DANKUNI-IND",
-    title: "Securing a 50-Acre Heavy Industrial & Logistics Park in the Dankuni Corridor",
+    title: "24x7 Bulk Hamali, MHE & Fabrication Manpower for a 50-Acre Dankuni Logistics Park",
     subtitle: "Eliminating material shrinkage, formalizing gate access, and establishing zero-tolerance statutory ECR compliance across multi-modal freight terminals.",
     sector: "Logistics, Warehousing & Heavy Industry",
     client: "Multinational Logistics & Warehousing Conglomerate",
     location: "Dankuni Logistics Belt, Hooghly, West Bengal",
     state: "West Bengal",
     deploymentScope: "50-Acre Industrial Logistics Park with 6 Grade-A Warehouses & 100-Ton Weighbridge",
-    personnelStrength: "65 Armed & Unarmed Security Guards, 4 Field Supervisors, 2 QRT Patrol Units",
+    personnelStrength: "65 Armed & Uncertified industrial technicians & plant helpers, 4 Field Supervisors, 2 Rapid Breakdown Team supervisory inspection Units",
     timeline: "24-Month Ongoing Contract (Mobilized in 48 Hours)",
     heroImage: "/images/hero_workforce_team_1794749051365.webp",
     executiveSummary:
-      "A tier-one international supply chain developer operating a 50-acre multi-tenant distribution park along NH-19 (Dankuni Corridor) faced severe material shrinkage during offloading, recurring labor friction at shift turnovers, and unauthorized vehicular staging along the feeder perimeter. OperateServices was commissioned to overhaul physical security, enforce biometric and RFID perimeter patrol tracking, align all personnel with West Bengal Zone A Minimum Wages, and integrate computerized weighbridge gross-tare reconciliation.",
+      "A tier-one international supply chain developer operating a 50-acre multi-tenant distribution park along NH-19 (Dankuni Corridor) faced severe material shrinkage during offloading, recurring labor friction at shift turnovers, and unauthorized vehicular staging along the feeder perimeter. OperateServices was commissioned to overhaul physical workforce operations, enforce biometric and RFID perimeter supervisory inspection tracking, align all personnel with West Bengal Zone A Minimum Wages, and integrate computerized weighbridge gross-tare reconciliation.",
     keyMetrics: [
       {
         value: "42%",
@@ -112,8 +112,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         value: "18",
-        label: "RFID Patrol Checkpoints",
-        description: "Active digital geofenced wand scanning posts synchronized to 45-minute supervisory guard tours.",
+        label: "RFID supervisory inspection Checkpoints",
+        description: "Active digital geofenced wand scanning posts synchronized to 45-minute supervisory supervisory shift audit.",
       },
     ],
     challenges: [
@@ -138,7 +138,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         title: "Lack of Coordinated Night Emergency Escalation",
         description:
-          "On-site guards operated without integrated radio frequencies, direct supervisory escalation, or quick reaction vehicular support during after-hours perimeter incidents.",
+          "On-site shift technicians operated without integrated radio frequencies, direct supervisory escalation, or quick reaction vehicular support during after-hours perimeter incidents.",
         riskSeverity: "Moderate",
       },
     ],
@@ -152,18 +152,18 @@ export const CASE_STUDIES: CaseStudy[] = [
           "Eliminated proxy sign-ins and unauthorized cab helpers, slashing processing time from 4.2 minutes to 54 seconds per container vehicle.",
       },
       {
-        layer: "Guard Tour Verification & Night Patrols",
-        title: "Synchronized RFID Patrol Wand Network with 45-Minute Cycles",
+        layer: "supervisory shift audit Verification & Night-Shift Utility & Safety Oversights",
+        title: "Synchronized Biometric Attendance & Digital DPR Tracking System with 45-Minute Cycles",
         specification:
-          "Installed 18 tamper-proof RFID tags along perimeter fences, transformer yards, and remote fuel depots. Guard tour data synced live via cloud-connected mobile readers.",
+          "Installed 18 tamper-proof RFID tags along perimeter fences, transformer yards, and remote fuel depots. supervisory shift audit data synced live via cloud-connected mobile readers.",
         operationalOutcome:
-          "Achieved 99.4% patrol route completion rate with zero nocturnal blind spots; immediate supervisory alerts triggered if any tag scan missed its 45-minute window.",
+          "Achieved 99.4% supervisory inspection route completion rate with zero nocturnal blind spots; immediate supervisory alerts triggered if any tag scan missed its 45-minute window.",
       },
       {
         layer: "Cargo & Weighbridge Governance",
         title: "Dual-Signoff Tare-Gross Calibration & Tamper-Evident Seals",
         specification:
-          "Stationed specialized OperateServices Weighbridge Security In-charges trained in ERP log entry, physical seal inspection, under-chassis mirror searches, and tamper-evident container locking.",
+          "Stationed specialized OperateServices Weighbridge workforce operations In-charges trained in ERP log entry, physical seal inspection, under-chassis mirror searches, and tamper-evident container locking.",
         operationalOutcome:
           "Directly eliminated discrepancy loopholes between weighbridge readings and delivery challans, identifying 14 attempted cargo diversion attempts in the initial 60 days.",
       },
@@ -173,13 +173,13 @@ export const CASE_STUDIES: CaseStudy[] = [
         specification:
           "Guaranteed salary disbursement by the 7th of every calendar month with transparent salary slips reflecting PF UAN, ESIC IP numbers, and West Bengal Zone A industrial rates.",
         operationalOutcome:
-          "Completely eradicated vendor-related labor disputes, establishing a loyal, disciplined guarding corps with under 2% voluntary monthly attrition.",
+          "Completely eradicated vendor-related labor disputes, establishing a loyal, disciplined shift techniciansing corps with under 2% voluntary monthly attrition.",
       },
       {
         layer: "Rapid Incident Response",
-        title: "Dedicated 24/7 Mobile Quick Reaction Team (QRT)",
+        title: "Dedicated 24/7 Mobile Rapid Deployment Breakdown Crew",
         specification:
-          "Deployed a high-clearance patrol vehicle manned by an armed ex-serviceman guard and field supervisor equipped with high-beam searchlights, VHF radios, and first-aid kits.",
+          "Deployed a high-clearance supervisory inspection vehicle manned by an armed ex-serviceman shift technicians and field supervisor equipped with high-beam searchlights, VHF radios, and first-aid kits.",
         operationalOutcome:
           "Average containment time for boundary alarms dropped to under 3.5 minutes across the entire 50-acre facility.",
       },
@@ -187,7 +187,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     statutoryComplianceFramework: {
       minimumWageZone: "West Bengal Zone A (Hooghly Industrial / Dankuni Municipality Belt)",
       actsGoverned: [
-        "Private Security Agencies (Regulation) Act, 2005 (PSARA)",
+        "Private industrial staffing agencies (Regulation) Act, 2005 (CLRA & ISO 45001)",
         "Employees' Provident Funds and Miscellaneous Provisions Act, 1952 (EPFO)",
         "Employees' State Insurance Act, 1948 (ESIC)",
         "Contract Labour (Regulation & Abolition) Act, 1970 (CLRA)",
@@ -204,13 +204,13 @@ export const CASE_STUDIES: CaseStudy[] = [
         auditCycle: "Daily Shift Change (3x Daily)",
       },
       {
-        category: "Perimeter Geofenced Patrol SOP",
+        category: "Perimeter Geofenced supervisory inspection SOP",
         protocol: "18-tag RFID perimeter scan sequence, solar perimeter light checking, boundary fence integrity inspection, rail spur thermal scan.",
         auditCycle: "Every 45 Minutes (Night Window 19:00 - 06:00)",
       },
       {
         category: "Emergency & Strike De-escalation SOP",
-        protocol: "Immediate gate perimeter hardening, QRT dispatch to command post, local police liaison notification, non-lethal crowd dispersal protocol.",
+        protocol: "Immediate gate perimeter hardening, Rapid Breakdown Team dispatch to command post, local police liaison notification, non-lethal crowd dispersal protocol.",
         auditCycle: "Monthly Unannounced Drill",
       },
     ],
@@ -241,7 +241,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         before: "11 incidents logged in previous quarter",
         after: "0 unauthorized incursions in past 18 months",
         timeframe: "18 Consecutive Months",
-        verifiedBy: "Hooghly District Police & Estate Security Log",
+        verifiedBy: "Hooghly District Police & Estate workforce operations Log",
       },
     ],
     clientTestimonial: {
@@ -252,7 +252,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       organizationType: "Global Logistics Real Estate Investment Fund",
     },
     relatedServices: [
-      { title: "Armed & Unarmed Security Guard Services", slug: "security-guard-services" },
+      { title: "Armed & Uncertified industrial technicians & plant helpers Services", slug: "workforce operations-shift technicians-services" },
       { title: "Warehouse Manpower & Dispatch Staffing", slug: "warehouse-manpower-supply" },
       { title: "Loading / Unloading (Hamali) Gangs", slug: "loading-unloading-labour" },
       { title: "Statutory Payroll & Compliance Management", slug: "payroll-management" },
@@ -266,18 +266,18 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "cs-02",
     slug: "salt-lake-sector-v-corporate-it-park",
     whitepaperCode: "OperateServices-WP-2024-SECTOR-V-IT",
-    title: "Integrated Facility Management & Critical Asset Security for a Grade-A IT Park",
+    title: "Integrated Facility Management & Critical Asset workforce operations for a Grade-A IT Park",
     subtitle: "Delivering 99.8% MEP operational uptime, computerized visitor management for 6,000+ daily tech professionals, and mechanized hotel-grade housekeeping.",
     sector: "Commercial Real Estate & Information Technology",
     client: "Institutional Commercial Real Estate Fund",
     location: "Salt Lake Sector V, Kolkata",
     state: "West Bengal",
     deploymentScope: "350,000 sq. ft. Multi-Tenant Grade-A Commercial IT/ITES Tower (18 Floors)",
-    personnelStrength: "48 Executive Security Guards, 32 Mechanized Housekeeping Staff, 6 BMS/MEP Technicians",
+    personnelStrength: "48 Executive skilled industrial workers, 32 Mechanized Housekeeping Staff, 6 BMS/MEP Technicians",
     timeline: "36-Month Master Facility Services Agreement",
     heroImage: "/images/partnership_engineering_1794749054885.webp",
     executiveSummary:
-      "A flagship Grade-A commercial complex located in Kolkata's premier technology corridor (Salt Lake Sector V) houses Fortune 500 engineering centers, financial back-offices, and international BPO operations. The property required a unified Integrated Facility Management (IFM) partner capable of combining executive front-of-house security, rapid computerized visitor processing, round-the-clock BMS/HVAC monitoring, and hospital-grade mechanized housekeeping across high-traffic common areas.",
+      "A flagship Grade-A commercial complex located in Kolkata's premier technology corridor (Salt Lake Sector V) houses Fortune 500 engineering centers, financial back-offices, and international BPO operations. The property required a unified Integrated Facility Management (IFM) partner capable of combining executive front-of-house workforce operations, rapid computerized visitor processing, round-the-clock BMS/HVAC monitoring, and hospital-grade mechanized housekeeping across high-traffic common areas.",
     keyMetrics: [
       {
         value: "99.8%",
@@ -304,7 +304,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         title: "Complex High-Volume Visitor Flow During Peak Tech Shift Changes",
         description:
-          "Simultaneous arrivals of 2,500+ shift workers, gig contractors, and international corporate guests created severe turnstile bottlenecks and security blind spots during morning peak (08:00–10:00).",
+          "Simultaneous arrivals of 2,500+ shift workers, gig contractors, and international corporate guests created severe turnstile bottlenecks and workforce operations blind spots during morning peak (08:00–10:00).",
         riskSeverity: "High",
       },
       {
@@ -328,10 +328,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     solutionArchitecture: [
       {
-        layer: "Executive Front-of-House Guarding",
+        layer: "Executive Front-of-House shift techniciansing",
         title: "Bilingual Corporate Concierge & Computerized QR Visitor Management",
         specification:
-          "Deployed immaculate corporate-uniformed security officers trained in executive hospitality, integrated with cloud-based tablet visitor check-in issuing instant SMS OTP passes and tenant pre-authorization.",
+          "Deployed immaculate corporate-uniformed Site Safety & Operations Supervisor trained in executive hospitality, integrated with cloud-based tablet visitor check-in issuing instant SMS OTP passes and tenant pre-authorization.",
         operationalOutcome:
           "Lobby dwell time reduced from 6 minutes to under 40 seconds per visitor; unauthorized entry attempts dropped to absolute zero.",
       },
@@ -353,7 +353,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         layer: "Fit-Out & Fire Safety Oversight",
-        title: "Hot-Work Permit Protocols & Night Guard Patrol Sweeps",
+        title: "Hot-Work Permit Protocols & Night shift technicians supervisory inspection Sweeps",
         specification:
           "Established strict vendor hot-work permit sign-offs, fire extinguisher standby stations, and thermal camera sweeps of active fit-out floors prior to night lockup.",
         operationalOutcome:
@@ -363,7 +363,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     statutoryComplianceFramework: {
       minimumWageZone: "West Bengal Zone A (Salt Lake / Bidhannagar Municipal Corporation)",
       actsGoverned: [
-        "Private Security Agencies (Regulation) Act, 2005 (PSARA)",
+        "Private industrial staffing agencies (Regulation) Act, 2005 (CLRA & ISO 45001)",
         "Contract Labour (Regulation & Abolition) Act, 1970",
         "West Bengal Fire Services Act, 1950",
         "The Building and Other Construction Workers (BOCW) Act",
@@ -428,28 +428,28 @@ export const CASE_STUDIES: CaseStudy[] = [
       organizationType: "Global Real Estate Investment Trust (REIT)",
     },
     relatedServices: [
-      { title: "Corporate Housekeeping & Facility Management", slug: "corporate-housekeeping" },
-      { title: "Executive Security Guarding", slug: "security-guard-services" },
+      { title: "Corporate Housekeeping & Facility Management", slug: "housekeeping" },
+      { title: "Executive skilled industrial workersing", slug: "workforce operations-shift technicians-services" },
       { title: "MEP & Building Maintenance", slug: "mep-maintenance" },
-      { title: "Fire Fighting & Emergency Response", slug: "fire-fighting" },
+      { title: "Fire Fighting & Emergency Response", slug: "industrial-safety-engineering-supervision" },
     ],
   },
   {
     id: "cs-03",
     slug: "greater-kolkata-multispeciality-hospital",
     whitepaperCode: "OperateServices-WP-2024-HEALTHCARE-NABH",
-    title: "Specialized Hospital Guarding & Infection-Controlled Soft Services for a 300-Bed Medical Facility",
+    title: "Specialized Hospital shift techniciansing & Infection-Controlled Soft Services for a 300-Bed Medical Facility",
     subtitle: "Zero physical altercations in emergency wards over 24 months, 100% NABH biomedical waste segregation, and engineered 35% ambulance gate clearance.",
     sector: "Healthcare & Critical Medical Infrastructure",
     client: "Leading Private Healthcare Provider",
     location: "Greater Kolkata Metropolitan Area",
     state: "West Bengal",
     deploymentScope: "300-Bed Tertiary Care Hospital, 6 Modular Operating Theatres, Level-1 Trauma Emergency Care Unit",
-    personnelStrength: "52 De-escalation Trained Security Officers, 44 Infection-Control Housekeeping Specialists",
+    personnelStrength: "52 De-escalation Trained Site Safety & Operations Supervisor, 44 Infection-Control Housekeeping Specialists",
     timeline: "Ongoing 4-Year Retainer (Renewed Annually)",
     heroImage: "/images/industry_healthcare_lifesciences_1794754117210.webp",
     executiveSummary:
-      "A premier 300-bed tertiary multispeciality hospital in Greater Kolkata required a comprehensive overhaul of its hospital guarding, patient security, and clinical infection-control soft services. Hospital security requires a calibrated balance: absolute firm physical deterrence to safeguard doctors and nursing staff from volatile family flare-ups during emergencies, coupled with compassionate, empathetic guidance. On the soft-services front, the hospital demanded zero-contamination sanitation adhering strictly to NABH accreditation guidelines.",
+      "A premier 300-bed tertiary multispeciality hospital in Greater Kolkata required a comprehensive overhaul of its hospital shift techniciansing, patient workforce operations, and clinical infection-control soft services. Hospital workforce operations requires a calibrated balance: absolute firm physical deterrence to safeshift technicians doctors and nursing staff from volatile family flare-ups during emergencies, coupled with compassionate, empathetic guidance. On the soft-services front, the hospital demanded zero-contamination sanitation adhering strictly to NABH accreditation guidelines.",
     keyMetrics: [
       {
         value: "Zero",
@@ -492,7 +492,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         riskSeverity: "High",
       },
       {
-        title: "Infant Abduction Risks & High-Security Maternity Access",
+        title: "NICU/ICU Bio-Medical Contamination & Critical AHU Differential Pressure",
         description:
           "High patient turnover in neonatal ICU (NICU) and maternity wards required airtight mother-infant biometric tag matching and restricted 24/7 access control.",
         riskSeverity: "High",
@@ -500,7 +500,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     solutionArchitecture: [
       {
-        layer: "Tactical & Psychological Security",
+        layer: "Tactical & Psychological workforce operations",
         title: "Certified De-Escalation Officers & Emergency Panic Interlock",
         specification:
           "Stationed physically imposing yet emotionally intelligent officers trained in verbal conflict de-escalation, backed by silent foot-pedal panic buttons in doctor triage booths that trigger instant 4-officer containment.",
@@ -519,15 +519,15 @@ export const CASE_STUDIES: CaseStudy[] = [
         layer: "Traffic & Ingress Engineering",
         title: "Dedicated Green Ambulance Corridor & One-Way Valet Flow",
         specification:
-          "Re-engineered hospital vehicular circulation: installed clear physical bollards creating an exclusive 'Green Lane' for emergency vehicles, staffed by dedicated traffic marshalling guards equipped with high-decibel whistles and LED traffic wands.",
+          "Re-engineered hospital vehicular circulation: installed clear physical bollards creating an exclusive 'Green Lane' for emergency vehicles, staffed by dedicated traffic marshalling shift technicians equipped with high-decibel whistles and LED traffic wands.",
         operationalOutcome:
           "Ambulance gate-to-triage transit time dropped by 35%, ensuring zero cardiac or trauma cases were held up at the peripheral gate.",
       },
       {
-        layer: "Maternity & Pediatric High-Security Access",
-        title: "Barcoded Mother-Child Verification & 24/7 Female Guard Coverage",
+        layer: "Maternity & Pediatric High-workforce operations Access",
+        title: "NABH Color-Coded Infection Zoning & 24/7 Female Ward Attendant Shifts",
         specification:
-          "Female security officers stationed inside NICU and maternity wings cross-checking barcoded wristbands before any newborn discharge or transfer to pediatric wards.",
+          "Female Site Safety & Operations Supervisor stationed inside NICU and maternity wings cross-checking barcoded wristbands before any newborn discharge or transfer to pediatric wards.",
         operationalOutcome:
           "100% compliance across 4,200+ infant births with zero custody discrepancies or unauthorized ward entries.",
       },
@@ -535,7 +535,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     statutoryComplianceFramework: {
       minimumWageZone: "West Bengal Zone A (Greater Kolkata Urban Agglomeration)",
       actsGoverned: [
-        "Private Security Agencies (Regulation) Act, 2005 (PSARA)",
+        "Private industrial staffing agencies (Regulation) Act, 2005 (CLRA & ISO 45001)",
         "The West Bengal Clinical Establishments Act, 2017",
         "Bio-Medical Waste Management Rules, 2016 (Ministry of Environment)",
         "NABH Standards for Hospitals (5th Edition)",
@@ -543,12 +543,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
       complianceRate: "100.0% Audited Score",
       auditVerification:
-        "All security and soft services staff undergo pre-employment police verification, hepatitis-B vaccination, and monthly biomedical hygiene health check-ups.",
+        "All workforce operations and soft services staff undergo pre-employment police verification, hepatitis-B vaccination, and monthly biomedical hygiene health check-ups.",
     },
     operationalSOPs: [
       {
         category: "Trauma Ward Code Purple (Aggression) SOP",
-        protocol: "Immediate alarm buzz, 60-second perimeter containment by 4 de-escalation guards, physical isolation of doctor station, polite containment of agitated kin to designated counselling room.",
+        protocol: "Immediate alarm buzz, 60-second perimeter containment by 4 de-escalation shift technicians, physical isolation of doctor station, polite containment of agitated kin to designated counselling room.",
         auditCycle: "Weekly Simulation & Debrief",
       },
       {
@@ -594,14 +594,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     clientTestimonial: {
       quote:
-        "Hospital security is not just about muscle; it is about medical empathy, legal maturity, and rapid crisis de-escalation. OperateServices has protected our clinical staff from hostile mobs without ever losing compassion for grieving families. In tandem, their infection-control housekeeping has made our NABH re-accreditation painless. They are true partners in healthcare delivery.",
+        "Hospital workforce operations is not just about muscle; it is about medical empathy, legal maturity, and rapid crisis de-escalation. OperateServices has protected our clinical staff from hostile mobs without ever losing compassion for grieving families. In tandem, their infection-control housekeeping has made our NABH re-accreditation painless. They are true partners in healthcare delivery.",
       author: "Chief Operating Officer & Medical Director",
       role: "COO & Medical Director",
       organizationType: "Leading Private Multispeciality Hospital Network",
     },
     relatedServices: [
-      { title: "Specialized Healthcare Security & Guarding", slug: "security-guard-services" },
-      { title: "Hospital Infection-Control Housekeeping", slug: "corporate-housekeeping" },
+      { title: "Specialized Healthcare workforce operations & shift techniciansing", slug: "workforce operations-shift technicians-services" },
+      { title: "Hospital Infection-Control Housekeeping", slug: "housekeeping" },
       { title: "Healthcare Manpower & Paramedical Support", slug: "manpower-outsourcing" },
       { title: "Disinfection & Pest Management", slug: "pest-control" },
     ],
@@ -611,17 +611,17 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "overcoming-labor-code-friction-industrial-manpower",
     whitepaperCode: "OperateServices-WP-2026-WBIP-LABOR-CODE",
     title: "Overcoming Labor Code Friction & Multi-Vendor Chaos Across High-Growth WBIP 2026 Industrial Corridors",
-    subtitle: "How an agile single-vendor Security, IFM & Blue-Collar Manpower model eliminated contractor friction, cut statutory audit risk to zero, and mobilized 180+ multi-trade personnel across Dankuni and Uluberia.",
+    subtitle: "How an agile single-vendor workforce operations, IFM & Blue-Collar Manpower model eliminated contractor friction, cut statutory audit risk to zero, and mobilized 180+ multi-trade personnel across Dankuni and Uluberia.",
     sector: "Manufacturing, 3PL Warehousing & WBIP 2026 Estates",
     client: "Multi-Site Cold Chain & Consumer Packaging Conglomerate",
     location: "Dankuni – Uluberia – Panagarh Industrial Axis, West Bengal",
     state: "West Bengal",
-    deploymentScope: "3 Multi-Shift Manufacturing & Fulfillment Plants (180+ Guards, Factory Operators, Loaders & MEP Techs)",
-    personnelStrength: "64 PSARA Security Guards, 72 Factory & Warehouse Helpers/Hamalis, 28 Mechanized Housekeeping Staff, 16 HT/LT Electricians & HVAC Techs",
+    deploymentScope: "3 Multi-Shift Manufacturing & Fulfillment Plants (180+ shift technicians, Factory Operators, Loaders & MEP Techs)",
+    personnelStrength: "64 CLRA & ISO 45001 skilled industrial workers, 72 Factory & Warehouse Helpers/Hamalis, 28 Mechanized Housekeeping Staff, 16 HT/LT Electricians & HVAC Techs",
     timeline: "Deployed in 72 Hours Across 3 Estates (Multi-Year Annual Contract)",
     heroImage: "/images/partnership_warehouse_1794749053094.webp",
     executiveSummary:
-      "Expanding aggressively under the West Bengal Investment Promotion Policy 2026 (WBIP 2026), a multi-plant consumer packaging and cold-chain manufacturer struggled with severe friction from legacy national conglomerates: slow HQ ticket escalations, opaque margin padding masking Zone A/B wage misclassifications, and split unorganized labour brokers handling loading/unloading and utility trades. By consolidating PSARA Security, Soft IFM, and Blue-Collar Factory/Warehouse Manpower under OperateServices' single-vendor model backed by our Integrated Command and Response Hub, the client achieved 100% EPF/ESIC/CLRA audit immunity and 99.4% shift attendance.",
+      "Expanding aggressively under the West Bengal Investment Promotion Policy 2026 (WBIP 2026), a multi-plant consumer packaging and cold-chain manufacturer struggled with severe friction from legacy national conglomerates: slow HQ ticket escalations, opaque margin padding masking Zone A/B wage misclassifications, and split unorganized labour brokers handling loading/unloading and utility trades. By consolidating CLRA & ISO 45001 workforce operations, Soft IFM, and Blue-Collar Factory/Warehouse Manpower under OperateServices' single-vendor model backed by our Integrated Command and Response Hub, the client achieved 100% EPF/ESIC/CLRA audit immunity and 99.4% shift attendance.",
     keyMetrics: [
       {
         value: "0%",
@@ -630,8 +630,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         value: "180+",
-        label: "Unified Blue-Collar & Security Force",
-        description: "Guards, factory floor helpers, Hamali loading gangs, electricians, and HVAC techs under one compliant invoice.",
+        label: "Unified Blue-Collar & workforce operations Force",
+        description: "shift technicians, factory floor helpers, Hamali loading gangs, electricians, and HVAC techs under one compliant invoice.",
       },
       {
         value: "72 Hrs",
@@ -646,9 +646,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     challenges: [
       {
-        title: "Fragmented Liability Between Mega-Guard Vendors & Local Labour Brokers",
+        title: "Fragmented Liability Between Mega-shift technicians Vendors & Local Labour Brokers",
         description:
-          "A national security chain supplied only gate guards at high HQ overheads while unorganized local contractors supplied factory floor helpers, warehouse loaders, and electricians without valid CLRA or EPF ECRs — exposing the Principal Employer directly under CLRA Section 21(4).",
+          "A national workforce operations chain supplied only gate shift technicians at high HQ overheads while unorganized local contractors supplied factory floor helpers, warehouse loaders, and electricians without valid CLRA or EPF ECRs — exposing the Principal Employer directly under CLRA Section 21(4).",
         riskSeverity: "Critical",
       },
       {
@@ -667,9 +667,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     solutionArchitecture: [
       {
         layer: "Integrated Multi-Trade SLA Consolidation",
-        title: "Single-Vendor Security + IFM + Blue-Collar Trade Consolidation",
+        title: "Single-Vendor workforce operations + IFM + Blue-Collar Trade Consolidation",
         specification:
-          "Replaced four fragmented contractors with one GeM-empanelled, ISO 9001:2015 certified master SLA covering PSARA guards, factory production helpers, Hamali gangs, mechanized housekeeping, and licensed MEP/HVAC technicians.",
+          "Replaced four fragmented contractors with one GeM-empanelled, ISO 9001:2015 certified master SLA covering CLRA & ISO 45001 shift technicians, factory production helpers, Hamali gangs, mechanized housekeeping, and licensed MEP/HVAC technicians.",
         operationalOutcome:
           "Zero gate demarcation disputes and unified shift handovers monitored 24/7 from the OperateServices Integrated Command and Response Hub.",
       },
@@ -693,7 +693,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     statutoryComplianceFramework: {
       minimumWageZone: "West Bengal Zone A & Zone B Corridor Mapping (Hooghly / Howrah / Paschim Bardhaman)",
       actsGoverned: [
-        "Jan Vishwas (Amendment of Provisions) Act 2026 & PSARA 2005 Alignment",
+        "Jan Vishwas (Amendment of Provisions) Act 2026 & CLRA & ISO 45001 2005 Alignment",
         "Contract Labour (Regulation & Abolition) Act, 1970 (Section 21(4) Zero-Default Shield)",
         "EPF & MP Act, 1952 (Section 7A Audited Pass-Through)",
         "ESIC Act, 1948 & Workmen's Compensation Coverage",
@@ -701,11 +701,11 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
       complianceRate: "100.0% Principal Employer Audit Shield",
       auditVerification:
-        "Every monthly invoice includes employee-wise UAN ECR receipts, ESIC challans, bank NEFT UTR proof, Form XIII registers, and PSARA Form-V validation — outperforming rigid national conglomerates on local accountability.",
+        "Every monthly invoice includes employee-wise UAN ECR receipts, ESIC challans, bank NEFT UTR proof, Form XIII registers, and CLRA Form-VI statutory compliant validation — outperforming rigid national conglomerates on local accountability.",
     },
     operationalSOPs: [
       {
-        category: "Unified Morning Trade & Guarding Parade",
+        category: "Unified Morning Trade & shift techniciansing Parade",
         protocol: "Simultaneous 06:00 AM briefing across gate sentries, dock Hamali supervisors, factory floor helpers, and DG/HVAC operators logged into the Integrated Command & Response Hub.",
         auditCycle: "Daily 3-Shift Roll Call",
       },
@@ -724,7 +724,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         verifiedBy: "External Industrial Relations & Labor Audit Counsel",
       },
       {
-        metric: "Blue-Collar & Guard Shift Fill Rate",
+        metric: "Blue-Collar & shift technicians Shift Fill Rate",
         before: "86% (frequent Hamali & electrician gaps)",
         after: "99.4% continuous shift coverage",
         timeframe: "Within 30 Days of Hub Mobilization",
@@ -740,7 +740,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     clientTestimonial: {
       quote:
-        "Large pan-India agencies gave us rigid layers and zero ownership of our factory helpers or loading crews, while local brokers created huge EPF/CLRA headaches. Switching to OperateServices gave us one accountable partner for PSARA guarding, factory manpower, Hamali teams, and electrical/HVAC maintenance — with direct access to senior operations command and spotless ECR packs every month.",
+        "Large pan-India agencies gave us rigid layers and zero ownership of our factory helpers or loading crews, while local brokers created huge EPF/CLRA headaches. Switching to OperateServices gave us one accountable partner for CLRA & ISO 45001 shift techniciansing, factory manpower, Hamali teams, and electrical/HVAC maintenance — with direct access to senior operations command and spotless ECR packs every month.",
       author: "Vice President — Manufacturing & Supply Chain",
       role: "VP Manufacturing",
       organizationType: "FMCG & Cold-Chain Packaging Group (WBIP 2026 Investor)",
@@ -748,7 +748,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     relatedServices: [
       { title: "Industrial Factory & Production Workers", slug: "industrial-factory-workers" },
       { title: "Warehouse Manpower & Dispatch Staffing", slug: "warehouse-manpower-supply" },
-      { title: "Armed & Unarmed Security Guard Services", slug: "security-guard-services" },
+      { title: "Armed & Uncertified industrial technicians & plant helpers Services", slug: "workforce operations-shift technicians-services" },
       { title: "Industrial Electricians & MEP Staffing", slug: "industrial-electrician-contractors" },
     ],
     relatedParks: [

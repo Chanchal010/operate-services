@@ -34,8 +34,8 @@ export async function generateMetadata({
   const indexable = city.tier <= 2 || (city.state === 'West Bengal' && isWBCityIndexable(city.slug));
 
   return {
-    title: `Security Guard Agency, IFM & Bulk Manpower in ${city.name}, ${city.state}`,
-    description: `Hire PSARA security guards, mechanized IFM housekeeping, and warehouse/factory manpower in ${city.name}, ${city.state} with EPF, ESIC & statutory minimum wages.`,
+    title: `welder, fitter & Khalasi Agency, IFM & Bulk Manpower in ${city.name}, ${city.state}`,
+    description: `Hire Certified MIG/TIG Welders & Fitters, mechanized IFM housekeeping, and warehouse/factory manpower in ${city.name}, ${city.state} with EPF, ESIC & statutory minimum wages.`,
     alternates: { canonical: `${siteConfig.url}/location/${city.slug}` },
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
   };
@@ -76,8 +76,8 @@ export default async function CityHubPage({
         { name: city.name, url: `/location/${city.slug}` },
       ]}
       badge={`${city.state} · ${city.state === 'West Bengal' ? `WB Zone ${getWBWageZone(city.slug)}` : wageFramework.sphere}`}
-      title={`PSARA Security, IFM & Bulk Staffing Hub — ${city.name}`}
-      subtitle={`Turnkey industrial guarding, mechanized facility care, warehouse loaders, and factory MEP deployment across ${city.name} and adjoining industrial parks.`}
+      title={`CLRA Form-VI Industrial Manpower, IFM & Bulk Staffing Hub — ${city.name}`}
+      subtitle={`Turnkey fabrication & plant turnaround staffing, mechanized facility care, warehouse loaders, and factory MEP deployment across ${city.name} and adjoining industrial parks.`}
       extraSchema={schema}
       ctaPrimary={{ label: `Get ${city.name} Deployment Quote`, href: '/quote' }}
       ctaSecondary={{ label: 'View State Minimum Wages', href: '/rate-card-calculator' }}
@@ -141,7 +141,7 @@ export default async function CityHubPage({
       </section>
 
       <EvidenceTrustEngine cityName={city.name} stateName={city.state} />
-      <QuotationForm defaultService={`Security & Facility Staffing — ${city.name}`} />
+      <QuotationForm defaultService={`industrial manpower & Facility Staffing — ${city.name}`} />
       <ComplianceTrustSection cityName={city.name} />
     </PageShell>
   );

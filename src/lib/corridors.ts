@@ -22,7 +22,7 @@ export interface CorridorData {
   keyIndustrialZones: IndustrialZone[];
   targetSectors: string[];
   stateComplianceFramework: {
-    psaraRule: string;
+    clraAndSafetyRule: string;
     minimumWageAuthority: string;
     clraRequirements: string;
     keyRegulations: string[];
@@ -36,7 +36,7 @@ export interface CorridorData {
     turnaroundHours: string;
     benchStrength: string;
     supervisoryRatio: string;
-    patrolTechnology: string;
+    safetyAndOpsSystem: string;
   };
   faqs: {
     question: string;
@@ -48,14 +48,14 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
   {
     slug: "bhubaneswar",
     name: "Bhubaneswar – Kalinga Nagar Industrial & IT Corridor",
-    tagline: "Odisha Industrial, Steel & IT Super-Corridor Security Network",
+    tagline: "Odisha Industrial, Steel & IT Super-Corridor Industrial Manpower Network",
     state: "Odisha",
     region: "Coastal & Central Odisha",
-    heroHeadline: "Enterprise Security & Manpower Outsourcing for Odisha's Premier Industrial & Technology Belt",
+    heroHeadline: "Enterprise Industrial Fabrication & Manpower Outsourcing for Odisha's Premier Industrial & Technology Belt",
     description:
-      "OperateServices delivers PSARA-compliant enterprise guarding, automated gate logistics, and integrated facility management across Bhubaneswar's Infocity tech cluster, Chandaka, Khordha Industrial Park, and the heavy metallurgy corridor connecting to Kalinga Nagar and Paradip Port.",
+      "OperateServices delivers CLRA Form-VI statutory compliant enterprise industrial manpower, automated gate logistics, and integrated facility management across Bhubaneswar's Infocity tech cluster, Chandaka, Khordha Industrial Park, and the heavy metallurgy corridor connecting to Kalinga Nagar and Paradip Port.",
     strategicImportance:
-      "Odisha is India's mineral and metallurgy epicenter, complemented by Bhubaneswar's emergence as the primary IT and electronics capital of Eastern India. Managing security across this diverse terrain requires dual expertise: elite executive front-desk protocol for Tier-1 technology campuses in Infocity, alongside rugged perimeter protection, weighbridge governance, and union coordination for heavy manufacturing and export cargo routes.",
+      "Odisha is India's mineral and metallurgy epicenter, complemented by Bhubaneswar's emergence as the primary IT and electronics capital of Eastern India. Managing workforce operations across this diverse terrain requires dual expertise: elite executive front-desk protocol for Tier-1 technology campuses in Infocity, alongside rugged perimeter protection, weighbridge governance, and union coordination for heavy manufacturing and export cargo routes.",
     keyIndustrialZones: [
       {
         name: "Infocity & Chandaka IT Park",
@@ -91,7 +91,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       "Higher Educational Universities & Medical Colleges",
     ],
     stateComplianceFramework: {
-      psaraRule: "Odisha Private Security Agencies (Regulation) Rules, 2009",
+      clraAndSafetyRule: "Odisha Contract Labour (Regulation & Abolition) & Factories Act Rules",
       minimumWageAuthority: "Labour & ESI Department, Government of Odisha (Notification Categories: Unskilled, Semi-skilled, Skilled, Highly Skilled)",
       clraRequirements: "Registration under Contract Labour (Regulation & Abolition) Odisha Rules with Form V principal employer verification.",
       keyRegulations: [
@@ -108,10 +108,10 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       {
         title: "24-48 Hour Supervisory Mobilization Guarantee",
         description:
-          "With an active deployment bench in Bhubaneswar and Cuttack, OperateServices can mobilize 10 to 60 trained security guards, equipped and badged, within 24 to 48 hours of contract execution.",
+          "With an active deployment bench in Bhubaneswar and Cuttack, OperateServices can mobilize 10 to 60 trained skilled industrial workers, equipped and badged, within 24 to 48 hours of contract execution.",
       },
       {
-        title: "Infocity Grade-A Executive Front Desk & Concierge Guarding",
+        title: "Infocity Grade-A Executive Front Desk & corporate front-desk & IFM coordination",
         description:
           "English-speaking, corporate-uniformed officers trained in biometric turnstile access control, computerized visitor badges, and multi-tenant IT park protocols.",
       },
@@ -121,27 +121,27 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
           "Trained weighbridge in-charges who physically inspect container seals, run under-chassis mirrors, and prevent raw material diversion across metallurgy logistics gates.",
       },
       {
-        title: "Mobile Quick Reaction Team (QRT) for Industrial Strikes",
+        title: "Mobile Rapid Deployment Breakdown Crew for Industrial Strikes",
         description:
-          "24/7 motorized patrol units with ex-servicemen field officers capable of de-escalating spontaneous local worker disputes and protecting plant gates during unrest.",
+          "24/7 motorized supervisory inspection units with ex-servicemen field officers capable of de-escalating spontaneous local worker disputes and protecting plant gates during unrest.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "24-48 Hours",
       benchStrength: "150+ Verified Personnel",
-      supervisoryRatio: "1 Field Supervisor per 15 Guards",
-      patrolTechnology: "Synchronized RFID Patrol Wand & Cloud Portal",
+      supervisoryRatio: "1 Field Supervisor per 15 shift technicians",
+      safetyAndOpsSystem: "Synchronized Biometric Attendance & Digital DPR Tracking System & Cloud Portal",
     },
     faqs: [
       {
-        question: "Does OperateServices possess a valid PSARA license for operating in Odisha?",
+        question: "Does OperateServices possess a valid CLRA Form-VI statutory compliant for operating in Odisha?",
         answer:
-          "Yes. OperateServices is fully PSARA-compliant to deploy security personnel throughout the state of Odisha, including Bhubaneswar, Cuttack, Kalinga Nagar, and Paradip.",
+          "Yes. OperateServices is fully CLRA Form-VI statutory compliant to deploy deployed industrial workforce throughout the state of Odisha, including Bhubaneswar, Cuttack, Kalinga Nagar, and Paradip.",
       },
       {
-        question: "How fast can you mobilize security guards for an industrial unit in Khordha or Chandaka?",
+        question: "How fast can you mobilize skilled industrial workers for an industrial unit in Khordha or Chandaka?",
         answer:
-          "Thanks to our regional staging bench in Bhubaneswar, we can mobilize a complete guarding detachment (including supervisors and uniforms) within 24 to 48 hours following site survey sign-off.",
+          "Thanks to our regional staging bench in Bhubaneswar, we can mobilize a complete industrial shift detachments (including supervisors and uniforms) within 24 to 48 hours following site survey sign-off.",
       },
       {
         question: "How do you handle Odisha statutory labor wage revisions?",
@@ -153,14 +153,14 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
   {
     slug: "jamshedpur",
     name: "Jamshedpur – Adityapur Heavy Engineering & Auto Ancillary Corridor",
-    tagline: "Tata Industrial Belt & Heavy Engineering Security Command",
+    tagline: "Tata Industrial Belt & Heavy Engineering Industrial Operations Hub",
     state: "Jharkhand",
     region: "Kolhan Division",
-    heroHeadline: "Rugged Industrial Plant Security & Scrap Yard Loss Prevention for the Jamshedpur-Adityapur Corridor",
+    heroHeadline: "Rugged Industrial Plant workforce operations & Scrap Yard Loss Prevention for the Jamshedpur-Adityapur Corridor",
     description:
-      "Specialized heavy engineering security, scrap theft deterrence, and statutory manpower solutions for the Adityapur Industrial Area (AIADA), Gamharia auto cluster, and the greater Jamshedpur industrial ecosystem.",
+      "Specialized heavy engineering workforce operations, scrap theft deterrence, and statutory manpower solutions for the Adityapur Industrial Area (AIADA), Gamharia auto cluster, and the greater Jamshedpur industrial ecosystem.",
     strategicImportance:
-      "The Adityapur Industrial Area houses over 1,200 micro, small, and medium manufacturing units alongside tier-one automotive ancillaries supplying Tata Motors and Tata Steel. This high-density manufacturing zone faces intense risks of ferrous raw material theft, scrap yard pilferage, organized truck driver diversion, and aggressive local contract labor dynamics. Security here cannot be passive—it requires assertive, highly disciplined supervision.",
+      "The Adityapur Industrial Area houses over 1,200 micro, small, and medium manufacturing units alongside tier-one automotive ancillaries supplying Tata Motors and Tata Steel. This high-density manufacturing zone faces intense risks of ferrous raw material theft, scrap yard pilferage, organized truck driver diversion, and aggressive local contract labor dynamics. workforce operations here cannot be passive—it requires assertive, highly disciplined supervision.",
     keyIndustrialZones: [
       {
         name: "Adityapur Industrial Area (AIADA) Phases I to VII",
@@ -196,7 +196,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       "Engineering Toolrooms & Fabrication Facilities",
     ],
     stateComplianceFramework: {
-      psaraRule: "Jharkhand Private Security Agencies (Regulation) Rules",
+      clraAndSafetyRule: "Jharkhand Private industrial staffing agencies (Regulation) Rules",
       minimumWageAuthority: "Department of Labour, Employment, Training & Skill Development, Government of Jharkhand (Engineering Industry Schedule)",
       clraRequirements: "Form V compliance under Jharkhand Contract Labour Rules, mandatory labour license issuance for deployment above statutory thresholds.",
       keyRegulations: [
@@ -218,15 +218,15 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       {
         title: "24-48 Hour Adityapur Rapid Mobilization",
         description:
-          "Dedicated field supervisors based in Adityapur and Bistupur ensure security detachments can be mobilized or scaled up on short notice for plant expansion or urgent replacements.",
+          "Dedicated field supervisors based in Adityapur and Bistupur ensure industrial trade detachments can be mobilized or scaled up on short notice for plant expansion or urgent replacements.",
       },
       {
         title: "Foundry & Furnace Hot-Area Safety Watch",
         description:
-          "Guards trained in industrial fire safety, PPE enforcement (hard hats, safety goggles, thermal boots), and immediate shutdown protocols in casting and forging zones.",
+          "shift technicians trained in industrial fire safety, PPE enforcement (hard hats, safety goggles, thermal boots), and immediate shutdown protocols in casting and forging zones.",
       },
       {
-        title: "Perimeter Drone & Night Patrol Tagging",
+        title: "Perimeter Drone & Night-Shift Utility & Safety Oversight Tagging",
         description:
           "RFID checkpost scanning along remote plant boundaries adjoining rail tracks and forested sections to eliminate midnight fuel siphoning and fence-cutting.",
       },
@@ -234,8 +234,8 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
     deploymentMetrics: {
       turnaroundHours: "24-48 Hours",
       benchStrength: "120+ Industrial-Trained Personnel",
-      supervisoryRatio: "1 Field Officer per 12 Industrial Guards",
-      patrolTechnology: "Tamper-Evident RFID Wand Guard Tour System",
+      supervisoryRatio: "1 Field Officer per 12 Industrial shift technicians",
+      safetyAndOpsSystem: "Tamper-Evident RFID Wand Digital Shift Audit & DPR Log System",
     },
     faqs: [
       {
@@ -244,28 +244,28 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
           "We implement dual-custody weighbridge recording, random physical load checks, magnetic sweeps of outbound scrap trucks, and independent supervisory sign-offs before any dispatch vehicle leaves the perimeter.",
       },
       {
-        question: "Are your security guards covered under Jharkhand Minimum Wages?",
+        question: "Are your skilled industrial workers covered under Jharkhand Minimum Wages?",
         answer:
           "Yes. OperateServices strictly adheres to the engineering industry minimum wage schedule issued by the Jharkhand Labour Department, with full EPFO, ESIC, and statutory benefits documented every month.",
       },
       {
-        question: "Can OperateServices supply armed guards for high-value metal or bullion transport in Jamshedpur?",
+        question: "Can OperateServices supply certified plant turnaround crew for high-value metal or bullion transport in Jamshedpur?",
         answer:
-          "Yes, we provide licensed armed security guards (retainer gunners) vetted by local law enforcement for cash transit, precious metals, and high-value cargo escorts.",
+          "Yes, we provide licensed certified industrial technicians & plant helpers vetted by local law enforcement for cash transit, precious metals, and high-value cargo escorts.",
       },
     ],
   },
   {
     slug: "ranchi",
     name: "Ranchi – Ramgarh Mining, Heavy Engineering & Institutional Hub",
-    tagline: "Jharkhand State Capital & Mining Heavy Machinery Security Corridor",
+    tagline: "Jharkhand State Capital & Mining Heavy Machinery Industrial Manpower Corridor",
     state: "Jharkhand",
     region: "Chota Nagpur Plateau",
-    heroHeadline: "Institutional Security & Mining Asset Protection for the Greater Ranchi Industrial Belt",
+    heroHeadline: "Institutional workforce operations & Mining Asset Protection for the Greater Ranchi Industrial Belt",
     description:
-      "OperateServices provides comprehensive physical guarding, access control, and facility soft services across Ranchi's institutional zones, Tupudana, Namkum, Tatisilwai electrical manufacturing cluster, and the Ramgarh-Patratu coal-mining corridor.",
+      "OperateServices provides comprehensive shopfloor & utility operations, access control, and facility soft services across Ranchi's institutional zones, Tupudana, Namkum, Tatisilwai electrical manufacturing cluster, and the Ramgarh-Patratu coal-mining corridor.",
     strategicImportance:
-      "As the administrative capital and home to major PSUs, research universities, and heavy machinery giants (like HEC), Ranchi requires security operations capable of managing institutional dignity alongside rough-terrain asset security in the surrounding mining and manufacturing belts of Ramgarh and Patratu.",
+      "As the administrative capital and home to major PSUs, research universities, and heavy machinery giants (like HEC), Ranchi requires workforce operations operations capable of managing institutional dignity alongside rough-terrain asset workforce operations in the surrounding mining and manufacturing belts of Ramgarh and Patratu.",
     keyIndustrialZones: [
       {
         name: "Tupudana Industrial Area",
@@ -301,7 +301,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       "Commercial Offices & Banking Cash Management",
     ],
     stateComplianceFramework: {
-      psaraRule: "Jharkhand Private Security Agencies (Regulation) Rules",
+      clraAndSafetyRule: "Jharkhand Private industrial staffing agencies (Regulation) Rules",
       minimumWageAuthority: "Office of the Labour Commissioner, Ranchi, Government of Jharkhand",
       clraRequirements: "Strict compliance with Jharkhand Contract Labour (R&A) Rules; Form V issuance and quarterly statutory returns.",
       keyRegulations: [
@@ -318,17 +318,17 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       {
         title: "24-48 Hour Regional Mobilization Guarantee",
         description:
-          "Our permanent Ranchi operations branch maintains an active pool of trained guards, gunners, and facility personnel ready for swift 24-48 hr deployment.",
+          "Our permanent Ranchi operations branch maintains an active pool of trained shift technicians, certified riggers, and facility personnel ready for swift 24-48 hr deployment.",
       },
       {
-        title: "Institutional Dignity & VIP Protocol Security",
+        title: "Institutional Dignity & VIP Protocol workforce operations",
         description:
-          "Elite, polished security personnel trained in courteous visitor screening, protocol etiquette, and multi-gate institutional crowd management for universities and PSUs.",
+          "Elite, polished deployed industrial workforce trained in courteous visitor screening, protocol etiquette, and multi-gate institutional crowd management for universities and PSUs.",
       },
       {
-        title: "Remote Mining Yard & Heavy Machinery Security",
+        title: "Remote Mining Yard & Heavy Machinery workforce operations",
         description:
-          "Trained rugged security guards and armed guards equipped with high-intensity floodlighting and VHF radios for isolated coal yards, sub-stations, and heavy equipment depots.",
+          "Trained rugged skilled industrial workers and certified plant turnaround crew equipped with high-intensity floodlighting and VHF radios for isolated coal yards, sub-stations, and heavy equipment depots.",
       },
       {
         title: "Mechanized Housekeeping & Deep Sanitation",
@@ -338,18 +338,18 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
     ],
     deploymentMetrics: {
       turnaroundHours: "24-48 Hours",
-      benchStrength: "100+ Ready Guards",
-      supervisoryRatio: "1 Field Supervisor per 15 Guards",
-      patrolTechnology: "Cloud-Connected RFID Patrol Guard Tour System",
+      benchStrength: "100+ Ready shift technicians",
+      supervisoryRatio: "1 Field Supervisor per 15 shift technicians",
+      safetyAndOpsSystem: "Cloud-Connected RFID supervisory inspection Digital Shift Audit & DPR Log System",
     },
     faqs: [
       {
         question: "Can OperateServices support remote operations outside Ranchi city, such as in Ramgarh or Patratu?",
         answer:
-          "Yes. Our mobile supervisory network covers the entire Ranchi-Ramgarh-Patratu industrial triangle with dedicated patrol vehicles and 24/7 on-call field officers.",
+          "Yes. Our mobile supervisory network covers the entire Ranchi-Ramgarh-Patratu industrial triangle with dedicated supervisory inspection vehicles and 24/7 on-call field officers.",
       },
       {
-        question: "Do you supply security for government institutions and PSUs?",
+        question: "Do you supply workforce operations for government institutions and PSUs?",
         answer:
           "Yes. OperateServices has extensive experience serving over 50+ government and PSU clients across Eastern India with 100% statutory clearance on GeM and public tenders.",
       },
@@ -363,12 +363,12 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
   {
     slug: "guwahati",
     name: "Guwahati – Amingaon Northeast Logistics & FMCG Gateway",
-    tagline: "Northeast India's Strategic Freight & Industrial Security Gateway",
+    tagline: "Northeast India's Strategic Freight & Industrial Plant Operations Gateway",
     state: "Assam",
     region: "Kamrup Metropolitan & Rural",
-    heroHeadline: "Grade-A Logistics Park Security & Multimodal Cargo Protection for the Northeast Industrial Gateway",
+    heroHeadline: "Grade-A Logistics Park workforce operations & Multimodal Cargo Protection for the Northeast Industrial Gateway",
     description:
-      "Enterprise security guarding, inland container depot (ICD) access control, and supply chain loss prevention across Guwahati's Amingaon logistics corridor, Palashbari, and Chaygaon FMCG manufacturing hubs.",
+      "Enterprise skilled industrial workersing, inland container depot (ICD) access control, and supply chain loss prevention across Guwahati's Amingaon logistics corridor, Palashbari, and Chaygaon FMCG manufacturing hubs.",
     strategicImportance:
       "Guwahati is the undisputed commercial and logistics gateway to all seven northeastern states. The Amingaon Inland Container Depot (ICD) and the national highway logistics corridor handle thousands of heavy trucks and intermodal freight containers weekly. Managing cargo shrinkage, verifying container tamper seals, and ensuring disciplined labor shift management are mission-critical for multinational FMCG, pharma, and e-commerce companies operating in this gateway.",
     keyIndustrialZones: [
@@ -406,7 +406,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       "Corporate Regional Headquarters & Automotive Dealerships",
     ],
     stateComplianceFramework: {
-      psaraRule: "Assam Private Security Agencies (Regulation) Rules, 2008",
+      clraAndSafetyRule: "Assam Contract Labour (Regulation & Abolition) & Factories Act Rules",
       minimumWageAuthority: "Labour Welfare Department, Government of Assam (Minimum Wages Notification for Scheduled Employment)",
       clraRequirements: "Registration under Contract Labour (Regulation & Abolition) Assam Rules, mandatory Form V and local employment quota compliance.",
       keyRegulations: [
@@ -423,45 +423,45 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       {
         title: "24-48 Hour Northeast Regional Mobilization",
         description:
-          "Our Guwahati deployment unit provides rapid guard mobilization across Kamrup Metro and Kamrup Rural industrial zones within 24 to 48 hours of requirement confirmation.",
+          "Our Guwahati deployment unit provides rapid shift technicians mobilization across Kamrup Metro and Kamrup Rural industrial zones within 24 to 48 hours of requirement confirmation.",
       },
       {
         title: "Inland Container Depot (ICD) Seal & Gate Audit",
         description:
-          "Specialized container security checks: bolt seal integrity verification, 7-point container physical inspection, driver KYC logging, and computerized weigh-slip validation.",
+          "Specialized container workforce operations checks: bolt seal integrity verification, 7-point container physical inspection, driver KYC logging, and computerized weigh-slip validation.",
       },
       {
-        title: "Bilingual Security Guards (Assamese, Hindi, Bengali, English)",
+        title: "Bilingual skilled industrial workers (Assamese, Hindi, Bengali, English)",
         description:
-          "Culturally attuned, police-verified security personnel who can communicate fluently with interstate truck drivers as well as corporate regional management.",
+          "Culturally attuned, police-verified deployed industrial workforce who can communicate fluently with interstate truck drivers as well as corporate regional management.",
       },
       {
-        title: "Multi-Acre Logistics Park RFID Perimeter Patrols",
+        title: "Multi-Acre Logistics Park RFID Perimeter supervisory inspection",
         description:
-          "Guard tour wand system tracking nighttime patrols around isolated perimeter boundaries, floodlit staging lanes, and diesel storage tanks.",
+          "supervisory shift audit wand system tracking nighttime supervisory inspection around isolated perimeter boundaries, floodlit staging lanes, and diesel storage tanks.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "24-48 Hours",
-      benchStrength: "100+ Northeast Staged Guards",
-      supervisoryRatio: "1 Field Supervisor per 14 Security Personnel",
-      patrolTechnology: "Real-Time Cloud RFID Guard Patrol Wand System",
+      benchStrength: "100+ Northeast Staged shift technicians",
+      supervisoryRatio: "1 Field Supervisor per 14 deployed industrial workforce",
+      safetyAndOpsSystem: "Real-Time Cloud RFID shift technicians supervisory inspection Wand System",
     },
     faqs: [
       {
         question: "Does OperateServices operate across all industrial hubs in Greater Guwahati?",
         answer:
-          "Yes, we provide security guarding and facility management across Amingaon, Changsari, Palashbari, Chaygaon, and Bamunimaidam, as well as Guwahati commercial districts.",
+          "Yes, we provide skilled industrial workersing and facility management across Amingaon, Changsari, Palashbari, Chaygaon, and Bamunimaidam, as well as Guwahati commercial districts.",
       },
       {
-        question: "Can you manage security for international pharma and FMCG distribution centers?",
+        question: "Can you manage workforce operations for international pharma and FMCG distribution centers?",
         answer:
-          "Yes. We specialize in Grade-A warehousing security, complying with GMP norms, clean-room soft services, and strict visitor/cargo logging for pharmaceuticals and FMCG leaders.",
+          "Yes. We specialize in Grade-A warehousing workforce operations, complying with GMP norms, clean-room soft services, and strict visitor/cargo logging for pharmaceuticals and FMCG leaders.",
       },
       {
-        question: "What is your procedure for emergency replacement of guards in Guwahati?",
+        question: "What is your procedure for emergency replacement of shift technicians in Guwahati?",
         answer:
-          "We maintain a 15% active standby bench at our Guwahati operations base. Any absent guard or emergency augmentation is fulfilled within 2 to 4 hours.",
+          "We maintain a 15% active standby bench at our Guwahati operations base. Any absent shift technicians or emergency augmentation is fulfilled within 2 to 4 hours.",
       },
     ],
   },
@@ -472,9 +472,9 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
     tagline: "Eastern India's Largest Warehousing, Loading/Unloading & Factory Manpower Axis",
     state: "West Bengal",
     region: "Hooghly & Howrah Logistics Belt",
-    heroHeadline: "Bulk Warehouse Manpower, Hamali Loading Gangs & Industrial Security for Dankuni–Dhulagarh–Uluberia",
+    heroHeadline: "Bulk Warehouse Manpower, Hamali Loading Gangs & Industrial Plant Operations for Dankuni–Dhulagarh–Uluberia",
     description:
-      "Dedicated B2B blue-collar manpower supply, container loading/unloading (Hamali/Mutia) gangs, industrial electricians, weighbridge shrinkage controllers, and PSARA guarding across Dankuni, Dhulagarh, Ranihati, Sankrail, Uluberia, and Singur along NH-19 and NH-16.",
+      "Dedicated B2B blue-collar manpower supply, container loading/unloading (Hamali/Mutia) gangs, industrial electricians, weighbridge shrinkage controllers, and CLRA & ISO 45001 shift techniciansing across Dankuni, Dhulagarh, Ranihati, Sankrail, Uluberia, and Singur along NH-19 and NH-16.",
     strategicImportance:
       "Converging the Eastern Dedicated Freight Corridor (EDFC) rail terminus in Dankuni with the NH-19 (Delhi Road) and NH-16 (Bombay Road) warehousing belts — and accelerated by the West Bengal Investment Promotion Policy 2026 (WBIP 2026) warehousing, cold-chain, and manufacturing incentives — the Hooghly-Howrah logistics axis processes over 60% of Eastern India's e-commerce, FMCG, cold storage, and automotive distribution volume. Operations across ESR Uluberia and SFA Logistics Park Dankuni fail without zero-shrinkage gate controls and punctual 24/7 shift labor.",
     keyIndustrialZones: [
@@ -512,7 +512,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       "MSME Karkhanas, Foundries & Sheet Metal Units",
     ],
     stateComplianceFramework: {
-      psaraRule: "West Bengal Private Security Agencies (Regulation) Rules, 2007",
+      clraAndSafetyRule: "West Bengal Contract Labour (Regulation & Abolition) & Factories Act Rules",
       minimumWageAuthority: "Office of the Labour Commissioner, Government of West Bengal (Zone A Municipal/KMDA/HDA & Zone B Rural Schedules)",
       clraRequirements: "Form-V Principal Employer registration & Labour License under West Bengal Contract Labour (R&A) Rules, plus half-yearly Form XXIV returns.",
       keyRegulations: [
@@ -523,7 +523,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
         "The Factories Act, 1948 (West Bengal Rules) & Payment of Bonus Act (8.33%)",
       ],
       statutoryAssurance:
-        "All warehouse loaders, machine helpers, electricians, and PSARA sentries along the Dankuni-Hooghly belt receive 100% NEFT bank wage transfers by the 7th of each month with complete ECR and ESIC challan verification.",
+        "All warehouse loaders, machine helpers, electricians, and CLRA & ISO 45001 sentries along the Dankuni-Hooghly belt receive 100% NEFT bank wage transfers by the 7th of each month with complete ECR and ESIC challan verification.",
     },
     operationalCapabilities: [
       {
@@ -551,7 +551,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       turnaroundHours: "24-48 Hours",
       benchStrength: "450+ Howrah-Hooghly Personnel",
       supervisoryRatio: "1 Field Officer per 15 Staff",
-      patrolTechnology: "Biometric Turnstiles + Cloud RFID Guard Tour Wands",
+      safetyAndOpsSystem: "Biometric Turnstiles + Cloud RFID supervisory shift audit Wands",
     },
     faqs: [
       {
@@ -577,9 +577,9 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
     tagline: "Deep-Water Port, Hazchem Refinery & Purba/Paschim Medinipur Manpower Command",
     state: "West Bengal",
     region: "Haldia – Kolaghat – Kharagpur Belt",
-    heroHeadline: "Hazchem-Trained Industrial Workforce, Pipe Fitters & Port Gate Security for Haldia & Kharagpur",
+    heroHeadline: "Hazchem-Trained Industrial Workforce, Pipe Fitters & Port Industrial Muster & Gate Operations for Haldia & Kharagpur",
     description:
-      "Specialized contract manpower, industrial plumbers and pipe fitters, HVAC/utility mechanics, cargo handling helpers, and PSARA fire-safety security across Haldia Dock Complex, Durgachak, Sutahata, Kolaghat Thermal belt, and Vidyasagar Industrial Park (Kharagpur).",
+      "Specialized contract manpower, industrial plumbers and pipe fitters, HVAC/utility mechanics, cargo handling helpers, and CLRA & ISO 45001 fire-safety workforce operations across Haldia Dock Complex, Durgachak, Sutahata, Kolaghat Thermal belt, and Vidyasagar Industrial Park (Kharagpur).",
     strategicImportance:
       "Home to Haldia Petrochemicals, Indian Oil Refinery, edible oil refineries, chemical tank terminals, and Kolkata Port's deep-water dock system—linked inland via Kolaghat and NH-16 to Kharagpur's Vidyasagar Industrial Park and catalyzed by the West Bengal Investment Promotion Policy 2026 (WBIP 2026) coastal chemical, logistics, and green-manufacturing incentives—this corridor demands PPE-disciplined workers trained in ATEX/Hazchem safety, ISPS port protocols, pipe-fitting/MEP maintenance, and continuous 3-shift heavy plant uptime.",
     keyIndustrialZones: [
@@ -612,7 +612,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       "Export Agro-Storage & Coastal Cold Storage",
     ],
     stateComplianceFramework: {
-      psaraRule: "West Bengal PSARA Rules & ISPS Port Facility Security Alignment",
+      clraAndSafetyRule: "West Bengal CLRA Form-VI statutory compliant & ISPS Port Facility workforce operations Alignment",
       minimumWageAuthority: "Labour Commissionerate, Government of West Bengal (Zone A for Haldia, Durgachak, Kolaghat, Kharagpur; Zone B for non-municipal pockets)",
       clraRequirements: "Strict Central/State CLRA licensing, Gate-Pass police clearance verification, and Form 35 Factory Act medical fitness records.",
       keyRegulations: [
@@ -631,9 +631,9 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
           "Certified industrial plumbers, pipeline fitters, TIG/ARC welders, and pump-house attendants for chemical refineries and industrial estates.",
       },
       {
-        title: "Fire Safety Marshals & Hazchem Gate Guarding",
+        title: "Fire Safety Marshals & Hazchem Gate shift techniciansing",
         description:
-          "Guards trained in industrial hydrant operations, breathalyzer screening of tanker drivers, and strict no-spark / contraband gate checks.",
+          "shift technicians trained in industrial hydrant operations, breathalyzer screening of tanker drivers, and strict no-spark / contraband gate checks.",
       },
       {
         title: "Heavy Packing, Bagging & Dock Loading Teams",
@@ -645,7 +645,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       turnaroundHours: "24-48 Hours",
       benchStrength: "250+ Medinipur & Haldia Staff",
       supervisoryRatio: "1 Safety/Field Supervisor per 12 Personnel",
-      patrolTechnology: "EX-Rated Flashlights + Geofenced RFID Patrol Network",
+      safetyAndOpsSystem: "EX-Rated Flashlights + Geofenced RFID supervisory inspection Network",
     },
     faqs: [
       {
@@ -666,11 +666,11 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
     tagline: "Rarh Bengal Steel, Sponge Iron, Mining Support & Industrial Manpower Network",
     state: "West Bengal",
     region: "Paschim & Purba Bardhaman + Bankura + Purulia",
-    heroHeadline: "Factory Workforce, Heavy Shifting Riggers & Steel Plant Security for Durgapur, Asansol & Panagarh",
+    heroHeadline: "Factory Workforce, Heavy Shifting Riggers & Steel Plant workforce operations for Durgapur, Asansol & Panagarh",
     description:
-      "High-volume factory helpers, karkhana workers, ITI welders/fitters, heavy machinery rigging crews, industrial electricians, and armed/unarmed plant security serving Durgapur, Asansol, Raniganj, Andal, Panagarh Industrial Park, Burdwan, Barjora, and Raghunathpur.",
+      "High-volume factory helpers, karkhana workers, ITI welders/fitters, heavy machinery rigging crews, industrial electricians, and armed/unarmed plant workforce operations serving Durgapur, Asansol, Raniganj, Andal, Panagarh Industrial Park, Burdwan, Barjora, and Raghunathpur.",
     strategicImportance:
-      "The Ruhr of Eastern India spans Durgapur-Asansol's integrated steel plants and sponge iron kilns, the 1,445-acre Panagarh Industrial Park along NH-19, Barjora's engineering cluster in Bankura, and Raghunathpur's thermal/steel corridor in Purulia. Managing labor supply here requires proven union-interface maturity, 24/7 anti-scrap-pilferage security, and certified technical hands.",
+      "The Ruhr of Eastern India spans Durgapur-Asansol's integrated steel plants and sponge iron kilns, the 1,445-acre Panagarh Industrial Park along NH-19, Barjora's engineering cluster in Bankura, and Raghunathpur's thermal/steel corridor in Purulia. Managing labor supply here requires proven union-interface maturity, 24/7 anti-scrap-pilferage workforce operations, and certified technical hands.",
     keyIndustrialZones: [
       {
         name: "Panagarh Industrial Park (WBIDC — 1,445 Acres)",
@@ -701,7 +701,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       "Mineral Yards & Coal Washeries",
     ],
     stateComplianceFramework: {
-      psaraRule: "West Bengal PSARA License + ADPC Commissionerate Police Verification",
+      clraAndSafetyRule: "West Bengal CLRA Form-VI statutory compliant + ADPC Commissionerate Police Verification",
       minimumWageAuthority: "West Bengal Labour Commissionerate (Zone A across ADDA / Durgapur / Asansol / Panagarh / Burdwan; Central Sphere CLC(C) for SAIL/ECL/PSUs)",
       clraRequirements: "Mandatory Form-V issuance, Standing Orders adherence, and annual bonus provisioning before Puja cycles.",
       keyRegulations: [
@@ -734,7 +734,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       turnaroundHours: "24-48 Hours",
       benchStrength: "400+ Rarh Bengal Workforce",
       supervisoryRatio: "1 Field Supervisor per 12 Industrial Workers",
-      patrolTechnology: "GPS + RFID Night Patrol & Weighbridge Gate Sync",
+      safetyAndOpsSystem: "GPS + RFID Night-Shift Utility & Safety Oversight & Weighbridge Gate Sync",
     },
     faqs: [
       {
@@ -752,12 +752,12 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
   {
     slug: "kolkata-it-data-center-corridor-sector-v-new-town",
     name: "Kolkata IT, CBD & Commercial Support Corridor (Sector V – New Town – CBD)",
-    tagline: "Corporate Housekeeping, MEP Technical Staffing, Pantry/Office Support & Grade-A Security",
+    tagline: "Corporate Housekeeping, MEP Technical Staffing, Pantry/Office Support & Grade-A workforce operations",
     state: "West Bengal",
     region: "Salt Lake Sector V – New Town – Kolkata CBD – Bantala",
-    heroHeadline: "IFM, Office Boys, Pantry Staff, HVAC/Electrical Technicians & Corporate Security across Kolkata",
+    heroHeadline: "IFM, Office Boys, Pantry Staff, HVAC/Electrical Technicians & Corporate workforce operations across Kolkata",
     description:
-      "End-to-end Integrated Facility Management (IFM), commercial HVAC/chiller technicians, HT/LT electricians, commercial plumbers, mechanized housekeeping, office peon/pantry staff, corporate office shifting crews, and PSARA concierge security for Salt Lake Sector V, New Town Rajarhat, Ecospace, Park Street, Camac Street, BBD Bagh, and Bantala IT/Leather zones.",
+      "End-to-end Integrated Facility Management (IFM), commercial HVAC/chiller technicians, HT/LT electricians, commercial plumbers, mechanized housekeeping, office peon/pantry staff, corporate office shifting crews, and CLRA & ISO 45001 concierge workforce operations for Salt Lake Sector V, New Town Rajarhat, Ecospace, Park Street, Camac Street, BBD Bagh, and Bantala IT/Leather zones.",
     strategicImportance:
       "Serving multinational IT/ITES towers in Salt Lake Sector V and New Town, financial headquarters in Park Street–Camac Street–BBD Bagh, wholesale godowns in Burrabazar, and exporters in Bantala Kolkata Leather Complex, Kolkata's commercial core demands groomed, police-verified support staff alongside 24/7 engineering technicians.",
     keyIndustrialZones: [
@@ -790,7 +790,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       "Commercial Relocation & Interior Fit-Out Workforces",
     ],
     stateComplianceFramework: {
-      psaraRule: "West Bengal PSARA License + Kolkata Police / Bidhannagar Commissionerate Verification",
+      clraAndSafetyRule: "West Bengal CLRA Form-VI statutory compliant + Kolkata Police / Bidhannagar Commissionerate Verification",
       minimumWageAuthority: "West Bengal Minimum Wages Act — Strictly Zone A across KMC, Bidhannagar Municipal Corporation, and NKDA",
       clraRequirements: "100% EPFO, ESIC, West Bengal LWF, Professional Tax Form VIII, and Form-V contractor compliance.",
       keyRegulations: [
@@ -819,22 +819,22 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
           "Zero-downtime Friday-to-Sunday office furniture, server rack, and workstation shifting teams.",
       },
       {
-        title: "Concierge Guarding & Mechanized Deep Cleaning",
+        title: "corporate front-desk & IFM coordination & Mechanized Deep Cleaning",
         description:
-          "Bilingual front-desk security officers paired with ride-on scrubbers and IRATA facade cleaning teams.",
+          "Bilingual front-desk Site Safety & Operations Supervisor paired with ride-on scrubbers and IRATA facade cleaning teams.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "12-24 Hours",
       benchStrength: "1,200+ Greater Kolkata & Barrackpore Personnel",
       supervisoryRatio: "1 Operations Officer per Campus",
-      patrolTechnology: "Turnstile Biometrics + Daily Digital FM Checklists",
+      safetyAndOpsSystem: "Turnstile Biometrics + Daily Digital FM Checklists",
     },
     faqs: [
       {
         question: "Can OperateServices manage both corporate housekeeping, office boys, and MEP electricians under one vendor code?",
         answer:
-          "Yes. OperateServices functions as a single-vendor IFM and manpower partner across Sector V, New Town, and Kolkata CBD, consolidating electricians, HVAC techs, plumbers, cleaners, pantry/peon staff, and PSARA guards on one compliant invoice.",
+          "Yes. OperateServices functions as a single-vendor IFM and manpower partner across Sector V, New Town, and Kolkata CBD, consolidating electricians, HVAC techs, plumbers, cleaners, pantry/peon staff, and CLRA & ISO 45001 shift technicians on one compliant invoice.",
       },
       {
         question: "Do you handle commercial office shifting in Salt Lake Sector V and Park Street?",
@@ -851,12 +851,12 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
   {
     slug: "pune-chakan-talegaon-auto-axis",
     name: "Pune – Chakan – Talegaon – Ranjangaon Auto & Engineering Corridor",
-    tagline: "Automotive, Heavy Engineering & EV Manufacturing Workforce & Security Network",
+    tagline: "Automotive, Heavy Engineering & EV Manufacturing Workforce & Industrial Manpower Network",
     state: "Maharashtra",
     region: "Western Maharashtra (Pune Belt)",
-    heroHeadline: "Integrated B2B Industrial Workforce, Technical Manpower & PSARA Security for Maharashtra Premier Automotive Hub",
+    heroHeadline: "Integrated B2B Industrial Workforce, Technical Manpower & CLRA & ISO 45001 workforce operations for Maharashtra Premier Automotive Hub",
     description:
-      "OperateServices is an Integrated B2B Industrial Workforce & Facility Partner delivering PSARA-compliant enterprise guarding, automated gate logistics, factory blue-collar assembly workers, licensed HT/LT electricians, and Mathadi-compliant loading gangs across Chakan, Talegaon, Bhosari, and Ranjangaon MIDC.",
+      "OperateServices is an Integrated B2B Industrial Workforce & Facility Partner delivering CLRA Form-VI statutory compliant enterprise industrial manpower, automated gate logistics, factory blue-collar assembly workers, licensed HT/LT electricians, and Mathadi-compliant loading gangs across Chakan, Talegaon, Bhosari, and Ranjangaon MIDC.",
     strategicImportance:
       "As the Detroit of India, the Pune-Chakan-Talegaon-Ranjangaon axis generates over 20% of the nation automobile and EV output. OperateServices provides high-reliability 24x7 workforce solutions that prevent production downtime, cargo hijackings along highway bottlenecks, and local union friction.",
     keyIndustrialZones: [
@@ -894,7 +894,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
       "Mega Logistics Parks & Grade-A Automated Warehousing",
     ],
     stateComplianceFramework: {
-      psaraRule: "Maharashtra Private Security Agencies Rules, 2007 (Home Department Controlling Authority)",
+      clraAndSafetyRule: "Maharashtra Private industrial staffing agencies Rules, 2007 (Home Department Controlling Authority)",
       minimumWageAuthority: "Office of the Labour Commissioner, Government of Maharashtra (Engineering & Shops/Commercial Zone I Notifications)",
       clraRequirements: "Mandatory registration under Contract Labour (Regulation & Abolition) Maharashtra Rules with Unified Portal Form V principal verification.",
       keyRegulations: [
@@ -919,16 +919,16 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
           "Dispute-free container loading/unloading, reach truck and pallet jack operations operating under verified captive handling exemptions to prevent wildcat toli extortion.",
       },
       {
-        title: "24x7 Quick Reaction & Perimeter Security",
+        title: "24x7 Quick Reaction & Perimeter workforce operations",
         description:
-          "PSARA-licensed armed sentries, automated boom barrier gate automation, AI-powered CCTV surveillance for PPE compliance, and roving night highway patrols.",
+          "CLRA Form-VI statutory compliant armed sentries, automated boom barrier gate automation, AI-powered CCTV surveillance for PPE compliance, and roving night highway supervisory inspection.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "2 Hours (Emergency Mobilization across Chakan, Bhosari & Talegaon)",
-      benchStrength: "650+ Active Industrial Guards & Blue-Collar Tradesmen on Standby",
-      supervisoryRatio: "1:8 Dedicated Field Officer-to-Guard Ratio",
-      patrolTechnology: "GPS Real-Time Geofenced Guard Tour Patrol & RFID Checkpoints",
+      benchStrength: "650+ Active Industrial shift technicians & Blue-Collar Tradesmen on Standby",
+      supervisoryRatio: "1:8 Dedicated Field Officer-to-shift technicians Ratio",
+      safetyAndOpsSystem: "GPS Real-Time Geofenced supervisory shift audit supervisory inspection & RFID Checkpoints",
     },
     faqs: [
       {
@@ -951,9 +951,9 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
     region: "Konkan / Mumbai Metropolitan Region (MMR)",
     heroHeadline: "Turnkey Workforce Outsourcing & Maritime Gate Logistics for Nhava Sheva, Bhiwandi & Taloja",
     description:
-      "OperateServices operates as an Integrated B2B Workforce & Facility Partner across the MMR freight belt, supplying TAPA FSR-compliant warehouse security, container freight destuffing gangs, Hazchem-certified chemical plant helpers, and corporate IFM from Nhava Sheva to Bhiwandi.",
+      "OperateServices operates as an Integrated B2B Workforce & Facility Partner across the MMR freight belt, supplying TAPA FSR-compliant warehouse workforce operations, container freight destuffing gangs, Hazchem-certified chemical plant helpers, and corporate IFM from Nhava Sheva to Bhiwandi.",
     strategicImportance:
-      "Handling over 50% of India containerized maritime trade via JNPT Nhava Sheva and hosting over 40 million sq. ft. of Grade-A warehousing in Bhiwandi alongside Taloja chemical park, this corridor requires enterprise-level physical security and strict statutory compliance.",
+      "Handling over 50% of India containerized maritime trade via JNPT Nhava Sheva and hosting over 40 million sq. ft. of Grade-A warehousing in Bhiwandi alongside Taloja chemical park, this corridor requires enterprise-level physical workforce operations and strict statutory compliance.",
     keyIndustrialZones: [
       {
         name: "Bhiwandi Warehousing & Fulfillment Hub",
@@ -989,11 +989,11 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
       "Heavy Marine Engineering & Ship Repair Facilities",
     ],
     stateComplianceFramework: {
-      psaraRule: "Maharashtra Private Security Agencies Rules, 2007 (Controlling Authority, Mumbai/Thane)",
+      clraAndSafetyRule: "Maharashtra Private industrial staffing agencies Rules, 2007 (Controlling Authority, Mumbai/Thane)",
       minimumWageAuthority: "Labour Commissionerate Maharashtra (Zone I Shops & Establishments and Chemical Schedules)",
       clraRequirements: "Comprehensive CLRA contractor licensing with Form V principal validation and ESIC/EPF sub-codes.",
       keyRegulations: [
-        "TAPA (Transported Asset Protection Association) FSR Level-A Physical Security Protocols",
+        "TAPA (Transported Asset Protection Association) FSR Level-A Physical workforce operations Protocols",
         "Maharashtra Fire Prevention and Life Safety Measures Act, 2006 (Form B Mandate for Chemical Parks)",
         "The Factories Act, 1948 & Major Accident Hazards (MAH) Rules",
         "Bharatiya Nyaya Sanhita, 2023 — Section 112 Cargo Theft Syndicate Suppression",
@@ -1004,7 +1004,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
     },
     operationalCapabilities: [
       {
-        title: "TAPA FSR Logistics & Container Gate Security",
+        title: "TAPA FSR Logistics & Container Industrial Muster & Gate Operations",
         description:
           "Automated ANPR vehicle logging, container bolt seal verification, driver biometric screening, and anti-shrinkage sentry governance across high-velocity loading docks.",
       },
@@ -1021,15 +1021,15 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
     ],
     deploymentMetrics: {
       turnaroundHours: "2 Hours (Immediate response across Bhiwandi, Taloja & Navi Mumbai)",
-      benchStrength: "800+ Vetted Logistics Associates & Armed Marine Guards",
+      benchStrength: "800+ Vetted Logistics Associates & Armed Marine shift technicians",
       supervisoryRatio: "1:10 Field Officer Ratio with 24x7 Control Room Monitoring",
-      patrolTechnology: "AI-Enabled CCTV Thermal Perimeter Monitoring & GPS Roving Patrols",
+      safetyAndOpsSystem: "AI-Enabled CCTV Thermal Perimeter Monitoring & GPS Roving supervisory inspection",
     },
     faqs: [
       {
-        question: "Do you provide TAPA FSR compliant security for warehouses in Bhiwandi?",
+        question: "Do you provide TAPA FSR compliant workforce operations for warehouses in Bhiwandi?",
         answer:
-          "Yes. OperateServices designs and executes TAPA FSR Level-A and Level-B compliant security programs for 3PL and e-commerce warehouses in Bhiwandi, including high-security dock controls, CCTV coverage, vehicle undercarriage mirrors, and dual-sentry gate inspections.",
+          "Yes. OperateServices designs and executes TAPA FSR Level-A and Level-B compliant workforce operations programs for 3PL and e-commerce warehouses in Bhiwandi, including high-workforce operations dock controls, CCTV coverage, vehicle undercarriage mirrors, and dual-sentry gate inspections.",
       },
       {
         question: "Are OperateServices chemical plant workers trained for Hazchem safety in Taloja?",
@@ -1046,7 +1046,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
     region: "Marathwada / Samruddhi Expressway Belt",
     heroHeadline: "Industrial Manpower Outsourcing & Enterprise Facility Management for AURIC Shendra-Bidkin & Waluj",
     description:
-      "OperateServices delivers integrated blue-collar workforce solutions, precision machine operators, licensed substation electricians, and PSARA security across AURIC (Shendra-Bidkin) and the Waluj auto manufacturing cluster.",
+      "OperateServices delivers integrated blue-collar workforce solutions, precision machine operators, licensed substation electricians, and CLRA & ISO 45001 workforce operations across AURIC (Shendra-Bidkin) and the Waluj auto manufacturing cluster.",
     strategicImportance:
       "As India first greenfield smart industrial city under the Delhi-Mumbai Industrial Corridor (DMIC) spanning 10,000 acres, Chhatrapati Sambhajinagar is a global hub for auto engineering, defense hardware, and pharmaceutical synthesis connected by the Samruddhi Mahamarg.",
     keyIndustrialZones: [
@@ -1084,7 +1084,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
       "Electronics Manufacturing Services (EMS)",
     ],
     stateComplianceFramework: {
-      psaraRule: "Maharashtra Private Security Agencies Rules, 2007 (Chhatrapati Sambhajinagar Police Jurisdiction)",
+      clraAndSafetyRule: "Maharashtra Private industrial staffing agencies Rules, 2007 (Chhatrapati Sambhajinagar Police Jurisdiction)",
       minimumWageAuthority: "Deputy Labour Commissioner Office, Aurangabad Division (Engineering Zone I/II Rates)",
       clraRequirements: "Form V principal verification, centralized wage register maintenance, and CLRA statutory licensing.",
       keyRegulations: [
@@ -1108,22 +1108,22 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
           "Vetted machine helpers, press operators, robotic line loaders, and packaging associates trained for high-speed auto manufacturing in Waluj and Shendra.",
       },
       {
-        title: "High-Security Industrial Gate Logistics",
+        title: "High-workforce operations Industrial Gate Logistics",
         description:
-          "ANPR vehicle tracking, 100-ton weighbridge verification, visitor access control, and 24x7 motorized patrol networks.",
+          "ANPR vehicle tracking, 100-ton weighbridge verification, visitor access control, and 24x7 motorized supervisory inspection networks.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "3 Hours (Rapid deployment across Shendra, Waluj & Chikalthana)",
-      benchStrength: "450+ Certified Industrial Operators & Security Personnel",
+      benchStrength: "450+ Certified Industrial Operators & deployed industrial workforce",
       supervisoryRatio: "1:8 Field Supervisor-to-Worker Ratio",
-      patrolTechnology: "Smart City Integrated CCTV Monitoring & Geofenced RFID Guard Tour",
+      safetyAndOpsSystem: "Smart City Integrated CCTV Monitoring & Geofenced RFID supervisory shift audit",
     },
     faqs: [
       {
         question: "Can OperateServices support greenfield industrial unit setups in AURIC Shendra-Bidkin?",
         answer:
-          "Yes. OperateServices provides end-to-end workforce mobilization for greenfield plants in AURIC, starting with construction-phase security, machinery rigging and positioning labor, electrical substation commissioning, through to permanent operational workforce.",
+          "Yes. OperateServices provides end-to-end workforce mobilization for greenfield plants in AURIC, starting with construction-phase workforce operations, machinery rigging and positioning labor, electrical substation commissioning, through to permanent operational workforce.",
       },
       {
         question: "What are the minimum wage rates applicable to industrial workers in Waluj MIDC?",
@@ -1138,9 +1138,9 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
     tagline: "Central India Cargo Transit, 5-Star MIDC Metallurgy & Aerospace Workforce",
     state: "Maharashtra",
     region: "Vidarbha (Zero-Mile India Logistics Hub)",
-    heroHeadline: "Enterprise Security Guarding & Heavy Industrial Blue-Collar Staffing for Butibori & MIHAN SEZ",
+    heroHeadline: "Enterprise skilled industrial workersing & Heavy Industrial Blue-Collar Staffing for Butibori & MIHAN SEZ",
     description:
-      "OperateServices operates as an Integrated Industrial Workforce & Facility Partner across Central India, providing heavy metallurgy helpers, weighbridge security guards, rail-siding cargo handlers, and aerospace facility staff in Nagpur.",
+      "OperateServices operates as an Integrated Industrial Workforce & Facility Partner across Central India, providing heavy metallurgy helpers, weighbridge skilled industrial workers, rail-siding cargo handlers, and aerospace facility staff in Nagpur.",
     strategicImportance:
       "Located at the geographical crossroads of India (North-South and East-West corridors), Nagpur is home to Butibori Five-Star MIDC (2,428 hectares), MIHAN SEZ (Boeing MRO, Dassault Reliance), and major multi-modal logistics terminals.",
     keyIndustrialZones: [
@@ -1173,7 +1173,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
       "Synthetic Textiles & Industrial Packaging",
     ],
     stateComplianceFramework: {
-      psaraRule: "Maharashtra Private Security Agencies Rules, 2007 (Nagpur Police Commissionerate)",
+      clraAndSafetyRule: "Maharashtra Private industrial staffing agencies Rules, 2007 (Nagpur Police Commissionerate)",
       minimumWageAuthority: "Additional Labour Commissioner Office, Nagpur Division (Zone I / Group D+ Schedules)",
       clraRequirements: "Full CLRA registration with statutory Form V verification, computerized wage slip delivery.",
       keyRegulations: [
@@ -1192,27 +1192,27 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
           "Deployment of furnace helpers, crane operators, structural fitters, and certified riggers with continuous high-temperature PPE enforcement.",
       },
       {
-        title: "100-Ton Weighbridge & Rail Siding Guarding",
+        title: "100-Ton Weighbridge & Rail Siding shift techniciansing",
         description:
           "Strict gross/tare weighbridge inspection, rail-rake loading verification, scrap yard anti-shrinkage sentries, and perimeter drone monitoring.",
       },
       {
         title: "Aerospace & Tech Campus Facility Management",
         description:
-          "Cleanroom maintenance, mechanized floor scrubbing, BMS control, and executive security for MIHAN aviation and software centers.",
+          "Cleanroom maintenance, mechanized floor scrubbing, BMS control, and executive workforce operations for MIHAN aviation and software centers.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "3 Hours (Rapid mobilization across Butibori, Hingna & MIHAN)",
-      benchStrength: "500+ Heavy Industry Workers & Security Guards on Standby",
-      supervisoryRatio: "1:8 Supervisory Ratio with Mobile Patrol Command",
-      patrolTechnology: "GPS Geofenced Patrols & High-Mast Infrared Perimeter Cameras",
+      benchStrength: "500+ Heavy Industry Workers & skilled industrial workers on Standby",
+      supervisoryRatio: "1:8 Supervisory Ratio with Mobile supervisory inspection Command",
+      safetyAndOpsSystem: "GPS Geofenced supervisory inspection & High-Mast Infrared Perimeter Cameras",
     },
     faqs: [
       {
         question: "Do you provide scrap pilferage protection for steel plants in Butibori?",
         answer:
-          "Yes. OperateServices specializes in heavy metallurgy security across Butibori and Chandrapur, utilizing double-check weighbridge protocols, randomized tare-weight verification, magnet-free gate checks, and 24x7 scrap yard physical sentries backed by BNS Section 303 anti-theft prosecution SOPs.",
+          "Yes. OperateServices specializes in heavy metallurgy workforce operations across Butibori and Chandrapur, utilizing double-check weighbridge protocols, randomized tare-weight verification, magnet-free gate checks, and 24x7 scrap yard physical sentries backed by BNS Section 303 anti-theft prosecution SOPs.",
       },
       {
         question: "Can OperateServices supply blue-collar labor under MIDC Group D+ incentive schemes in Vidarbha?",
@@ -1227,9 +1227,9 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
     tagline: "Aerospace Tooling, Electrical Switchgear & Agro-Industrial Workforce Network",
     state: "Maharashtra",
     region: "North Maharashtra (Khandesh Belt)",
-    heroHeadline: "Specialized Technical Blue-Collar Contractors & Corporate Security for Ambad, Satpur & Sinnar MIDC",
+    heroHeadline: "Specialized Technical Blue-Collar Contractors & Corporate workforce operations for Ambad, Satpur & Sinnar MIDC",
     description:
-      "OperateServices is an Integrated B2B Industrial Workforce & Facility Partner across North Maharashtra, supplying certified CNC operators, high-voltage electrical switchgear technicians, agricultural processing manpower, and PSARA security.",
+      "OperateServices is an Integrated B2B Industrial Workforce & Facility Partner across North Maharashtra, supplying certified CNC operators, high-voltage electrical switchgear technicians, agricultural processing manpower, and CLRA & ISO 45001 workforce operations.",
     strategicImportance:
       "Nashik is a premier manufacturing triangle hosting Hindustan Aeronautics Limited (HAL Ozar), major defense aerospace suppliers, Bosch, ABB, Schneider Electric, and Mahindra & Mahindra, requiring high-precision technical talent and secure installations.",
     keyIndustrialZones: [
@@ -1262,7 +1262,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
       "Winery, Beverage & Modern Agro-Food Processing",
     ],
     stateComplianceFramework: {
-      psaraRule: "Maharashtra Private Security Agencies Rules, 2007 (Nashik Police Commissionerate)",
+      clraAndSafetyRule: "Maharashtra Private industrial staffing agencies Rules, 2007 (Nashik Police Commissionerate)",
       minimumWageAuthority: "Deputy Labour Commissioner Office, Nashik Division (Zone I / II Schedules)",
       clraRequirements: "Mandatory Form V principal employer validation, wage register Form B compliance.",
       keyRegulations: [
@@ -1285,16 +1285,16 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
           "Substation electricians, control panel wirers, and transformer maintenance technicians certified for industrial high-voltage facilities.",
       },
       {
-        title: "Facility Security & Defense-Grade Guarding",
+        title: "Facility workforce operations & Defense-Grade shift techniciansing",
         description:
-          "PSARA-licensed perimeter guards, access control, material inward/outward gate pass tracking, and 24x7 control room surveillance.",
+          "CLRA Form-VI statutory compliant perimeter shift technicians, access control, material inward/outward gate pass tracking, and 24x7 control room surveillance.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "3 Hours (Rapid mobilization across Ambad, Satpur & Sinnar)",
-      benchStrength: "400+ Industrial Technicians & Guarding Personnel",
+      benchStrength: "400+ Industrial Technicians & shift techniciansing Personnel",
       supervisoryRatio: "1:8 Supervisory Ratio",
-      patrolTechnology: "RFID Checkpoint Logging & Mobile Patrol Units",
+      safetyAndOpsSystem: "RFID Checkpoint Logging & Mobile supervisory inspection Units",
     },
     faqs: [
       {
@@ -1303,9 +1303,9 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
           "Yes. OperateServices supplies screened, trade-tested CNC and VMC machine operators, quality inspectors, and assembly line helpers in Ambad and Satpur MIDC with full statutory compliance under the Engineering Minimum Wage schedule.",
       },
       {
-        question: "Can OperateServices provide defense-adjacent facility security near HAL Ozar?",
+        question: "Can OperateServices provide defense-adjacent facility workforce operations near HAL Ozar?",
         answer:
-          "Yes. OperateServices deploys ex-servicemen security guards with rigorous background verification through Maharashtra Police for high-security defense engineering and aerospace ancillary installations.",
+          "Yes. OperateServices deploys ex-servicemen skilled industrial workers with rigorous background verification through Maharashtra Police for high-workforce operations defense engineering and aerospace ancillary installations.",
       },
     ],
   },
@@ -1320,9 +1320,9 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
     tagline: "Machine Tools, CBIC Priority Nodes & Mega Logistics Workforce Shield",
     state: "Karnataka",
     region: "South-Central Karnataka (NH-48 Axis)",
-    heroHeadline: "Integrated B2B Industrial Workforce, Technical MEP & PSARA Security for Peenya to Vasanthanarasapura",
+    heroHeadline: "Integrated B2B Industrial Workforce, Technical MEP & CLRA & ISO 45001 workforce operations for Peenya to Vasanthanarasapura",
     description:
-      "OperateServices operates as an Integrated B2B Industrial Workforce & Facility Partner across NH-48, supplying factory assembly labor, licensed HT/LT electricians, container unloading hamali gangs, and PSARA security from Peenya to Tumakuru.",
+      "OperateServices operates as an Integrated B2B Industrial Workforce & Facility Partner across NH-48, supplying factory assembly labor, licensed HT/LT electricians, container unloading hamali gangs, and CLRA & ISO 45001 workforce operations from Peenya to Tumakuru.",
     strategicImportance:
       "The heaviest manufacturing and freight logistics spine in South India connecting Bengaluru to Mumbai along Asian Highway 47. Houses over 12,000 factories across Peenya (South Asia largest MSME estate), Nelamangala logistics parks, and the 8,484-acre CBIC node at Vasanthanarasapura.",
     keyIndustrialZones: [
@@ -1355,7 +1355,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       "Food Processing, Cold Chains & Agricultural Packaging",
     ],
     stateComplianceFramework: {
-      psaraRule: "Karnataka Private Security Agencies Rules, 2008 (ADGP Internal Security Division Controlling Authority)",
+      clraAndSafetyRule: "Karnataka Private industrial staffing agencies Rules, 2008 (ADGP Internal workforce operations Division Controlling Authority)",
       minimumWageAuthority: "Government of Karnataka Labour Department (Notification No. KAE 411 LWA 2023 - May 2026 Consolidated Sched)",
       clraRequirements: "Mandatory registration under Contract Labour (Regulation & Abolition) Karnataka Rules with Form V principal verification.",
       keyRegulations: [
@@ -1380,16 +1380,16 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
           "Dedicated crews for container stuffing/destuffing, pallet jack movement, godown stacking, and inventory putaway across Nelamangala and Dobbaspet warehouses.",
       },
       {
-        title: "PSARA Enterprise Guarding & Weighbridge Audit",
+        title: "CLRA & ISO 45001 enterprise industrial manpower & Weighbridge Audit",
         description:
-          "Licensed security personnel, automated boom barrier gate passes, weighbridge gross/tare audit, and roving highway night patrols.",
+          "Licensed deployed industrial workforce, automated boom barrier gate passes, weighbridge gross/tare audit, and roving highway Night-Shift Utility & Safety Oversights.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "2 Hours (Immediate response across Peenya, Nelamangala & Dobbaspet)",
-      benchStrength: "700+ Vetted Industrial Workers & Guards on Active Roster",
-      supervisoryRatio: "1:8 Field Supervisor-to-Guard Ratio",
-      patrolTechnology: "RFID Geofenced Checkpoints & Mobile QR Patrol System",
+      benchStrength: "700+ Vetted Industrial Workers & shift technicians on Active Roster",
+      supervisoryRatio: "1:8 Field Supervisor-to-shift technicians Ratio",
+      safetyAndOpsSystem: "RFID Geofenced Checkpoints & Mobile QR supervisory inspection System",
     },
     faqs: [
       {
@@ -1398,21 +1398,21 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
           "OperateServices mitigates labor friction through strict 7th-of-the-month direct bank wage transfers, biometric muster verification, complete EPF/ESIC transparency delivered directly to the plant HR, and active coordination with Peenya and Nelamangala police stations.",
       },
       {
-        question: "What are the statutory minimum wage rates in Karnataka Zone 1 for security and factory workers?",
+        question: "What are the statutory minimum wage rates in Karnataka Zone 1 for workforce operations and factory workers?",
         answer:
-          "Under Karnataka May 2026 unified notification, Zone 1 (Greater Bengaluru Authority) prescribes minimum monthly wages of ₹24,407 for unskilled workers, ₹26,745 for semi-skilled/security guards, ₹29,316 for skilled electricians, and ₹32,145 for highly skilled supervisors, inclusive of ₹1,030.80 monthly VDA.",
+          "Under Karnataka May 2026 unified notification, Zone 1 (Greater Bengaluru Authority) prescribes minimum monthly wages of ₹24,407 for unskilled workers, ₹26,745 for semi-skilled/skilled industrial workers, ₹29,316 for skilled electricians, and ₹32,145 for highly skilled supervisors, inclusive of ₹1,030.80 monthly VDA.",
       },
     ],
   },
   {
     slug: "bengaluru-airport-kolar-aerospace-corridor",
     name: "Bengaluru Airport, Aerospace & Defense Corridor (NH-44 / NH-75)",
-    tagline: "Cleanroom Aerospace Janitorial, Avionics Security & Two-Wheeler OEM Manpower",
+    tagline: "Cleanroom Aerospace Janitorial, Avionics workforce operations & Two-Wheeler OEM Manpower",
     state: "Karnataka",
     region: "Eastern Karnataka (Bengaluru Rural & Kolar)",
     heroHeadline: "High-Precision Technical Workforce & AS9100/ISO-Compliant Facility Services for Devanahalli to Narasapura",
     description:
-      "OperateServices is an Integrated B2B Workforce & Facility Partner across eastern Karnataka, delivering cleanroom sanitization, avionics facility security, automotive assembly line staffing, and mega-warehouse pickers from Devanahalli to Narasapura.",
+      "OperateServices is an Integrated B2B Workforce & Facility Partner across eastern Karnataka, delivering cleanroom sanitization, avionics facility workforce operations, automotive assembly line staffing, and mega-warehouse pickers from Devanahalli to Narasapura.",
     strategicImportance:
       "India premier aerospace, defense electronics, and automobile manufacturing belt. Hosts Kempegowda International Airport (BLR), the 3,000-acre Devanahalli Aerospace Park (Boeing, Airbus Tier-1s, Collins), and massive automotive plants in Narasapura (Honda, Scania).",
     keyIndustrialZones: [
@@ -1450,11 +1450,11 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       "Cleanroom Pharmaceutical Formulations & Medical Devices",
     ],
     stateComplianceFramework: {
-      psaraRule: "Karnataka Private Security Agencies Rules, 2008 (ADGP Internal Security Division, Palace Road)",
+      clraAndSafetyRule: "Karnataka Private industrial staffing agencies Rules, 2008 (ADGP Internal workforce operations Division, Palace Road)",
       minimumWageAuthority: "Labour Department Karnataka (Zone 1 Devanahalli / Zone 2 Hoskote & Narasapura Schedules)",
       clraRequirements: "Mandatory Form V principal employer issuance, computerized wage registers, and digital ECRs.",
       keyRegulations: [
-        "AS9100 / ISO 27001 Physical Security & Cleanroom Hygiene Standards",
+        "AS9100 / ISO 27001 Physical workforce operations & Cleanroom Hygiene Standards",
         "Karnataka Factories Rules, 1969 & Hazardous Process Disclosure (Sec 41B)",
         "Bharatiya Nyaya Sanhita, 2023 — Section 303 & Section 112 Cargo Theft Suppression",
         "Karnataka Labour Welfare Fund (KLWF) Remittance",
@@ -1474,16 +1474,16 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
           "Turnkey deployment of assembly helpers, CNC operators, quality sorters, and high-voltage maintenance electricians across Hoskote and Narasapura.",
       },
       {
-        title: "Airport-Adjacent High Security & Air Cargo Escorts",
+        title: "Airport-Adjacent High workforce operations & Air Cargo Escorts",
         description:
           "Armed sentries, biometric turnstile integration, bonded cargo transit escorts, and 24x7 control room CCTV monitoring.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "2 Hours (Immediate response across Devanahalli, Hoskote & Narasapura)",
-      benchStrength: "600+ Screened Industrial Technicians & Security Officers",
+      benchStrength: "600+ Screened Industrial Technicians & Site Safety & Operations Supervisor",
       supervisoryRatio: "1:8 Dedicated Field Officer Ratio",
-      patrolTechnology: "Automated ANPR Boom Barriers & Real-Time GPS Guard Tour Tracking",
+      safetyAndOpsSystem: "Automated ANPR Boom Barriers & Real-Time GPS supervisory shift audit Tracking",
     },
     faqs: [
       {
@@ -1504,9 +1504,9 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
     tagline: "10-Lane Expressway Auto Cluster, JIT Dock Labor & Biopharma Facility Support",
     state: "Karnataka",
     region: "Southern Karnataka (Bengaluru-Mysuru Expressway)",
-    heroHeadline: "Just-In-Time Assembly Helpers, Wastewater STP/ETP Techs & Plant Security for Bidadi & Mysuru",
+    heroHeadline: "Just-In-Time Assembly Helpers, Wastewater STP/ETP Techs & Plant workforce operations for Bidadi & Mysuru",
     description:
-      "OperateServices operates as an Integrated Industrial Workforce & Facility Partner along the 10-lane expressway, providing Toyota-ecosystem dock labor, biopharma ETP operators, and PSARA security from Bidadi to Nanjangud.",
+      "OperateServices operates as an Integrated Industrial Workforce & Facility Partner along the 10-lane expressway, providing Toyota-ecosystem dock labor, biopharma ETP operators, and CLRA & ISO 45001 workforce operations from Bidadi to Nanjangud.",
     strategicImportance:
       "Home to Toyota Kirloskar Motor (TKM), Bosch, Coca-Cola, specialty plastics in Harohalli, and large pharmaceutical formulation plants in Nanjangud (Jubilant, Nestlé), connected by the high-speed NH-275 expressway.",
     keyIndustrialZones: [
@@ -1539,7 +1539,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       "FMCG Beverage Bottling & Food Processing Plants",
     ],
     stateComplianceFramework: {
-      psaraRule: "Karnataka Private Security Agencies Rules, 2008 (Ramanagara / Mysuru Police Commissionerate)",
+      clraAndSafetyRule: "Karnataka Private industrial staffing agencies Rules, 2008 (Ramanagara / Mysuru Police Commissionerate)",
       minimumWageAuthority: "Labour Department Karnataka (Zone 2 Mysuru & Ramanagara Municipal Schedules)",
       clraRequirements: "Complete CLRA contractor licensing with Form V principal validation and digital muster rolls.",
       keyRegulations: [
@@ -1563,16 +1563,16 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
           "Certified environmental technicians managing chemical dosing, clarifiers, filter press dewatering, and KSPCB log compliance for biopharma units in Nanjangud.",
       },
       {
-        title: "Factory Perimeter Guarding & Emergency QRT",
+        title: "Factory Perimeter shift techniciansing & Emergency Rapid Breakdown Team",
         description:
-          "PSARA-licensed security guards, fire safety wardens, vehicle inspection mirrors, and quick reaction motorized patrols along the expressway.",
+          "CLRA Form-VI statutory compliant skilled industrial workers, fire safety wardens, vehicle inspection mirrors, and quick reaction motorized supervisory inspection along the expressway.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "3 Hours (Rapid deployment across Bidadi, Harohalli & Mysuru)",
-      benchStrength: "500+ Industrial Associates & Security Personnel on Standby",
+      benchStrength: "500+ Industrial Associates & deployed industrial workforce on Standby",
       supervisoryRatio: "1:8 Field Officer Ratio with Centralized Operations Desk",
-      patrolTechnology: "Biometric Gate Turnstiles & GPS Geofenced Patrol Logging",
+      safetyAndOpsSystem: "Biometric Gate Turnstiles & GPS Geofenced supervisory inspection Logging",
     },
     faqs: [
       {
@@ -1593,9 +1593,9 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
     tagline: "Commercial Vehicles, Foundries & Precision Hydraulics Industrial Workforce",
     state: "Karnataka",
     region: "North Karnataka (Hubballi-Dharwad & Belagavi)",
-    heroHeadline: "Bulk Blue-Collar Factory Labor, Riggers & Industrial Guarding for Dharwad & Belagavi Foundries",
+    heroHeadline: "Bulk Blue-Collar Factory Labor, Riggers & Industrial shift techniciansing for Dharwad & Belagavi Foundries",
     description:
-      "OperateServices operates as an Integrated B2B Workforce Partner across North Karnataka, supplying commercial vehicle assembly helpers, foundry molders, heavy machinery riggers, and PSARA security across the 6,042-acre BMIC Dharwad node.",
+      "OperateServices operates as an Integrated B2B Workforce Partner across North Karnataka, supplying commercial vehicle assembly helpers, foundry molders, heavy machinery riggers, and CLRA & ISO 45001 workforce operations across the 6,042-acre BMIC Dharwad node.",
     strategicImportance:
       "A flagship national manufacturing hub under the Bengaluru-Mumbai Industrial Corridor (NICDC/KIADB). Anchored by Tata Motors Commercial Vehicles, Marcopolo bus body building, precision foundries in Belagavi, and multi-modal freight logistics.",
     keyIndustrialZones: [
@@ -1628,7 +1628,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       "Agro-Machinery & Textile Manufacturing",
     ],
     stateComplianceFramework: {
-      psaraRule: "Karnataka Private Security Agencies Rules, 2008 (Hubballi-Dharwad Police Commissionerate)",
+      clraAndSafetyRule: "Karnataka Private industrial staffing agencies Rules, 2008 (Hubballi-Dharwad Police Commissionerate)",
       minimumWageAuthority: "Labour Department Karnataka (Zone 2 Municipal Corporation Schedules)",
       clraRequirements: "Comprehensive CLRA contractor licensing with Form V principal validation.",
       keyRegulations: [
@@ -1652,16 +1652,16 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
           "Certified riggers, crane operators, and hydraulic jack crews executing safe machinery positioning, press dismantling, and line re-erection.",
       },
       {
-        title: "Industrial Perimeter Guarding & Weighbridge Security",
+        title: "Industrial Perimeter shift techniciansing & Weighbridge workforce operations",
         description:
-          "PSARA-licensed guards, material gate pass verification, weighbridge anti-pilferage sentries, and 24x7 roving motorized patrols.",
+          "CLRA Form-VI statutory compliant shift technicians, material gate pass verification, weighbridge anti-pilferage sentries, and 24x7 roving motorized supervisory inspection.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "3 Hours (Rapid deployment across Belur, Mummigatti & Belagavi)",
-      benchStrength: "450+ Skilled Industrial Laborers & Security Personnel",
+      benchStrength: "450+ Skilled Industrial Laborers & deployed industrial workforce",
       supervisoryRatio: "1:8 Supervisory Ratio",
-      patrolTechnology: "RFID Guard Tour System & High-Definition CCTV Gate Logging",
+      safetyAndOpsSystem: "RFID Digital Shift Audit & DPR Log System & High-Definition CCTV Gate Logging",
     },
     faqs: [
       {
@@ -1679,12 +1679,12 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
   {
     slug: "ballari-chitradurga-steel-minerals-belt",
     name: "Ballari – Chitradurga Steel, Metallurgy & Mineral Belt (NH-67 / NH-50)",
-    tagline: "Extreme-Environment Integrated Steel Guarding & Rail-Rake Loading Gangs",
+    tagline: "Extreme-Environment Integrated Steel shift techniciansing & Rail-Rake Loading Gangs",
     state: "Karnataka",
     region: "Central & Northern Mining Corridor",
-    heroHeadline: "High-Temperature Metallurgy Workforce, Weighbridge Audit & Security for Toranagallu JSW & Ballari",
+    heroHeadline: "High-Temperature Metallurgy Workforce, Weighbridge Audit & workforce operations for Toranagallu JSW & Ballari",
     description:
-      "OperateServices is an Integrated Industrial Workforce Partner across Karnataka mineral belt, supplying high-temperature blast furnace helpers, rail-rake loading gangs, weighbridge security, and scrap anti-pilferage sentries in Ballari.",
+      "OperateServices is an Integrated Industrial Workforce Partner across Karnataka mineral belt, supplying high-temperature blast furnace helpers, rail-rake loading gangs, weighbridge workforce operations, and scrap anti-pilferage sentries in Ballari.",
     strategicImportance:
       "Home to JSW Steel Toranagallu complex (one of the world largest integrated steel plants at 12+ MTPA), major sponge iron clusters, iron ore handling rail yards, and heavy cement manufacturing along NH-67 and NH-50.",
     keyIndustrialZones: [
@@ -1717,7 +1717,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       "Cement Manufacturing & Mineral Extraction",
     ],
     stateComplianceFramework: {
-      psaraRule: "Karnataka Private Security Agencies Rules, 2008 (Ballari / Vijayanagara District Police)",
+      clraAndSafetyRule: "Karnataka Private industrial staffing agencies Rules, 2008 (Ballari / Vijayanagara District Police)",
       minimumWageAuthority: "Labour Department Karnataka (Zone 2 District Headquarters / Metallurgy Schedules)",
       clraRequirements: "Mandatory Form V principal issuance, computerized wage slips, and ESI/WC coverage.",
       keyRegulations: [
@@ -1743,20 +1743,20 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       {
         title: "Weighbridge Integrity & Scrap Anti-Pilferage Sentries",
         description:
-          "Randomized tare weighbridge checks, CCTV monitoring of scrap dumping bays, under-vehicle scanning, and anti-shrinkage patrols.",
+          "Randomized tare weighbridge checks, CCTV monitoring of scrap dumping bays, under-vehicle scanning, and anti-shrinkage supervisory inspection.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "4 Hours (Emergency deployment across Toranagallu, Ballari & Hosapete)",
-      benchStrength: "400+ Metallurgy Laborers & Armed Industrial Sentries",
+      benchStrength: "400+ Metallurgy Laborers & Certified Furnace & Rigging Crews",
       supervisoryRatio: "1:8 Dedicated Field Officer Ratio",
-      patrolTechnology: "Long-Range Thermal Cameras & Geofenced Sentry Checkpoints",
+      safetyAndOpsSystem: "Long-Range Thermal Cameras & Geofenced Sentry Checkpoints",
     },
     faqs: [
       {
         question: "How does OperateServices prevent scrap metal theft in integrated steel plants in Ballari?",
         answer:
-          "OperateServices enforces a strict multi-tier anti-shrinkage protocol: dual-scale gross and tare weighbridge cross-verification, magnetic scanning at egress gates, undercover scrap yard audit sentries, and legal coordination with local police under BNS Section 303.",
+          "OperateServices enforces compliant dispatch workflows: dual-scale gross and tare weighbridge reconciliation, digital gate pass logging, certified operator supervision, and audit coordination under BNS Section 303.",
       },
       {
         question: "Do you provide high-temperature PPE trained labor for induction furnaces?",
@@ -1765,8 +1765,488 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       },
     ],
   },
+  {
+    slug: "rourkela-kalinganagar-angul-steel-belt",
+    name: "Rourkela – Kalinga Nagar – Angul Heavy Steel & Smelter Corridor",
+    tagline: "India's Premier Steel, Sponge Iron & Aluminium Smelter Manpower Belt",
+    state: "Odisha",
+    region: "Northern & Central Odisha Heavy Metallurgy Belt",
+    heroHeadline: "Certified MIG/TIG Welders, MW Fitters, Riggers & Khalasis for Rourkela, Kalinga Nagar & Angul",
+    description:
+      "OperateServices deploys coupon-tested 6G/MIG welders, Millwright Fitters, SWL-certified riggers, AC-TIG aluminium welders, and 50–100+ Khalasi crews for steel plants, potlines, and rolling mills across Odisha.",
+    strategicImportance:
+      "Hosting SAIL Rourkela Steel Plant, Tata Kalinga Nagar, JSPL Angul, Vedanta Jharsuguda, and NALCO, this industrial belt drives India's primary metal production. Plant expansions and annual kiln turnarounds require immediate synchronization of trade-tested welders, rotary equipment fitters, and Form 35 cleared Khalasi gangs.",
+    keyIndustrialZones: [
+      {
+        name: "Rourkela Steel & Kalunga Industrial Estate",
+        focus: "Blast Furnaces, Rolling Mills, Engineering Foundries & Refractory Works",
+        location: "Sundargarh District, Odisha",
+      },
+      {
+        name: "Kalinga Nagar Integrated Steel Hub (Jajpur)",
+        focus: "Integrated Steel Complexes, Ferroalloys, Slag Cement & Heavy Fabrication",
+        location: "Jajpur Road NH-20 / NH-53",
+      },
+      {
+        name: "Angul – Jharsuguda Smelter & Power Axis",
+        focus: "Primary Aluminium Potlines, CPP Thermal Units & Pellet Plants",
+        location: "Angul & Jharsuguda Corridors",
+      },
+    ],
+    targetSectors: [
+      "Integrated Steel & Rolling Mills",
+      "Aluminium Smelters & Potlines",
+      "Captive Thermal Power Stations",
+      "Heavy Structural Fabrication & Erection",
+    ],
+    stateComplianceFramework: {
+      clraAndSafetyRule: "Odisha CLRA Form-VI Rules + Factories Act Hazardous Heat & Smelter Compliance",
+      minimumWageAuthority: "Labour & ESI Department, Government of Odisha (Skilled / Semi-Skilled / Highly Skilled Schedules)",
+      clraRequirements: "State/Central CLRA Licensing, ISMW Registration, Form V Principal Employer Issuance & Form 35 Medicals.",
+      keyRegulations: [
+        "The Factories Act, 1948 (Odisha High-Heat & Confined Space Rules)",
+        "IBR / ASME Sec IX Welder Qualification & IS 13367 Rigging Codes",
+        "100% EPF TRRN, ESIC Pehchan & Workmen Compensation Coverage",
+      ],
+      statutoryAssurance:
+        "Complete monthly bank wage reconciliation, EPF ECR uploads, and DISH safety supervision protecting Odisha plant heads from Section 7A liability.",
+    },
+    operationalCapabilities: [
+      {
+        title: "232-Crew Scale Turnaround Mobilization",
+        description:
+          "Proven capacity to deploy balanced 30+ Welder, 19+ Fitter/MW Fitter, 25+ Rigger, and 75+ Khalasi squads led by Foremen and Safety Supervisors within 48–72 hours.",
+      },
+      {
+        title: "Aluminium AC-TIG & Rolling Mill Millwright Talent Bench",
+        description:
+          "Regional talent pools screened for smelter busbar AC-TIG welding, turbine alignment, and hot rolling stand maintenance.",
+      },
+    ],
+    deploymentMetrics: {
+      turnaroundHours: "48–72 Hours Multi-Trade Gang Mobilization",
+      benchStrength: "450+ Pre-Tested Welders, MW Fitters, Riggers & Khalasis",
+      supervisoryRatio: "1 Foreman / Safety Officer per 15–18 Workmen",
+      safetyAndOpsSystem: "Digital Biometric Muster + Coupon Test Matrix + ISO 45001 PTW Logs",
+    },
+    faqs: [
+      {
+        question: "Can OperateServices deploy IBR welders and 50+ Khalasis quickly in Angul or Rourkela?",
+        answer:
+          "Yes. Our Odisha trade benches pre-screen 6G IBR/MIG welders, Millwright Fitters, SWL Riggers, and Form 35 cleared Khalasis ready for 48–72 hour mobilization across Rourkela, Kalinga Nagar, Angul, and Jharsuguda.",
+      },
+    ],
+  },
+  {
+    slug: "paradip-refinery-port-belt",
+    name: "Paradip Refinery, Port & Fertilizer Heavy Industrial Belt",
+    tagline: "Coastal Refinery Piping, Marine Hull Welding & Port Rigging Manpower",
+    state: "Odisha",
+    region: "Jagatsinghpur Coastal Industrial Zone",
+    heroHeadline: "SS/Alloy Pipe Welders, Tankage Fabricators & Port Riggers for Paradip",
+    description:
+      "Turnaround piping, tank farm maintenance, fertilizer bagging, and marine fabrication manpower across Paradip Port Trust and petrochemical complexes.",
+    strategicImportance:
+      "Paradip serves as Eastern India's deep-draft hydrocarbon and fertilizer gateway. Turnaround shutdowns demand OISD-trained SS 316 TIG pipe welders, heat-exchanger fitters, dockside riggers, and full Central CLRA / Port-pass compliance.",
+    keyIndustrialZones: [
+      {
+        name: "Paradip Oil Refinery & Petrochemical Corridor",
+        focus: "Process Piping Turnarounds, Tank Terminals & Exchanger Overhauls",
+        location: "Jagatsinghpur NH-53",
+      },
+      {
+        name: "Paradip Port & Fertilizer Complex Belt",
+        focus: "Bulk Cargo Handling, Urea/DAP Ammonia Utilities & Dry Dock Marine Fabrication",
+        location: "Paradip Port Trust Axis",
+      },
+    ],
+    targetSectors: [
+      "Refineries & Petrochemicals",
+      "Fertilizers & Ammonia Utilities",
+      "Ports, Shipyards & Marine Fabrication",
+    ],
+    stateComplianceFramework: {
+      clraAndSafetyRule: "Central CLRA Form-VI + OISD Hydrocarbon Hot-Work & Dock Safety Compliance",
+      minimumWageAuthority: "Chief Labour Commissioner (Central) / Govt of Odisha Scheduled Rates",
+      clraRequirements: "Port-pass biometric clearance, Form 35 medicals, ESIC & Marine/Workmen Compensation.",
+      keyRegulations: [
+        "OISD Hot-Work Permit, Argon-Purge Confined Space & LOTO Controls",
+        "Dock Workers (Safety, Health and Welfare) Regulations",
+        "ASME B31.3 Process Piping & ISO 45001:2018",
+      ],
+      statutoryAssurance:
+        "Zero-rework radiography focus (<2% RT fail SLA) paired with transparent Central/State EPF and ESIC challans.",
+    },
+    operationalCapabilities: [
+      {
+        title: "OISD Hydrocarbon Shutdown Crews",
+        description:
+          "Pre-qualified SS/Alloy 6G TIG+ARC pipe welders, isometric fitters, and NEBOSH/DISH Safety Supervisors.",
+      },
+      {
+        title: "Marine Hull & Port Heavy Rigging",
+        description:
+          "FCAW marine structural welders, shipfitters, and tandem crane riggers cleared for port gate entry.",
+      },
+    ],
+    deploymentMetrics: {
+      turnaroundHours: "48 Hours Pre-Cleared Refinery & Port Entry",
+      benchStrength: "280+ Pipe Welders, Exchanger Fitters & Riggers",
+      supervisoryRatio: "1 QA/QC & Safety Supervisor per 15 Technicians",
+      safetyAndOpsSystem: "OISD PTW Readiness + Form 35 Medical Portal + Digital DPR",
+    },
+    faqs: [
+      {
+        question: "Are your Paradip pipe welders tested on SS 304/316 and alloy steels?",
+        answer:
+          "Yes. Every refinery pipe welder completes argon-purge 6G SS/CS coupon tests verified via RT/DP prior to Paradip deployment.",
+      },
+    ],
+  },
+  {
+    slug: "raipur-bhilai-korba-raigarh-power-steel-belt",
+    name: "Raipur – Bhilai – Korba – Raigarh Steel, Cement & Power Corridor",
+    tagline: "Chhattisgarh Heavy Metallurgy, Rotary Kiln & Super-Thermal Power Manpower",
+    state: "Chhattisgarh",
+    region: "Central India Industrial Belt",
+    heroHeadline: "Rolling Mill Fitters, Kiln Hardfacing Welders & Khalasi Gangs for Raipur, Korba & Raigarh",
+    description:
+      "High-heat steel melting, sponge iron kiln, cement VRM overhaul, and thermal power boiler maintenance crews across Chhattisgarh.",
+    strategicImportance:
+      "Encompassing Urla-Siltara Raipur, Bhilai Steel corridor, Korba's thermal power cluster, and Raigarh's sponge-iron/rolling mill belt, Chhattisgarh requires rugged shutdown maintenance gangs and continuous shift helpers.",
+    keyIndustrialZones: [
+      {
+        name: "Siltara & Urla Industrial Areas (Raipur)",
+        focus: "Rolling Mills, Sponge Iron Kilns, Heavy Structural Fabrication & Wire Drawing",
+        location: "Raipur NH-30 / NH-53",
+      },
+      {
+        name: "Bhilai Heavy Steel & Fabrication Belt",
+        focus: "Rail & Plate Mills, Refractory Relining, Blast Furnace Overhauls",
+        location: "Durg–Bhilai Axis",
+      },
+      {
+        name: "Korba Thermal Power & Aluminium Hub / Raigarh Sponge Belt",
+        focus: "High-Pressure Boiler IBR Maintenance, CHP Conveyors & Kiln Hardfacing",
+        location: "Korba & Raigarh",
+      },
+    ],
+    targetSectors: [
+      "Steel & Sponge Iron Kilns",
+      "Thermal Power & Captive Co-Generation",
+      "Cement Clinker & VRM Plants",
+      "Heavy Structural Fabrication",
+    ],
+    stateComplianceFramework: {
+      clraAndSafetyRule: "Chhattisgarh CLRA Form-VI + Factories Act High-Heat & IBR Shutdown Compliance",
+      minimumWageAuthority: "Labour Department, Government of Chhattisgarh (Zone A/B/C Industrial Schedules)",
+      clraRequirements: "Form V Principal Employer registration, ISMW tracking, EPF/ESIC & Form 35 fitness.",
+      keyRegulations: [
+        "Indian Boiler Regulations (IBR) & Chhattisgarh Factories Rules",
+        "ISO 45001:2018 Height Work, Confined Space & Hot-Work PTW",
+        "100% EPF, ESIC & Workmen Compensation Policy",
+      ],
+      statutoryAssurance:
+        "Complete monthly statutory compliance binder shielding steel, cement, and power plants from principal employer risks.",
+    },
+    operationalCapabilities: [
+      {
+        title: "Hardfacing Welders & Rotary Kiln MW Fitters",
+        description:
+          "VRM roller, crusher liner, and kiln tyre/trunnion alignment teams backed by heavy Khalasi riggers.",
+      },
+      {
+        title: "Boiler Tube IBR & Rolling Stand Turnarounds",
+        description:
+          "Rapid 48-hour mobilization for forced outages and planned annual maintenance across Korba & Raigarh.",
+      },
+    ],
+    deploymentMetrics: {
+      turnaroundHours: "48–72 Hours Emergency & Scheduled Outage Readiness",
+      benchStrength: "350+ Welders, Millwright Fitters & Furnace Khalasis",
+      supervisoryRatio: "1 Foreman / Safety Officer per 16 Workmen",
+      safetyAndOpsSystem: "Biometric Muster + Heat/Dust PPE Enforcement + Daily DPR",
+    },
+    faqs: [
+      {
+        question: "Do you support hardfacing welding and kiln alignment for Chhattisgarh cement and sponge iron units?",
+        answer:
+          "Yes. We deploy specialized FCAW/MIG hardfacing welders, Rotary Kiln MW Fitters, structural fabricators, and furnace Khalasis across Raipur, Baloda Bazar, Raigarh, and Korba.",
+      },
+    ],
+  },
+  {
+    slug: "jamnagar-hazira-dahej-petrochemical-belt",
+    name: "Jamnagar – Hazira – Dahej – Ankleshwar Petrochemical & Shipyard Belt",
+    tagline: "Western India Mega-Refinery, Chemical & Heavy Fabrication Manpower Corridor",
+    state: "Gujarat",
+    region: "Saurashtra & South Gujarat Industrial Spine",
+    heroHeadline: "6G SS/Alloy TIG Welders, Pipe Fitters & Turnaround Crews across Gujarat",
+    description:
+      "Precision petrochemical shutdown piping, LNG/tankage erection, offshore/shipyard structural fabrication, and chemical plant utility operators.",
+    strategicImportance:
+      "Home to the world's largest refining complex (Jamnagar), heavy fabrication yards (Hazira), and GIDC PCPIR estates (Dahej, Ankleshwar, Sanand), Gujarat commands the highest welding QA/QC standards and strict GIDC/DISH safety inspections.",
+    keyIndustrialZones: [
+      {
+        name: "Jamnagar Refining & Petrochemical Zone",
+        focus: "Mega Refinery Turnarounds, Coker & FCC Unit Pipe Welding, Heavy Rigging",
+        location: "Jamnagar District",
+      },
+      {
+        name: "Hazira Heavy Engineering & Marine Corridor",
+        focus: "Pressure Vessels, Offshore Modules, Shipyard Hull Fabrication & Heavy Erection",
+        location: "Surat–Hazira Belt",
+      },
+      {
+        name: "Dahej PCPIR & Ankleshwar Chemical Estates / Sanand Auto Hub",
+        focus: "SS/Duplex Chemical Piping, Reactor Maintenance & Automotive Press/Welding",
+        location: "Bharuch & Ahmedabad Belts",
+      },
+    ],
+    targetSectors: [
+      "Refineries & Petrochemicals",
+      "Process Chemicals & Fertilizers",
+      "Heavy Engineering, Shipyards & Fabrication",
+      "Automotive & EV Manufacturing",
+    ],
+    stateComplianceFramework: {
+      clraAndSafetyRule: "Gujarat CLRA Rules, BOCW Act, DISH Safety Officers & OISD / GPCB Utility Standards",
+      minimumWageAuthority: "Labour & Employment Dept, Govt of Gujarat (Zone I & Zone II Schedules)",
+      clraRequirements: "ISMW registration for specialized turnaround welders, ESIC/WC coverage & Form 35 checkups.",
+      keyRegulations: [
+        "Gujarat Factories Rules & DISH Accredited Safety Officer Mandates",
+        "ASME Sec IX / API 1104 / AWS D1.1 Trade Testing Standards",
+        "100% Bank NEFT Payroll, EPF ECR & Gujarat LWF Compliance",
+      ],
+      statutoryAssurance:
+        "Audited monthly payroll binders, pre-verified gate-pass packs, and <2% radiography rework SLA across Western India turnarounds.",
+    },
+    operationalCapabilities: [
+      {
+        title: "Exotic Alloy & SS 6G TIG/ARC Turnaround Gangs",
+        description:
+          "Certified welders, isometric pipe fitters, and heavy exchanger pull riggers for compressed shutdown timelines.",
+      },
+      {
+        title: "Pressure Vessel & Marine Fabrication Teams",
+        description:
+          "Code-compliant SAW/FCAW/MIG structural fabricators and fitters ready for Hazira and Bharuch EPC yards.",
+      },
+    ],
+    deploymentMetrics: {
+      turnaroundHours: "48–72 Hours Pre-Screened Shutdown Deployment",
+      benchStrength: "400+ ASME/IBR Welders, Pipe Fitters & DISH Safety Officers",
+      supervisoryRatio: "1 QA/QC & HSE Supervisor per 15 Crew",
+      safetyAndOpsSystem: "NDT Rework Tracker + PTW Clearance Logs + Biometric Shift Control",
+    },
+    faqs: [
+      {
+        question: "Can OperateServices mobilize inter-state 6G TIG welders and fitters into Jamnagar or Dahej?",
+        answer:
+          "Yes. We mobilize coupon-tested CS, SS, and alloy 6G welders alongside isometric pipe fitters with complete ISMW registration, ESIC/WC cover, and Form 35 medical clearance.",
+      },
+    ],
+  },
+  {
+    slug: "sriperumbudur-oragadam-ennore-auto-power-belt",
+    name: "Sriperumbudur – Oragadam – Ennore Automotive, EV & Port Belt",
+    tagline: "Southern India OEM Manufacturing, CNC Shopfloor & Coastal Power Manpower",
+    state: "Tamil Nadu",
+    region: "Chennai Metropolitan Manufacturing Spine",
+    heroHeadline: "CO2 MIG Welders, ITI Fitters, CNC Hands & Power Plant Crews in Chennai Belt",
+    description:
+      "Supplying IATF-ready automotive assembly operators, CO2 tack welders, port fabrication hands, and thermal power maintenance crews across SIPCOT corridors.",
+    strategicImportance:
+      "Encompassing Oragadam, Sriperumbudur, Maraimalai Nagar, Ambattur, and Ennore Port/Power clusters, Chennai's industrial corridor demands disciplined ITI production teams alongside heavy fabrication & port logistics trades.",
+    keyIndustrialZones: [
+      {
+        name: "Oragadam & Sriperumbudur SIPCOT Auto/EV Corridor",
+        focus: "OEM Chassis Welding, Press Shops, CNC Machining & EV Battery Assembly",
+        location: "Kancheepuram NH-48 / SH-48",
+      },
+      {
+        name: "Ennore – Manali Petrochemical & Thermal Hub",
+        focus: "Thermal Power Boiler Overhaul, Petrochemical Piping & Bulk Port Cargo Handling",
+        location: "North Chennai Coastal Axis",
+      },
+    ],
+    targetSectors: [
+      "Automotive & EV Manufacturing",
+      "Thermal Power & Refineries",
+      "Heavy Engineering & CNC Machining",
+      "3PL Warehousing & Port Terminals",
+    ],
+    stateComplianceFramework: {
+      clraAndSafetyRule: "Tamil Nadu CLRA Act, IATF 16949 Competency Records & TN Factories Act Compliance",
+      minimumWageAuthority: "Commissioner of Labour, Govt of Tamil Nadu (Engineering & Auto Zone Schedules)",
+      clraRequirements: "Form V Principal Employer verification, TN LWF compliance, EPF TRRN & ESIC.",
+      keyRegulations: [
+        "Tamil Nadu Factories Act & ESD / HV EV Safety Protocols",
+        "IBR & Structural Welding Codes for Ennore Power/Port Sites",
+        "100% Statutory Minimum Wage, Bonus & Leave-With-Wages Compliance",
+      ],
+      statutoryAssurance:
+        "Audit-proof Tamil Nadu wage registers, 1/6th reliever pools preventing takt-time disruption, and bilingual site supervisors.",
+    },
+    operationalCapabilities: [
+      {
+        title: "ITI Assembly, CO2 Welder & CNC Production Lines",
+        description:
+          "5S-inducted press operators, robotic cell loaders, and quality inspectors sustaining 99%+ daily fill-rates.",
+      },
+      {
+        title: "Coastal Power & Petrochemical Maintenance",
+        description:
+          "IBR/pipe welders, MW fitters, and heavy riggers supporting Ennore & Manali scheduled shutdowns.",
+      },
+    ],
+    deploymentMetrics: {
+      turnaroundHours: "48 Hours SIPCOT Cluster Staffing & Shutdown Readiness",
+      benchStrength: "320+ ITI Technicians, MIG Welders, MW Fitters & Riggers",
+      supervisoryRatio: "1 Tamil/English Site Coordinator per 18 Staff",
+      safetyAndOpsSystem: "IATF Skill Matrix + Digital Biometric Shift Attendance",
+    },
+    faqs: [
+      {
+        question: "Do you supply ITI CO2 welders and CNC machine operators in Oragadam and Sriperumbudur?",
+        answer:
+          "Yes. OperateServices supplies ITI-qualified MIG/CO2 welders, CNC/VMC machine tenders, forklift drivers, and QC helpers on fully compliant third-party CLRA payroll.",
+      },
+    ],
+  },
+  {
+    slug: "vizag-kakinada-steel-shipyard-belt",
+    name: "Visakhapatnam – Kakinada Steel, Shipyard & Petro-Corridor",
+    tagline: "Coastal Steel, Naval Dry-Dock Marine Fabrication & Pharma Hub Staffing",
+    state: "Andhra Pradesh",
+    region: "North Coastal AP Heavy Industry & Pharma Spine",
+    heroHeadline: "Shipyard Hull Welders, Steel Mill Fitters & Pharma Utility Staff for Vizag-Kakinada",
+    description:
+      "Deploy marine FCAW/MIG welders, steel blast-furnace fitters, heavy dock riggers, and Parawada pharma AHU/HVAC technicians across AP.",
+    strategicImportance:
+      "Visakhapatnam (RINL Vizag Steel, Hindustan Shipyard, Parawada Pharma City) and Kakinada Deepwater Port combine heavy steel metallurgy, shipbuilding fabrication, and cleanroom pharma manufacturing.",
+    keyIndustrialZones: [
+      {
+        name: "Vizag Steel Plant & Shipbuilding Marine Belt",
+        focus: "Blast Furnace Maintenance, Marine Hull Fabrication & Heavy Quay Rigging",
+        location: "Gajuwaka–HSL Axis",
+      },
+      {
+        name: "Parawada Jawaharlal Nehru Pharma City & Kakinada Port",
+        focus: "SS Process Piping, Cleanroom Utilities/AHU MEP & Deepwater Cargo Handling",
+        location: "Anakapalli & Kakinada Corridors",
+      },
+    ],
+    targetSectors: [
+      "Integrated Steel & Shipyards",
+      "Pharmaceuticals & Process Chemicals",
+      "Ports & Deepwater Offshore Terminals",
+    ],
+    stateComplianceFramework: {
+      clraAndSafetyRule: "Andhra Pradesh CLRA Form-VI, Dock Workers Safety Act & Central CLC Norms",
+      minimumWageAuthority: "Commissioner of Labour, Govt of Andhra Pradesh (Engineering/Pharma Schedules)",
+      clraRequirements: "Port/Shipyard gate clearances, Form 35 medicals & 100% EPF/ESIC digital ECRs.",
+      keyRegulations: [
+        "ABS/IRS Marine Hull Welding & Confined-Space Gas Monitoring",
+        "WHO-GMP Pharma Cleanroom Utility Hygiene Standards",
+        "Factories Act 1948 & AP Labour Welfare Fund Compliance",
+      ],
+      statutoryAssurance:
+        "Zero Principal Employer audit defects with verified port-pass rosters and Form 35 clearances.",
+    },
+    operationalCapabilities: [
+      {
+        title: "Marine Hull Fabrication & Offshore Piping",
+        description:
+          "Dry-dock hull plate welders, shipfitters, and heavy-lift riggers tested on UT/RT standards.",
+      },
+      {
+        title: "Pharma Process Piping & Cleanroom Utilities",
+        description:
+          "SS 316 orbital/TIG welders, chiller/AHU technicians, and WHO-GMP process helpers.",
+      },
+    ],
+    deploymentMetrics: {
+      turnaroundHours: "48–72 Hours Dry-Dock & Shutdown Mobilization",
+      benchStrength: "260+ Marine Welders, Fitters, Riggers & MEP Techs",
+      supervisoryRatio: "1 Marine/Plant Supervisor per 15 Staff",
+      safetyAndOpsSystem: "Confined-Space Gas Logs + UT Weld Tracking + Biometric Muster",
+    },
+    faqs: [
+      {
+        question: "Can OperateServices deploy dry-dock marine welders and shipfitters in Visakhapatnam?",
+        answer:
+          "Yes. We deploy marine-class FCAW/MIG hull welders, shipfitters, and heavy port riggers experienced in confined-space double-bottom shipyard operations.",
+      },
+    ],
+  },
+  {
+    slug: "singrauli-sonbhadra-thermal-power-belt",
+    name: "Singrauli – Sonbhadra Super-Thermal Power & Smelter Corridor",
+    tagline: "India's Energy Capital: Boiler IBR Turnaround, CHP & Smelter Manpower",
+    state: "Uttar Pradesh",
+    region: "Sonbhadra–Singrauli Energy Hub",
+    heroHeadline: "IBR 6G Boiler Welders, Turbine Fitters & Smelter Crews for Singrauli-Sonbhadra",
+    description:
+      "48-hour mobilization of high-pressure IBR pipe welders, turbine Millwright Fitters, CHP conveyor mechanics, and aluminium potline crews in Obra, Anpara, Rihand, and Renukoot.",
+    strategicImportance:
+      "Known as India's Energy Capital, the Sonbhadra–Singrauli belt hosts mega thermal stations (Vindhyachal, Rihand, Anpara, Obra, Singrauli) and Renukoot aluminium smelters requiring rapid AOH turnaround shutdown squads.",
+    keyIndustrialZones: [
+      {
+        name: "Anpara – Obra – Rihand Thermal Power Cluster",
+        focus: "High-Pressure Boiler Tube Welding, Turbine Overhaul & CHP Conveyor Fit-Up",
+        location: "Sonbhadra District, UP",
+      },
+      {
+        name: "Renukoot Aluminium Smelter & Captive Power Belt",
+        focus: "Potline Fabrication, AC-TIG Busbar Welding & Heavy Millwright Maintenance",
+        location: "Renukoot / Shaktinagar Corridor",
+      },
+    ],
+    targetSectors: [
+      "Thermal Power Stations",
+      "Aluminium Smelters & Non-Ferrous Plants",
+      "Coal Handling & Cement Kilns",
+    ],
+    stateComplianceFramework: {
+      clraAndSafetyRule: "Central CLC & UP CLRA Form-VI Rules + IBR / CEA Electrical Safety Compliance",
+      minimumWageAuthority: "Chief Labour Commissioner (Central) & UP Labour Dept Schedules",
+      clraRequirements: "Central CLC PSU clearance packets, GeM 3.85% floor compliance & Form 35 medicals.",
+      keyRegulations: [
+        "Indian Boiler Regulations (IBR) & CEA LOTO Power Station Protocols",
+        "ISMW & BOCW Registration for Inter-State Outage Specialists",
+        "100% EPF, ESIC, Workmen Compensation & Biometric Wage Tracking",
+      ],
+      statutoryAssurance:
+        "Complete PSU & private-utility gate-pass readiness reducing AOH critical-path mobilization delays.",
+    },
+    operationalCapabilities: [
+      {
+        title: "Emergency Boiler Tube & Turbine AOH Teams",
+        description:
+          "IBR 6G alloy/CS welders, turbine MW fitters, riggers & Khalasis on 24x7 overhaul shifts.",
+      },
+      {
+        title: "CHP Conveyor, ID/FD Fan & Smelter Fabrication",
+        description:
+          "Mechanical maintenance gangs with DISH/NEBOSH Safety Supervisors.",
+      },
+    ],
+    deploymentMetrics: {
+      turnaroundHours: "48–72 Hours Emergency AOH Mobilization",
+      benchStrength: "300+ IBR Welders, MW Fitters, Khalasis & Utility Techs",
+      supervisoryRatio: "1 Engineer / Safety Supervisor per 15 Workmen",
+      safetyAndOpsSystem: "Pre-Cleared Gate-Pass Dossier + Digital LOTO & Hydrotest DPR",
+    },
+    faqs: [
+      {
+        question: "Can OperateServices deploy IBR welders and turbine fitters for emergency power shutdowns in Sonbhadra or Singrauli?",
+        answer:
+          "Yes. Our Singrauli-Sonbhadra desk maintains pre-cleared Form 35 and KYC rosters for 6G IBR welders, Millwright Fitters, CHP mechanics, and heavy riggers enabling 48-hour emergency AOH entry.",
+      },
+    ],
+  }
 ];
-
 
 export const ALL_CORRIDORS: CorridorData[] = [
   ...EASTERN_CORRIDORS,

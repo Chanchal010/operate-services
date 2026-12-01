@@ -9,10 +9,10 @@ import {
 import { siteConfig } from '@/lib/config';
 
 export const metadata: Metadata = {
-  title: `West Bengal Minimum Wages (${WB_CURRENT_PERIOD}) — Zone A & Zone B CTC`,
+  title: `West Bengal Industrial Minimum Wages (${WB_CURRENT_PERIOD}) — Zone A & Zone B CTC`,
   description:
-    'Gazette-aligned West Bengal Minimum Wages schedule for PSARA security guards, IFM housekeeping, and warehouse/factory workers across Zone A and Zone B.',
-  alternates: { canonical: `${siteConfig.url}/procurement/security-minimum-wages-west-bengal` },
+    'Gazette-aligned West Bengal Minimum Wages schedule for MIG/TIG Welders, Millwright Fitters, Khalasis, IFM housekeeping, and factory/warehouse workers across Zone A and Zone B.',
+  alternates: { canonical: `${siteConfig.url}/procurement/industrial-minimum-wages-west-bengal` },
 };
 
 const SKILLS = ['unskilled', 'semiSkilled', 'skilled', 'highlySkilled'] as const;
@@ -23,10 +23,10 @@ export default function WBMinimumWagesPage() {
       crumbs={[
         { name: 'Home', url: '/' },
         { name: 'Procurement', url: '/procurement' },
-        { name: 'West Bengal Minimum Wages', url: '/procurement/security-minimum-wages-west-bengal' },
+        { name: 'West Bengal Minimum Wages', url: '/procurement/industrial-minimum-wages-west-bengal' },
       ]}
       badge={`West Bengal Labour Commissioner · Effective ${WB_CURRENT_PERIOD}`}
-      title="West Bengal Minimum Wages (Zone A vs Zone B) & Statutory Employer CTC"
+      title="West Bengal Industrial Minimum Wages (Zone A vs Zone B) & Employer CTC"
       subtitle="Mandatory floor wages plus Employer EPF (13%), ESIC (3.25%), Statutory Bonus (8.33%), and WB Labour Welfare Fund for Kolkata, Dankuni, Haldia, Durgapur, Uluberia & Siliguri."
       ctaPrimary={{ label: 'Simulate Custom Headcount', href: '/rate-card-calculator' }}
     >

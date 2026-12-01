@@ -23,7 +23,7 @@ interface JobSearchSectionProps {
   onApplyJob: (job: JobPosting) => void;
 }
 
-const CATEGORIES = ['All', 'PSARA Security', 'IFM & Housekeeping', 'Warehouse & Logistics', 'Factory & MEP'];
+const CATEGORIES = ['All', 'Welders & Fitters', 'Khalasis & Riggers', 'Warehouse & Logistics', 'IFM & MEP'];
 
 export function JobSearchSection({
   keywords,
@@ -72,7 +72,7 @@ export function JobSearchSection({
                 type="text"
                 value={keywords}
                 onChange={(e) => onKeywordsChange(e.target.value)}
-                placeholder="PSARA Guard, Loader, IFM Supervisor, Electrician"
+                placeholder="MIG/TIG Welder, MW Fitter, Khalasi, Rigger, Foreman"
                 className="w-full h-14 sm:h-16 px-5 sm:px-6 rounded-xl border border-slate-300 bg-white text-base sm:text-lg text-[#081C31] placeholder:text-slate-400 focus:outline-none focus:border-[#00558C] focus:ring-2 focus:ring-[#00558C]/20"
               />
             </div>

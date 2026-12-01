@@ -19,28 +19,28 @@ const SHIELD_PILLARS = [
     code: 'CLRA Sec 21(4) + EPF 7A',
     title: '100% Principal Employer Audit Shield',
     detail:
-      'Line-item UAN ECR receipts, ESIC 3.25% medical cover, and NEFT salary UTR proofs submitted monthly across PSARA guards, housekeeping crews, factory operators & Hamali gangs.',
+      'Line-item UAN ECR receipts, ESIC 3.25% medical cover, and NEFT salary UTR proofs submitted monthly across welders, MW fitters, Khalasis, factory operators & Hamali gangs.',
     href: '/compliance',
   },
   {
     code: 'WB Zone A & B Parity',
     title: 'Statutory Wage Parity Across Trades',
     detail:
-      'Transparent West Bengal Zone A/B, Maharashtra & Karnataka pass-through billing eliminating illegal undercutting, broker attrition, and plant gate strikes.',
+      'Transparent West Bengal Zone A/B, Odisha, Jharkhand, Gujarat, MH & Karnataka pass-through billing eliminating illegal undercutting and plant shutdown delays.',
     href: '/rate-card-calculator',
   },
   {
     code: 'GeM & PSU Procurement Ready',
     title: 'Audit-Verified Public & Industrial Scale',
     detail:
-      'Structured around GeM SAC 998525, ISO 9001:2015, ISO 45001, and valid PSARA licenses with full MSME/Udyam tender documentation.',
+      'Structured around GeM SAC 998519/998525, ISO 45001:2018, ISO 9001:2015, and valid CLRA Form-VI licenses with full MSME/Udyam tender documentation.',
     href: '/tenders',
   },
   {
     code: 'B2B Bulk Worker Mobilization',
-    title: 'Rapid 24–72h Crew Mobilization',
+    title: 'Rapid 48–72h Crew Mobilization',
     detail:
-      'Onboard 15 to 300+ verified loaders, helpers, electricians, and cleanroom operators directly through our enterprise desk with a 10% attendance reserve.',
+      'Onboard 15 to 250+ trade-tested welders, riggers, Khalasis, loaders, helpers & cleanroom operators directly through our enterprise desk with a 1/6th reliever pool.',
     href: '/for-companies',
   },
 ] as const;
@@ -96,7 +96,7 @@ export function ComplianceShieldAndCorridors() {
               Direct B2B Workforce &amp; Contractor Hiring Engine
             </p>
             <h3 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
-              Need 10 to 500+ Verified Loaders, Guards or Plant Crew?
+              Need 10 to 250+ Verified Welders, Fitters, Khalasis or Plant Helpers?
             </h3>
             <p className="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
               Submit your shift count, city zone (West Bengal Zone A/B, Maharashtra, Karnataka, or Pan-India), and trade requirements directly to our B2B operations desk.

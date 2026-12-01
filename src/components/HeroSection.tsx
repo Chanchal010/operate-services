@@ -50,13 +50,13 @@ export function HeroSection({ onExploreSolutions, onFindJob }: HeroSectionProps)
             className="text-4xl sm:text-6xl lg:text-[72px] xl:text-[82px] font-extrabold uppercase tracking-tight leading-[0.98] text-white"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            PSARA Security, IFM &amp; Bulk B2B Workforce
+            Reliable Industrial &amp; Manufacturing Manpower, On Demand
           </h1>
           <p className="mt-5 text-2xl sm:text-3xl lg:text-4xl font-semibold text-white/95 leading-snug">
-            West Bengal Priority &amp; Pan-India Enterprise Deployment
+            Certified MIG/TIG/6G Welders, Millwright Fitters &amp; Factory Helpers
           </p>
           <p className="mt-5 text-lg sm:text-xl text-slate-200 leading-relaxed max-w-2xl">
-            Deploy PSARA-licensed security guards, mechanized facility teams, warehouse Hamali loaders, and CLRA-compliant plant workers across Kolkata, Dankuni, Haldia, Durgapur &amp; 852+ cities.
+            Deploy coupon-tested welders, mechanical &amp; pipe fitters, fabricators, SWL riggers, Khalasi crews, Soft IFM &amp; CLRA-compliant factory teams across West Bengal &amp; 852+ Pan-India industrial hubs.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-5">

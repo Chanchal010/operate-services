@@ -12,30 +12,33 @@ import {
   isWBCityIndexable,
   isWBIndustryComboIndexable,
 } from "../src/lib/wb-content-quality";
-import {
-  isMHCityIndexable,
-  isMHIndustryComboIndexable,
-} from "../src/lib/mh-content-quality";
-import {
-  isKACityIndexable,
-  isKAIndustryComboIndexable,
-} from "../src/lib/ka-content-quality";
+import { isMHCityIndexable } from "../src/lib/mh-content-quality";
+import { isKACityIndexable } from "../src/lib/ka-content-quality";
 import {
   B2B_WORKFORCE_SERVICES,
   B2B_LOCATION_HUBS,
   B2B_WORKER_ROLES,
 } from "../src/lib/metromitraB2B";
+import { INDUSTRIAL_ROLES } from "../src/data/industrialRoles";
+import { INDUSTRIAL_SERVICES } from "../src/data/industrialServices";
+import { INDUSTRIAL_CORRIDORS } from "../src/data/industrialCorridors";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.resolve(__dirname, "../public");
 const BASE_URL = "https://operateservices.com";
 const TODAY = new Date().toISOString().split("T")[0];
 
-/**
- * Core West Bengal B2B Blue-Collar & MEP trades partitioned into
- * dedicated `sitemap-manpower-combos.xml` (excluded from category-level
- * facility/manpower sitemaps to avoid duplicate child-sitemap URLs).
- */
+const FABRICATION_WELDING_SLUGS = new Set([
+  "mig-tig-arc-welder-supply",
+  "millwright-fitter-fabricator-supply",
+]);
+
+const SHUTDOWN_RIGGING_SLUGS = new Set([
+  "khalasi-rigger-crew-supply",
+  "plant-shutdown-turnaround-manpower",
+  "industrial-safety-engineering-supervision",
+]);
+
 const BLUE_COLLAR_COMBO_SLUGS = new Set([
   "loading-unloading-labour",
   "warehouse-manpower-supply",
@@ -48,9 +51,62 @@ const BLUE_COLLAR_COMBO_SLUGS = new Set([
   "commercial-shifting-relocation-labour",
 ]);
 
-function generateUrlXml(
-  entries: Array<{ loc: string; lastmod?: string; changefreq?: string; priority?: string }>
-) {
+const HEAVY_IND_SLUGS = [
+  "steel-rolling-mills",
+  "thermal-captive-power",
+  "refinery-petrochemical",
+  "cement-kilns",
+  "aluminium-non-ferrous",
+  "chemical-fertilizers",
+  "heavy-engineering-epc",
+  "foundries-forgings",
+  "ports-shipyards",
+  "railways",
+  "msme-karkhanas",
+  "construction",
+  "industrial-zones",
+];
+
+const FACILITY_IND_SLUGS = [
+  "corporate",
+  "hospitals",
+  "warehouses",
+  "cold-storage",
+  "automotive-ev",
+  "chemical-fertilizers",
+  "railways",
+  "industrial-zones",
+];
+
+const LOGISTICS_MANPOWER_IND_SLUGS = [
+  "warehouses",
+  "cold-storage",
+  "ports-shipyards",
+  "automotive-ev",
+  "msme-karkhanas",
+  "industrial-zones",
+  "construction",
+  "steel-rolling-mills",
+  "heavy-engineering-epc",
+  "foundries-forgings",
+];
+
+interface UrlEntry {
+  loc: string;
+  lastmod?: string;
+  changefreq?: string;
+  priority?: string;
+}
+
+const emittedUrls = new Set<string>();
+
+function uniquePush(target: UrlEntry[], entry: UrlEntry) {
+  if (emittedUrls.has(entry.loc)) return;
+  emittedUrls.add(entry.loc);
+  target.push(entry);
+}
+
+function generateUrlXml(entries: UrlEntry[]) {
   const items = entries
     .map(
       (e) => `  <url>
@@ -84,500 +140,375 @@ ${items}
 </sitemapindex>`;
 }
 
+function isCityAllowedForGeneralService(city: (typeof ACS_CITIES)[number]) {
+  if (city.state === "West Bengal") return isWBCityIndexable(city.slug);
+  if (city.state === "Maharashtra") return isMHCityIndexable(city.slug);
+  if (city.state === "Karnataka") return isKACityIndexable(city.slug);
+  return true;
+}
+
 async function main() {
-  console.log("Generating segmented XML sitemaps for OperateServices...");
+  console.log("Generating deduplicated industrial XML sitemaps for OperateServices...");
 
   const corridors = getAllCorridors();
   const parks = getAllIndustrialParks();
-  const wbCities = ACS_CITIES.filter((c) => c.state === "West Bengal");
-  const indexableWbCities = wbCities.filter((c) => isWBCityIndexable(c.slug));
-  const coreIndustrialWbCities = wbCities.filter((c) => isWBIndustryComboIndexable(c.slug));
-
-  const mhCities = ACS_CITIES.filter((c) => c.state === "Maharashtra");
-  const indexableMhCities = mhCities.filter((c) => isMHCityIndexable(c.slug));
-  const coreIndustrialMhCities = mhCities.filter((c) => isMHIndustryComboIndexable(c.slug));
-
-  const kaCities = ACS_CITIES.filter((c) => c.state === "Karnataka");
-  const indexableKaCities = kaCities.filter((c) => isKACityIndexable(c.slug));
-  const coreIndustrialKaCities = kaCities.filter((c) => isKAIndustryComboIndexable(c.slug));
-
   const insights = getAllInsights();
   const caseStudies = getAllCaseStudies();
 
-  // 1. Core pages, Procurement & Industry Sector hubs
-  const coreUrls = [
-    { loc: `${BASE_URL}/`, priority: "1.0", changefreq: "weekly" },
-    { loc: `${BASE_URL}/about`, priority: "0.8" },
-    { loc: `${BASE_URL}/services`, priority: "0.95", changefreq: "weekly" },
-    { loc: `${BASE_URL}/procurement`, priority: "0.95", changefreq: "weekly" },
-    { loc: `${BASE_URL}/procurement/agency-comparison`, priority: "0.95", changefreq: "monthly" },
-    { loc: `${BASE_URL}/procurement/gem-security-tender-checklist`, priority: "0.90", changefreq: "monthly" },
-    { loc: `${BASE_URL}/procurement/monthly-compliance-pack-template`, priority: "0.90", changefreq: "monthly" },
-    { loc: `${BASE_URL}/procurement/psara-license-verification-checklist`, priority: "0.90", changefreq: "monthly" },
-    { loc: `${BASE_URL}/procurement/how-to-read-a-manpower-cost-sheet`, priority: "0.90", changefreq: "monthly" },
-    { loc: `${BASE_URL}/procurement/security-minimum-wages-west-bengal`, priority: "0.90", changefreq: "monthly" },
-    { loc: `${BASE_URL}/procurement/security-minimum-wages-maharashtra`, priority: "0.90", changefreq: "monthly" },
-    { loc: `${BASE_URL}/procurement/security-minimum-wages-karnataka`, priority: "0.90", changefreq: "monthly" },
-    { loc: `${BASE_URL}/procurement/workforce-capacity-and-payroll-model`, priority: "0.90", changefreq: "monthly" },
-    { loc: `${BASE_URL}/sitemap`, priority: "0.95", changefreq: "weekly" },
-    { loc: `${BASE_URL}/lp/industrial-security`, priority: "0.85", changefreq: "monthly" },
-    { loc: `${BASE_URL}/insights`, priority: "0.95", changefreq: "weekly" },
-    ...insights.map((article) => ({
-      loc: `${BASE_URL}/insights/${article.slug}`,
-      priority: "0.90",
-      changefreq: "monthly",
-    })),
-    { loc: `${BASE_URL}/case-studies`, priority: "0.95", changefreq: "weekly" },
-    ...caseStudies.map((cs) => ({
-      loc: `${BASE_URL}/case-studies/${cs.slug}`,
-      priority: "0.90",
-      changefreq: "monthly",
-    })),
-    { loc: `${BASE_URL}/sectors`, priority: "0.9", changefreq: "weekly" },
-    { loc: `${BASE_URL}/tenders`, priority: "0.90", changefreq: "weekly" },
-    { loc: `${BASE_URL}/compliance`, priority: "0.85", changefreq: "monthly" },
-    { loc: `${BASE_URL}/rate-card-calculator`, priority: "0.95", changefreq: "weekly" },
-    { loc: `${BASE_URL}/request-audit`, priority: "0.95", changefreq: "weekly" },
-    { loc: `${BASE_URL}/credentials`, priority: "0.90", changefreq: "monthly" },
-    { loc: `${BASE_URL}/services/integrated-facility-management`, priority: "0.90", changefreq: "weekly" },
-    { loc: `${BASE_URL}/quote`, priority: "0.95", changefreq: "weekly" },
-    ...ACS_INDUSTRIES.map((ind) => ({
-      loc: `${BASE_URL}/sectors/${ind.slug}`,
-      priority: "0.85",
-      changefreq: "monthly",
-    })),
-    { loc: `${BASE_URL}/contact`, priority: "0.8" },
-    { loc: `${BASE_URL}/clients`, priority: "0.7" },
-    { loc: `${BASE_URL}/careers`, priority: "0.85", changefreq: "weekly" },
-    { loc: `${BASE_URL}/jobs`, priority: "0.85", changefreq: "weekly" },
-    { loc: `${BASE_URL}/solutions`, priority: "0.9", changefreq: "weekly" },
-    { loc: `${BASE_URL}/about-us`, priority: "0.8", changefreq: "monthly" },
-    { loc: `${BASE_URL}/locations`, priority: "0.85", changefreq: "weekly" },
-    { loc: `${BASE_URL}/hire-workers`, priority: "0.95", changefreq: "weekly" },
-    { loc: `${BASE_URL}/for-companies`, priority: "0.95", changefreq: "weekly" },
-    { loc: `${BASE_URL}/for-contractors`, priority: "0.90", changefreq: "weekly" },
-    { loc: `${BASE_URL}/post-job`, priority: "0.85", changefreq: "weekly" },
-    { loc: `${BASE_URL}/guides`, priority: "0.80", changefreq: "weekly" },
-    { loc: `${BASE_URL}/directory`, priority: "0.85", changefreq: "weekly" },
-    { loc: `${BASE_URL}/location`, priority: "0.90", changefreq: "weekly" },
+  // 1. Core Pages
+  const coreUrls: UrlEntry[] = [];
+  const staticCorePaths: Array<[string, string, string]> = [
+    ["", "1.0", "daily"],
+    ["/about", "0.9", "monthly"],
+    ["/contact", "0.9", "monthly"],
+    ["/quote", "0.9", "monthly"],
+    ["/services", "0.95", "weekly"],
+    ["/services/fabrication-welding-shutdown", "0.95", "weekly"],
+    ["/services/facility-management", "0.9", "weekly"],
+    ["/services/placement-services", "0.9", "weekly"],
+    ["/services/horticulture", "0.85", "weekly"],
+    ["/services/integrated-facility-management", "0.9", "weekly"],
+    ["/sectors", "0.9", "weekly"],
+    ["/location", "0.95", "weekly"],
+    ["/corridors", "0.9", "weekly"],
+    ["/procurement", "0.95", "weekly"],
+    ["/procurement/agency-comparison", "0.85", "monthly"],
+    ["/procurement/gem-manpower-tender-checklist", "0.85", "monthly"],
+    ["/procurement/how-to-read-a-manpower-cost-sheet", "0.85", "monthly"],
+    ["/procurement/monthly-compliance-pack-template", "0.85", "monthly"],
+    ["/procurement/clra-license-verification-checklist", "0.85", "monthly"],
+    ["/procurement/industrial-minimum-wages-west-bengal", "0.9", "monthly"],
+    ["/procurement/industrial-minimum-wages-maharashtra", "0.85", "monthly"],
+    ["/procurement/industrial-minimum-wages-karnataka", "0.85", "monthly"],
+    ["/procurement/workforce-capacity-and-payroll-model", "0.85", "monthly"],
+    ["/lp/industrial-manpower", "0.9", "weekly"],
+    ["/rate-card-calculator", "0.95", "weekly"],
+    ["/request-audit", "0.9", "monthly"],
+    ["/credentials", "0.9", "monthly"],
+    ["/compliance", "0.9", "monthly"],
+    ["/clients", "0.85", "monthly"],
+    ["/tenders", "0.85", "monthly"],
+    ["/for-companies", "0.9", "weekly"],
+    ["/for-contractors", "0.9", "weekly"],
+    ["/hire-workers", "0.9", "weekly"],
+    ["/post-job", "0.85", "weekly"],
+    ["/jobs", "0.9", "weekly"],
+    ["/careers", "0.85", "weekly"],
+    ["/solutions", "0.9", "weekly"],
+    ["/about-us", "0.8", "monthly"],
+    ["/locations", "0.8", "monthly"],
+    ["/directory", "0.85", "weekly"],
+    ["/guides", "0.85", "weekly"],
+    ["/case-studies", "0.85", "monthly"],
+    ["/insights", "0.85", "weekly"],
+    ["/sitemap", "0.6", "monthly"],
+    ["/privacy-policy", "0.4", "yearly"],
+    ["/terms-of-service", "0.4", "yearly"],
   ];
+
+  for (const [p, priority, changefreq] of staticCorePaths) {
+    uniquePush(coreUrls, { loc: `${BASE_URL}${p}`, priority, changefreq });
+  }
+  for (const ind of ACS_INDUSTRIES) {
+    uniquePush(coreUrls, { loc: `${BASE_URL}/sectors/${ind.slug}`, priority: "0.85", changefreq: "monthly" });
+  }
+  for (const cs of caseStudies) {
+    uniquePush(coreUrls, { loc: `${BASE_URL}/case-studies/${cs.slug}`, priority: "0.85", changefreq: "monthly" });
+  }
+  for (const art of insights) {
+    uniquePush(coreUrls, { loc: `${BASE_URL}/insights/${art.slug}`, priority: "0.85", changefreq: "monthly" });
+  }
+  for (const svc of ACS_SERVICES) {
+    uniquePush(coreUrls, { loc: `${BASE_URL}/services/${svc.slug}`, priority: "0.9", changefreq: "weekly" });
+  }
   await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-core.xml"), generateUrlXml(coreUrls), "utf8");
-  console.log(`✅ sitemap-core.xml generated (${coreUrls.length} URLs)`);
+  console.log(`✅ sitemap-core.xml (${coreUrls.length} URLs)`);
 
-  // 2. Industrial Corridors
-  const corridorUrls = corridors.map((c) => ({
-    loc: `${BASE_URL}/corridors/${c.slug}`,
-    priority: c.state === "West Bengal" ? "0.95" : "0.90",
-    changefreq: "weekly",
-  }));
-  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-corridors.xml"), generateUrlXml(corridorUrls), "utf8");
-  console.log(`✅ sitemap-corridors.xml generated (${corridorUrls.length} URLs)`);
+  // 2. Priority State Location Hubs (Dedicated without overlapping combos)
+  const wbCities = ACS_CITIES.filter((c) => c.state === "West Bengal");
+  const wbUrls: UrlEntry[] = [];
+  uniquePush(wbUrls, { loc: `${BASE_URL}/location/state/west-bengal`, priority: "0.95", changefreq: "weekly" });
+  for (const city of wbCities) {
+    uniquePush(wbUrls, {
+      loc: `${BASE_URL}/location/${city.slug}`,
+      priority: city.tier === 1 ? "0.95" : city.tier === 2 ? "0.90" : "0.80",
+      changefreq: "weekly",
+    });
+  }
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-west-bengal.xml"), generateUrlXml(wbUrls), "utf8");
+  console.log(`✅ sitemap-west-bengal.xml (${wbUrls.length} WB hub URLs)`);
 
-  // 3. Grade-A Industrial Parks & SEZs
-  const parkUrls = parks.map((p) => ({
-    loc: `${BASE_URL}/industrial-parks/${p.slug}`,
-    priority: "0.95",
-    changefreq: "weekly",
-  }));
-  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-industrial-parks.xml"), generateUrlXml(parkUrls), "utf8");
-  console.log(`✅ sitemap-industrial-parks.xml generated (${parkUrls.length} URLs)`);
+  const mhCities = ACS_CITIES.filter((c) => c.state === "Maharashtra");
+  const mhUrls: UrlEntry[] = [];
+  uniquePush(mhUrls, { loc: `${BASE_URL}/location/state/maharashtra`, priority: "0.9", changefreq: "weekly" });
+  for (const city of mhCities) {
+    uniquePush(mhUrls, {
+      loc: `${BASE_URL}/location/${city.slug}`,
+      priority: city.tier === 1 ? "0.9" : "0.8",
+      changefreq: "weekly",
+    });
+  }
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-maharashtra.xml"), generateUrlXml(mhUrls), "utf8");
+  console.log(`✅ sitemap-maharashtra.xml (${mhUrls.length} MH hub URLs)`);
 
-  // 4. States (Pan-India state hubs; West Bengal priority boosted)
-  const uniqueStateSlugs = Array.from(new Set(ACS_CITIES.map((c) => c.stateSlug)));
-  const stateUrls = uniqueStateSlugs.map((slug) => ({
-    loc: `${BASE_URL}/location/state/${slug}`,
-    priority: slug === "west-bengal" ? "0.95" : "0.75",
-    changefreq: slug === "west-bengal" ? "weekly" : "monthly",
-  }));
+  const kaCities = ACS_CITIES.filter((c) => c.state === "Karnataka");
+  const kaUrls: UrlEntry[] = [];
+  uniquePush(kaUrls, { loc: `${BASE_URL}/location/state/karnataka`, priority: "0.9", changefreq: "weekly" });
+  for (const city of kaCities) {
+    uniquePush(kaUrls, {
+      loc: `${BASE_URL}/location/${city.slug}`,
+      priority: city.tier === 1 ? "0.9" : "0.8",
+      changefreq: "weekly",
+    });
+  }
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-karnataka.xml"), generateUrlXml(kaUrls), "utf8");
+  console.log(`✅ sitemap-karnataka.xml (${kaUrls.length} KA hub URLs)`);
+
+  // 3. Remaining State & Pan-India City Hubs
+  const seenStates = new Set<string>();
+  const stateUrls: UrlEntry[] = [];
+  const cityUrls: UrlEntry[] = [];
+  for (const city of ACS_CITIES) {
+    if (!seenStates.has(city.stateSlug)) {
+      seenStates.add(city.stateSlug);
+      uniquePush(stateUrls, {
+        loc: `${BASE_URL}/location/state/${city.stateSlug}`,
+        priority: "0.85",
+        changefreq: "weekly",
+      });
+    }
+    uniquePush(cityUrls, {
+      loc: `${BASE_URL}/location/${city.slug}`,
+      priority: city.tier === 1 ? "0.9" : city.tier === 2 ? "0.8" : "0.75",
+      changefreq: "weekly",
+    });
+  }
   await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-states.xml"), generateUrlXml(stateUrls), "utf8");
-  console.log(`✅ sitemap-states.xml generated (${stateUrls.length} URLs)`);
-
-  // 5. City deployment hubs (852+ pan-India)
-  const cityUrls = ACS_CITIES.map((c) => ({
-    loc: `${BASE_URL}/location/${c.slug}`,
-    priority: c.state === "West Bengal" && c.tier === 1 ? "0.95" : c.tier === 1 ? "0.85" : c.tier === 2 ? "0.75" : "0.6",
-    changefreq: c.tier === 1 ? "weekly" : "monthly",
-  }));
   await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-cities.xml"), generateUrlXml(cityUrls), "utf8");
-  console.log(`✅ sitemap-cities.xml generated (${cityUrls.length} URLs)`);
+  console.log(`✅ sitemap-states.xml (${stateUrls.length}) & sitemap-cities.xml (${cityUrls.length})`);
 
-  // Helper to guard against submitting noindex Tier-3 peripheral combinations across WB, MH, KA
-  const isCityAllowedForService = (city: (typeof ACS_CITIES)[number]) => {
-    if (city.state === "West Bengal") return isWBCityIndexable(city.slug);
-    if (city.state === "Maharashtra") return isMHCityIndexable(city.slug);
-    if (city.state === "Karnataka") return isKACityIndexable(city.slug);
-    return true;
-  };
+  // 4. Priority WB, MH & KA Blue-Collar Manpower Combos
+  const indexableWbCities = wbCities.filter((c) => isWBCityIndexable(c.slug));
+  const indexableMhCities = mhCities.filter((c) => isMHCityIndexable(c.slug));
+  const indexableKaCities = kaCities.filter((c) => isKACityIndexable(c.slug));
+  const blueCollarServices = ACS_SERVICES.filter((s) => BLUE_COLLAR_COMBO_SLUGS.has(s.slug));
 
-  // 6. Security & Safety
-  const securityServices = ACS_SERVICES.filter((s) => s.category === "security");
-  const securityUrls: Array<{ loc: string; priority: string }> = [
-    { loc: `${BASE_URL}/services/security-safety`, priority: "0.9" },
-    ...securityServices.map((s) => ({ loc: `${BASE_URL}/services/${s.slug}`, priority: "0.85" })),
-  ];
-  for (const s of securityServices) {
+  const wbManComboUrls: UrlEntry[] = [];
+  const mhManComboUrls: UrlEntry[] = [];
+  const kaManComboUrls: UrlEntry[] = [];
+  for (const s of blueCollarServices) {
+    for (const c of indexableWbCities) {
+      uniquePush(wbManComboUrls, { loc: `${BASE_URL}/services/${s.slug}/${c.slug}`, priority: c.tier <= 2 ? "0.95" : "0.85", changefreq: "weekly" });
+    }
+    for (const c of indexableMhCities) {
+      uniquePush(mhManComboUrls, { loc: `${BASE_URL}/services/${s.slug}/${c.slug}`, priority: c.tier <= 2 ? "0.90" : "0.80", changefreq: "weekly" });
+    }
+    for (const c of indexableKaCities) {
+      uniquePush(kaManComboUrls, { loc: `${BASE_URL}/services/${s.slug}/${c.slug}`, priority: c.tier <= 2 ? "0.90" : "0.80", changefreq: "weekly" });
+    }
+  }
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-manpower-combos.xml"), generateUrlXml(wbManComboUrls), "utf8");
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-manpower-combos-mh.xml"), generateUrlXml(mhManComboUrls), "utf8");
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-manpower-combos-ka.xml"), generateUrlXml(kaManComboUrls), "utf8");
+  console.log(`✅ combos: WB (${wbManComboUrls.length}), MH (${mhManComboUrls.length}), KA (${kaManComboUrls.length})`);
+
+  // 5. Flagship Fabrication & Welding Service × City Pages
+  const fabServices = ACS_SERVICES.filter((s) => FABRICATION_WELDING_SLUGS.has(s.slug));
+  const fabUrls: UrlEntry[] = [];
+  for (const s of fabServices) {
     for (const city of ACS_CITIES) {
-      if (!isCityAllowedForService(city)) continue;
-      securityUrls.push({
+      if (!isCityAllowedForGeneralService(city)) continue;
+      uniquePush(fabUrls, {
         loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
-        priority:
-          (city.state === "West Bengal" || city.state === "Maharashtra" || city.state === "Karnataka") && city.tier === 1
-            ? "0.95"
-            : city.tier === 1
-            ? "0.85"
-            : "0.75",
+        priority: city.state === "West Bengal" || city.tier === 1 ? "0.95" : "0.85",
+        changefreq: "weekly",
       });
     }
   }
-  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-security.xml"), generateUrlXml(securityUrls), "utf8");
-  console.log(`✅ sitemap-security.xml generated (${securityUrls.length} URLs)`);
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-fabrication-welding.xml"), generateUrlXml(fabUrls), "utf8");
+  console.log(`✅ sitemap-fabrication-welding.xml (${fabUrls.length} URLs)`);
 
-  // 7. Facility Management (excludes WB/MH/KA blue-collar/MEP combos owned by dedicated combo sitemaps)
+  // 6. Flagship Shutdown, Rigging & Safety Supervision Service × City Pages
+  const shutdownServices = ACS_SERVICES.filter((s) => SHUTDOWN_RIGGING_SLUGS.has(s.slug));
+  const shutdownUrls: UrlEntry[] = [];
+  for (const s of shutdownServices) {
+    for (const city of ACS_CITIES) {
+      if (!isCityAllowedForGeneralService(city)) continue;
+      uniquePush(shutdownUrls, {
+        loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
+        priority: city.state === "West Bengal" || city.tier === 1 ? "0.90" : "0.80",
+        changefreq: "weekly",
+      });
+    }
+  }
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-shutdown-rigging.xml"), generateUrlXml(shutdownUrls), "utf8");
+  console.log(`✅ sitemap-shutdown-rigging.xml (${shutdownUrls.length} URLs)`);
+
+  // 7. Facility Management, Manpower & Horticulture Service × City Pages (deduplicated)
   const facilityServices = ACS_SERVICES.filter((s) => s.category === "facility");
-  const facilityUrls: Array<{ loc: string; priority: string }> = [
-    { loc: `${BASE_URL}/services/facility-management`, priority: "0.9" },
-    ...facilityServices.map((s) => ({ loc: `${BASE_URL}/services/${s.slug}`, priority: "0.85" })),
-  ];
+  const facilityUrls: UrlEntry[] = [];
   for (const s of facilityServices) {
     for (const city of ACS_CITIES) {
-      if (!isCityAllowedForService(city)) continue;
-      if (
-        (city.state === "West Bengal" || city.state === "Maharashtra" || city.state === "Karnataka") &&
-        BLUE_COLLAR_COMBO_SLUGS.has(s.slug)
-      ) {
-        continue;
-      }
-      facilityUrls.push({
+      if (!isCityAllowedForGeneralService(city)) continue;
+      uniquePush(facilityUrls, {
         loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
-        priority: city.tier === 1 ? "0.85" : "0.7",
+        priority: city.tier === 1 ? "0.85" : "0.75",
+        changefreq: "monthly",
       });
     }
   }
   await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-facility.xml"), generateUrlXml(facilityUrls), "utf8");
-  console.log(`✅ sitemap-facility.xml generated (${facilityUrls.length} URLs)`);
 
-  // 8. Manpower & Staffing (pan-India; WB/MH/KA blue-collar combos in dedicated combo sitemaps)
   const manpowerServices = ACS_SERVICES.filter((s) => s.category === "manpower");
-  const manpowerUrls: Array<{ loc: string; priority: string }> = [
-    ...manpowerServices.map((s) => ({ loc: `${BASE_URL}/services/${s.slug}`, priority: "0.90" })),
-  ];
+  const manpowerUrls: UrlEntry[] = [];
   for (const s of manpowerServices) {
     for (const city of ACS_CITIES) {
-      if (!isCityAllowedForService(city)) continue;
-      if (
-        (city.state === "West Bengal" || city.state === "Maharashtra" || city.state === "Karnataka") &&
-        BLUE_COLLAR_COMBO_SLUGS.has(s.slug)
-      ) {
-        continue;
-      }
-      manpowerUrls.push({
+      if (!isCityAllowedForGeneralService(city)) continue;
+      uniquePush(manpowerUrls, {
         loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
-        priority: city.tier === 1 ? "0.85" : "0.7",
+        priority: city.tier === 1 ? "0.85" : "0.75",
+        changefreq: "monthly",
       });
     }
   }
   await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-manpower.xml"), generateUrlXml(manpowerUrls), "utf8");
-  console.log(`✅ sitemap-manpower.xml generated (${manpowerUrls.length} URLs)`);
 
-  // 9. Priority West Bengal Blue-Collar Manpower & MEP Trade Combos (9 Trades × 130 Quality-Gated WB Hubs)
-  const blueCollarServices = ACS_SERVICES.filter((s) => BLUE_COLLAR_COMBO_SLUGS.has(s.slug));
-  const manpowerComboUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  for (const s of blueCollarServices) {
-    for (const city of indexableWbCities) {
-      manpowerComboUrls.push({
-        loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
-        priority: city.tier === 1 ? "0.95" : city.tier === 2 ? "0.90" : "0.80",
-        changefreq: "weekly",
-      });
-    }
-  }
-  await fs.writeFile(
-    path.join(PUBLIC_DIR, "sitemap-manpower-combos.xml"),
-    generateUrlXml(manpowerComboUrls),
-    "utf8"
-  );
-  console.log(`✅ sitemap-manpower-combos.xml generated (${manpowerComboUrls.length} priority WB blue-collar URLs)`);
-
-  // 9b. Priority Maharashtra Blue-Collar Manpower & MEP Trade Combos (9 Trades × Indexable MH Hubs)
-  const mhManpowerComboUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  for (const s of blueCollarServices) {
-    for (const city of indexableMhCities) {
-      mhManpowerComboUrls.push({
-        loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
-        priority: city.tier === 1 ? "0.95" : city.tier === 2 ? "0.90" : "0.80",
-        changefreq: "weekly",
-      });
-    }
-  }
-  await fs.writeFile(
-    path.join(PUBLIC_DIR, "sitemap-manpower-combos-mh.xml"),
-    generateUrlXml(mhManpowerComboUrls),
-    "utf8"
-  );
-  console.log(`✅ sitemap-manpower-combos-mh.xml generated (${mhManpowerComboUrls.length} priority MH blue-collar URLs)`);
-
-  // 9c. Priority Karnataka Blue-Collar Manpower & MEP Trade Combos (9 Trades × Indexable KA Hubs)
-  const kaManpowerComboUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  for (const s of blueCollarServices) {
-    for (const city of indexableKaCities) {
-      kaManpowerComboUrls.push({
-        loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
-        priority: city.tier === 1 ? "0.95" : city.tier === 2 ? "0.90" : "0.80",
-        changefreq: "weekly",
-      });
-    }
-  }
-  await fs.writeFile(
-    path.join(PUBLIC_DIR, "sitemap-manpower-combos-ka.xml"),
-    generateUrlXml(kaManpowerComboUrls),
-    "utf8"
-  );
-  console.log(`✅ sitemap-manpower-combos-ka.xml generated (${kaManpowerComboUrls.length} priority KA blue-collar URLs)`);
-
-  // 10. Horticulture & Green
-  const horticultureServices = ACS_SERVICES.filter((s) => s.category === "horticulture");
-  const horticultureUrls: Array<{ loc: string; priority: string }> = [
-    { loc: `${BASE_URL}/services/horticulture`, priority: "0.85" },
-  ];
-  for (const s of horticultureServices) {
+  const hortServices = ACS_SERVICES.filter((s) => s.category === "horticulture");
+  const hortUrls: UrlEntry[] = [];
+  for (const s of hortServices) {
     for (const city of ACS_CITIES) {
-      if (!isCityAllowedForService(city)) continue;
-      horticultureUrls.push({
+      if (!isCityAllowedForGeneralService(city)) continue;
+      uniquePush(hortUrls, {
         loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
         priority: city.tier === 1 ? "0.75" : "0.65",
+        changefreq: "monthly",
       });
     }
   }
-  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-horticulture.xml"), generateUrlXml(horticultureUrls), "utf8");
-  console.log(`✅ sitemap-horticulture.xml generated (${horticultureUrls.length} URLs)`);
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-horticulture.xml"), generateUrlXml(hortUrls), "utf8");
+  console.log(`✅ facility (${facilityUrls.length}), manpower (${manpowerUrls.length}), hort (${hortUrls.length})`);
 
-  // 11. West Bengal Priority State Sitemap (All 147 City Hubs + Indexable Service Combos)
-  const wbUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  for (const city of wbCities) {
-    wbUrls.push({
-      loc: `${BASE_URL}/location/${city.slug}`,
-      priority: city.tier === 1 ? "0.95" : city.tier === 2 ? "0.90" : "0.75",
-      changefreq: "weekly",
-    });
-  }
-  for (const s of ACS_SERVICES) {
-    for (const city of indexableWbCities) {
-      wbUrls.push({
-        loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
-        priority: city.tier === 1 ? "0.95" : city.tier === 2 ? "0.85" : "0.75",
-        changefreq: "weekly",
-      });
-    }
-  }
-  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-west-bengal.xml"), generateUrlXml(wbUrls), "utf8");
-  console.log(
-    `✅ sitemap-west-bengal.xml generated (${wbUrls.length} URLs across ${wbCities.length} WB hubs / ${indexableWbCities.length} quality-gated service hubs)`
-  );
+  // 8. Pruned 3-Tier West Bengal Matrix (Compatible Industry Sectors Only)
+  const wbComboCities = ACS_CITIES.filter((c) => isWBIndustryComboIndexable(c.slug));
+  const heavySet = new Set(HEAVY_IND_SLUGS);
+  const facSet = new Set(FACILITY_IND_SLUGS);
+  const logSet = new Set(LOGISTICS_MANPOWER_IND_SLUGS);
 
-  // 11b. Maharashtra Priority State Sitemap (All 99 City Hubs + Indexable Service Combos)
-  const mhUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  for (const city of mhCities) {
-    mhUrls.push({
-      loc: `${BASE_URL}/location/${city.slug}`,
-      priority: city.tier === 1 ? "0.95" : city.tier === 2 ? "0.90" : "0.75",
-      changefreq: "weekly",
-    });
-  }
-  for (const s of ACS_SERVICES) {
-    for (const city of indexableMhCities) {
-      mhUrls.push({
-        loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
-        priority: city.tier === 1 ? "0.95" : city.tier === 2 ? "0.85" : "0.75",
-        changefreq: "weekly",
-      });
-    }
-  }
-  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-maharashtra.xml"), generateUrlXml(mhUrls), "utf8");
-  console.log(
-    `✅ sitemap-maharashtra.xml generated (${mhUrls.length} URLs across ${mhCities.length} MH hubs / ${indexableMhCities.length} quality-gated service hubs)`
-  );
-
-  // 11c. Karnataka Priority State Sitemap (All 56 City Hubs + Indexable Service Combos)
-  const kaUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  for (const city of kaCities) {
-    kaUrls.push({
-      loc: `${BASE_URL}/location/${city.slug}`,
-      priority: city.tier === 1 ? "0.95" : city.tier === 2 ? "0.90" : "0.75",
-      changefreq: "weekly",
-    });
-  }
-  for (const s of ACS_SERVICES) {
-    for (const city of indexableKaCities) {
-      kaUrls.push({
-        loc: `${BASE_URL}/services/${s.slug}/${city.slug}`,
-        priority: city.tier === 1 ? "0.95" : city.tier === 2 ? "0.85" : "0.75",
-        changefreq: "weekly",
-      });
-    }
-  }
-  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-karnataka.xml"), generateUrlXml(kaUrls), "utf8");
-  console.log(
-    `✅ sitemap-karnataka.xml generated (${kaUrls.length} URLs across ${kaCities.length} KA hubs / ${indexableKaCities.length} quality-gated service hubs)`
-  );
-
-  // 12. West Bengal 3-Tier Matrix: Partition 1 — Security (8 Services × 65 Core WB Hubs × 15 Industries)
-  const wbMatrixSecUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  for (const s of securityServices) {
-    for (const city of coreIndustrialWbCities) {
+  const wbMatrixFab: UrlEntry[] = [];
+  for (const s of [...fabServices, ...shutdownServices]) {
+    for (const c of wbComboCities) {
       for (const ind of ACS_INDUSTRIES) {
-        wbMatrixSecUrls.push({
-          loc: `${BASE_URL}/services/${s.slug}/${city.slug}/${ind.slug}`,
-          priority: city.tier === 1 ? "0.85" : "0.75",
+        if (!heavySet.has(ind.slug)) continue;
+        uniquePush(wbMatrixFab, {
+          loc: `${BASE_URL}/services/${s.slug}/${c.slug}/${ind.slug}`,
+          priority: c.tier <= 2 ? "0.85" : "0.75",
           changefreq: "monthly",
         });
       }
     }
   }
-  await fs.writeFile(
-    path.join(PUBLIC_DIR, "sitemap-wb-matrix-security.xml"),
-    generateUrlXml(wbMatrixSecUrls),
-    "utf8"
-  );
-  console.log(`✅ sitemap-wb-matrix-security.xml generated (${wbMatrixSecUrls.length} URLs)`);
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-wb-matrix-fabrication.xml"), generateUrlXml(wbMatrixFab), "utf8");
 
-  // 13. West Bengal 3-Tier Matrix: Partition 2 — Facility & MEP (9 Services × 65 Core WB Hubs × 15 Industries)
-  const wbMatrixFacUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
+  const wbMatrixFac: UrlEntry[] = [];
   for (const s of facilityServices) {
-    for (const city of coreIndustrialWbCities) {
+    for (const c of wbComboCities) {
       for (const ind of ACS_INDUSTRIES) {
-        wbMatrixFacUrls.push({
-          loc: `${BASE_URL}/services/${s.slug}/${city.slug}/${ind.slug}`,
-          priority: city.tier === 1 ? "0.85" : "0.75",
+        if (!facSet.has(ind.slug)) continue;
+        uniquePush(wbMatrixFac, {
+          loc: `${BASE_URL}/services/${s.slug}/${c.slug}/${ind.slug}`,
+          priority: "0.75",
           changefreq: "monthly",
         });
       }
     }
   }
-  await fs.writeFile(
-    path.join(PUBLIC_DIR, "sitemap-wb-matrix-facility.xml"),
-    generateUrlXml(wbMatrixFacUrls),
-    "utf8"
-  );
-  console.log(`✅ sitemap-wb-matrix-facility.xml generated (${wbMatrixFacUrls.length} URLs)`);
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-wb-matrix-facility.xml"), generateUrlXml(wbMatrixFac), "utf8");
 
-  // 14. West Bengal 3-Tier Matrix: Partition 3 — Blue-Collar Manpower & Horticulture (9 Services × 65 Core WB Hubs × 15 Industries)
-  const otherWbServices = [...manpowerServices, ...horticultureServices];
-  const wbMatrixManUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  for (const s of otherWbServices) {
-    for (const city of coreIndustrialWbCities) {
+  const wbMatrixMan: UrlEntry[] = [];
+  for (const s of manpowerServices) {
+    for (const c of wbComboCities) {
       for (const ind of ACS_INDUSTRIES) {
-        wbMatrixManUrls.push({
-          loc: `${BASE_URL}/services/${s.slug}/${city.slug}/${ind.slug}`,
-          priority: city.tier === 1 ? "0.85" : "0.75",
+        if (!logSet.has(ind.slug)) continue;
+        uniquePush(wbMatrixMan, {
+          loc: `${BASE_URL}/services/${s.slug}/${c.slug}/${ind.slug}`,
+          priority: c.tier <= 2 ? "0.80" : "0.70",
           changefreq: "monthly",
         });
       }
     }
   }
-  await fs.writeFile(
-    path.join(PUBLIC_DIR, "sitemap-wb-matrix-manpower.xml"),
-    generateUrlXml(wbMatrixManUrls),
-    "utf8"
-  );
-  console.log(`✅ sitemap-wb-matrix-manpower.xml generated (${wbMatrixManUrls.length} URLs)`);
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-wb-matrix-manpower.xml"), generateUrlXml(wbMatrixMan), "utf8");
+  console.log(`✅ WB 3-tier matrices: fab (${wbMatrixFab.length}), fac (${wbMatrixFac.length}), man (${wbMatrixMan.length})`);
 
-  // 14b. MetroMitra B2B Bulk Hiring & Micro-Locality Matrix (/hire-workers/[service]/[location])
-  const b2bHireUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  const eligibleB2BLocations = B2B_LOCATION_HUBS.filter((l) => l.indexabilityStatus === "eligible");
+  // 9. Corridors & Solutions + Industrial Parks + MetroMitra B2B Hire/Jobs + Career Roles
+  const corridorUrls: UrlEntry[] = [];
+  for (const c of corridors) {
+    uniquePush(corridorUrls, { loc: `${BASE_URL}/corridors/${c.slug}`, priority: "0.9", changefreq: "weekly" });
+  }
+  for (const svc of INDUSTRIAL_SERVICES) {
+    for (const corr of INDUSTRIAL_CORRIDORS) {
+      uniquePush(corridorUrls, { loc: `${BASE_URL}/solutions/${svc.slug}/${corr.slug}`, priority: "0.85", changefreq: "weekly" });
+    }
+  }
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-corridors.xml"), generateUrlXml(corridorUrls), "utf8");
+
+  const parkUrls: UrlEntry[] = [];
+  for (const park of parks) {
+    uniquePush(parkUrls, { loc: `${BASE_URL}/industrial-parks/${park.slug}`, priority: "0.9", changefreq: "weekly" });
+  }
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-industrial-parks.xml"), generateUrlXml(parkUrls), "utf8");
+
+  const b2bHireUrls: UrlEntry[] = [];
   for (const srv of B2B_WORKFORCE_SERVICES) {
-    b2bHireUrls.push({
-      loc: `${BASE_URL}/hire-workers/${srv.slug}`,
-      priority: "0.90",
-      changefreq: "weekly",
-    });
-    for (const loc of eligibleB2BLocations) {
-      b2bHireUrls.push({
-        loc: `${BASE_URL}/hire-workers/${srv.slug}/${loc.slug}`,
-        priority: loc.state === "West Bengal" ? "0.90" : "0.75",
-        changefreq: "weekly",
-      });
+    uniquePush(b2bHireUrls, { loc: `${BASE_URL}/hire-workers/${srv.slug}`, priority: "0.9", changefreq: "weekly" });
+    for (const hub of B2B_LOCATION_HUBS) {
+      uniquePush(b2bHireUrls, { loc: `${BASE_URL}/hire-workers/${srv.slug}/${hub.slug}`, priority: "0.85", changefreq: "weekly" });
     }
   }
-  await fs.writeFile(
-    path.join(PUBLIC_DIR, "sitemap-b2b-hire.xml"),
-    generateUrlXml(b2bHireUrls),
-    "utf8"
-  );
-  console.log(`✅ sitemap-b2b-hire.xml generated (${b2bHireUrls.length} B2B bulk staffing URLs)`);
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-b2b-hire.xml"), generateUrlXml(b2bHireUrls), "utf8");
 
-  // 14c. Blue-Collar Worker & Job Recruitment Matrix (/jobs/[role] & /jobs/[role]/[location])
-  const workerJobUrls: Array<{ loc: string; priority: string; changefreq: string }> = [];
-  for (const r of B2B_WORKER_ROLES) {
-    workerJobUrls.push({
-      loc: `${BASE_URL}/jobs/${r.slug}`,
-      priority: "0.85",
-      changefreq: "weekly",
-    });
-    for (const loc of eligibleB2BLocations.slice(0, 150)) {
-      workerJobUrls.push({
-        loc: `${BASE_URL}/jobs/${r.slug}/${loc.slug}`,
-        priority: loc.state === "West Bengal" ? "0.85" : "0.75",
-        changefreq: "weekly",
-      });
+  const jobUrls: UrlEntry[] = [];
+  for (const role of B2B_WORKER_ROLES) {
+    uniquePush(jobUrls, { loc: `${BASE_URL}/jobs/${role.slug}`, priority: "0.85", changefreq: "weekly" });
+    for (const hub of B2B_LOCATION_HUBS) {
+      uniquePush(jobUrls, { loc: `${BASE_URL}/jobs/${role.slug}/${hub.slug}`, priority: "0.8", changefreq: "weekly" });
     }
   }
-  await fs.writeFile(
-    path.join(PUBLIC_DIR, "sitemap-jobs.xml"),
-    generateUrlXml(workerJobUrls),
-    "utf8"
-  );
-  console.log(`✅ sitemap-jobs.xml generated (${workerJobUrls.length} recruitment role URLs)`);
+  for (const role of INDUSTRIAL_ROLES) {
+    for (const corr of INDUSTRIAL_CORRIDORS) {
+      uniquePush(jobUrls, { loc: `${BASE_URL}/careers/${role.slug}/${corr.slug}`, priority: "0.8", changefreq: "weekly" });
+    }
+  }
+  await fs.writeFile(path.join(PUBLIC_DIR, "sitemap-jobs.xml"), generateUrlXml(jobUrls), "utf8");
 
-  // 15. Master Index (sitemap.xml)
+  // 10. Master Sitemap Index
   const sitemapFiles = [
-    "sitemap-west-bengal.xml",
-    "sitemap-maharashtra.xml",
-    "sitemap-karnataka.xml",
-    "sitemap-manpower-combos.xml",
-    "sitemap-manpower-combos-mh.xml",
-    "sitemap-manpower-combos-ka.xml",
-    "sitemap-b2b-hire.xml",
-    "sitemap-jobs.xml",
-    "sitemap-corridors.xml",
-    "sitemap-industrial-parks.xml",
-    "sitemap-wb-matrix-security.xml",
-    "sitemap-wb-matrix-facility.xml",
-    "sitemap-wb-matrix-manpower.xml",
-    "sitemap-security.xml",
+    "sitemap-fabrication-welding.xml",
+    "sitemap-shutdown-rigging.xml",
     "sitemap-facility.xml",
     "sitemap-manpower.xml",
     "sitemap-horticulture.xml",
+    "sitemap-manpower-combos.xml",
+    "sitemap-manpower-combos-mh.xml",
+    "sitemap-manpower-combos-ka.xml",
+    "sitemap-wb-matrix-fabrication.xml",
+    "sitemap-wb-matrix-facility.xml",
+    "sitemap-wb-matrix-manpower.xml",
+    "sitemap-corridors.xml",
+    "sitemap-industrial-parks.xml",
+    "sitemap-b2b-hire.xml",
+    "sitemap-jobs.xml",
+    "sitemap-west-bengal.xml",
+    "sitemap-maharashtra.xml",
+    "sitemap-karnataka.xml",
     "sitemap-cities.xml",
     "sitemap-states.xml",
     "sitemap-core.xml",
   ];
+
   await fs.writeFile(path.join(PUBLIC_DIR, "sitemap.xml"), generateIndexXml(sitemapFiles), "utf8");
-  console.log(`✅ sitemap.xml (master index) generated referencing ${sitemapFiles.length} child sitemaps`);
-
-  const totalUnique =
-    coreUrls.length +
-    corridorUrls.length +
-    parkUrls.length +
-    stateUrls.length +
-    cityUrls.length +
-    securityUrls.length +
-    facilityUrls.length +
-    manpowerUrls.length +
-    manpowerComboUrls.length +
-    mhManpowerComboUrls.length +
-    kaManpowerComboUrls.length +
-    b2bHireUrls.length +
-    workerJobUrls.length +
-    horticultureUrls.length +
-    wbUrls.length +
-    mhUrls.length +
-    kaUrls.length +
-    wbMatrixSecUrls.length +
-    wbMatrixFacUrls.length +
-    wbMatrixManUrls.length;
-
-  console.log(`\n🎉 Total Sitemaps Generated: ${sitemapFiles.length} segmented + 1 master index`);
-  console.log(`🎉 Total Indexable URLs across segmented category sitemaps: ${totalUnique}`);
+  console.log(`\n🎉 Master sitemap.xml generated referencing ${sitemapFiles.length} deduplicated child sitemaps.`);
+  console.log(`🎉 Total 100% unique canonical URLs emitted: ${emittedUrls.size}`);
 }
 
 main().catch(console.error);

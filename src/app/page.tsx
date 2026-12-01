@@ -3,9 +3,9 @@ import { HomePortalView } from '@/components/HomePortalView';
 import { buildFaqSchema, serializeJsonLd, SITE_URL } from '@/lib/seo/schemaGraph';
 
 export const metadata: Metadata = {
-  title: 'OperateServices | PSARA Security, IFM & Bulk B2B Workforce (West Bengal & Pan-India)',
+  title: 'OperateServices | Certified Industrial & Manufacturing Manpower Supply (West Bengal & Pan-India)',
   description:
-    'Enterprise PSARA industrial security guards, Integrated Facility Management (IFM), and CLRA-compliant bulk warehouse/factory staffing across West Bengal (Kolkata, Dankuni, Haldia, Durgapur) and 852+ Indian cities.',
+    'Deploy coupon-tested MIG/TIG/6G Welders, Millwright & Pipe Fitters, Fabricators, Riggers, Khalasi Crews, Safety Supervisors, Soft IFM & CLRA-compliant factory/warehouse manpower across West Bengal and 857+ Indian hubs.',
   alternates: {
     canonical: SITE_URL,
   },
@@ -13,19 +13,19 @@ export const metadata: Metadata = {
 
 const HOME_FAQS = [
   {
-    question: 'Which sectors and states does OperateServices serve?',
+    question: 'Which industrial trades, shutdown crews, and sectors does OperateServices supply?',
     answer:
-      'OperateServices deploys PSARA-licensed security guards, mechanized IFM housekeeping, HT/LT electricians, and bulk warehouse Hamali gangs across 147+ West Bengal hubs (Kolkata, Dankuni, Uluberia, Haldia, Durgapur, Siliguri) and 852+ Indian industrial cities.',
+      'OperateServices deploys coupon-tested 3G/4G/6G MIG, TIG & ARC Welders, Millwright Fitters, Mechanical & Pipe Fitters, Structural Fabricators, SWL Riggers, Khalasi Gangs, Shift Foremen, NEBOSH/DISH Safety Supervisors, Engineer/Diploma Supervisors, HT/LT Electricians, Factory Helpers, Soft IFM, and 3PL Warehouse Hamali crews across 150+ West Bengal hubs and 857+ Pan-India cities.',
   },
   {
-    question: 'Does OperateServices provide full EPF, ESIC, CLRA & WB Minimum Wage compliance?',
+    question: 'Can OperateServices mobilize full 200+ workmen turnaround or plant shutdown rosters rapidly?',
     answer:
-      'Yes. Every deployed associate is covered by statutory WB Zone A/B, Maharashtra, or Karnataka minimum wages, Day-1 EPF (13%) & ESIC (3.25%), CLRA Form V/XIII registers, and direct NEFT salary disbursal before the 7th.',
+      'Yes. We mobilize integrated turnaround squads at full site scale — such as 226 Workmen + 6 Core Staff (combining 30 Welders, 4 MW Fitters, 15 Fitters, 3 Fabricators, 25 Riggers, 75 Khalasis, 50 Helpers, 2 Electricians, 5 Foremen, and 11 Engineer/Diploma/Safety Supervisors) within 48 to 72 hours across Steel, Power, Refinery, and Heavy EPC sites.',
   },
   {
-    question: 'How fast can OperateServices mobilize guards or 50+ warehouse workers?',
+    question: 'Does OperateServices handle complete EPF, ESIC, CLRA Form-VI, Form 35 Medicals & Minimum Wages?',
     answer:
-      'Standard site mobilization completes within 24 to 72 hours across West Bengal and key national freight corridors, supported by biometric attendance and sub-4-hour guard reliever guarantees.',
+      'Yes. Every deployed tradesman and factory worker is covered by statutory WB Zone A/B or State/Central CLC minimum wages, Day-1 EPF (13.00%) & ESIC (3.25% or Workmen Compensation), Form 35 medical clearances, 2x Factories Act OT, and monthly UAN ECR / TRRN challans delivered before invoice payment.',
   },
 ];
 

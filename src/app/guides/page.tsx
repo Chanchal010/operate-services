@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/config';
 import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'B2B Workforce, PSARA & Statutory Hiring Guides — OperateServices',
+  title: 'B2B Workforce, CLRA Form-VI & Statutory Hiring Guides — OperateServices',
   description:
     'Practical guides for warehouse managers, factory HR leads, and procurement teams on WB minimum wages, CLRA Form V compliance, GeM bids, and bulk crew retention.',
   alternates: { canonical: `${siteConfig.url}/guides` },
@@ -23,7 +23,7 @@ export default function GuidesPage() {
       ]}
       badge="Enterprise Playbooks & Statutory Circulars"
       title="B2B Hiring, Compliance & Rate Card Guides"
-      subtitle="Master every compliance requirement — from West Bengal Zone A/B VDA wage schedules to PSARA police verification and GeM bid structuring."
+      subtitle="Master every compliance requirement — from West Bengal Zone A/B VDA wage schedules to CLRA Form-VI police verification and GeM bid structuring."
       ctaPrimary={{ label: 'Open Procurement Center', href: '/procurement' }}
     >
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

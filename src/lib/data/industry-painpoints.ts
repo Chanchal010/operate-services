@@ -1,6 +1,6 @@
 // ============================================================
-// OperateServices — West Bengal Industry Risk Profiles & Compliance Standards
-// Covers all 13 sectors with specialized B2B procurement data
+// OperateServices — Industry Risk Profiles & Compliance Standards
+// Pure B2B Industrial, Fabrication, Shutdown & IFM Manpower Focus
 // ============================================================
 
 export interface IndustryRiskProfile {
@@ -18,474 +18,590 @@ export interface IndustryRiskProfile {
   procurementChecklist: string[];
 }
 
+interface CoreRiskInput {
+  slug: string;
+  name: string;
+  wbRiskContext: string;
+  statutoryRegulations: string[];
+  criticalLiabilities: string[];
+  acsSOPModules: string[];
+  primaryKpiMetric: string;
+  primaryKpiTarget: string;
+  primaryKpiDesc: string;
+  procurementChecklist: string[];
+}
+
+function buildProfile(input: CoreRiskInput): IndustryRiskProfile {
+  return {
+    slug: input.slug,
+    name: input.name,
+    wbRiskContext: input.wbRiskContext,
+    statutoryRegulations: input.statutoryRegulations,
+    criticalLiabilities: input.criticalLiabilities,
+    acsSOPModules: input.acsSOPModules,
+    kpisGuaranteed: [
+      {
+        metric: input.primaryKpiMetric,
+        target: input.primaryKpiTarget,
+        description: input.primaryKpiDesc,
+      },
+      {
+        metric: 'EPF & ESIC ECR Submission',
+        target: '100% On-Time',
+        description: 'Monthly bank wage slips, TRRN/ECR challans, and ESIC receipts uploaded prior to invoice settlement.',
+      },
+      {
+        metric: 'Shift Replacement SLA',
+        target: '< 4 Hours',
+        description: 'Regional 1/6th reliever pool prevents unscheduled downtime due to operator or workman absence.',
+      },
+    ],
+    procurementChecklist: input.procurementChecklist,
+  };
+}
+
 export const INDUSTRY_PAINPOINTS: Record<string, IndustryRiskProfile> = {
-  construction: {
-    slug: 'construction',
-    name: 'Construction Sites & Infrastructure Projects',
+  'steel-rolling-mills': buildProfile({
+    slug: 'steel-rolling-mills',
+    name: 'Integrated Steel Plants, Sponge Iron & Rolling Mills',
     wbRiskContext:
-      'West Bengal infrastructure projects face severe challenges with monsoon inundation, unauthorized scrap salvage syndicates, copper cable theft, and unvetted subcontractor labor entry. Tight project delivery deadlines leave zero room for material inventory shrinkage.',
+      'Durgapur, Asansol, Burnpur, Jamuria, Rourkela, and Angul steel mills face severe thermal heat-stress, high radiography rejection risk on untrained welds, and tight shutdown windows across DRI kilns and rolling stands.',
     statutoryRegulations: [
-      'The Building and Other Construction Workers (BOCW) Act, 1996',
-      'Contract Labour (Regulation & Abolition) Act, 1970 (West Bengal Rules)',
-      'National Building Code (NBC) 2016 Part 4 Fire and Life Safety',
-      'West Bengal Minimum Wages Act (Schedule Employment in Construction)',
+      'The Factories Act, 1948 (Hazardous Heat & Molten Metal Sections)',
+      'Contract Labour (Regulation & Abolition) Act, 1970 (Form-VI)',
+      'ASME Sec IX / IBR Welder Qualification & IS 13367 Rigging Rules',
+      'State Minimum Wages Gazette (Semi-Skilled / Skilled / Highly Skilled)',
     ],
     criticalLiabilities: [
-      'Principal employer liability for un-registered subcontractor labor injury',
-      'Material theft disputes during concrete pouring and structural fabrication',
-      'Work stoppage from un-vetted localized labor union incursions',
-      'Non-compliance fines under BOCW Cess and safety equipment audits',
+      'Principal Employer exposure for un-certified welders or failed rotary kiln alignment during turnaround',
+      'Stop-work safety notices if hot-work crews lack Form 35 medicals and aluminized FR PPE',
+      'EPFO Section 7A liability arising from informal sardar or non-compliant local gang contractors',
     ],
     acsSOPModules: [
-      'Biometric and photo QR contractor gate pass issuance at perimeter turnstiles',
-      'Mandatory double-sign weighbridge cross-verification for raw steel & cement transit',
-      'GPS wand perimeter patrols covering sprawling unlit boundaries every 45 minutes',
-      'Designated First-Aid and NBC-certified fire wardens stationed at hot-works zones',
+      'Mandatory coupon test bench qualification (3G/4G/6G) prior to furnace & rolling stand deployment',
+      'Daily Toolbox Talks (TBT), Hot-Work Permits & LOTO checks led by DISH Safety Supervisors',
+      'Pre-shift Form 35 medical screening, heat-hydration breaks & FR PPE compliance checks',
+      '1/6th trained reliever bench guaranteeing 24x7 furnace & rolling mill shift continuity',
     ],
-    kpisGuaranteed: [
-      { metric: 'Material Shrinkage Rate', target: '< 0.05%', description: 'Near-zero raw material pilferage across all site gates' },
-      { metric: 'Contractor Verification', target: '100%', description: 'Zero un-registered daily laborers inside hazardous zones' },
-      { metric: 'Emergency Response SLA', target: '< 3 Mins', description: 'Immediate containment of perimeter incursions or safety breaches' },
-    ],
+    primaryKpiMetric: 'Weld NDT Pass Rate',
+    primaryKpiTarget: '>= 98.0%',
+    primaryKpiDesc: 'First-pass radiography and dye-penetrant acceptance across certified structural & pipe welders.',
     procurementChecklist: [
-      'Valid PSARA License with West Bengal jurisdiction',
-      'BOCW and CLRA Form VI labour registration certificate',
-      'Mandatory personal accident and third-party liability insurance',
-      'Proof of 100% PF/ESIC monthly ECR bank deposits',
+      'Valid CLRA Form-VI State/Central Labour License covering exact worker strength',
+      'Certified 3G/4G/6G Welder Qualification Records (WQR) & SWL Rigger certificates',
+      'Active Workmen Compensation & Group Personal Accident insurance endorsements',
     ],
-  },
-
-  hotels: {
-    slug: 'hotels',
-    name: 'Hotels, Resorts & Hospitality Establishments',
+  }),
+  'thermal-captive-power': buildProfile({
+    slug: 'thermal-captive-power',
+    name: 'Thermal Power Plants & Captive Co-Generation Units',
     wbRiskContext:
-      'Hospitality venues in Kolkata, Siliguri, and Darjeeling balance welcoming warmth with strict vigil. Banqueting crowds, intoxicated guest de-escalation, VIP escort logistics, and luggage scanning require diplomatic, bilingual personnel.',
+      'Power stations in Kolaghat, Bakreswar, Farakka, Mejia, Talcher, Korba, and Singrauli demand urgent 48–72 hour mobilization of IBR 6G welders and steam-turbine MW fitters to curb crippling daily generation losses.',
     statutoryRegulations: [
-      'West Bengal Police Hotel & Entertainment Licensing Regulations',
-      'Private Security Agencies (Regulation) Act, 2005 (PSARA WB)',
-      'Food Safety and Standards Authority of India (FSSAI) hygiene norms',
-      'West Bengal Fire Services Act, 1950 & NBC Fire Safety Norms',
+      'Indian Boiler Regulations (IBR) & Central Electricity Authority (CEA) Safety Rules',
+      'Central Labour Commissioner (CLC) CLRA Form-VI Licensing',
+      'Factories Act Form 35 Medicals (Height, Confined Space & Audiometry)',
+      'ISO 45001:2018 Permit-to-Work (PTW) & Positive Isolation LOTO Standards',
     ],
     criticalLiabilities: [
-      'Valet parking vehicular damage or theft disputes',
-      'Public relations damage from heavy-handed guest confrontations',
-      'Banquet hall party-crashers and un-ticketed entry in luxury suites',
-      'Female guest safety incidents in elevators and isolated corridors',
+      'Costly boiler re-hydrotest failures triggered by root-pass porosity or unskilled tube fit-up',
+      'Electrical arc-flash & confined-space exposure on high-pressure boiler & CHP conveyors',
+      'Gate-pass clearance bottlenecks halting shutdowns due to incomplete Aadhaar/police/ESIC files',
     ],
     acsSOPModules: [
-      'Grooming and etiquette-trained bilingual greeting concierges and guards',
-      'Under-Vehicle Surveillance Mirrors (UVSM) & calibrated DFMD baggage scanning',
-      'Trained female security marshals deployed across guest floors and spa areas',
-      'Discreet verbal de-escalation protocols for late-night lobby or bar disturbances',
+      'Digital pre-mobilization gate-pass packet (KYC + Police + ESIC Pehchan + Form 35) ready 48h prior',
+      'ASME Sec IX / IBR coupon qualification verification by Diploma QA/QC Supervisors',
+      'LOTO padlocks, harness double-anchoring & confined-space standby logging on every shift',
     ],
-    kpisGuaranteed: [
-      { metric: 'Guest Conflict Resolution', target: '100% Verbal', description: 'Discreet de-escalation without public lobby disruption' },
-      { metric: 'Vehicle Screening Rate', target: '100%', description: 'Thorough inspection of all incoming hotel and banquet vehicles' },
-      { metric: 'Grooming Audit Compliance', target: '99%+', description: 'Strict adherence to 5-star hospitality uniform standards' },
-    ],
+    primaryKpiMetric: 'Outage Mobilization SLA',
+    primaryKpiTarget: '48–72 Hours',
+    primaryKpiDesc: 'Turnkey multi-trade boiler overhaul & turbine maintenance crew readiness.',
     procurementChecklist: [
-      'Police Character Verification certificates for all deployed guards',
-      'Hospitality soft-skills and English/Bengali/Hindi language certification',
-      'Fire fighting and CPR first-aid certification for lobby supervisors',
-      'Valid PSARA registration with Kolkata / State Police Controlling Authority',
+      'RLC / Central Labour Department CLRA registration for PSU/IPP utility zones',
+      'Sample IBR 6G welder test coupons & Diploma/Safety Supervisor CV dossiers',
+      '60-day payroll float reserve verification for utility billing cycles',
     ],
-  },
-
-  warehouses: {
+  }),
+  'refinery-petrochemical': buildProfile({
+    slug: 'refinery-petrochemical',
+    name: 'Oil Refineries, Petrochemicals & Tank Terminals',
+    wbRiskContext:
+      'Hydrocarbon corridors at Haldia, Paradip, Jamnagar, Hazira, and Dahej enforce strict OISD hydrocarbon safety protocols, zero-spark hot-work discipline, and SS/Duplex alloy pipe welding traceability.',
+    statutoryRegulations: [
+      'OISD Hydrocarbon Safety Standards & ASME B31.3 Process Piping Guidelines',
+      'CLRA Act Form-VI & BOCW Act Registration for Refinery Turnarounds',
+      'Factories Act Hazardous Chemical & Confined-Space Gas Monitoring',
+      'Zero-Child-Labour & Verified ESIC/EPF Statutory Mandate',
+    ],
+    criticalLiabilities: [
+      'Fire/explosion risk during unauthorized hot-work or improper hydrocarbon flange blinding',
+      'Project extension penalties caused by high SS/alloy TIG weld repair rates',
+      'Strict OISD contractor audit debarment if Safety Officers lack DISH/NEBOSH credentials',
+    ],
+    acsSOPModules: [
+      'OISD-aligned Hot-Work spark blankets, gas-test logs & flashback-arrestor inspections',
+      'Dedicated Argon-purge root pass QA checks by Diploma Welding Supervisors',
+      '100% digital Pehchan & Form 35 compliance prior to refinery gate entry',
+    ],
+    primaryKpiMetric: 'LTI & Safety Incident Rate',
+    primaryKpiTarget: 'Zero LTI',
+    primaryKpiDesc: 'Full Adherence to OISD PTW, confined-space, and height-work controls across outages.',
+    procurementChecklist: [
+      'DISH / NEBOSH / IOSH accredited Safety Supervisor credentials',
+      'SS 304/316 & Alloy Steel TIG welder coupon pass certificates',
+      'Proof of FR coveralls & statutory ESIC/WC claim coverage',
+    ],
+  }),
+  'cement-kilns': buildProfile({
+    slug: 'cement-kilns',
+    name: 'Cement Plants, Clinker Kilns & Grinding Units',
+    wbRiskContext:
+      'Cement belts across Durgapur, Madhukunda, Purulia, Raipur, Bilaspur, and Chandrapur experience severe abrasive wear, rotary kiln alignment challenges, and intense dust loading requiring dual maintenance & packing teams.',
+    statutoryRegulations: [
+      'Factories Act 1948 Dust & Respiratory PPE Enforcement',
+      'CLRA Act Form-VI Licensing & Scheduled Wage Classification',
+      'IS 13367 Heavy Crane & Kiln Shell Rigging Protocol',
+      'EPF, ESIC & Workmen Compensation Full Coverage',
+    ],
+    criticalLiabilities: [
+      'Kiln shell & tyre/trunnion misalignment causing unscheduled clinker line stoppages',
+      'Respiratory & height-work hazards inside 90m preheater cyclone towers',
+      'Rack/truck demurrage penalties when packing-plant Hamali gangs run short-handed',
+    ],
+    acsSOPModules: [
+      'Dedicated Rotary Kiln & VRM Millwright Fitters paired with hardfacing MIG/FCAW welders',
+      'Preheater tower harness tie-off & falling-object barricading led by Rigging Foremen',
+      'Separate ring-fenced Dispatch Hamali crews scaled for continuous rake loading',
+    ],
+    primaryKpiMetric: 'Turnaround Schedule Adherence',
+    primaryKpiTarget: '99.2%',
+    primaryKpiDesc: 'On-time mechanical light-up completion for scheduled clinker & VRM outages.',
+    procurementChecklist: [
+      'Kiln Millwright Fitter experience records & hardfacing welder credentials',
+      'Respiratory PPE provisioning (FFP2/FFP3 masks, heat shoes & harnesses)',
+      'Separate Hamali & Technical maintenance rate-card bifurcation',
+    ],
+  }),
+  'aluminium-non-ferrous': buildProfile({
+    slug: 'aluminium-non-ferrous',
+    name: 'Aluminium Smelters, Potlines & Non-Ferrous Plants',
+    wbRiskContext:
+      'Primary smelters in Angul, Jharsuguda, Korba, and Singrauli require specialized AC-TIG aluminium welders, magnetic-zone safe non-ferrous tools, and heat-acclimatized potline/cast-house crews.',
+    statutoryRegulations: [
+      'Factories Act Potline Heat-Stress & Magnetic-Zone Compliance',
+      'Central/State CLRA Form-VI Contract Labour Licensing',
+      'Form 35 Medical Surveillance (Pulmonary & Cardiovascular Checks)',
+      'Statutory Minimum Wages & Electronic EPF/ESIC Reconciliation',
+    ],
+    criticalLiabilities: [
+      'Magnetic interference injuries or electrical faults from improper tools in potrooms',
+      'Production delays from extreme shortage of qualified AC-TIG aluminium welders',
+      'Audit non-compliance penalties across large 100+ cast-house helper rosters',
+    ],
+    acsSOPModules: [
+      'Tested AC-TIG Aluminium & Copper Busbar Welders deployed with insulated PPE',
+      'Scheduled shift hydration & heat-zone rotation tracking under Foreman oversight',
+      '100% digital biometric attendance linked directly to client payroll reconciliation',
+    ],
+    primaryKpiMetric: 'Shift Fill-Rate Guarantee',
+    primaryKpiTarget: '99.0%',
+    primaryKpiDesc: 'Continuous 24x7 cast-house & potline helper/rigger staffing backed by reliever bench.',
+    procurementChecklist: [
+      'AC-TIG aluminium test weld records & busbar fabrication experience',
+      'Non-magnetic tool awareness & smelter PPE compliance kit list',
+      'CLRA, EPF TRRN & ESIC compliance track record with PSU/Tier-1 smelters',
+    ],
+  }),
+  'chemical-fertilizers': buildProfile({
+    slug: 'chemical-fertilizers',
+    name: 'Process Chemicals, Fertilizers & Dyestuff Plants',
+    wbRiskContext:
+      'Chemical estates in Haldia, Durgapur, Ankleshwar, Dahej, and Vapi demand zero-leakage SS/Duplex piping TIG welders, agitator mechanical-seal MW fitters, and MSIHC hazardous process compliance.',
+    statutoryRegulations: [
+      'Factories Act Section 41 (Hazardous Processes) & MSIHC Rules',
+      'ASME B31.3 Alloy & SS Piping Standards',
+      'GPCB / State PCB Utility & ETP Operating Protocols',
+      'CLRA Licensing, Hazardous Allowance & Form 35 Periodic Medicals',
+    ],
+    criticalLiabilities: [
+      'Chemical flange or reactor seal leakages causing toxic exposure and plant shutdowns',
+      'Pollution board notices triggered by untrained ETP/STP utility shift hands',
+      'Principal Employer exposure if drum-handling crews lack acid-proof PPE & ESIC',
+    ],
+    acsSOPModules: [
+      'Pure-argon SS/Duplex TIG pipe welders + reactor seal Millwright Fitters',
+      'Splash-proof chemical suits, eye-wash drill verification & SCBA familiarity',
+      'Licensed Boiler, Chiller & ETP MEP utility technicians on 3-shift rotation',
+    ],
+    primaryKpiMetric: 'Reactor & Utility Uptime',
+    primaryKpiTarget: '99.4%',
+    primaryKpiDesc: 'Reduced mechanical-seal & ETP downtime via permanent resident fitter/MEP teams.',
+    procurementChecklist: [
+      'ASME SS 316L TIG pipe qualification & reactor agitator maintenance history',
+      'MSIHC chemical safety induction logs & DISH safety officer certs',
+      'Form 35 annual blood/spirometry/liver monitoring records',
+    ],
+  }),
+  'heavy-engineering-epc': buildProfile({
+    slug: 'heavy-engineering-epc',
+    name: 'Heavy Engineering, Fabrication Yards & EPC Projects',
+    wbRiskContext:
+      'EPC erection yards and structural workshops across Kolkata, Durgapur, Jamshedpur, Raipur, and Hazira depend on blueprint Fabricators, multi-pass SAW/MIG welders, and heavy Riggers to hit steel tonnage KPIs.',
+    statutoryRegulations: [
+      'BOCW Act 1996, ISMW Act 1979 & CLRA Form-VI Compliance',
+      'AWS D1.1 / IS 2062 Structural Fabrication & NDT Standards',
+      'IS 13367 Heavy Lift Crane & Chain-Pulley Safety Rules',
+      'Group Personal Accident & Workmen Compensation Insurance',
+    ],
+    criticalLiabilities: [
+      'Fabrication dimensional errors & weld distortion delaying client stage-billing milestones',
+      'Structural collapse or crane slinging failures due to uncertified Riggers',
+      'Labour-union blockades or statutory penalties during inter-state erection deployments',
+    ],
+    acsSOPModules: [
+      'Synchronized Erection Gangs: Blueprint Fabricators, Fitters, Welders, Riggers & Foremen',
+      'Pre-lift SWL rigging audits & double-lanyard height-work harness verification',
+      'Daily structural tonnage & inch-dia DPR dashboards shared with Project Managers',
+    ],
+    primaryKpiMetric: 'On-Time Structural Milestones',
+    primaryKpiTarget: '98.5%',
+    primaryKpiDesc: 'Productivity-tracked erection & fabrication output backed by Engineer Supervisors.',
+    procurementChecklist: [
+      'ISMW & BOCW registration for multi-state erection gangs',
+      'Blueprint-reading Fabricator & AWS/IS welder trade-test videos/logs',
+      'SWL Rigger certifications & Foreman experience credentials',
+    ],
+  }),
+  'foundries-forgings': buildProfile({
+    slug: 'foundries-forgings',
+    name: 'Foundries, Forging Shops & Alloy Castings',
+    wbRiskContext:
+      'Howrah (Baltikuri/Jalan), Coimbatore, Kolhapur, Rajkot, and Belagavi foundries grapple with 25–30% floor turnover in dusty fettling bays and urgent buyer social-audit compliance failures under informal sardars.',
+    statutoryRegulations: [
+      'Factories Act 1948 Hazardous Silica/Heat Surveillance (Form 35)',
+      'CLRA Act Form-V / Form-VI & Statutory EPF/ESIC Compliance',
+      'State Minimum Wages Act & Equal Remuneration Documentation',
+      'ISO 9001 & Export OEM Buyer Social Accountability (SA 8000) Alignment',
+    ],
+    criticalLiabilities: [
+      'Failed European/US buyer social audits over cash-wage sardars & missing PF receipts',
+      'High furnace/fettling injury exposure if metatarsal boots & respirators are skipped',
+      'Scrapped export castings due to poor arc-air gouging & weld-repair finishing',
+    ],
+    acsSOPModules: [
+      'Formal bank-paid CLRA payroll replacing informal cash thekedars cleanly',
+      'Specialized casting-repair TIG/SMAW welders, fettlers & crane Khalasi benches',
+      'Heat/dust PPE kits + Form 35 lung-function & chest screening logs',
+    ],
+    primaryKpiMetric: 'Social Audit Compliance',
+    primaryKpiTarget: '100% Pass',
+    primaryKpiDesc: 'Complete buyer audit readiness: zero cash wages, verified KYCs, and transparent overtime.',
+    procurementChecklist: [
+      'EPF TRRN + bank salary NEFT logs from existing foundry sites',
+      'Form 35 medical register & metatarsal/aluminized PPE issue register',
+      'Guaranteed 1/6th reliever roster minimizing Monday floor absenteeism',
+    ],
+  }),
+  warehouses: buildProfile({
     slug: 'warehouses',
-    name: 'Warehouses, Logistics & Supply Chain Hubs',
+    name: 'Warehouses, 3PL Logistics & Fulfilment Hubs',
     wbRiskContext:
-      'Logistics corridors like Dankuni, Dhulagarh, Uluberia, and Sevoke Road process thousands of trucks daily. Key operational risks include dock bay collusion, driver carton pilferage, container seal tampering, and warehouse fire hazards from corrugated packaging.',
+      'Grade-A logistics parks across Dankuni, Uluberia, Bhiwandi, Chakan, and Hoskote operate on razor-thin OTIF margins where loading crew shortages or forklift accidents instantly stall regional dispatches.',
     statutoryRegulations: [
-      'Warehousing (Development and Regulation) Act, 2007',
-      'Factories Act, 1948 or West Bengal Shops & Establishments Act, 1963',
-      'Contract Labour (Regulation & Abolition) Act, 1970',
-      'Motor Vehicles Act & Logistics Transshipment Safety Protocols',
+      'CLRA Act Form-VI Licensing & State Minimum Wages (Zone A/B)',
+      'Dock & Material Handling Equipment (MHE) Speed & Pedestrian Safety Rules',
+      'ESIC & Workmen Compensation Protection for Manual Material Handling',
+      'GST Input Tax Credit (100% Compliant B2B Manpower Billing)',
     ],
     criticalLiabilities: [
-      'Inventory shrinkage during shift handovers and carton repackaging',
-      'Driver collusion with internal pickers during high-velocity dispatch',
-      'Catastrophic warehouse fires from faulty battery charging or discarded cigarette butts',
-      'Delivery turnaround delay penalties from unorganized dock gate processing',
+      'Container detention penalties triggered by unreliable piece-rate loaders',
+      'Pallet racking collapse or high-value cargo damage from uncertified forklift operators',
+      'Principal Employer joint liability for un-enrolled ESIC warehouse helpers',
     ],
     acsSOPModules: [
-      'Mandatory double-blind container bolt-seal verification and digital logging',
-      'Full-body frisking with metal detectors and clear-bag policy at staff turnstiles',
-      'High-definition CCTV control room operators watching dock bays 24x7',
-      'Dedicated logistics traffic marshals maintaining smooth yard truck throughput',
+      'Licensed Forklift, Reach Truck (VNA) & Electric BOPT Operators with pre-shift checklists',
+      'Throughput-indexed Hamali dock gangs & WMS/RF hand-held terminal pickers',
+      'Flexi-surge contract pools scaling +40% for festive/month-end spikes',
     ],
-    kpisGuaranteed: [
-      { metric: 'Inventory Shrinkage', target: '< 0.01%', description: 'Elimination of internal theft across high-value SKUs' },
-      { metric: 'Gate In/Out Cycle Time', target: '< 6 Mins', description: 'Fast truck turnaround without compromising physical inspections' },
-      { metric: 'Seal Integrity Compliance', target: '100%', description: 'Zero un-verified seal departures from fulfillment centers' },
-    ],
+    primaryKpiMetric: 'Truck Turnaround Time (TAT)',
+    primaryKpiTarget: '< 90 Mins',
+    primaryKpiDesc: 'Disciplined dock door loading/unloading gangs driving rapid vehicle dispatch.',
     procurementChecklist: [
-      'Valid West Bengal PSARA License',
-      'Round-the-clock supervisor availability and GPS patrol wand tracking',
-      'Third-party fidelity guarantee insurance for deployed warehouse personnel',
-      '100% statutory compliance track record with audited EPF/ESIC ECRs',
+      'Valid heavy/MHE operator licences & practical racking test clearance',
+      'Active ESIC Pehchan cards for 100% Hamali & picker/packer workforce',
+      'Clear overtime/night-shift wage compliance matrix',
     ],
-  },
-
-  residential: {
-    slug: 'residential',
-    name: 'Residential Societies & Gated Communities',
+  }),
+  'ports-shipyards': buildProfile({
+    slug: 'ports-shipyards',
+    name: 'Ports, Shipyards & Marine Heavy Terminals',
     wbRiskContext:
-      'High-rise residential townships across Kolkata, New Town, and Rajarhat require polite yet firm security. Unscreened delivery executives, resident parking disputes, nighttime amenity trespass, and emergency medical response represent primary daily concerns.',
+      'Dry-docks and bulk cargo ports at Haldia, KDS Kolkata, Paradip, Hazira, and Vizag demand ABS/IRS marine weld integrity inside confined double-bottom hulls alongside heavy quay-side rigging.',
     statutoryRegulations: [
-      'West Bengal Apartment Ownership Act, 1972',
-      'Private Security Agencies (Regulation) Act, 2005 (PSARA WB)',
-      'Local Municipal Corporation & Fire Safety Guidelines',
-      'Statutory Minimum Wages Act (Zone A/B Residential Sector)',
+      'Dock Workers (Safety, Health and Welfare) Act & Regulations',
+      'ABS / IRS Marine Class Welding & Confined-Space Gas-Free Rules',
+      'Port Trust Entry Pass Clearance & Central CLRA Licensing',
+      '100% ESIC, EPF & Marine Personal Accident Insurance',
     ],
     criticalLiabilities: [
-      'Un-vetted domestic help or delivery agent intrusions and theft',
-      'RWA disputes over guard absenteeism and night-shift sleeping on duty',
-      'Basement water pump or electrical panel vandalism during late hours',
-      'Delayed emergency evacuation during lift failures or localized fires',
+      'Costly dry-dock berth overruns caused by ultrasonic weld defects or rigger unavailability',
+      'Asphyxiation or spark hazards inside confined ship hull ballast tanks',
+      'Port pass rejection if crew lacks clean police/Aadhaar KYC & medical fitness',
     ],
     acsSOPModules: [
-      'Seamless integration with digital visitor apps (MyGate, NoBrokerHood)',
-      'Hourly night patrol clocking along society boundary walls with RFID tags',
-      'Resident vehicle RFID/boom barrier management with designated guest parking slots',
-      'First-aid, CPR, and automated external defibrillator (AED) certified supervisors',
+      'ABS/IRS trained Flux-Cored (FCAW), MIG & 6G Marine Pipe Welders + Shipfitters',
+      'Tandem crane heavy Riggers & cargo Khalasis compliant with Dock Safety rules',
+      'Gas-monitor standby & forced-air ventilation discipline inside hull blocks',
     ],
-    kpisGuaranteed: [
-      { metric: 'Visitor Verification Rate', target: '100%', description: 'Zero un-logged visitors or delivery executives entering towers' },
-      { metric: 'Guard Shift Attendance', target: '99.5%+', description: 'Automated biometric attendance with instant replacement relief' },
-      { metric: 'Night Patrol Verification', target: '100%', description: 'Daily digital supervisor patrol logs submitted to RWA committee' },
-    ],
+    primaryKpiMetric: 'Ultrasonic Hull Weld Acceptance',
+    primaryKpiTarget: '>= 98.5%',
+    primaryKpiDesc: 'Marine-grade structural hull cropping & butt-weld pass rates inside dry-dock schedules.',
     procurementChecklist: [
-      '100% Police verification records on all residential guards',
-      'Uniformity, smart turn-out, and bilingual polite communication skills',
-      '24x7 roving mobile patrol supervisor support',
-      'Compliance with minimum wage, bonus, and EPF/ESIC guidelines',
+      'Dock Safety induction records & marine/shipyard fitter trade tests',
+      'Port-pass verified KYC dossiers ready ahead of vessel dry-docking',
+      'Central Labour Commissioner CLRA license validity',
     ],
-  },
-
-  corporate: {
+  }),
+  'automotive-ev': buildProfile({
+    slug: 'automotive-ev',
+    name: 'Automotive OEMs, Tier-1 Ancillaries & EV Plants',
+    wbRiskContext:
+      'Auto & EV manufacturing zones across Chakan, Sanand, Sriperumbudur, Manesar, and Jamshedpur require ITI/Diploma technicians versed in 5S, Poka-Yoke, CO2 welding, and high-voltage EV safety.',
+    statutoryRegulations: [
+      'Factories Act & State Minimum Wages (Semi-Skilled / Skilled / Highly Skilled)',
+      'IATF 16949 Competency & Training Matrix Documentation',
+      'EV High-Voltage Battery ESD & Insulation Handling Controls',
+      'EPF, ESIC, Bonus & NAPS/CLRA Payroll Transparency',
+    ],
+    criticalLiabilities: [
+      'OEM assembly line stoppages & penalty chargebacks if shift headcount drops below takt requirement',
+      'High rejection rates from untrained visual QC checkers or manual press operators',
+      'Buyer social audit findings on overtime limits or un-disclosed apprentice stipends',
+    ],
+    acsSOPModules: [
+      'Pre-screened ITI (Fitter/Welder/Turner/Electrician) & Diploma talent cohorts',
+      'Mandatory 5S, Kaizen, and Vernier/Micrometer QC induction prior to shopfloor entry',
+      '1/6th trained line-relief bench maintaining 99%+ daily assembly line fill-rates',
+    ],
+    primaryKpiMetric: 'Daily Line Fill-Rate',
+    primaryKpiTarget: '>= 99.2%',
+    primaryKpiDesc: 'Zero line-starvation guaranteed through dedicated local ITI recruitment pipelines.',
+    procurementChecklist: [
+      'Verified ITI trade certificates & pre-deployment practical skill test scores',
+      'IATF 16949 training logbook templates & ESD safety compliance',
+      'Bank-paid statutory salary register & reliever ratio documentation',
+    ],
+  }),
+  corporate: buildProfile({
     slug: 'corporate',
-    name: 'Corporate Offices, IT Parks & BFSI',
+    name: 'Corporate IT/ITES Campuses & Cleanroom Offices',
     wbRiskContext:
-      'Campuses in Salt Lake Sector V and New Town Rajarhat demand pristine corporate appearances combined with stringent access control. Critical priorities include preventing badge tailgating, server room security, confidential data protection, and executive safety.',
+      'Grade-A corporate towers in Salt Lake Sector V, New Town, BKC, Whitefield, and OMR require green-certified Soft IFM, 24x7 HVAC/DG MEP engineers, and unified vendor governance.',
     statutoryRegulations: [
-      'ISO 27001 Information Security Management (Physical Security Controls)',
-      'West Bengal Shops and Commercial Establishments Act, 1963',
-      'National Building Code 2016 Fire Safety Standards for Commercial High-Rises',
-      'The Sexual Harassment of Women at Workplace (POSH) Act, 2013',
+      'Contract Labour (R&A) Act Form-VI & IT-Park Zone-A Statutory Wages',
+      'ISO 9001:2015 IFM SOPs & ISO 14001 ESG Waste Compliance',
+      'CEA Electrical Safety Licensing for LT/HT Substation Operators',
+      '100% Aadhaar KYC, Police Verification & Bank Payroll Evidence',
     ],
     criticalLiabilities: [
-      'Unauthorized physical access to proprietary server rooms and trading floors',
-      'Tailgating at optical turnstiles during peak morning arrival surges',
-      'Damage to reputation from mishandling agitated visitors or dismissed staff',
-      'Non-compliance notices during multinational enterprise client audits',
+      'Server-room & chiller downtime triggered by uncertified BMS/HVAC utility shifts',
+      'Premature depreciation of imported marble/carpet assets from acidic cleaners',
+      'Enterprise audit failures if pantry, housekeeping, and MEP sub-vendors default on PF/ESIC',
     ],
     acsSOPModules: [
-      'Smart-uniformed, corporate-trained front-desk concierges and security officers',
-      'Two-factor biometric and keycard turnstile verification protocols',
-      'Dedicated server room dual-custody access authorization registers',
-      'BMS and CCTV control room operators with automated escalation trees',
+      'Mechanized ride-on scrubber fleets + biodegradable Green-Seal chemical matrices',
+      '24x7 Certified MEP Technicians (HVAC, DG Set, UPS, Plumbing & Fire Systems)',
+      'Single-invoice IFM consolidation combining Soft Services, MEP & Corporate Horticulture',
     ],
-    kpisGuaranteed: [
-      { metric: 'Tailgating Incidents', target: 'Zero Tolerance', description: 'Zero unauthorized entries through lobby speed gates' },
-      { metric: 'Client Audit Compliance', target: '100%', description: 'Flawless physical security ratings on third-party ISO audits' },
-      { metric: 'Incident Escalation SLA', target: '< 60 Secs', description: 'Immediate alerting of facility management for any alarm triggers' },
-    ],
+    primaryKpiMetric: 'Facility Utility Uptime',
+    primaryKpiTarget: '99.9%',
+    primaryKpiDesc: 'Continuous HVAC, DG power & building MEP uptime verified via digital checklists.',
     procurementChecklist: [
-      'ISO 9001:2015 certified Quality Management System in place',
-      'Corporate etiquette and soft skills training certification',
-      'Ex-defence officers heading corporate security operations',
-      'Comprehensive statutory compliance file with zero PF/ESIC default history',
+      'Electrical Supervisory/Technician permits for BMS & HT panel staff',
+      'MSDS & Green-Seal chemical safety dossiers for marble/glass assets',
+      'Monthly PF TRRN & ESIC compliance tracker before invoice sign-off',
     ],
-  },
-
-  hospitals: {
+  }),
+  hospitals: buildProfile({
     slug: 'hospitals',
-    name: 'Hospitals & Healthcare Institutions',
+    name: 'Hospitals, Pharmaceuticals & Life Sciences',
     wbRiskContext:
-      'Hospitals across Kolkata and district hubs operate in emotionally charged environments. Agitated patient kin, emergency room confrontations, ambulance bay blockages, and sterile ward access restrictions demand trained, empathetic de-escalation teams.',
+      'Healthcare campuses and WHO-GMP pharma units face stringent NABH sterility audits, Biomedical Waste (BMW) segregation fines, and 24x7 cleanroom AHU/medical-gas reliability needs.',
     statutoryRegulations: [
-      'National Accreditation Board for Hospitals & Healthcare Providers (NABH)',
-      'West Bengal Clinical Establishments (Registration and Regulation) Act, 2017',
-      'West Bengal Medicare Service Persons & Institutions (Prevention of Violence) Act',
-      'Bio-Medical Waste Management Rules, 2016',
+      'NABH Accreditation Sanitation Standards & Bio-Medical Waste Rules 2016',
+      'WHO-GMP Cleanroom Gowning & Particulate Control Rules',
+      'Clinical Establishments Act & Staff Immunization Mandate',
+      'CLRA, State Minimum Wages & 100% ESIC/EPF Compliance',
     ],
     criticalLiabilities: [
-      'Violent assaults on doctors and nursing staff following critical patient events',
-      'Blockade of emergency ambulance bays causing patient transit delays',
-      'Infant abduction risks in neonatal intensive care units (NICU) and maternity wards',
-      'Cross-contamination from unauthorized entry into surgical and quarantine units',
+      'Hospital-Acquired Infections (HAIs) or failed cleanroom swabs halting OT/pharma lines',
+      'PCB legal notices for improper BMW color-coded segregation or sharps handling',
+      'Medical-gas/AHU pressure drops compromising ICU or sterile manufacturing rooms',
     ],
     acsSOPModules: [
-      'Dedicated verbal de-escalation squads stationed 24x7 at Triage and Emergency gates',
-      'Strict visitor pass limitation (1 patient, 1 attendant) at ICU & NICU access doors',
-      'Traffic marshals continuously clearing emergency ambulance entry and exit ramps',
-      'NABH-compliant security protocols with integrated panic button alarms at nursing stations',
+      'Double-bucket microfiber & hospital-grade sporicidal disinfection SOPs',
+      'Immunization-logged ward attendants, GDA assistants & cleanroom packaging hands',
+      '24x7 AHU, Chiller, RO Water & Medical Gas MEP Technicians',
     ],
-    kpisGuaranteed: [
-      { metric: 'Violence Mitigation', target: '100% Contained', description: 'Immediate de-escalation of agitated groups without physical harm' },
-      { metric: 'Ambulance Bay Clearance', target: 'Zero Delay', description: '100% unobstructed transit for emergency ambulances' },
-      { metric: 'NABH Audit Compliance', target: '100%', description: 'Full adherence to hospital physical security and safety standards' },
-    ],
+    primaryKpiMetric: 'NABH / GMP Audit Score',
+    primaryKpiTarget: '100% Compliant',
+    primaryKpiDesc: 'Zero sanitation or BMW non-conformities during state health & pharma inspections.',
     procurementChecklist: [
-      'Healthcare security and patient sensitivity training records',
-      'Vaccination and health check compliance for all deployed hospital guards',
-      '24x7 direct linkage with local police station for emergency reinforcement',
-      'Full compliance with statutory wage, bonus, and EPF/ESIC mandates',
+      'Hepatitis-B & Tetanus vaccination proof for all clinical housekeeping/GDA staff',
+      'WHO-GMP cleanroom induction & colour-coded mopping SOP manuals',
+      'Dedicated HVAC AHU technician credentials',
     ],
-  },
-
-  'industrial-zones': {
-    slug: 'industrial-zones',
-    name: 'Industrial Plants, Manufacturing & SEZs',
+  }),
+  'cold-storage': buildProfile({
+    slug: 'cold-storage',
+    name: 'Cold Storages, Reefer Chains & Food Processing',
     wbRiskContext:
-      'Heavy manufacturing units in Asansol, Durgapur, Kharagpur, and Haldia deal with union strike picketing, scrap metal mafia intrusion, hazardous chemical risks, and shift change crowd friction. Robust paramilitary-style guarding is essential.',
+      'Agro cold storages in Hooghly/Bardhaman and FSSAI food lines across India lose throughput rapidly if sub-zero chamber Hamalis lack thermal rotation gear or ammonia/chiller MEP fails.',
     statutoryRegulations: [
-      'Factories Act, 1948 (West Bengal Directorate of Factories Rules)',
-      'Petroleum and Explosives Safety Organization (PESO) Rules',
-      'Contract Labour (Regulation & Abolition) Act, 1970',
-      'West Bengal Fire Services Act, 1950 and Industrial Disputes Act',
+      'FSSAI Food Hygiene & Medical Handler Certification Rules',
+      'Factories Act Cold-Storage Thermal PPE & Shift Rotation Mandate',
+      'ISO 22000 / HACCP Sanitation & Pest Exclusion Records',
+      'ESIC, EPF & Seasonal Surge Payroll Compliance',
     ],
     criticalLiabilities: [
-      'Finished product and raw scrap material theft from plant perimeters',
-      'Illegal gate lockouts and plant blockades during labor union friction',
-      'Catastrophic industrial fires and hazardous chemical release emergencies',
-      'Severe regulatory penalties during Factory Inspectorate audits',
+      'Frostbite/hypothermia risk and walkouts when loaders enter -20°C without EN 342 suits',
+      'Rotten perishables caused by ammonia plant/compressor failures during harvest rush',
+      'High-bay racking collisions by inexperienced reach-truck drivers',
     ],
     acsSOPModules: [
-      'Ex-servicemen led industrial security hierarchy with strict sentry discipline',
-      'Automated weighbridge integration with under-truck mirror inspections',
-      'On-site industrial fire fighting crews and certified hazmat first-responders',
-      'Motorized perimeter patrols with high-intensity searchlights and dog squads',
+      '45-min sub-zero thermal chamber rotation schedules with EN 342 freezer jackets & boots',
+      'Certified VNA Reach-Truck & Electric BOPT operators trained in narrow icy aisles',
+      '24x7 Chiller, Blast-Freezer & Ammonia Refrigeration MEP Utility Operators',
     ],
-    kpisGuaranteed: [
-      { metric: 'Perimeter Breaches', target: 'Zero Tolerance', description: '100% secure plant boundaries with continuous sentry coverage' },
-      { metric: 'Weighbridge Reconciliation', target: '100%', description: 'Zero tonnage discrepancy between weighbridge and gate registers' },
-      { metric: 'Shift Turnaround Time', target: '< 15 Mins', description: 'Smooth, disciplined throughput of 1,000+ workers per shift' },
-    ],
+    primaryKpiMetric: 'Harvest Dock Clearing SLA',
+    primaryKpiTarget: '100% Daily',
+    primaryKpiDesc: 'Zero perishable spoilage delays with thermal-suited chamber crews & backup drivers.',
     procurementChecklist: [
-      'Valid PSARA West Bengal license with industrial guarding authorization',
-      'DGR empanelment and heavy representation of ex-defence personnel',
-      'Comprehensive workplace accident insurance and third-party indemnity',
-      'Audited monthly statutory wage, PF, ESI, and LWF compliance dossiers',
+      'EN 342 sub-zero PPE provisioning & 45-min rotation roster sheets',
+      'Food-handler FSSAI medical cards & pest-control audit logs',
+      'Certified reach-truck & refrigeration utility operator licenses',
     ],
-  },
-
-  government: {
-    slug: 'government',
-    name: 'Government, Secretariats & PSU Facilities',
-    wbRiskContext:
-      'State secretariats, PSU headquarters, and administrative collectorates experience intense public footfall, delegations, protests, and strict audit scrutiny. Non-negotiable priorities include GeM compliance, vigilance audit proof, and disciplined access control.',
-    statutoryRegulations: [
-      'General Financial Rules (GFR) 2017 & GeM General Terms and Conditions (GTC)',
-      'Private Security Agencies (Regulation) Act, 2005 (Form V License)',
-      'Central and State Sphere Minimum Wages Act Notifications',
-      'Right to Information (RTI) and CAG Audit Transparency Mandates',
-    ],
-    criticalLiabilities: [
-      'Public demonstration breaches into sensitive administrative chambers',
-      'Theft of confidential government documents, records, or digital servers',
-      'Adverse CAG audit observations regarding statutory PF/ESIC wage underpayment',
-      'Disruption of public services from uncoordinated visitor queues',
-    ],
-    acsSOPModules: [
-      'GeM-registered vendor credentials with flawless past performance certifications',
-      'Multi-tier public access scanning with DFMD, HHMD, and x-ray baggage portals',
-      'DGR ex-servicemen cadres providing dignified, disciplined sentry details',
-      'Transparent online payroll disbursals with 100% verifiable bank credit receipts',
-    ],
-    kpisGuaranteed: [
-      { metric: 'CAG / Vigilance Audit', target: '100% Clear', description: 'Flawless statutory compliance files with zero audit queries' },
-      { metric: 'Public Queue Turnaround', target: '< 90 Secs', description: 'Efficient visitor vetting without compromising security checks' },
-      { metric: 'VIP Protocol Adherence', target: '100%', description: 'Flawless ceremonial greeting and security cordons for dignitaries' },
-    ],
-    procurementChecklist: [
-      'GeM verified seller profile with active vendor assessment rating',
-      'Valid PSARA Form V License covering the administrative district',
-      'ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 certifications',
-      'Solvency certificate and audited balance sheets showing strong financial health',
-    ],
-  },
-
-  'defence-establishments': {
-    slug: 'defence-establishments',
-    name: 'Defence Bases, Cantonments & Military Depots',
-    wbRiskContext:
-      'Defence bases, MES depots, and ordnance facilities in Barrackpore, Panagarh, and Hasimara demand the highest standard of perimeter sanctity, veteran leadership, and strict intelligence-verified personnel.',
-    statutoryRegulations: [
-      'Official Secrets Act, 1923 and Defence Security Guidelines',
-      'Arms Act, 1959 and Weapon Custody Regulations',
-      'Directorate General Resettlement (DGR) Guidelines',
-      'Central Sphere Defence Establishment Minimum Wage Circulars',
-    ],
-    criticalLiabilities: [
-      'Breach of military perimeter fence by unauthorized intruders or spies',
-      'Pilferage of ammunition, ordnance spares, or strategic fuel reserves',
-      'Deployment of unverified personnel posing intelligence risks',
-      'Non-compliance with military station standing security orders',
-    ],
-    acsSOPModules: [
-      'Ex-servicemen (ESM) security cadre led by retired Junior Commissioned Officers (JCOs)',
-      'Licensed armed sentries with validated annual firing range requalification',
-      'Biometric and photo smart-pass verification at cantonment barrier gates',
-      'Synchronized joint perimeter patrols with military station security officers',
-    ],
-    kpisGuaranteed: [
-      { metric: 'Perimeter Sanctity', target: '100%', description: 'Zero unauthorized breaches across vast cantonment borders' },
-      { metric: 'Personnel Verification', target: '100% Vetted', description: 'Ex-servicemen with verified military discharge books and IB clearance' },
-      { metric: 'Sentry Alertness', target: '24x7 Constant', description: 'Continuous vigilance in all weather conditions' },
-    ],
-    procurementChecklist: [
-      'DGR / Ex-servicemen registration certificates',
-      'Valid Arms Licenses with regular police ballistic verifications',
-      'Past performance certificates from Indian Army, IAF, or MES formations',
-      'Full compliance with Central Sphere defence worker statutory wages',
-    ],
-  },
-
-  railways: {
+  }),
+  railways: buildProfile({
     slug: 'railways',
-    name: 'Railways, Metro & Transit Infrastructure',
+    name: 'Railways, Metro Fabrication & Rolling Stock',
     wbRiskContext:
-      'Transit corridors across Howrah, Sealdah, and Metro stations handle millions of commuters daily. Goods sheds, locomotive repair yards, and signaling lines are vulnerable to scrap theft, wire vandalism, and stampede risks.',
+      'Coach/wagon workshops (Titagarh, Burnpur, Jamalpur, Kapurthala) and Metro depots require EN 15085/RDSO Corten-steel welders, bogie fitters, and Central CLRA compliant statutory billing.',
     statutoryRegulations: [
-      'Indian Railways Standard Security Guidelines and Manual',
-      'Public Premises (Eviction of Unauthorized Occupants) Act',
-      'Railway Protection Force (RPF) and GRP Coordination Protocols',
-      'Central Sphere Minimum Wages Act for Transit & Railway Workers',
+      'RDSO / EN 15085 Railway Rolling Stock Welding & NDT Norms',
+      'Central Labour Commissioner (CLC) CLRA Form-VI Compliance',
+      'GeM & Indian Railways Contractor Statutory Wage Guidelines',
+      'Form 35 Medicals & 100% Bank-Paid EPF/ESIC Records',
     ],
     criticalLiabilities: [
-      'Theft of signaling copper cables causing train delays and safety hazards',
-      'Commuter stampedes on platform stairwells and foot overbridges during peak rush',
-      'Unauthorized access to active railway yards and locomotive workshops',
-      'Consignment shrinkage at railway freight terminals and transshipment sheds',
+      'Wagon/coach NDT rejection on Corten-steel bogie side frames & underframes',
+      'Railway vigilance audit recoveries if GeM/PSU wage & PF slips show discrepancies',
+      'Delay in rolling-stock dispatch milestones costing heavy liquidated damages',
     ],
     acsSOPModules: [
-      'Transit crowd marshals directing commuter flow and escalator safety',
-      'Heavy-duty goods shed sentry units preventing scrap metal and cargo pilferage',
-      'Handheld metal detector screening and baggage scanner operations at concourses',
-      'Direct radio communication link with on-duty RPF and GRP personnel',
+      'EN 15085 / RDSO coupon-tested Corten-steel MIG/FCAW welders & Bogie Fitters',
+      'Digital biometric attendance mapped directly to GeM/Railway wage registers',
+      'Bundled EOT Crane Riggers, Foremen & QA/QC Diploma Supervisors',
     ],
-    kpisGuaranteed: [
-      { metric: 'Signaling Cable Theft', target: 'Zero Incidents', description: 'Uncompromising sentry vigilance along yard tracks' },
-      { metric: 'Crowd Flow Regulation', target: '100% Streamlined', description: 'Orderly queuing at booking counters and entry turnstiles' },
-      { metric: 'Emergency Evacuation SLA', target: '< 4 Mins', description: 'Rapid concourse clearance during emergency drills' },
-    ],
+    primaryKpiMetric: 'Bogie & Frame Weld Pass Rate',
+    primaryKpiTarget: '>= 98.5%',
+    primaryKpiDesc: 'RDSO-aligned Corten & stainless fabrication quality eliminating rework bottlenecks.',
     procurementChecklist: [
-      'Experience in public transit crowd management and infrastructure security',
-      'Valid West Bengal PSARA License',
-      'First-aid and disaster response certification for all station supervisors',
-      '100% EPF and ESIC statutory compliance record for deployed manpower',
+      'Central CLRA Form-VI license covering railway workshop/depot districts',
+      'EN 15085 / Corten MIG welder test logs & bogie fitter resumes',
+      'GeM-ready EPF/ESIC digital compliance dossier',
     ],
-  },
-
-  airports: {
-    slug: 'airports',
-    name: 'Airports, Aviation Cargo & Transport Hubs',
+  }),
+  'msme-karkhanas': buildProfile({
+    slug: 'msme-karkhanas',
+    name: 'MSME Engineering Karkhanas & General Factories',
     wbRiskContext:
-      'Aviation facilities in Kolkata and Bagdogra involve customs-bonded cargo, high-security landside zones, heavy passenger vehicular congestion, and strict Bureau of Civil Aviation Security (BCAS) oversight.',
+      'Howrah (Baltikuri/Dasnagar/Liluah), Barjora, Peenya, and Bhosari MSMEs face acute helper attrition and unexpected EPFO Section 7A / Factory Inspector penalties from unorganized labour contractors.',
     statutoryRegulations: [
-      'Bureau of Civil Aviation Security (BCAS) AVSEC Regulations',
-      'Airports Authority of India (AAI) Operational Guidelines',
-      'Contract Labour (Regulation & Abolition) Act, 1970',
-      'Central Sphere Aviation Minimum Wage Circulars',
+      'The Factories Act, 1948 & Form 35 Medical Register',
+      'CLRA Act Form-V / Form-VI Principal Employer Indemnification',
+      '100% GST Input Tax Credit (ITC) Eligible B2B Billing',
+      'Zone A / Zone B Statutory Minimum Wages + State LWF',
     ],
     criticalLiabilities: [
-      'Security breaches across landside-airside boundary gates',
-      'Tampering or theft of customs-bonded international cargo consignments',
-      'Traffic bottlenecks at departure ramps causing flight delays for passengers',
-      'Severe fines from civil aviation authorities for un-badged personnel',
+      'EPFO Section 7A assessment penalties & back-dated ESIC claims on cash labour',
+      'Missed export deadlines from 20–30% Monday morning absenteeism',
+      'Machine damage or injury liability due to un-inducted lathe/press helpers',
     ],
     acsSOPModules: [
-      '100% BCAS-cleared and background-verified auxiliary security personnel',
-      'Bonded cargo container escort squads with double-checked digital seal logging',
-      'Dedicated traffic marshals streamlining departure curbsides and commercial taxi lanes',
-      '24x7 control room operators coordinating with CISF airport command units',
+      'Pre-vetted local helper, machine tender, ITI fitter & welder cohorts on compliant payroll',
+      '1/6th trained reliever bench eliminating Monday/post-festival floor shortages',
+      'Monthly PF TRRN, ESIC challan & Form 35 compliance folder bundled with GST invoice',
     ],
-    kpisGuaranteed: [
-      { metric: 'Cargo Seal Integrity', target: '100%', description: 'Zero tampering across all processed airborne cargo containers' },
-      { metric: 'Curbside Traffic Flow', target: '< 3 Min Dwell', description: 'Smooth vehicular turnaround at airport departure terminals' },
-      { metric: 'Security Audit Pass Rate', target: '100%', description: 'Flawless compliance during unannounced BCAS audits' },
-    ],
+    primaryKpiMetric: 'Monthly Shift Attendance',
+    primaryKpiTarget: '99.1%',
+    primaryKpiDesc: 'Steady shopfloor reliability freeing MSME owners from daily contractor chasing.',
     procurementChecklist: [
-      'BCAS background clearance approval certificates for all staff',
-      'Proven track record in airport auxiliary security or aviation logistics',
-      'Valid PSARA License and Central Sphere labour compliance certificates',
-      'High-level corporate indemnity insurance coverage',
+      'Sample consolidated monthly GST tax invoice + PF/ESIC challan binder',
+      'Transparent Zone A/Zone B cost sheet with zero hidden sardar markups',
+      'Replacement turnaround SLA within 24 hours',
     ],
-  },
-
-  'educational-institutions': {
-    slug: 'educational-institutions',
-    name: 'Universities, Colleges & Educational Campuses',
+  }),
+  construction: buildProfile({
+    slug: 'construction',
+    name: 'Industrial Civil Construction & Infrastructure Works',
     wbRiskContext:
-      'Educational campuses across West Bengal require polite, reassuring guardians who ensure student safety, protect female hostels, prevent unauthorized intrusions, and manage traffic during peak dispersal hours without feeling restrictive.',
+      'Brownfield factory civil expansions, PEB shed erections, and warehouse flooring projects must meet industrial plant PTW rules, height-work safety, and BOCW Cess compliance.',
     statutoryRegulations: [
-      'Protection of Children from Sexual Offences (POCSO) Act Guidelines',
-      'UGC / AICTE Safety and Security Advisory Guidelines for Campuses',
-      'West Bengal Fire Services Act, 1950 & NBC Campus Life Safety Norms',
-      'State Minimum Wages Act (Educational & Institutional Sector)',
+      'The Building and Other Construction Workers (BOCW) Act 1996',
+      'ISMW Act 1979 & CLRA Form-VI Registration',
+      'Height-Work Double-Lanyard Harness & Scaffolding Tagging Rules',
+      'Minimum Wages Act (Construction & Structural Schedules)',
     ],
     criticalLiabilities: [
-      'Unauthorized external trespassers entering student zones and hostels',
-      'Safety and privacy breaches in female student residential wings',
-      'Traffic accidents during school bus arrival and student dispersal periods',
-      'Campus unrest or student clashes during student elections or examinations',
+      'Plant HSE halting civil expansion work due to missing BOCW registration or safety harnesses',
+      'Principal Employer injury claims when migrant civil gangs lack ESIC/WC cover',
+      'Rework delays on industrial epoxy flooring, shuttering, and structural bolt-torquing',
     ],
     acsSOPModules: [
-      'Polite, background-verified security guards and trained female security wardens',
-      'Visitor badge provisioning and parent ID cross-verification at campus gates',
-      '24x7 CCTV monitoring of campus boundaries, parking zones, and hostel portals',
-      'Traffic marshals ensuring safe passage for school buses and pedestrians',
+      'Licensed Industrial Carpenters, Masons, Epoxy Painters & Structural PEB Erectors',
+      'Dedicated DISH/NEBOSH Safety Supervisors enforcing Permit-to-Work inside running factories',
+      '100% ESIC/Workmen Compensation & Form 35 height-clearance verified prior to entry',
     ],
-    kpisGuaranteed: [
-      { metric: 'Visitor Verification Rate', target: '100%', description: 'Zero un-screened external visitors inside campus buildings' },
-      { metric: 'Hostel Perimeter Sanctity', target: '100%', description: 'Strict female warden supervision with electronic access logs' },
-      { metric: 'Bus Dispersal Safety', target: 'Zero Accidents', description: 'Orderly vehicle flow during morning and afternoon rushes' },
-    ],
+    primaryKpiMetric: 'Permit-to-Work Readiness',
+    primaryKpiTarget: '100% Day 1',
+    primaryKpiDesc: 'Pre-cleared medicals, harnesses & KYC enabling immediate civil/PEB mobilization.',
     procurementChecklist: [
-      '100% Police verification records with clear criminal record certificates',
-      'POCSO sensitivity and student safety training documentation',
-      'Valid PSARA West Bengal license',
-      'Audited statutory compliance files with 100% PF/ESIC deposits',
+      'Active BOCW & ISMW compliance declarations + Workmen Compensation policy',
+      'Height-work medical clearance (vertigo/BP/vision) on Form 35',
+      'Scaffolding rigger & industrial painter skill verification',
     ],
-  },
-
-  malls: {
-    slug: 'malls',
-    name: 'Retail Malls, Multiplexes & Shopping Centers',
+  }),
+  'industrial-zones': buildProfile({
+    slug: 'industrial-zones',
+    name: 'SEZs, Industrial Parks & Multi-Tenant Growth Centers',
     wbRiskContext:
-      'Retail destinations across Kolkata, Howrah, and Asansol experience massive weekend footfalls, shoplifting risks, parking basement bottlenecks, and family safety emergencies. Professional presentation and vigilant loss prevention are paramount.',
+      'Industrial clusters across Haldia, Falta SEZ, Bantala, Chakan, Sanand, Sri City, and Peenya require fast local multi-trade replenishment, STP/ETP utility continuity, and SEZ customs/labour compliance.',
     statutoryRegulations: [
-      'West Bengal Cinemas & Entertainment Establishments Regulations',
-      'National Building Code (NBC) Fire & Emergency Evacuation Norms',
-      'West Bengal Shops & Establishments Act, 1963',
-      'Private Security Agencies (Regulation) Act, 2005 (PSARA WB)',
+      'SEZ Authority / State IDC (WBIDC/MIDC/GIDC/KIADB) Compliance Norms',
+      'CLRA Act Form-VI & State Minimum Wage Zone Mapping',
+      'Pollution Control Board CETP/ETP Operation & CEA Electrical Norms',
+      '100% Electronic Bank Payroll, EPF & ESIC Documentation',
     ],
     criticalLiabilities: [
-      'Organized shoplifting and internal inventory loss across major retail anchors',
-      'Lost children or medical emergencies causing panic during holiday sales',
-      'Severe traffic gridlock in multi-level parking basements and access ramps',
-      'Public disputes with disruptive patrons damaging mall brand reputation',
+      'Delayed production scale-up across tenant SMEs due to siloed micro-vendors',
+      'Zone-A vs Zone-B minimum wage miscalculations inside peri-urban growth centers',
+      'CETP/STP & estate substation outages impacting multiple factory tenants',
     ],
     acsSOPModules: [
-      'Smartly uniformed greeting guards at portals with DFMD and HHMD gear',
-      'Plainclothes loss prevention officers patrolling fashion aisles and food courts',
-      'First-aid and CPR-certified mall marshals equipped with wireless walkie-talkies',
-      'Parking marshals directing smooth traffic flow through boom barriers and bays',
+      'Cluster talent hubs supplying Welders, Fitters, Electricians, Hamalis & Helpers in 24–48h',
+      'Unified estate IFM covering Utilities, STP/WTP, Mechanized Cleaning & Horticulture',
+      'Quarterly statutory compliance binder eliminating labour inspection escalations',
     ],
-    kpisGuaranteed: [
-      { metric: 'Loss Prevention Efficacy', target: '> 85% Reduction', description: 'Sharp drop in retail shrinkage and inventory theft' },
-      { metric: 'Parking Turnaround Time', target: '< 4 Mins', description: 'Streamlined basement entry and parking bay guidance' },
-      { metric: 'Emergency Incident Response', target: '< 2 Mins', description: 'Immediate supervisor arrival for medical or lost child reports' },
-    ],
+    primaryKpiMetric: 'Cluster Mobilization SLA',
+    primaryKpiTarget: '24–48 Hours',
+    primaryKpiDesc: 'Rapid multi-trade fulfilment leveraging active district talent benches.',
     procurementChecklist: [
-      'Customer service and retail loss prevention training certification',
-      'Valid PSARA License with West Bengal jurisdiction',
-      'Public liability and third-party property damage insurance coverage',
-      'Full statutory compliance dossier with monthly PF/ESIC ECRs',
+      'Correct Zone-A / Zone-B statutory wage schedule confirmation for industrial estate',
+      'Estate-level CLRA license capacity covering tenant ramp-ups',
+      'Track record with SEZ & industrial estate anchor manufacturers',
     ],
-  },
+  }),
 };
 
 export function getIndustryRiskProfile(slug: string): IndustryRiskProfile | undefined {

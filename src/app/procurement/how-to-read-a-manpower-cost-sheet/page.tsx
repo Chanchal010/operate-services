@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/config';
 export const metadata: Metadata = {
   title: 'How to Read a Manpower Cost Sheet & Spot Statutory Undercutting',
   description:
-    'Line-by-line guide for procurement teams auditing security guard, IFM, and warehouse manpower vendor quotes in India.',
+    'Line-by-line guide for procurement teams auditing welder, fitter & Khalasi, IFM, and warehouse manpower vendor quotes in India.',
   alternates: { canonical: `${siteConfig.url}/procurement/how-to-read-a-manpower-cost-sheet` },
 };
 
@@ -19,7 +19,7 @@ export default function CostSheetGuidePage() {
         { name: 'Reading a Cost Sheet', url: '/procurement/how-to-read-a-manpower-cost-sheet' },
       ]}
       badge="Cost Audit Methodology"
-      title="How to Read a Manpower & Security Cost Sheet"
+      title="How to Read a Manpower & industrial manpower Cost Sheet"
       subtitle="Identify hidden traps in artificially cheap B2B proposals before issuing a PO: omitted 1/6th relievers, suppressed ESIC caps, and unbudgeted Bonus reserves."
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

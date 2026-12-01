@@ -6,9 +6,9 @@ import { siteConfig } from '@/lib/config';
 import { LEADERSHIP_DATA } from '@/data/careerPortalData';
 
 export const metadata: Metadata = {
-  title: 'About OperateServices — B2B Security, IFM & Workforce Governance',
+  title: 'About OperateServices — B2B Industrial Manpower, IFM & Workforce Governance',
   description:
-    'Learn how OperateServices delivers PSARA-licensed security, ISO-driven Integrated Facility Management, and statutory CLRA contract manpower across West Bengal & 852+ Indian cities.',
+    'Learn how OperateServices delivers CLRA Form-VI & ISO 45001 compliant industrial manpower, ISO-driven Integrated Facility Management, and statutory CLRA contract manpower across West Bengal & 852+ Indian cities.',
   alternates: { canonical: `${siteConfig.url}/about` },
 };
 
@@ -20,8 +20,8 @@ export default function AboutPage() {
         { name: 'About OperateServices', url: '/about' },
       ]}
       badge="West Bengal Roots · Pan-India Scale"
-      title="About OperateServices Enterprise Workforce & Security"
-      subtitle="Operating from Salt Lake Sector V, Kolkata across 147+ West Bengal hubs and 852+ Indian cities with 100% statutory compliance in PSARA guarding, IFM housekeeping, and bulk industrial manpower."
+      title="About OperateServices Enterprise Workforce & industrial manpower"
+      subtitle="Operating from Salt Lake Sector V, Kolkata across 147+ West Bengal hubs and 852+ Indian cities with 100% statutory compliance in CLRA Form-VI & ISO 45001 compliant, IFM housekeeping, and bulk industrial manpower."
       ctaPrimary={{ label: 'View Credentials Vault', href: '/credentials' }}
       ctaSecondary={{ label: 'Explore Services', href: '/services' }}
     >
@@ -35,7 +35,7 @@ export default function AboutPage() {
         <div id="vision" className="bg-white rounded-2xl border border-slate-200 p-8 shadow-xs">
           <h2 className="text-2xl font-extrabold text-[#001C36]">Single-Vendor Consolidation</h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Instead of juggling unorganized security agencies, casual labour contractors, and separate cleaning vendors, plant directors rely on OperateServices as a unified, audit-proof governance partner.
+            Instead of juggling unorganized industrial staffing contractors, casual labour contractors, and separate cleaning vendors, plant directors rely on OperateServices as a unified, audit-proof governance partner.
           </p>
         </div>
       </section>

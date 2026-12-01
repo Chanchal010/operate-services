@@ -290,7 +290,7 @@ export const WB_EXTRA_LOCAL_ZONES: Record<string, LocalZone[]> = {
     { name: "Vidyasagar Setu Approach Port Feeder", type: "Kolkata–Howrah Transit", distance: "4 km" },
   ],
   domjur: [
-    { name: "Manikanchan Gems & Jewellery SEZ (Domjur)", type: "High-Security Export SEZ", distance: "Core Zone" },
+    { name: "Manikanchan Gems & Jewellery SEZ (Domjur)", type: "Precious Export Manufacturing SEZ", distance: "Core Zone" },
     { name: "Makardaha–Begri Foundry & Forging Cluster", type: "MSME Hardware & Iron", distance: "3 km" },
     { name: "NH-16 Bombay Road Salap Logistics Node", type: "Warehouse & 3PL", distance: "4 km" },
     { name: "Domjur Howrah Plastic & Cable Estate", type: "Polymers & Electricals", distance: "2 km" },
@@ -386,7 +386,7 @@ export const WB_EXTRA_LOCAL_ZONES: Record<string, LocalZone[]> = {
     { name: "Uttarpara–Hindmotor Logistics Yards", type: "Heavy Loading & Rigging", distance: "2 km" },
   ],
   barakar: [
-    { name: "WB–Jharkhand Interstate GST Checkpost (NH-19)", type: "Highway Freight & Patrol", distance: "Core Zone" },
+    { name: "WB–Jharkhand Interstate GST Checkpost (NH-19)", type: "Highway Freight & supervisory inspection", distance: "Core Zone" },
     { name: "Barakar Coal Depot & Foundry Belt", type: "Mining & Refractory", distance: "2 km" },
     { name: "Maithon–Chirkunda Dam Utility Approach", type: "Hydro & Power Corridor", distance: "5 km" },
     { name: "Barakar Commercial Transport Mandi", type: "Fleet & Hamali", distance: "Central" },
@@ -434,7 +434,7 @@ export const WB_EXTRA_LOCAL_ZONES: Record<string, LocalZone[]> = {
     { name: "Teesta Canal & Power Infrastructure Corridor", type: "Utilities & MEP Ops", distance: "4 km" },
   ],
   bagdogra: [
-    { name: "Bagdogra International Airport Cargo Zone", type: "Air Cargo & Aviation Security", distance: "Core Zone" },
+    { name: "Bagdogra International Airport Cargo Zone", type: "Air Cargo & Aviation workforce operations", distance: "Core Zone" },
     { name: "Bagdogra Cold Storage & Tea Processing Estates", type: "Tea & Agro Warehousing", distance: "3 km" },
     { name: "NH-327 Airport Expressway Logistics Strip", type: "Commercial Hotels & Hubs", distance: "1.5 km" },
     { name: "Bengdubi Defence & Cantonment Vicinity", type: "Perimeter & Facility Ops", distance: "4 km" },
@@ -442,7 +442,7 @@ export const WB_EXTRA_LOCAL_ZONES: Record<string, LocalZone[]> = {
   alipurduar: [
     { name: "Alipurduar Junction Rail Division & Freight", type: "NF Railway Hub", distance: "Core Zone" },
     { name: "Hasimara–Jaigaon Bhutan EXIM Trade Corridor", type: "Border Trade Warehousing", distance: "18 km" },
-    { name: "Dooars Tea Gardens & Timber Godowns", type: "Agri-Processing & Patrol", distance: "District Wide" },
+    { name: "Dooars Tea Gardens & Timber Godowns", type: "Agri-Processing & supervisory inspection", distance: "District Wide" },
     { name: "NH-31C Alipurduar Highway Commercial Hub", type: "BFSI & Hospitality", distance: "Central" },
   ],
   suri: [
@@ -453,14 +453,14 @@ export const WB_EXTRA_LOCAL_ZONES: Record<string, LocalZone[]> = {
   ],
   bolpur: [
     { name: "Visva-Bharati Santiniketan University Belt", type: "Institutional & Campus Sec", distance: "Core Zone" },
-    { name: "Bolpur–Prantik Hospitality & Resort Strip", type: "Hotels & Event Bouncers", distance: "3 km" },
+    { name: "Bolpur–Prantik Hospitality & Resort Strip", type: "Hotels & Facility & Utility Marshals", distance: "3 km" },
     { name: "Bolpur Rice Mills & Cold Storage Zone", type: "Agri-Milling & Hamali", distance: "4 km" },
     { name: "NH-114 Panagarh–Bolpur Feeder Road", type: "Industrial Supply Link", distance: "2 km" },
   ],
   rampurhat: [
     { name: "NH-14 Rampurhat Stone Quarry & Crusher Belt", type: "Mineral & Heavy Loading", distance: "5 km" },
     { name: "Rampurhat Junction Eastern Rail Freight Yard", type: "Bulk Wagon Loading", distance: "1 km" },
-    { name: "Tarapith Hospitality & Crowd Management Zone", type: "Resorts & Security Marshals", distance: "7 km" },
+    { name: "Tarapith Hospitality & Crowd Management Zone", type: "Resorts & workforce operations Marshals", distance: "7 km" },
     { name: "Rampurhat Medical College & Civic Campus", type: "Healthcare Facilities", distance: "Central" },
   ],
   panagarh: [
@@ -579,7 +579,7 @@ export const WB_EXTRA_LOCAL_ZONES: Record<string, LocalZone[]> = {
   ],
   belur: [
     { name: "GT Road Belur Steel, Scrap & Engineering Strip", type: "Steel Rolling & Karkhanas", distance: "Core Artery" },
-    { name: "Belur Math Cultural & Visitor Security Belt", type: "Crowd Control & Facility", distance: "2 km" },
+    { name: "Belur Math Cultural & Visitor workforce operations Belt", type: "Crowd Control & Facility", distance: "2 km" },
     { name: "Liluah–Belur Chemical & Glass Factories", type: "Industrial Manufacturing", distance: "1.5 km" },
     { name: "Belur Riverfront Warehouse Terminals", type: "Bulk Inventory Storage", distance: "1 km" },
   ],
@@ -633,7 +633,7 @@ export const WB_EXTRA_LOCAL_ZONES: Record<string, LocalZone[]> = {
   ],
   "park-street": [
     { name: "Park Street–Chowringhee Corporate Towers", type: "Grade-A Offices & Consulates", distance: "Central Core" },
-    { name: "Park Street 5-Star Hospitality & F&B Hub", type: "Hotels, Events & Bouncers", distance: "Core Artery" },
+    { name: "Park Street 5-Star Hospitality & F&B Hub", type: "Hotels, Events & Utility & Crowd Flow Coordinators", distance: "Core Artery" },
     { name: "Camac Street–Maidan BFSI & Legal Sector", type: "Banking, Audit & Peon Staff", distance: "0.5 km" },
     { name: "Park Circus–AJC Bose Rd Healthcare Node", type: "Clinics & Hospitals", distance: "2 km" },
   ],
@@ -676,14 +676,14 @@ export const WB_EXTRA_LOCAL_ZONES: Record<string, LocalZone[]> = {
   kalimpong: [
     { name: "NH-10 Teesta–Kalimpong Hill Supply Artery", type: "Hill Logistics & Freight", distance: "Main Highway" },
     { name: "Kalimpong Floriculture, Ginger & Dairy Co-ops", type: "Agri Packing & Cold Storage", distance: "3 km" },
-    { name: "Durpin Cantonment & Tourism Hospitality", type: "Resorts & Security Ops", distance: "2 km" },
+    { name: "Durpin Cantonment & Tourism Hospitality", type: "Resorts & workforce operations Ops", distance: "2 km" },
     { name: "Kalimpong District Collectorate & Hospital", type: "Government & Healthcare", distance: "Central" },
   ],
   burdwan: [
     { name: "NH-19 Burdwan Rice Mill & Agro Godown Belt", type: "Rice Mills & Hamali Contractors", distance: "Core Highway" },
     { name: "Burdwan Railway Junction Goods Terminal", type: "Rail-Road Bulk Cargo", distance: "Central" },
     { name: "Galsi–Burdwan Potato Cold Storage Cluster", type: "Reefer & Chiller Plant Techs", distance: "6 km" },
-    { name: "University of Burdwan & Medical College", type: "Campus Security & FM", distance: "3 km" },
+    { name: "University of Burdwan & Medical College", type: "Campus workforce operations & FM", distance: "3 km" },
   ],
   krishnanagar: [
     { name: "Krishnanagar NH-12 Warehousing & Agro Corridor", type: "Highway Logistics & 3PL", distance: "2 km" },
@@ -719,7 +719,7 @@ export const WB_EXTRA_LOCAL_ZONES: Record<string, LocalZone[]> = {
     { name: "NH-117 Diamond Harbour Road Southern Terminal", type: "Coastal Freight & Godowns", distance: "Core Highway" },
     { name: "Falta SEZ Adjacent Maritime Corridor", type: "Export Logistics Feeder", distance: "10 km" },
     { name: "Kakdwip–Diamond Harbour Fishery Cold Chain", type: "Seafood Freezing & Packing", distance: "4 km" },
-    { name: "Diamond Harbour Medical College & Civic HQ", type: "Hospital & Court Security", distance: "Central" },
+    { name: "Diamond Harbour Medical College & Civic HQ", type: "Hospital & Court workforce operations", distance: "Central" },
   ],
   baruipur: [
     { name: "Baruipur WBIIDC Surgical Instruments Cluster", type: "Precision MSME Manufacturing", distance: "Core Zone" },

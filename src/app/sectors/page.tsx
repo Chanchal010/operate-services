@@ -6,9 +6,9 @@ import { siteConfig } from '@/lib/config';
 import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: '15 Specialized Industry Verticals Served — Security, IFM & Bulk Manpower',
+  title: '15 Specialized Industry Verticals Served — Industrial Manpower, IFM & Bulk Manpower',
   description:
-    'Vertical-specific PSARA security, ISO-aligned facility management, and compliant CLRA contract manpower across factories, 3PL parks, ports, hospitals, IT SEZs, and PSU infrastructure.',
+    'Vertical-specific CLRA Form-VI industrial manpower, ISO-aligned facility management, and compliant CLRA contract manpower across factories, 3PL parks, ports, hospitals, IT SEZs, and PSU infrastructure.',
   alternates: { canonical: `${siteConfig.url}/sectors` },
 };
 
@@ -20,7 +20,7 @@ export default function SectorsIndexPage() {
         { name: 'Industry Sectors', url: '/sectors' },
       ]}
       badge="Cross-Industry B2B Specialization"
-      title="15 Specialized Sectors We Guard, Maintain & Staff"
+      title="15 Specialized Sectors We crew, Maintain & Staff"
       subtitle="Every sector carries unique compliance risks — from chemical Hazchem dykes and BCAS cargo zones to cleanroom HEPA standards and 24x7 automated e-commerce hubs."
     >
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

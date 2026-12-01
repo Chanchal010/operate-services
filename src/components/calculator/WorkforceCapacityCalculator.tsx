@@ -12,10 +12,10 @@ import { Shield, CheckCircle2, AlertCircle, ArrowRight } from 'lucide-react';
 
 export default function WorkforceCapacityCalculator() {
   const [hubId, setHubId] = useState<string>(OPERATIONAL_HUBS[0].hubId);
-  const [numberOfPosts, setNumberOfPosts] = useState<number>(6);
+  const [numberOfPosts, setNumberOfPosts] = useState<number>(10);
   const [shiftCoverage, setShiftCoverage] =
     useState<DeploymentEvaluationRequest['shiftCoverage']>('24x7_continuous');
-  const [category, setCategory] = useState<keyof typeof SOURCING_TIERS>('standard_unarmed');
+  const [category, setCategory] = useState<keyof typeof SOURCING_TIERS>('welders_ibr_mig_tig');
   const [clientCreditDays, setClientCreditDays] =
     useState<DeploymentEvaluationRequest['clientCreditDays']>(45);
 
@@ -66,7 +66,7 @@ export default function WorkforceCapacityCalculator() {
             >
               {OPERATIONAL_HUBS.map((hub) => (
                 <option key={hub.hubId} value={hub.hubId}>
-                  {hub.name} ({hub.psaraJurisdiction === 'DIRECT_FORM_V' ? 'PSARA Form-V Direct' : 'Empanelled Hub'})
+                  {hub.name} ({hub.clraJurisdiction === 'DIRECT_FORM_VI' ? 'CLRA Form-VI Direct' : 'Central & State Hub'})
                 </option>
               ))}
             </select>
@@ -79,7 +79,7 @@ export default function WorkforceCapacityCalculator() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                2. Guard / Work Posts ({numberOfPosts})
+                2. Trade Stations / Work Benches ({numberOfPosts})
               </label>
               <input
                 type="number"
@@ -161,8 +161,8 @@ export default function WorkforceCapacityCalculator() {
 
             <dl className="mt-4 space-y-2.5 text-sm">
               <div className="flex justify-between">
-                <dt className="text-slate-300">Base Headcount</dt>
-                <dd className="font-mono font-bold">{evaluation.baseGuardsNeeded} Staff</dd>
+                <dt className="text-slate-300">Base Trade Headcount</dt>
+                <dd className="font-mono font-bold">{evaluation.baseWorkmenNeeded} Staff</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-slate-300">1/6th Statutory Relievers</dt>

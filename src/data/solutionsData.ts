@@ -89,28 +89,28 @@ export const MAIN_NAV_MENUS: TopNavMenu[] = [
     columns: [
       {
         heading: {
-          id: 'security-solutions',
-          label: 'PSARA Security',
-          href: '/services/industrial-security-guards',
+          id: 'workforce operations-solutions',
+          label: 'Fabrication & Shutdowns',
+          href: '/services/mig-tig-arc-welder-supply',
         },
         items: [
           {
-            id: 'industrial-security-guards',
-            label: 'Industrial Security Guards',
-            href: '/services/industrial-security-guards',
-            description: 'PSARA-licensed 24/7 factory & warehouse gate security with Police PCC.',
+            id: 'mig-tig-arc-welder-supply',
+            label: 'Industrial skilled fabrication & plant trades',
+            href: '/services/mig-tig-arc-welder-supply',
+            description: 'CLRA Form-VI compliant 24/7 factory & warehouse gate workforce operations with Police PCC.',
           },
           {
-            id: 'armed-security-guards',
-            label: 'Armed Guards & Ex-Servicemen',
-            href: '/services/armed-security-guards',
-            description: 'Cash transit, bullion & high-security plant perimeter protection.',
+            id: 'millwright-fitter-fabricator-supply',
+            label: 'Armed tradesmen & veteran engineering',
+            href: '/services/millwright-fitter-fabricator-supply',
+            description: 'Cash transit, bullion & high-workforce operations plant perimeter protection.',
           },
           {
-            id: 'corporate-security',
-            label: 'Corporate & IT Park Security',
-            href: '/services/corporate-office-security',
-            description: 'VMS reception security, CCTV monitoring & female frisking marshals.',
+            id: 'corporate-workforce operations',
+            label: 'Corporate & IT Park workforce operations',
+            href: '/services/corporate-office-workforce operations',
+            description: 'VMS reception workforce operations, CCTV monitoring & female frisking marshals.',
           },
         ],
       },
@@ -217,7 +217,7 @@ export const MAIN_NAV_MENUS: TopNavMenu[] = [
         items: [
           {
             id: 'compliance-shield',
-            label: 'PSARA, CLRA, EPF & ESIC Shield',
+            label: 'CLRA Form-VI, CLRA, EPF & ESIC Shield',
             href: '/compliance',
             description: 'Zero-default Principal Employer indemnification & Section 7A safety.',
           },
@@ -231,7 +231,7 @@ export const MAIN_NAV_MENUS: TopNavMenu[] = [
             id: 'gem-tenders',
             label: 'GeM & PSU Tender Readiness',
             href: '/tenders',
-            description: 'Verify ISO, PSARA & audited manpower tender credentials.',
+            description: 'Verify ISO, CLRA Form-VI & audited manpower tender credentials.',
           },
         ],
       },
@@ -312,11 +312,11 @@ export const LOCALE_OPTIONS: LocaleOption[] = [
 
 export const WORKFORCE_SOLUTIONS_CARDS: SolutionCard[] = [
   {
-    id: 'psara-industrial-security',
-    title: 'PSARA Industrial & Gate Security',
-    href: '/services/industrial-security-guards',
+    id: 'welder-fitter-shutdown-crews',
+    title: 'CLRA Form-VI Industrial & Gate workforce operations',
+    href: '/services/mig-tig-arc-welder-supply',
     summary:
-      'Licensed unarmed guards, ex-servicemen gunmen, gate pass control, and 24x7 night-patrol QRTs across West Bengal & Pan-India plants.',
+      'Coupon-tested MIG/TIG/6G welders, Millwright Fitters, Structural Fabricators, SWL Riggers & bulk Khalasi turnaround teams across India.',
   },
   {
     id: 'integrated-facility-management',
@@ -356,7 +356,7 @@ export const IMPACT_STATS: StatMetric[] = [
     suffix: '+',
     label: 'Active Deployed Staff',
     description:
-      'PSARA-verified security guards, IFM housekeeping teams, HT/LT electricians, and warehouse loaders working under verified EPF, ESIC, and CLRA compliance.',
+      'CLRA Form-VI compliant skilled fabrication & plant trades, IFM housekeeping teams, HT/LT electricians, and warehouse loaders working under verified EPF, ESIC, and CLRA compliance.',
   },
   {
     id: 'slas',
@@ -373,7 +373,7 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     id: 'manufacturing-heavy-engineering',
     title: 'Manufacturing & Heavy Steel Plants',
     description:
-      'Supporting continuous-process factories across Durgapur, Haldia, Jamshedpur, Chakan, and Peenya with ITI welders, mill helpers, and 24/7 perimeter security.',
+      'Supporting continuous-process factories across Durgapur, Haldia, Jamshedpur, Chakan, and Peenya with ITI welders, mill helpers, and 24/7 perimeter workforce operations.',
     href: '/sectors/manufacturing-heavy-engineering',
     image: IMG_MANUFACTURING_SUPPLY,
     imagePosition: 'object-left',
@@ -382,7 +382,7 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     id: 'warehousing-3pl-logistics',
     title: 'Warehousing, 3PL & Cold Chain Hubs',
     description:
-      'Dedicated container loading gangs, reach-truck operators, and weighbridge gate security across NH-16 Uluberia, NH-19 Dankuni, Bhiwandi, and Hoskote.',
+      'Dedicated container loading gangs, reach-truck operators, and weighbridge gate workforce operations across NH-16 Uluberia, NH-19 Dankuni, Bhiwandi, and Hoskote.',
     href: '/sectors/warehousing-3pl-logistics',
     image: IMG_MANUFACTURING_SUPPLY,
     imagePosition: 'object-right',
@@ -391,7 +391,7 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     id: 'it-ites-corporate-campuses',
     title: 'IT Parks, SEZs & Corporate Towers',
     description:
-      'Mechanized soft IFM, BMS HVAC chiller maintenance, VMS lobby security, and horticulture across Salt Lake Sector V, Rajarhat New Town, Whitefield, and BKC.',
+      'Mechanized soft IFM, BMS HVAC chiller maintenance, VMS lobby workforce operations, and horticulture across Salt Lake Sector V, Rajarhat New Town, Whitefield, and BKC.',
     href: '/sectors/it-ites-corporate-campuses',
     image: IMG_HEALTHCARE_SCIENCE,
     imagePosition: 'object-center',
@@ -422,7 +422,7 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     id: 'psu-gem-government-infrastructure',
     title: 'GeM, PSU & Government Campuses',
     description:
-      'Audit-ready statutory manpower outsourcing, university campus IFM, and licensed security contracts structured strictly to GFR & GeM Service Level Agreements.',
+      'Audit-ready statutory manpower outsourcing, university campus IFM, and licensed workforce operations contracts structured strictly to GFR & GeM Service Level Agreements.',
     href: '/tenders',
     image: IMG_CONSTRUCTION_SHIPYARD,
     imagePosition: 'object-center',
@@ -440,7 +440,7 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
     id: 'airports-rail-cargo-terminals',
     title: 'Cargo Terminals & Dry Ports (ICD)',
     description:
-      'Bonded cargo yard security, material tally clerks, and terminal facility upkeep around NSCBI Kolkata Air Cargo, Bagdogra, and Durgapur Aerotropolis.',
+      'Bonded cargo yard workforce operations, material tally clerks, and terminal facility upkeep around NSCBI Kolkata Air Cargo, Bagdogra, and Durgapur Aerotropolis.',
     href: '/sectors/airports-aviation-cargo',
     image: IMG_AVIATION_AUTO,
     imagePosition: 'object-left',
@@ -448,13 +448,13 @@ export const INDUSTRY_CARDS: IndustryCard[] = [
 ];
 
 export const PAGE_DETAILS_BY_ID: Record<string, PageDetailContent> = {
-  'psara-industrial-security': {
-    id: 'psara-industrial-security',
+  'welder-fitter-shutdown-crews': {
+    id: 'welder-fitter-shutdown-crews',
     category: 'Solutions',
-    title: 'PSARA Industrial & Gate Security',
-    subtitle: 'Licensed Guarding, Weighbridge Control & 24/7 QRT Support',
+    title: 'CLRA Form-VI Industrial & Gate workforce operations',
+    subtitle: 'Licensed industrial staffing, Weighbridge Control & 24/7 Rapid Deployment Support',
     summary:
-      'OperateServices deploys PSARA-certified guards, ex-servicemen supervisors, and night-patrol quick response teams tailored for factories, logistics parks, and SEZs.',
+      'OperateServices deploys trade-tested welders, MW fitters, Khalasis, and DISH/NEBOSH safety supervisors tailored for steel plants, refineries, power stations, and EPC sites.',
     highlights: [
       {
         title: '100% Police PCC & Aadhaar Verified',
@@ -467,13 +467,13 @@ export const PAGE_DETAILS_BY_ID: Record<string, PageDetailContent> = {
     ],
     metrics: [
       { value: '< 4 hrs', label: 'Reliever SLA' },
-      { value: '100%', label: 'PSARA Compliant' },
-      { value: '24/7', label: 'Night GPS Patrols' },
+      { value: '100%', label: 'CLRA Form-VI compliant' },
+      { value: '24/7', label: 'Daily Progress DPR & PTW Safety Audits' },
     ],
     rolesOrCapabilities: [
-      'Unarmed Industrial Guard',
-      'Armed Ex-Serviceman Gunman',
-      'Female Frisking Guard',
+      'Certified MIG / TIG Welder',
+      'Armed Ex-Serviceman riggers & fabricators',
+      'QC Inspector & Cleanroom Associate',
       'Fire Safety Marshal',
     ],
   },
@@ -543,9 +543,9 @@ export function getDetailContent(id: string): PageDetailContent {
       id,
       category: 'Solutions',
       title: 'Enterprise B2B Workforce & Facility Solutions',
-      subtitle: 'PSARA Security · Integrated Facility Management · Bulk CLRA Manpower',
+      subtitle: 'Fabrication & Shutdowns · Integrated Facility Management · Bulk CLRA Manpower',
       summary:
-        'Explore OperateServices West Bengal and Pan-India B2B workforce, security, and facility governance solutions structured around exact statutory minimum wages.',
+        'Explore OperateServices West Bengal and Pan-India B2B workforce, workforce operations, and facility governance solutions structured around exact statutory minimum wages.',
       highlights: [
         {
           title: 'West Bengal Priority & Pan-India Scale',
@@ -562,7 +562,7 @@ export function getDetailContent(id: string): PageDetailContent {
         { value: '99.4%', label: 'SLA Fill Rate' },
       ],
       rolesOrCapabilities: [
-        'PSARA Industrial Security Guards',
+        'CLRA Form-VI Industrial skilled fabrication & plant trades',
         'Integrated Facility Management (IFM)',
         'Warehouse Loaders & Forklift Operators',
         'HT/LT Electricians & Factory Technicians',

@@ -236,31 +236,65 @@ export const B2B_WORKFORCE_SERVICES: B2BWorkforceService[] = [
     "indexabilityStatus": "eligible"
   },
   {
-    "id": "srv-security",
-    "slug": "security",
-    "name": "Security",
-    "shortName": "Security",
-    "category": "Commercial & Industrial Maintenance",
-    "tagline": "Trusted security personnel",
-    "description": "Hire verified security guards for events, residential buildings, or commercial spaces.",
-    "longDescription": "Ensure safety and peace of mind with our professional security services. We provide trained and verified security personnel for day and night shifts.",
+    "id": "srv-welder-fitter",
+    "slug": "welder-fitter",
+    "name": "MIG/TIG Welders & Millwright Fitters",
+    "shortName": "Welders & Fitters",
+    "category": "Industrial Fabrication & Shutdown",
+    "tagline": "3G/4G/6G IBR welders, MW fitters & pipe fitters",
+    "description": "Hire trade-tested MIG, TIG, ARC 6G welders, Millwright Fitters, and Isometric Pipe Fitters for continuous factories, refineries & turnarounds.",
+    "longDescription": "Mobilize coupon-tested MIG/TIG/6G Welders, Millwright Fitters, Mechanical Fitters, and Structural Fabricators for heavy erection, turbine/pump alignment, boiler maintenance, and fabrication yards under full CLRA Form-VI, EPF, ESIC, and Workmen Compensation coverage.",
     "roles": [
-      "security-guard"
+      "certified-welder",
+      "millwright-fitter",
+      "structural-fabricator"
     ],
     "useCases": [
-      "Event Security",
-      "Residential Guard",
-      "Commercial Guard"
+      "Plant Shutdown & Boiler Tube Welding",
+      "Rotating Equipment Shaft Alignment",
+      "Heavy Structural & Conveyor Fabrication"
     ],
     "whatThisCovers": [
-      "Access control",
-      "Patrolling",
-      "Visitor logging"
+      "3G/4G/6G test-coupon qualification",
+      "Isometric P&ID fit-up & flange torqueing",
+      "FR leather PPE, helmets & ESIC/WC cover"
     ],
     "faqs": [
       {
-        "q": "Are they background verified?",
-        "a": "Yes, all guards undergo background verification."
+        "q": "Are welders and millwright fitters trade-tested prior to plant deployment?",
+        "a": "Yes. All welders complete 3G/4G/6G coupon testing (DP/RT ready) and millwright fitters undergo dial-gauge & alignment screening prior to gate pass issue."
+      }
+    ],
+    "indexabilityStatus": "eligible"
+  },
+  {
+    "id": "srv-khalasi-rigger",
+    "slug": "khalasi-rigger",
+    "name": "Khalasi & Certified Rigger Crews",
+    "shortName": "Khalasi & Riggers",
+    "category": "Heavy Erection & Machinery Shifting",
+    "tagline": "Heavy erection, mill house gangs & crane rigging",
+    "description": "Deploy seasoned Khalasi gangs, Certified Riggers, and Crane Signalmen for machinery shifting, chain-pulley lifting & steel plant erection.",
+    "longDescription": "Mobilize 15 to 150+ Khalasi workmen and SWL-certified Riggers led by Erection Foremen and Safety Supervisors for mill stand maintenance, crane rigging, heavy machinery skidding, and structural erection.",
+    "roles": [
+      "khalasi-erection-crew",
+      "certified-rigger",
+      "safety-supervisor"
+    ],
+    "useCases": [
+      "Mill House & Blast Furnace Rigging",
+      "1T–20T Chain-Pulley Machinery Shifting",
+      "Hydra & EOT Crane Heavy Lift Signaling"
+    ],
+    "whatThisCovers": [
+      "Foreman & Safety Supervisor coordination",
+      "SWL sling inspection & barricading",
+      "Form 35 medical & ESIC/EPF compliance"
+    ],
+    "faqs": [
+      {
+        "q": "How quickly can a 25–75 Khalasi and Rigger gang be mobilized?",
+        "a": "Regional hubs across Durgapur, Haldia, Howrah, Dankuni, Jamnagar, and Pan-India steel belts mobilize verified crews within 24–72 hours."
       }
     ],
     "indexabilityStatus": "eligible"
@@ -595,26 +629,125 @@ export const B2B_WORKER_ROLES: B2BWorkerRole[] = [
     "indexabilityStatus": "eligible"
   },
   {
-    "id": "role-sec",
-    "slug": "security-guard",
-    "name": "Security Guard",
-    "tagline": "Reliable day/night guarding and event security",
-    "description": "Provide monitoring and protection for residential buildings and events.",
-    "longDescription": "Security guards manage access, monitor premises, and ensure safety during standard 8/12 hour shifts or short-term events.",
+    "id": "role-welder",
+    "slug": "certified-welder",
+    "name": "Certified MIG / TIG / 6G Welder",
+    "tagline": "3G/4G/6G structural, piping & IBR boiler welding",
+    "description": "Execute MIG, TIG (GTAW), and SMAW arc welds across structural steel, pressure vessels, and alloy piping.",
+    "longDescription": "Trade-tested MIG, TIG, and 6G pipe welders verified for RT/DP weld quality, hot-work permit discipline, and continuous plant or shutdown shifts.",
     "responsibilities": [
-      "Monitor entrances",
-      "Log visitor details",
-      "Patrol premises"
+      "Execute 3G/4G/6G CS/SS structural and piping welds",
+      "Follow WPS parameters and pre-heat/interpass controls",
+      "Adhere strictly to hot-work permits and FR PPE"
     ],
     "requirements": [
-      "Background check verification",
-      "Physical fitness",
-      "Alertness"
+      "3G/4G/6G trade test coupon pass",
+      "Form 35 medical fitness & Aadhaar KYC",
+      "Zero-alcohol site discipline"
     ],
-    "workEnvironment": "Building entrances, event venues, often outdoors.",
-    "category": "Home Services",
+    "workEnvironment": "Steel plants, fabrication yards, refineries, boiler bays & EPC erection sites.",
+    "category": "Industrial Fabrication",
     "relatedRoles": [
+      "millwright-fitter",
+      "structural-fabricator",
+      "khalasi-erection-crew"
+    ],
+    "indexabilityStatus": "eligible"
+  },
+  {
+    "id": "role-mw-fitter",
+    "slug": "millwright-fitter",
+    "name": "Millwright Fitter (MW Fitter)",
+    "tagline": "Precision rotary equipment & turbine alignment",
+    "description": "Perform dial-gauge/laser shaft alignment, pump/compressor overhaul & bearing fitment.",
+    "longDescription": "Specialist Millwright Fitters experienced in centrifugal compressors, steam turbines, gearboxes, ID/FD fans, and steel rolling mill stands.",
+    "responsibilities": [
+      "Execute dial/laser shaft coupling alignment",
+      "Overhaul pumps, gearboxes & industrial blowers",
+      "Follow strict LOTO mechanical isolation procedures"
+    ],
+    "requirements": [
+      "ITI / NCVT Mechanical Fitter + 4+ yrs rotary plant experience",
+      "Precision micrometer & dial-indicator proficiency",
+      "Medical & ESIC/WC clearance"
+    ],
+    "workEnvironment": "Captive power houses, steel mills, petrochemical & paper plants.",
+    "category": "Industrial Fabrication",
+    "relatedRoles": [
+      "certified-welder",
+      "mechanical-pipe-fitter"
+    ],
+    "indexabilityStatus": "eligible"
+  },
+  {
+    "id": "role-khalasi",
+    "slug": "khalasi-erection-crew",
+    "name": "Khalasi & Heavy Erection Crew",
+    "tagline": "Chain-pulley lifting, machinery shifting & mill house support",
+    "description": "Execute heavy equipment shifting, rigging assist, and structural erection across industrial sites.",
+    "longDescription": "Experienced Khalasi gangs supporting heavy steel erection, rolling mill stand changes, kiln repairs, and warehouse machinery relocation.",
+    "responsibilities": [
+      "Operate chain-pulley blocks, tirfors & hydraulic skates",
+      "Assist riggers & fitters with heavy flange/column placement",
+      "Maintain strict barricading & SWL safety zones"
+    ],
+    "requirements": [
+      "Prior factory/steel/erection gang experience",
+      "Form 35 physical fitness & ESIC Pehchan enrollment"
+    ],
+    "workEnvironment": "Steel plants, fabrication workshops, heavy EPC sites & ports.",
+    "category": "Heavy Erection & Rigging",
+    "relatedRoles": [
+      "certified-rigger",
       "general-helper"
+    ],
+    "indexabilityStatus": "eligible"
+  },
+  {
+    "id": "role-rigger",
+    "slug": "certified-rigger",
+    "name": "Certified Rigger & Signalman",
+    "tagline": "Safe load slinging & crane signaling under IS 13367",
+    "description": "Rig heavy vessels, transformers & structural steel safely for EOT and hydra cranes.",
+    "longDescription": "Certified industrial riggers trained in D-shackle inspection, center-of-gravity sling calculation, and standard crane signaling.",
+    "responsibilities": [
+      "Inspect wire ropes, D-shackles & belts pre-lift",
+      "Communicate precise IS 13367 crane signals",
+      "Control tag lines during heavy vessel lifts"
+    ],
+    "requirements": [
+      "Rigger trade certification & load-chart knowledge",
+      "Height-work medical & harness clearance"
+    ],
+    "workEnvironment": "Refinery turnarounds, heavy fabrication yards & power projects.",
+    "category": "Heavy Erection & Rigging",
+    "relatedRoles": [
+      "khalasi-erection-crew",
+      "safety-supervisor"
+    ],
+    "indexabilityStatus": "eligible"
+  },
+  {
+    "id": "role-safety-sup",
+    "slug": "safety-supervisor",
+    "name": "Safety Supervisor (HSE) & Foreman",
+    "tagline": "Permit-to-Work, Toolbox Talks & shift crew supervision",
+    "description": "Enforce hot-work, confined space, and LOTO permits alongside shift erection tracking.",
+    "longDescription": "NEBOSH/IOSH Safety Supervisors, Engineer/Diploma Supervisors, and Mechanical Foremen managing site execution and zero-incident safety compliance.",
+    "responsibilities": [
+      "Conduct daily Toolbox Talks (TBT) & PPE audits",
+      "Issue Hot-Work, Height-Work & Confined Space checks",
+      "Coordinate welder/fitter shift execution & DPRs"
+    ],
+    "requirements": [
+      "NEBOSH / IOSH / Industrial Safety Diploma or BE/Diploma Engg",
+      "3+ yrs steel, refinery or EPC project supervision"
+    ],
+    "workEnvironment": "Refineries, power stations, factories & turnaround sites.",
+    "category": "Site Supervision & HSE",
+    "relatedRoles": [
+      "certified-welder",
+      "millwright-fitter"
     ],
     "indexabilityStatus": "eligible"
   },
@@ -914,7 +1047,7 @@ export const B2B_LOCATION_HUBS: B2BLocationHub[] = [
     "districtId": "d-PURM",
     "minShiftRate": 275,
     "indexabilityStatus": "eligible",
-    "context": "Port cargo handling, factory maintenance, container stuffing, and industrial security."
+    "context": "Port cargo handling, factory maintenance, container stuffing, and petrochemical plant manpower."
   },
   {
     "id": "loc-kharagpur",
@@ -1420,7 +1553,7 @@ export const B2B_LOCATION_HUBS: B2BLocationHub[] = [
     "districtId": "d-BHU",
     "minShiftRate": 300,
     "indexabilityStatus": "eligible",
-    "context": "Port cargo handling, container lashing, industrial maintenance, and security."
+    "context": "Port cargo handling, container lashing, industrial maintenance, and heavy plant staffing."
   },
   {
     "id": "loc-raipur",

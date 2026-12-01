@@ -22,6 +22,7 @@ import {
 } from '@/lib/wb-wages';
 import { MH_WAGES_ZONE_I, MH_WAGES_ENG_ZONE_I, MH_CURRENT_PERIOD } from '@/lib/mh-wages';
 import { KA_WAGES_ZONE_1, KA_WAGES_ZONE_2, KA_CURRENT_PERIOD } from '@/lib/ka-wages';
+import { PAN_INDIA_HEAVY_GAZETTES } from '@/lib/industrial-wages';
 
 interface WageZoneConfig {
   stateName: string;
@@ -118,7 +119,7 @@ const WAGE_ZONES: Record<string, WageZoneConfig> = {
   },
   'central-sphere': {
     stateName: 'Central Sphere (GeM / PSU)',
-    zoneName: 'Central CLC Notification — Railways, Defence, Mines, Major Ports & Central PSUs',
+    zoneName: 'Central CLC Notification — Railways, Power Utilities, Mines, Major Ports & Central PSUs',
     rates: {
       unskilled: 20228,
       semiSkilled: 22438,
@@ -129,20 +130,33 @@ const WAGE_ZONES: Record<string, WageZoneConfig> = {
     gazetteRef: 'Chief Labour Commissioner (Central) Area A VDA Notification',
     effectivePeriod: 'April 2026 – September 2026',
   },
+  ...Object.fromEntries(
+    PAN_INDIA_HEAVY_GAZETTES.map((g) => [
+      `${g.code.toLowerCase()}-heavy`,
+      {
+        stateName: g.stateName,
+        zoneName: g.zoneLabel,
+        rates: g.monthlyFloor,
+        lwfMonthly: 10,
+        gazetteRef: g.authority,
+        effectivePeriod: g.gazettePeriod,
+      },
+    ])
+  ),
 };
 
 type SkillKey = 'unskilled' | 'semiSkilled' | 'skilled' | 'highlySkilled';
 
 const ROLE_LABELS: Record<SkillKey, string> = {
-  unskilled: 'Unskilled (Unarmed Guard / Sweeper / Hamali Loader / Factory Helper)',
-  semiSkilled: 'Semi-Skilled (Gatekeeper / Reach Loader / Mechanized Housekeeping)',
-  skilled: 'Skilled (Armed Guard / Forklift Operator / ITI Electrician / HVAC Tech)',
-  highlySkilled: 'Highly Skilled (Security Supervisor / Site In-Charge / Senior BMS Lead)',
+  unskilled: 'Unskilled (Factory Plant Helper / Hamali Loader / General Sweeper)',
+  semiSkilled: 'Semi-Skilled (Khalasi Erection Crew / Reach Loader / Mechanized Housekeeping)',
+  skilled: 'Skilled (Pipe & Mech Fitter / Certified Rigger / ITI Electrician / HVAC Tech)',
+  highlySkilled: 'Highly Skilled (Certified MIG/TIG/6G Welder / MW Fitter / Fabricator / Foreman / Safety Officer)',
 };
 
 export default function RateCardCalculator() {
   const [zoneKey, setZoneKey] = useState<string>('wb-zone-a');
-  const [skill, setSkill] = useState<SkillKey>('unskilled');
+  const [skill, setSkill] = useState<SkillKey>('highlySkilled');
   const [headcount, setHeadcount] = useState<number>(12);
   const [includeReliever, setIncludeReliever] = useState<boolean>(true);
   const [includeBonus, setIncludeBonus] = useState<boolean>(true);

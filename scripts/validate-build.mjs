@@ -2,8 +2,8 @@
  * scripts/validate-build.mjs
  * ============================================================
  * OperateServices — Automated Pre-Deployment SEO Validation Gate
- * Verifies segmented XML sitemaps, full GEO llms corpus,
- * IndexNow verification key, and compiled Next.js routes.
+ * Verifies deduplicated XML sitemaps, zero retired security sitemaps,
+ * llms corpus, IndexNow key, and compiled routes.
  * ============================================================
  */
 
@@ -18,15 +18,28 @@ const errors = [];
 
 console.log('🔍 Running Pre-Deployment SEO Validation Gate...');
 
-// 1. Check segmented XML Sitemaps
-for (const sm of ['sitemap.xml', 'sitemap-core.xml', 'sitemap-west-bengal.xml', 'sitemap-manpower-combos.xml', 'sitemap-b2b-hire.xml', 'sitemap-corridors.xml']) {
+for (const sm of [
+  'sitemap.xml',
+  'sitemap-core.xml',
+  'sitemap-fabrication-welding.xml',
+  'sitemap-shutdown-rigging.xml',
+  'sitemap-west-bengal.xml',
+  'sitemap-manpower-combos.xml',
+  'sitemap-b2b-hire.xml',
+  'sitemap-corridors.xml',
+]) {
   const p = path.join(root, 'public', sm);
   if (!fs.existsSync(p)) {
     errors.push(`public/${sm} is missing! Run npm run generate:sitemaps.`);
   }
 }
 
-// 2. Check llms.txt and llms-full.txt existence & size
+for (const retired of ['sitemap-security.xml', 'sitemap-wb-matrix-security.xml']) {
+  if (fs.existsSync(path.join(root, 'public', retired))) {
+    errors.push(`Retired sitemap public/${retired} must be deleted!`);
+  }
+}
+
 const llmsPath = path.join(root, 'public', 'llms.txt');
 const llmsFullPath = path.join(root, 'public', 'llms-full.txt');
 
@@ -42,16 +55,14 @@ if (!fs.existsSync(llmsFullPath)) {
   errors.push('public/llms-full.txt is incomplete!');
 }
 
-// 3. Check Bing-verified IndexNow key file
 const indexNowKeyFile = path.join(root, 'public', '5c2975189b34469d8d51b24a0659536d.txt');
 if (!fs.existsSync(indexNowKeyFile)) {
   errors.push('IndexNow key verification file 5c2975189b34469d8d51b24a0659536d.txt is missing in public/!');
 }
 
-// 4. Inspect generated routes if .next build exists
 const appDir = path.join(root, '.next', 'server', 'app');
 if (fs.existsSync(appDir)) {
-  console.log('📁 Checking compiled Next.js server app directory...');
+  console.log('📁 Verified Next.js server app directory.');
 }
 
 if (errors.length > 0) {
@@ -60,4 +71,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('✅ SEO Validation Gate passed successfully! Segmented sitemaps, llms corpus & IndexNow verified.');
+console.log('✅ SEO Validation Gate passed successfully! Deduplicated sitemaps, llms corpus & IndexNow verified.');

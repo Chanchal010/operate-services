@@ -7,7 +7,7 @@ import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Contact OperateServices — Kolkata HQ & Pan-India Command Desk',
   description:
-    'Contact OperateServices Salt Lake Sector V Kolkata HQ for PSARA security guards, Integrated Facility Management (IFM), and bulk B2B staffing proposals across West Bengal & India.',
+    'Contact OperateServices Salt Lake Sector V Kolkata HQ for Certified MIG/TIG Welders & Fitters, Integrated Facility Management (IFM), and bulk B2B staffing proposals across West Bengal & India.',
   alternates: { canonical: `${siteConfig.url}/contact` },
 };
 
@@ -20,7 +20,7 @@ export default function ContactPage() {
       ]}
       badge="24x7 Command & Enterprise Desk"
       title="Contact OperateServices Kolkata HQ & Regional Hubs"
-      subtitle="Connect with our B2B security, IFM, and statutory manpower teams for urgent guard relief, bulk loading crews, or annual RFP quotes."
+      subtitle="Connect with our B2B fabrication manpower, IFM, and statutory manpower teams for urgent crew relief, bulk loading crews, or annual RFP quotes."
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-5 space-y-5">

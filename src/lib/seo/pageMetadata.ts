@@ -67,7 +67,7 @@ export function buildRoleCorridorMetadata(role: IndustrialRole, corridor: Indust
 export function buildServiceCorridorMetadata(service: IndustrialService, corridor: IndustrialCorridor): Metadata {
   const canonicalUrl = `${SITE_URL}/solutions/${service.slug}/${corridor.slug}`;
   const title = `${service.name} in ${corridor.name} | Enterprise Workforce`;
-  const description = `Deploy verified ${service.shortName} across ${corridor.name}, ${corridor.stateCode}. Rapid ${corridor.deploymentSlaHours}h SLA response, guaranteed PSARA/EPF/ESIC compliance, and dedicated on-premise supervision for facilities in ${corridor.keyZones.slice(0, 2).join(' and ')}.`;
+  const description = `Deploy trade-tested ${service.shortName} across ${corridor.name}, ${corridor.stateCode}. Rapid ${corridor.deploymentSlaHours}h SLA response, guaranteed CLRA Form-VI, ISO 45001, EPF/ESIC compliance, and dedicated on-site supervision for facilities in ${corridor.keyZones.slice(0, 2).join(' and ')}.`;
   const keywords = `${service.name} ${corridor.name}, ${service.shortName} supplier ${corridor.stateCode}, industrial staffing ${corridor.metroArea}, workforce solutions ${corridor.slug}`;
 
   return {

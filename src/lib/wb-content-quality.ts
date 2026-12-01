@@ -111,6 +111,9 @@ export const WB_INDUSTRY_COMBO_INDEXABLE_SLUGS: ReadonlySet<string> = new Set([
   "medinipur",
   "tamluk",
   "kolaghat",
+  "farakka",
+  "tollygunge",
+  "vidyasagar",
   "jhargram",
   "darjeeling",
   "kalimpong",
@@ -143,7 +146,7 @@ export const WB_ENRICHED_DICTIONARY_SLUGS: ReadonlySet<string> = new Set([
   "kadamtala", "amta", "jagatdal", "bantala", "tiljala", "cossipore", "park-street",
   "camac-street", "bbd-bagh", "burrabazar", "chandni-chowk", "ecospace", "kalimpong",
   "burdwan", "krishnanagar", "ranaghat", "dhulian", "barjora", "raghunathpur",
-  "diamond-harbour", "baruipur",
+  "diamond-harbour", "baruipur", "vidyasagar", "farakka", "tollygunge",
 ]);
 
 /**

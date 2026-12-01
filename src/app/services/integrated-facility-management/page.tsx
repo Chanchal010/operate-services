@@ -8,9 +8,9 @@ import { siteConfig } from '@/lib/config';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Integrated Facility Management (IFM) — Single-Vendor Security, Soft FM & MEP',
+  title: 'Integrated Facility Management (IFM) — Single-Vendor industrial manpower, Soft FM & MEP',
   description:
-    'Consolidate PSARA security, mechanized housekeeping, HT/LT electrical engineering, HVAC chillers, STP/WTP upkeep, and horticulture under one audit-ready SLA across West Bengal & India.',
+    'Consolidate CLRA Form-VI industrial manpower, mechanized housekeeping, HT/LT electrical engineering, HVAC chillers, STP/WTP upkeep, and horticulture under one audit-ready SLA across West Bengal & India.',
   alternates: { canonical: `${siteConfig.url}/services/integrated-facility-management` },
 };
 
@@ -24,8 +24,8 @@ const IFM_PILLARS = [
     items: ['11kV/33kV HT/LT licensed wiremen & DG sync', 'Water-cooled chiller & AHU preventive maintenance', 'STP/WTP water quality testing & fire-pump readiness'],
   },
   {
-    title: 'PSARA Perimeter Security & VMS',
-    items: ['24x7 unarmed/armed gate & weighbridge controls', 'GPS patrol wands & night QRT mobile officers', 'Police PCC & Aadhaar KYC dossiers on gate file'],
+    title: 'CLRA Form-VI Perimeter industrial manpower & VMS',
+    items: ['24x7 unarmed/armed gate & weighbridge controls', 'GPS Supervisory Audits wands & night QRT mobile officers', 'Police PCC & Aadhaar KYC dossiers on gate file'],
   },
 ];
 
@@ -39,9 +39,9 @@ export default function IntegratedFacilityManagementPage() {
         { name: 'Services', url: '/services' },
         { name: 'Integrated Facility Management (IFM)', url: '/services/integrated-facility-management' },
       ]}
-      badge="Single-Vendor Hard + Soft + Security Consolidation"
+      badge="Single-Vendor Hard + Soft + industrial manpower Consolidation"
       title="Integrated Facility Management (IFM) for Factories, Tech Parks & Campuses"
-      subtitle="Eliminate fragmented vendor friction and save 18–22% in administrative overhead by combining PSARA gate security, ISO-aligned mechanized housekeeping, HT/LT MEP utilities, and CLRA payroll into one compliant contract."
+      subtitle="Eliminate fragmented vendor friction and save 18–22% in administrative overhead by combining CLRA Form-VI Plant Gate & Turnaround Coordination, ISO-aligned mechanized housekeeping, HT/LT MEP utilities, and CLRA payroll into one compliant contract."
       ctaPrimary={{ label: 'Calculate IFM Rate Card', href: '/rate-card-calculator' }}
       ctaSecondary={{ label: 'Request IFM Site Survey', href: '/request-audit' }}
     >

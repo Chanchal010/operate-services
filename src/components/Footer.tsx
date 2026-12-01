@@ -30,7 +30,7 @@ const ENTERPRISE_LINKS = [
   { label: 'Book Site Compliance Audit', href: '/request-audit' },
   { label: 'Enterprise Case Studies', href: '/case-studies' },
   { label: 'Regulatory Insights Library', href: '/insights' },
-  { label: '15 Industry Sectors', href: '/sectors' },
+  { label: '18 Industry Sectors', href: '/sectors' },
   { label: 'Client Roster', href: '/clients' },
   { label: 'HTML Sitemap Directory', href: '/sitemap' },
   { label: 'Contact Kolkata HQ', href: '/contact' },
@@ -55,7 +55,7 @@ export function Footer({}: FooterProps) {
                 <OperateServicesLogo variant="light" size="lg" />
               </Link>
               <p className="mt-5 text-sm text-slate-300 leading-relaxed max-w-md">
-                OperateServices is India&apos;s enterprise B2B <strong className="text-white font-semibold">PSARA Security Agency</strong>,{' '}
+                OperateServices is India&apos;s enterprise B2B <strong className="text-white font-semibold">Industrial &amp; Fabrication Manpower</strong>,{' '}
                 <strong className="text-white font-semibold">Integrated Facility Management (IFM)</strong>, and{' '}
                 <strong className="text-white font-semibold">Bulk CLRA Workforce</strong> partner — prioritizing West Bengal (Kolkata, Dankuni, Uluberia, Haldia, Durgapur) and {ACS_CITIES.length}+ cities Pan-India.
               </p>
@@ -66,7 +66,7 @@ export function Footer({}: FooterProps) {
                   className="flex items-center gap-2 hover:text-[#F09200] transition-colors"
                 >
                   <Phone className="w-4 h-4 text-[#F09200] shrink-0" />
-                  <span>{siteConfig.phone} (24x7 Command Desk)</span>
+                  <span>{siteConfig.phone} (24x7 Operations Desk)</span>
                 </a>
                 <a
                   href={`mailto:${siteConfig.email}`}
@@ -86,10 +86,10 @@ export function Footer({}: FooterProps) {
 
               <div className="flex flex-wrap gap-2 mt-5">
                 <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-white/10 text-[#F09200] border border-white/15">
-                  PSARA Licensed
+                  CLRA Form-VI Licensed
                 </span>
                 <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-white/10 text-sky-300 border border-white/15">
-                  ISO 9001:2015 &amp; 45001
+                  ISO 45001:2018 &amp; 9001
                 </span>
                 <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-white/10 text-emerald-300 border border-white/15">
                   CLRA · EPF · ESIC Ready
@@ -130,16 +130,16 @@ export function Footer({}: FooterProps) {
               ))}
               {ACS_SERVICES.filter((s) =>
                 [
-                  'security-guard',
+                  'mig-tig-arc-welder-supply',
+                  'millwright-fitter-fabricator-supply',
+                  'khalasi-rigger-crew-supply',
+                  'plant-shutdown-turnaround-manpower',
                   'integrated-facility-management',
                   'loading-unloading-labour',
                   'warehouse-manpower-supply',
                   'industrial-factory-workers',
                   'industrial-electrician-contractors',
-                  'commercial-plumbing-contractors',
                   'hvac-ac-maintenance-staffing',
-                  'housekeeping',
-                  'commercial-shifting-relocation-labour',
                 ].includes(s.slug)
               ).map((s) => (
                 <li key={s.slug}>
@@ -236,12 +236,13 @@ export function Footer({}: FooterProps) {
         {/* Popular Enterprise Keyword Links */}
         <div className="py-6 border-b border-white/10 flex flex-wrap gap-2 text-xs">
           {[
-            { label: 'PSARA Security Guards Kolkata', href: '/services/security-guard/kolkata' },
-            { label: 'Facility Management Dankuni', href: '/services/facility-management/dankuni' },
+            { label: 'MIG/TIG Welders Durgapur', href: '/services/mig-tig-arc-welder-supply/durgapur' },
+            { label: 'Khalasi & Riggers Haldia', href: '/services/khalasi-rigger-crew-supply/haldia' },
+            { label: 'MW Fitters & Fabricators Kolkata', href: '/services/millwright-fitter-fabricator-supply/kolkata' },
             { label: 'Warehouse Loading Uluberia', href: '/services/loading-unloading-labour/uluberia' },
             { label: 'Hire Warehouse Loaders', href: '/hire-workers/loading-unloading' },
             { label: 'Hire Factory Helpers', href: '/hire-workers/general-helper' },
-            { label: 'GeM Security Guides', href: '/procurement' },
+            { label: 'GeM Manpower Guides', href: '/procurement' },
             { label: 'WB Zone A/B Wage Calculator', href: '/rate-card-calculator' },
             { label: 'Privacy Policy', href: '/privacy-policy' },
             { label: 'Terms of Service', href: '/terms-of-service' },
@@ -257,8 +258,8 @@ export function Footer({}: FooterProps) {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-300">
-          <p>© {new Date().getFullYear()} OperateServices Enterprise Workforce &amp; Security. All rights reserved.</p>
-          <p>PSARA Act 2005 · CLRA Act 1970 · EPF Section 7A · ESIC Compliant Employer</p>
+          <p>© {new Date().getFullYear()} OperateServices Industrial Workforce &amp; Manpower Supply. All rights reserved.</p>
+          <p>CLRA Act 1970 (Form-VI) · Factories Act 1948 · EPF Section 7A · ESIC Compliant Employer</p>
         </div>
       </div>
     </footer>

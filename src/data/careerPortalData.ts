@@ -12,7 +12,7 @@ import {
 
 export const CAREER_IMAGES = {
   heroCareer: '/images/hero_career_opportunities_1794756223530.webp',
-  securityPatrol: '/images/hero_workforce_team_1794749051365.webp',
+  industrialWelding: '/images/hero_workforce_team_1794749051365.webp',
   manufacturingCnc: '/images/spec_manufacturing_cnc_1794756224138.webp',
   logisticsWarehouse: '/images/spec_logistics_warehouse_1794756223524.webp',
   aboutTeam: '/images/about_team_collaboration_1794756224720.webp',
@@ -28,8 +28,8 @@ export const NAV_ITEMS: NavGroupItem[] = [
     children: [
       {
         id: 'nav-contractors',
-        label: 'Deployed Guards & Crew',
-        description: 'PSARA security guards, IFM janitorial staff, warehouse loaders, and MEP technicians with statutory EPF & ESIC.',
+        label: 'Active Trades & Crew',
+        description: 'Fabrication & Shutdowns tradesmen, IFM janitorial staff, warehouse loaders, and MEP technicians with statutory EPF & ESIC.',
         route: '/careers',
         sectionId: 'contractors',
       },
@@ -69,13 +69,13 @@ export const NAV_ITEMS: NavGroupItem[] = [
     route: '/jobs',
     children: [
       {
-        id: 'spec-security',
-        label: 'PSARA Security & Safety',
-        description: 'PSARA-licensed industrial guards, gunmen, Bouncers, fire marshals, and night-patrol QRTs.',
+        id: 'spec-workforce operations',
+        label: 'Welding, Fabrication & Shutdowns',
+        description: 'CLRA Form-VI compliant certified MIG/TIG/6G welders, Millwright fitters, fabricators, SWL riggers, Khalasis, and DISH/NEBOSH safety supervisors.',
         route: '/jobs',
-        specializationFilter: 'PSARA Security & Safety',
+        specializationFilter: 'Welding, Fabrication & Shutdowns',
         modalTopic: 'specialization',
-        modalSlug: 'psara-security-safety',
+        modalSlug: 'welding-fabrication-shutdowns',
       },
       {
         id: 'spec-facility',
@@ -119,18 +119,18 @@ export const NAV_ITEMS: NavGroupItem[] = [
 
 export const SPECIALIZATIONS_DATA: SpecializationDetail[] = [
   {
-    slug: 'psara-security-safety',
-    title: 'PSARA Security & Safety',
-    shortTagline: 'PSARA-licensed guarding, CCTV gate control & ex-servicemen supervision',
-    description: 'Statutory compliant industrial gate security, material movement pass verification, night-patrol GPS audits, and fire-safety marshals across factories, IT parks, and ports.',
-    image: CAREER_IMAGES.securityPatrol,
+    slug: 'welding-fabrication-shutdowns',
+    title: 'Welding, Fabrication & Shutdowns',
+    shortTagline: 'trade-tested welders, fitters & Khalasising, CCTV gate control & veteran engineering supervision',
+    description: 'Coupon-tested structural welding, heavy machinery rigging, rotary kiln shutdown turnarounds, and PTW safety supervision across India.',
+    image: CAREER_IMAGES.industrialWelding,
     roles: [
-      'Unarmed Industrial Security Guard',
-      'PSARA Gate Control & Weighbridge Officer',
-      'Armed Guard / Ex-Serviceman Gunman',
-      'Shift Security Supervisor & Fire Marshal',
+      'Unarmed Industrial skilled fabrication & plant trades',
+      'CLRA Form-VI Shift Foreman & QC Supervisor',
+      'ASME Sec IX / IBR 6G Pipe Welder & Millwright Fitter',
+      'Shift workforce operations Supervisor & Fire Marshal',
     ],
-    safetyFocus: 'PSARA Act 2005 training + Police PCC verification + Emergency fire evacuation drills.',
+    safetyFocus: 'CLRA Form-VI compliant training + Police PCC verification + Emergency fire evacuation drills.',
     openCount: 185,
   },
   {
@@ -200,7 +200,7 @@ export const SPECIALIZATIONS_DATA: SpecializationDetail[] = [
     image: CAREER_IMAGES.aboutTeam,
     roles: [
       'Cluster Operations Manager',
-      'Field Security Officer',
+      'Mechanical &amp; HSE Field Supervisor',
       'B2B Tender & Procurement Specialist',
     ],
     safetyFocus: 'Leadership accountability across SLAs, ISO 45001 safety audits, and client retention.',
@@ -210,13 +210,13 @@ export const SPECIALIZATIONS_DATA: SpecializationDetail[] = [
 
 export const SERVICES_DATA: ServiceDetail[] = [
   {
-    slug: 'psara-industrial-security',
-    title: 'PSARA Industrial & Gate Security',
-    subtitle: '24/7 Access Control, Night QRT Patrols & Asset Protection',
-    description: 'Deployment of Police-verified, PSARA-trained guards and Ex-Servicemen supervisors for factories, warehouses, and IT campuses across West Bengal & Pan-India.',
+    slug: 'welder-fitter-shutdown-crews',
+    title: 'CLRA Form-VI Industrial & Gate workforce operations',
+    subtitle: '24/7 Access Control, 24x7 Shift Turnaround Oversight & Asset Protection',
+    description: 'Deployment of Police-verified, trade-tested welders, fitters & Khalasis and veteran engineering supervisors for factories, warehouses, and IT campuses across West Bengal & Pan-India.',
     deliverables: [
-      'Valid WB PSARA & multi-state licensing documentation',
-      'Night-patrol GPS guard tour monitoring & weighbridge log audits',
+      'Valid WB CLRA Form-VI & multi-state licensing documentation',
+      'Daily QA/QC coupon checks & digital biometric shift audits',
       'Sub-4-hour reliever deployment guarantee across 3 shifts',
     ],
   },
@@ -258,14 +258,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     ],
   },
   {
-    slug: 'psara-vendor-audit-checklist',
-    category: 'Security Governance',
-    title: 'How to Audit a PSARA Security Agency Before Signing an Annual Plant Contract',
+    slug: 'clra-contractor-audit-checklist',
+    category: 'Statutory &amp; HSE Governance',
+    title: 'How to Audit a Industrial & Fabrication Manpower Supplier Before Signing an Annual Plant Contract',
     readTime: '5 min read',
     date: 'Oct 2026',
     summary: 'Five mandatory documentary checks—from Controlling Authority Home Dept license validity to Police Character Certificates—that protect factory directors.',
     body: [
-      'The Private Security Agencies (Regulation) Act (PSARA), 2005 penalizes both the agency and the contracting client when unlicensed personnel perform gate security.',
+      'The Private workforce operations Agencies (Regulation) Act (CLRA Form-VI), 2005 penalizes both the agency and the contracting client when unlicensed personnel perform gate workforce operations.',
       'Every OperateServices industrial site maintains a physical & QR-digital Audit Dossier at the main gate containing verified Aadhaar KYC, Police PCC, 160-hour training certificates, and live ESIC Pehchan numbers.',
     ],
   },
@@ -286,8 +286,8 @@ export const INSIGHTS_DATA: InsightArticle[] = [
 export const JOBS_DATA: JobListing[] = [
   {
     id: 'OS-WB-1041',
-    title: 'PSARA Industrial Security Supervisor (3-Shift Site Lead)',
-    specialization: 'PSARA Security & Safety',
+    title: 'CLRA Form-VI Industrial Fabrication & Plant Trades Supervisor (3-Shift Site Lead)',
+    specialization: 'Welding, Fabrication & Shutdowns',
     city: 'Dankuni',
     state: 'West Bengal',
     stateCode: 'WB',
@@ -299,20 +299,20 @@ export const JOBS_DATA: JobListing[] = [
     shift: 'Rotating',
     employmentType: 'Contract',
     postedDaysAgo: 1,
-    summary: 'Lead 24-guard main gate & weighbridge security roster at a 3PL cold-chain & logistics park on NH-19 Dankuni.',
+    summary: 'Lead a 30-welder & 15-fitter structural fabrication and plant turnaround team along NH-19 Dankuni.',
     responsibilities: [
-      'Supervise 3-shift gate pass verification, inward e-way bill logging, and night patrol GPS scans.',
+      'Coordinate 3-shift weld coupon QA/QC checks, Permit-to-Work (PTW) clearances & LOTO isolation audits.',
       'Conduct morning parade briefings, uniform inspection, and visitor VMS register audits.',
       'Coordinate rapid reliever deployment and escalate safety or fire alarm incidents within 15 minutes.',
     ],
     requirements: [
-      'Valid WB PSARA security supervisor training certificate & clean Police PCC',
-      'Minimum 3 years supervising industrial gate security (Ex-Servicemen preferred)',
+      'Diploma / Engineering Qualification + DISH/NEBOSH or Senior Fabrication Foreman experience',
+      'Minimum 3 years supervising industrial gate workforce operations (veteran engineering preferred)',
       'Proficient in incident register maintenance and WhatsApp/app digital attendance',
     ],
     benefits: [
       'WB Zone A Skilled wage + EPF 13% & ESIC 3.25% from Day 1',
-      'Uniform, safety shoes & guard hut welfare kits provided',
+      'Uniform, safety shoes & industrial tradesman welfare kits provided',
       'Salary credited directly via NEFT before the 7th of every month',
     ],
     featured: true,
@@ -539,9 +539,9 @@ export const OFFICES_DATA: OfficeLocation[] = [
     suite: 'Suite 402',
     postalCode: '700091',
     phone: '+91 33 4000 8900',
-    hours: 'Mon–Sat · 9:00 AM – 6:30 PM IST (24x7 QRT Desk)',
+    hours: 'Mon–Sat · 9:00 AM – 6:30 PM IST (24x7 Rapid Deployment Desk)',
     specializations: [
-      'PSARA Security & Safety',
+      'Welding, Fabrication & Shutdowns',
       'Facility Management & IFM',
       'Payroll & Contract Staffing',
     ],
@@ -561,7 +561,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     hours: 'Mon–Sat · 8:00 AM – 7:00 PM IST',
     specializations: [
       'Warehouse & Logistics',
-      'PSARA Security & Safety',
+      'Welding, Fabrication & Shutdowns',
       'Industrial Factory & MEP',
     ],
     openJobsCount: 192,
@@ -580,7 +580,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     hours: 'Mon–Sat · 9:00 AM – 6:00 PM IST',
     specializations: [
       'Industrial Factory & MEP',
-      'PSARA Security & Safety',
+      'Welding, Fabrication & Shutdowns',
       'Payroll & Contract Staffing',
     ],
     openJobsCount: 94,
@@ -598,7 +598,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     phone: '+91 3224 278 900',
     hours: 'Mon–Sat · 9:00 AM – 6:00 PM IST',
     specializations: [
-      'PSARA Security & Safety',
+      'Welding, Fabrication & Shutdowns',
       'Industrial Factory & MEP',
       'Warehouse & Logistics',
     ],
@@ -618,7 +618,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     hours: 'Mon–Sat · 9:00 AM – 6:00 PM IST',
     specializations: [
       'Warehouse & Logistics',
-      'PSARA Security & Safety',
+      'Welding, Fabrication & Shutdowns',
       'Facility Management & IFM',
     ],
     openJobsCount: 62,
@@ -657,7 +657,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     specializations: [
       'Warehouse & Logistics',
       'Facility Management & IFM',
-      'PSARA Security & Safety',
+      'Welding, Fabrication & Shutdowns',
     ],
     openJobsCount: 134,
     region: 'Maharashtra',
@@ -676,7 +676,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     specializations: [
       'Facility Management & IFM',
       'Industrial Factory & MEP',
-      'PSARA Security & Safety',
+      'Welding, Fabrication & Shutdowns',
     ],
     openJobsCount: 110,
     region: 'Karnataka',
@@ -693,7 +693,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     phone: '+91 11 4500 8900',
     hours: 'Mon–Sat · 9:00 AM – 6:30 PM IST',
     specializations: [
-      'PSARA Security & Safety',
+      'Welding, Fabrication & Shutdowns',
       'Facility Management & IFM',
       'Warehouse & Logistics',
     ],
@@ -706,9 +706,9 @@ export const LEADERSHIP_DATA: LeadershipMember[] = [
   {
     id: 'lead-1',
     name: 'Subhajit Chatterjee',
-    role: 'Director — Eastern Region Operations & PSARA Compliance',
-    tenure: '16+ years in WB industrial & security governance',
-    bio: 'Leads rapid guard mobilization, police PCC audits, and 24x7 QRT incident control across Kolkata, Dankuni, Haldia, and Durgapur.',
+    role: 'Director — Eastern Region Operations & CLRA Form-VI Compliance',
+    tenure: '16+ years in WB industrial & Statutory &amp; HSE Governance',
+    bio: 'Leads rapid welder/fitter trade testing, Form 35 medical clearance, and 48h plant turnaround mobilization across Eastern & Pan-India corridors.',
     initials: 'SC',
   },
   {
@@ -735,10 +735,10 @@ export const NEWS_DATA: NewsItem[] = [
     category: 'West Bengal Expansion',
     date: 'November 2026',
     title: 'OperateServices Crosses 147 Verified Industrial & Logistics Deployment Zones in West Bengal',
-    summary: 'New quick-response hubs in Dankuni, Uluberia, Haldia, and Bantala deliver sub-24-hour guard & loader mobilization.',
+    summary: 'Regional deployment centers in Dankuni, Uluberia, Haldia, and Durgapur deliver 48-hour welder, fitter, Khalasi & loader mobilization.',
     body: [
       'OperateServices expanded its West Bengal rapid mobilization network with dedicated cluster desks along NH-16, NH-19, and Kolkata Leather Complex.',
-      'Clients gain direct access to pre-vetted PSARA guards, licensed forklift operators, and 100% digital EPF/ESIC audit transparency.',
+      'Clients gain direct access to trade-tested welders, fitters & Khalasis, licensed forklift operators, and 100% digital EPF/ESIC audit transparency.',
     ],
   },
   {
@@ -758,7 +758,7 @@ export const FAQS_DATA: FaqItem[] = [
     id: 'faq-1',
     category: 'Contractors',
     question: 'Does OperateServices pay statutory WB Zone A/B, MH & KA minimum wages directly to bank?',
-    answer: 'Yes. 100% of wages for all deployed security guards, housekeeping staff, loaders, and technicians are disbursed directly via NEFT/IMPS before the 7th of every month with itemized pay slips.',
+    answer: 'Yes. 100% of wages for all deployed skilled fabrication & plant trades, housekeeping staff, loaders, and technicians are disbursed directly via NEFT/IMPS before the 7th of every month with itemized pay slips.',
   },
   {
     id: 'faq-2',
@@ -770,7 +770,7 @@ export const FAQS_DATA: FaqItem[] = [
     id: 'faq-3',
     category: 'Contractors',
     question: 'What verification documents are checked before site entry?',
-    answer: 'All personnel undergo Aadhaar biometric KYC, bank passbook validation, local address check, and—for PSARA security roles—Police Character Certificate (PCC) verification.',
+    answer: 'All personnel undergo Aadhaar biometric KYC, bank passbook validation, local address check, and—for Fabrication & Shutdowns roles—Aadhaar KYC & Police PCC verification.',
   },
   {
     id: 'faq-4',

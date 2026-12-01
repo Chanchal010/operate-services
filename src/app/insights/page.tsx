@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/config';
 import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Enterprise Regulatory Insights, EPF/ESIC & PSARA Advisories',
+  title: 'Enterprise Regulatory Insights, EPF/ESIC & CLRA Form-VI Advisories',
   description:
     'Authoritative statutory briefings on EPF Section 7A, Principal Employer liability, WB Zone A/B wages, GeM tenders, and facility SLA optimization.',
   alternates: { canonical: `${siteConfig.url}/insights` },

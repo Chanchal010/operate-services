@@ -24,7 +24,7 @@ export async function generateMetadata({
   if (!corridor) return {};
 
   return {
-    title: `${corridor.name} — PSARA Security, IFM & Bulk Manpower`,
+    title: `${corridor.name} — CLRA Form-VI Industrial Manpower, IFM & Bulk Manpower`,
     description: corridor.description,
     alternates: { canonical: `${siteConfig.url}/corridors/${corridor.slug}` },
   };
@@ -70,8 +70,8 @@ export default async function CorridorDetailPage({
           <div className="text-lg font-extrabold text-[#00558C] mt-1">{corridor.deploymentMetrics.supervisoryRatio}</div>
         </div>
         <div className="bg-white rounded-2xl border border-slate-200 p-5">
-          <div className="text-xs font-bold uppercase text-slate-500">Patrol Technology</div>
-          <div className="text-sm font-bold text-[#001C36] mt-1">{corridor.deploymentMetrics.patrolTechnology}</div>
+          <div className="text-xs font-bold uppercase text-slate-500">Operations &amp; Safety System</div>
+          <div className="text-sm font-bold text-[#001C36] mt-1">{corridor.deploymentMetrics.safetyAndOpsSystem}</div>
         </div>
       </div>
 
@@ -97,7 +97,7 @@ export default async function CorridorDetailPage({
           <div className="p-4 rounded-xl bg-[#001C36] text-white space-y-2 text-xs sm:text-sm">
             <div className="flex items-center gap-2 font-bold text-[#F09200]">
               <ShieldCheck className="w-4 h-4" />
-              <span>{corridor.stateComplianceFramework.psaraRule}</span>
+              <span>{corridor.stateComplianceFramework.clraAndSafetyRule}</span>
             </div>
             <p className="text-slate-200">{corridor.stateComplianceFramework.minimumWageAuthority}</p>
             <p className="text-emerald-300 font-semibold">{corridor.stateComplianceFramework.statutoryAssurance}</p>

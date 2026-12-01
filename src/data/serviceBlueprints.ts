@@ -1,6 +1,6 @@
 /**
  * src/data/serviceBlueprints.ts
- * Standard Operating Procedures (SOPs) for PSARA Security, IFM & Bulk Staffing
+ * Standard Operating Procedures (SOPs) for Fabrication & Shutdowns, IFM & Bulk Staffing
  */
 
 export interface ServiceBlueprint {
@@ -18,14 +18,14 @@ export interface ServiceBlueprint {
 }
 
 export const SERVICE_BLUEPRINTS: Record<string, ServiceBlueprint> = {
-  'psara-industrial-security-guards': {
-    slug: 'psara-industrial-security-guards',
-    name: 'PSARA Industrial & Gate Security',
+  'certified-welder-fitter-shutdown-supply': {
+    slug: 'certified-welder-fitter-shutdown-supply',
+    name: 'CLRA Form-VI Industrial & Gate workforce operations',
     sopSteps: [
       {
         stepNumber: 1,
         title: 'Aadhaar KYC & Police PCC Screening',
-        detail: 'Every guard completes local PSARA background verification, Police Character Certificate filing, and UAN/ESIC generation prior to gate deployment.',
+        detail: 'every tradesman completes local CLRA Form-VI background verification, Police Character Certificate filing, and UAN/ESIC generation prior to gate deployment.',
       },
       {
         stepNumber: 2,
@@ -34,7 +34,7 @@ export const SERVICE_BLUEPRINTS: Record<string, ServiceBlueprint> = {
       },
       {
         stepNumber: 3,
-        title: '24x7 Shift Parading & GPS Night Patrols',
+        title: 'Daily Progress DPR & PTW Safety Audits',
         detail: 'QR-coded checkpoint scans and random night-officer visits ensure zero sleeping-on-duty incidents across dark perimeter zones.',
       },
       {
@@ -45,18 +45,18 @@ export const SERVICE_BLUEPRINTS: Record<string, ServiceBlueprint> = {
     ],
     deployedEquipment: [
       'Garrett-Grade HHMD Metal Detectors & Under-Vehicle Mirrors',
-      'GPS / QR Guard-Tour Patrol Verification Terminals',
+      'GPS / QR Daily Progress DPR & PTW Safety Audits Verification Terminals',
       'VHF Long-Range Walkie-Talkies & High-Beam Perimeter Torches',
       'Full Uniform Kit (Crest, Lanyard, Whistle, Safety Boots & Monsoon Gear)',
     ],
     personnelProfiles: [
-      'Ex-Servicemen & Retd. Paramilitary Site Security Officers',
-      'PSARA-Trained Unarmed Male & Female Frisking Guards',
-      'NPB Licensed Armed Gunmen for Vaults & Cash Bays',
+      'veteran engineering & Retd. Paramilitary Site workforce operations Officers',
+      'CLRA Form-VI compliant Unarmed Male & QC Inspector & Cleanroom Associates',
+      'ASME Sec IX &amp; IBR Certified Pipe Welders for Vaults & Cash Bays',
       'Certified Industrial Fire-Watch & First-Aid Marshals',
     ],
     complianceGuarantees: [
-      '100% WB & Multi-State PSARA Licensing Compliance',
+      '100% WB & Multi-State CLRA Form-VI Licensing Compliance',
       'Exact Statutory Minimum Wage (Zone A/B) + EPF 13% + ESIC 3.25%',
       'Sub-4-Hour Immediate Reliever SLA Across Every Shift',
     ],
@@ -109,5 +109,5 @@ export const SERVICE_BLUEPRINTS: Record<string, ServiceBlueprint> = {
 };
 
 export function getServiceBlueprint(serviceSlug: string): ServiceBlueprint {
-  return SERVICE_BLUEPRINTS[serviceSlug] || SERVICE_BLUEPRINTS['psara-industrial-security-guards'];
+  return SERVICE_BLUEPRINTS[serviceSlug] || SERVICE_BLUEPRINTS['certified-welder-fitter-shutdown-supply'];
 }

@@ -24,7 +24,7 @@ export default function TermsPage() {
           All wage figures calculated on OperateServices statutory rate card tools reflect Gazette-notified VDA circulars for educational and procurement benchmarking purposes. Final monthly commercial invoicing is governed strictly by executed Master Service Agreements (MSAs) incorporating active state Minimum Wages, EPF, ESIC, LWF, and applicable GST.
         </p>
         <p>
-          OperateServices does not charge any fee to job seekers or security personnel for deployment. Unauthorized solicitation or collection of placement fees by any third party should be reported immediately to <a href={`mailto:${siteConfig.email}`} className="text-[#00558C] font-semibold">{siteConfig.email}</a>.
+          OperateServices does not charge any fee to job seekers or deployed workmen for deployment. Unauthorized solicitation or collection of placement fees by any third party should be reported immediately to <a href={`mailto:${siteConfig.email}`} className="text-[#00558C] font-semibold">{siteConfig.email}</a>.
         </p>
       </div>
     </PageShell>

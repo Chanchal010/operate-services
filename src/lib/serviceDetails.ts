@@ -45,500 +45,160 @@ export interface EnterpriseServiceDetail {
 }
 
 export const ENTERPRISE_SERVICE_DETAILS: Record<string, EnterpriseServiceDetail> = {
-  // 1. Security Guard
-  'security-guard': {
-    slug: 'security-guard',
+  'mig-tig-arc-welder-supply': {
+    slug: 'mig-tig-arc-welder-supply',
     operationalScope: [
-      'Access control and perimeter security for commercial, industrial, and government premises.',
-      'Manual and computerized visitor registration, biometric badge issuance, and escort management.',
-      'Inbound and outbound vehicle inspection, weighbridge monitoring, and material gatepass reconciliation.',
-      'Scheduled physical patrol rounds with electronic RFID guard tour monitoring systems.',
-      'First response containment during fire alarms, emergency evacuations, and unauthorized perimeter breach attempts.',
-      'Static guard post duties at high-risk internal security doors, executive suites, and server rooms.'
+      'Coupon-tested 3G, 4G, and 6G IBR / ASME Sec IX TIG (GTAW), MIG/MAG (CO2), and SMAW ARC welders.',
+      'Carbon steel, stainless steel (SS 304/316), alloy steel piping, boiler tube joints, and heavy structural steel welding.',
+      'Radiography (RT), Ultrasonic Testing (UT), and Dye Penetrant (DP) quality compliance with < 2% rework rate.',
+      'Strict hot-work permit isolation, spark containment, flashback arrestor checks, and FR PPE discipline.',
     ],
     trainingStandards: {
-      title: 'MHA PSARA Model Training Standard',
-      hours: '160 Hours (100h Theory + 60h Field Drill)',
-      certification: 'PSARA Form-V Certified & Police Antecedent Verified',
+      title: 'ASME Sec IX / IBR Trade Test & Hot-Work Safety Protocol',
+      hours: 'Multi-Position Coupon Bench Evaluation',
+      certification: '3G / 4G / 6G Trade Test Pass + Form 35 Medically Cleared',
       modules: [
-        'Physical fitness, drill, unarmed combat (UAC), and defensive baton maneuvers.',
-        'Crowd control, conflict de-escalation, and dispute mediation techniques.',
-        'First Aid, CPR certification, and Class-A/B/C/D fire extinguisher operation.',
-        'Access control software, biometric scanners, and X-ray baggage inspection protocols.',
-        'Indian Penal Code (IPC), Private Defense Rights, and Statutory Duty Notebook logging.'
-      ]
+        'Root pass GTAW (argon purging) and multi-pass SMAW/MIG structural fill integrity.',
+        'Electrode baking oven control (E7018/E6010) and machine polarity calibration.',
+        'Flashback arrestor checks, grounding clamp safety, and fire-blanket hot-work isolation.',
+      ],
     },
-    gearAndTechnology: [
-      'High-durability tactical security uniform with OperateServices brass insignia and photo ID lanyard',
-      'Electronic RFID patrol wand reader with cloud sync docking station',
-      'Handheld metal detector (HHMD) with audio-visual sensitivity control',
-      'VHF/UHF two-way radio transceiver with noise-cancelling earpiece',
-      'Rechargeable high-intensity LED tactical flashlight (1000+ lumens)',
-      'High-decibel whistle, defensive baton, and emergency response pocket checklist'
-    ],
+    gearAndTechnology: ['Auto-Darkening Welding Helmets', 'FR Leather Aprons, Sleeves & Gauntlet Gloves', 'Boiler-Suit Uniforms & Safety Shoes', 'Chipping Hammers & Welding Gauges'],
     sops: [
-      {
-        code: 'SOP-SG-01',
-        title: 'Visitor Verification & Escort Protocol',
-        objective: 'Prevent unauthorized ingress while providing frictionless visitor onboarding.',
-        protocol: 'All visitors must produce government-issued photo ID (Aadhaar/PAN/Voter/Passport). Guard enters details into VMS, obtains digital photo, calls host extension for authorization, and issues color-coded RFID guest pass.'
-      },
-      {
-        code: 'SOP-SG-02',
-        title: 'Material Gatepass Reconciliation (RGP / NRGP)',
-        objective: 'Zero unauthorized inventory movement or material pilferage across loading docks.',
-        protocol: 'Materials leaving premises must have authorized Returnable (RGP) or Non-Returnable (NRGP) gatepasses signed by authorized plant officials. Guard cross-verifies serial numbers, weight challans, and physical counts prior to barrier lift.'
-      },
-      {
-        code: 'SOP-SG-03',
-        title: 'Hourly RFID Guard Tour Monitoring',
-        objective: 'Guarantee active guard alertness along critical perimeter blind spots.',
-        protocol: 'Patrol guards scan wall-mounted RFID checkpoint tags at 45-to-60 minute randomized intervals. Unscanned checkpoints trigger an immediate SMS alert to the Shift Supervisor and Central Control Room.'
-      }
+      { code: 'SOP-WLD-01', title: 'Pre-Deployment Test Coupon Screening', objective: 'Eliminate radiographic weld failures at site.', protocol: 'Every welder clears physical 3G/6G pipe or structural test coupons verified by QC engineers prior to gate induction.' },
+      { code: 'SOP-WLD-02', title: 'Hot-Work Permit & Gas Free Check', objective: 'Zero fire incidents during refinery/plant welding.', protocol: 'Mandatory gas-test signoff, fire extinguisher staging, and wet tarpaulin spark barriers prior to striking arcs.' },
     ],
     slaMatrix: [
-      { tier: 'Critical', metric: 'Perimeter Breach / Incident Response', target: '< 3 Minutes', escalation: 'Immediate QRT Dispatch + Local Police Station liaison' },
-      { tier: 'High', metric: 'Shift Guard Absenteeism Replacement', target: '< 45 Minutes', escalation: 'Branch Reserve Reliever Pool mobilized by Field Officer' },
-      { tier: 'Standard', metric: 'Uniform & Turnout Quality Audit', target: '100% Pass Rate', escalation: 'Daily Morning Roll Call Inspection by Area Manager' },
-      { tier: 'Administrative', metric: 'Monthly Incident & Patrol Analytics Report', target: 'By 3rd of Month', escalation: 'Operations Director review prior to client billing' }
+      { tier: 'Weld Quality', metric: 'NDT (RT / DP) Rejection Rate', target: '< 2.0%', escalation: 'Immediate welder re-qualification or 24h free replacement' },
+      { tier: 'Mobilization', metric: 'Bench Dispatch SLA (Durgapur/Haldia/Jamnagar)', target: '24–48 Hours', escalation: 'Regional trade hub standby deployment' },
     ],
     complianceShield: [
-      { regulation: 'PSARA Act 2005', standard: 'State Controlling Authority Form-V License', coverage: '100% Licensed across West Bengal, Delhi NCR & partner states' },
-      { regulation: 'EPF & MP Act 1952', standard: '13.00% Statutory Employer Remittance', coverage: 'Zero Section 7A default liability; monthly verifiable TRRN receipts provided' },
-      { regulation: 'ESI Act 1948', standard: '3.25% Gross Contribution', coverage: 'Pehchan biometric insurance cards active from Day 1 of deployment' },
-      { regulation: 'Payment of Wages Act', standard: 'Direct Bank NEFT by 7th of Every Month', coverage: 'Zero cash salary leakage; 100% bank transfer proof supplied with invoices' }
+      { regulation: 'CLRA Act 1970 (Form-VI)', standard: 'Valid Principal Employer Indemnity', coverage: '100% EPF, ESIC, WC Act & Statutory Bonus coverage' },
+      { regulation: 'ISO 45001:2018 & Factories Act', standard: 'Hot-Work & Welding OH&S Compliance', coverage: 'Full FR PPE, Form 35 medical clearance & incident insurance' },
     ],
     faqs: [
-      { question: 'What background verification process does OperateServices conduct for security guards?', answer: 'Every OperateServices security guard undergoes a rigorous 4-step background check: (1) Aadhaar biometric verification, (2) Local Police Station antecedent clearance report, (3) Permanent address verification via field enquiry, and (4) Previous employer reference checks.' },
-      { question: 'Are OperateServices security guards trained under the PSARA Act?', answer: 'Yes. All guards complete mandatory 160-hour security training (100 hours classroom + 60 hours practical drill) at an accredited security training academy in compliance with the Private Security Agencies Central Model Rules and State PSARA regulations.' },
-      { question: 'How does OperateServices handle guard absenteeism and sudden leave?', answer: 'OperateServices maintains a dedicated 10%–15% reserve reliever pool across all regional branch offices. In the event of illness or sudden absenteeism, a replacement guard is deployed on-post within 45 minutes.' },
-      { question: 'Can OperateServices provide bilingual security guards for multinational corporate offices?', answer: 'Yes. For corporate headquarters, IT/ITES campuses, and international embassies, OperateServices deploys corporate-grade security personnel fluent in English, Hindi, and regional languages (Bengali/Odia).' },
-      { question: 'Does OperateServices indemnify the client against labor law violations?', answer: 'Yes. OperateServices enters into a comprehensive Principal Employer Indemnity Agreement backed by monthly compliance dockets containing verified EPFO ECR/TRRN challans, ESIC bank receipts, and Form-B wage registers.' }
-    ]
+      { question: 'How are MIG, TIG & 6G welders vetted before joining our factory or shutdown site?', answer: 'OperateServices conducts hands-on 3G/4G/6G pipe and structural coupon tests checked visually and under DP/RT standards before issuing gate induction passes.' },
+      { question: 'Does OperateServices handle EPF, ESIC and Workmen Compensation for welders?', answer: 'Yes. All welders are covered under CLRA Form-VI, Day-1 ESIC or Workmen Compensation policies, 13% EPF ECR, and statutory bonus compliance.' },
+    ],
   },
-
-  // 2. Armed Guard
-  'armed-guard': {
-    slug: 'armed-guard',
+  'millwright-fitter-fabricator-supply': {
+    slug: 'millwright-fitter-fabricator-supply',
     operationalScope: [
-      'Armed escort and stationary protection for bank vaults, currency chests, and cash-in-transit (CIT) vehicles.',
-      'Deterrence and close protection for high-value retail environments including bullion merchants, jewelers, and luxury showrooms.',
-      'Defensive perimeter positioning at heavy industrial smelting plants, mining depots, and government ordnance facilities.',
-      'Escort for high-net-worth individuals during transfer of valuable negotiable instruments, gems, or confidential documents.'
+      'Millwright Fitters (MW Fitters) for precision laser & dial-gauge shaft alignment on turbines, pumps, compressors & gearboxes.',
+      'Isometric Pipe Fitters and Mechanical Fitters for heat exchangers, high-pressure flanges, valve overhauls & rolling stands.',
+      'Heavy Structural Fabricators proficient in GA/fabrication drawing interpretation, plate rolling, truss assembly & tankage.',
     ],
     trainingStandards: {
-      title: 'Armed Security Personnel & Weapon Safety Certification',
-      hours: '180 Hours + Annual Live-Fire Range Qualification',
-      certification: 'Valid Arms License (DM/Police Endorsed) & Ex-Servicemen / Paramilitary Pedigree',
+      title: 'Precision Alignment & Isometric Fitting Evaluation',
+      hours: 'Technical Practical & Blueprint Screening',
+      certification: 'ITI / NCVT Mechanical + Dial-Gauge / Isometric Proficiency',
       modules: [
-        'Safe weapon handling, cleaning, retention drills, and accidental discharge prevention.',
-        'Rules of engagement, minimum force doctrine, and Right of Private Defense under IPC Sections 96-106.',
-        'Armed cash van ambush counter-tactics, roadblock evasion, and tactical defensive posture.',
-        'Stress inoculation training, hostage de-escalation, and tactical liaison with armed police forces.'
-      ]
+        'Reverse dial-indicator & laser coupling alignment tolerances (radial & axial).',
+        'Torque wrench flange tightening sequences and mechanical seal fitting.',
+        'Structural gusseting, plumb alignment, and LOTO mechanical isolation.',
+      ],
     },
-    gearAndTechnology: [
-      'Validly licensed 12-bore DBBL/SBBL shotgun or .32 revolver with valid regional carry endorsement',
-      'Tactical ammunition belt with factory-sealed ordnance rounds (inspected quarterly)',
-      'Level-III ballistic body armor vest with trauma attenuation plates',
-      'Armored communication headset and direct speed-dial wireless distress transmitter',
-      'Weapon retention holster with secondary safety snap lock'
-    ],
+    gearAndTechnology: ['Full PPE (Helmets, Safety Glasses, Steel-Toe Boots, Cut-5 Gloves)', 'Precision Measuring Calipers & Feelers (Site/Shared)', 'LOTO Lockout Tags'],
     sops: [
-      {
-        code: 'SOP-AG-01',
-        title: 'Firearm Daily Turnout & Chamber Clearing',
-        objective: 'Ensure weapon readiness while eliminating accidental discharge risk.',
-        protocol: 'Armed guards must clear firearms into the certified sand-box clearing trap before and after each shift under the direct supervision of the Armoury Custodian or Senior Field Officer.'
-      },
-      {
-        code: 'SOP-AG-02',
-        title: 'Cash Transfer Transit & Vault Staging Protocol',
-        objective: 'Establish impenetrable armed perimeter during cash replenishment.',
-        protocol: 'Guard takes 180-degree defensive overwatch stance facing outward with weapon at low-ready. No civilian or unauthorized staff allowed within 10-meter radius during chest transfer.'
-      }
+      { code: 'SOP-MWF-01', title: 'LOTO & Zero-Energy Verification', objective: 'Zero accidental equipment start-up during overhaul.', protocol: 'Physical multi-padlock LOTO locking at switchgear before opening pump housings or mill gearboxes.' },
+      { code: 'SOP-MWF-02', title: 'Cold & Hot Alignment Sign-Off', objective: 'Vibration-free rotating equipment commissioning.', protocol: 'Recorded dial-indicator runout and soft-foot readings submitted cleanly to plant maintenance engineers.' },
     ],
     slaMatrix: [
-      { tier: 'Emergency', metric: 'Weapon Distress Signal Response', target: 'Instant (< 60 Secs)', escalation: 'Armed QRT dispatch + Emergency Dial 112 trigger' },
-      { tier: 'Operational', metric: 'Armed Guard Relief Mobilization', target: '< 60 Minutes', escalation: 'Standby Ex-Servicemen Armed Unit dispatched from central armory hub' },
-      { tier: 'Compliance', metric: 'Arms License & Ammunition Audit', target: '100% Bi-Monthly', escalation: 'Legal Department audit of cartridge counts and renewal dates' }
+      { tier: 'Shift Uptime', metric: 'Daily Skilled Fitter Attendance', target: '≥ 99.0%', escalation: 'Regional reserve fitter backfill within 12 hours' },
+      { tier: 'Commissioning', metric: 'Alignment Tolerance Adherence', target: '100% OEM Spec', escalation: 'Senior Millwright Foreman QA audit' },
     ],
     complianceShield: [
-      { regulation: 'Arms Act 1959 & Arms Rules 2016', standard: 'District Magistrate / Police Commissioner Licensing', coverage: 'Individual gun licenses validly endorsed for security duty' },
-      { regulation: 'PSARA Act 2005 (Section 10)', standard: 'Ex-Servicemen / Paramilitary Verification', coverage: '100% armed guards drawn from Indian Army, BSF, CRPF, or CISF veteran rolls' },
-      { regulation: 'RBI Cash Logistics Guidelines', standard: 'Standard Operating Procedures for CIT Guards', coverage: 'Compliant with RBI/2017-18/152 cash replenishment security standards' }
+      { regulation: 'CLRA Act 1970 & Engineering Wage Schedules', standard: 'Skilled / Highly Skilled Pay Parity', coverage: 'Exact WB Zone A/B, MH Engineering & state VDA compliance' },
+      { regulation: 'Workmen Compensation & ESIC Act', standard: 'Day-1 Accident & Medical Indemnity', coverage: 'Zero Principal Employer co-employment risk' },
     ],
     faqs: [
-      { question: 'What background and military credentials do OperateServices armed guards possess?', answer: 'OperateServices armed guards are predominantly ex-servicemen honorably discharged from the Indian Armed Forces (Army, Navy, Air Force) or Central Armed Police Forces (CRPF, BSF, CISF) with clean conduct sheets (Exemplary/Very Good).' },
-      { question: 'Are the firearms and ammunition licenses verified by local authorities?', answer: 'Yes. Every weapon deployed by OperateServices has an active arms license verified and registered with the respective District Magistrate or Police Commissionerate with proper jurisdiction endorsements.' },
-      { question: 'Do armed guards receive regular shooting and weapon maintenance drills?', answer: 'Yes. OperateServices conducts mandatory bi-annual live-fire range practices, weapon stripping and cleaning inspections, and tactical judgment drills at authorized shooting facilities.' },
-      { question: 'Can OperateServices provide armed security for cash-in-transit (CIT) and ATM operations?', answer: 'Yes. OperateServices is an empanelled armed security provider for leading national banks, NBFCs, and cash logistics firms adhering to RBI circular guidelines.' },
-      { question: 'What is the liability framework if a weapon is fired in self-defense?', answer: 'OperateServices armed guards operate strictly under the legal umbrella of the Right of Private Defense (IPC Sections 96-106). OperateServices provides complete legal representation and documentation dockets.' }
-    ]
+      { question: 'What equipment do your Millwright Fitters handle?', answer: 'Our MW Fitters handle steam turbines, ID/FD blowers, multistage centrifugal pumps, heavy gearboxes, rotary kiln rollers, and continuous steel rolling stands.' },
+    ],
   },
-
-  // 3. Surveillance & CCTV
-  'surveillance-cctv': {
-    slug: 'surveillance-cctv',
+  'khalasi-rigger-crew-supply': {
+    slug: 'khalasi-rigger-crew-supply',
     operationalScope: [
-      '24/7 dedicated Central Security Operations Center (SOC) and on-site CCTV control room monitoring.',
-      'Active video analytics surveillance: perimeter fence intrusion, loitering detection, license plate recognition (ANPR), and object abandonment.',
-      'Integrated electronic access control monitoring, turnstile audit logging, and door forced open (DFO) alarms.',
-      'Video evidence archiving, chain-of-custody forensic export, and police evidence liaison during investigations.',
-      'Coordinated dispatch of ground security guards and Quick Reaction Teams (QRT) upon video alarm verification.'
+      'Large-scale Khalasi crews (25 to 150+ workmen) for steel rolling mills, foundries, machinery shifting & plant erection.',
+      'Certified Riggers & crane signalmen managing EOT cranes, hydra cranes, 1T–20T chain-pulley blocks & tirfors.',
+      'Hydraulic jacking, machinery skidding on steel rollers, structural beam slinging & heavy crate unloading.',
     ],
     trainingStandards: {
-      title: 'Electronic Security & SOC Operator Certification',
-      hours: '120 Hours Technical & Analytical Training',
-      certification: 'Certified Electronic Security Specialist (CESS) & ISO 27001 InfoSec Compliant',
+      title: 'IS 13367 Crane Signaling & SWL Rigging Safety Training',
+      hours: 'Practical Sling Load & Height Safety Induction',
+      certification: 'SWL Certified Riggers + Form 35 Medically Fit Khalasi Gangs',
       modules: [
-        'VMS software platforms (Milestone, Genetec, HikCentral, Dahua DSS) and PTZ camera navigation.',
-        'Behavioral anomaly recognition, shoplifting indicators, and industrial perimeter breach detection.',
-        'Fire alarm control panel (FACP) cross-integration and HVAC damper coordination.',
-        'Digital forensics, video clipping protocols, and non-disclosure data privacy compliance.'
-      ]
+        'Safe Working Load (SWL) sling angle calculation and D-shackle / wire-rope pre-lift inspection.',
+        'Standard IS 13367 hand and VHF crane signals for blind heavy lifts.',
+        'Full-body safety harness anchoring, pinch-point awareness & hard barricading.',
+      ],
     },
-    gearAndTechnology: [
-      'Industrial multi-monitor SOC video wall workstations (24/7 continuous duty rated)',
-      'High-bandwidth NVR/SAN video storage servers with RAID-6 redundancy',
-      'Direct line hot-key intercom to all plant security post gates and weighbridge booths',
-      'Automated AI analytics software for tripwire crossing and unauthorized vehicle tracking',
-      'Dual-redundant UPS power backup systems ensuring zero video feed interruption'
-    ],
+    gearAndTechnology: ['Double-Lanyard Full Body Safety Harnesses', 'Impact Helmets, Reflector Jackets & Steel-Toe Boots', 'Tag Lines & Whistles'],
     sops: [
-      {
-        code: 'SOP-CCTV-01',
-        title: 'Virtual Perimeter Video Guard Tour',
-        objective: 'Conduct remote video sweeps of dark zones, back gates, and transformer yards.',
-        protocol: 'Control room operator cycles through 16 pre-set PTZ camera tours every 30 minutes, recording pan-tilt sweeps in the digital SOC log and flagging non-functional illuminators.'
-      },
-      {
-        code: 'SOP-CCTV-02',
-        title: 'Forensic Video Extraction & Chain of Custody',
-        objective: 'Preserve court-admissible electronic evidence for internal audits or legal proceedings.',
-        protocol: 'Video clips of incidents are exported with cryptographic SHA-256 hash timestamps, logged in the Evidence Register with operator signatures, and sealed on write-once media.'
-      }
+      { code: 'SOP-RIG-01', title: 'Pre-Lift Sling & Path Inspection', objective: 'Zero dropped loads or pinched rigging accidents.', protocol: 'Rigger Foreman inspects shackle pins, wire-rope strands, and barricades radius prior to hook tensioning.' },
     ],
     slaMatrix: [
-      { tier: 'Critical', metric: 'Perimeter Intrusion Alarm Verification', target: '< 15 Seconds', escalation: 'Ground Guard Radio Alert + Audible Siren trigger' },
-      { tier: 'High', metric: 'Camera Feed Blindness / Network Offline', target: '< 10 Minutes', escalation: 'Field IT Technician ticket + Guard posted to blind zone' },
-      { tier: 'Standard', metric: 'Daily SOC Video Audit Summary', target: 'Every 24 Hours', escalation: 'Sent to Plant Operations Head every morning by 08:00 AM' }
+      { tier: 'Strength', metric: 'Gang Mobilization (25–150 Crew)', target: '24–72 Hours', escalation: 'Direct deployment from Howrah, Durgapur, Haldia & Pan-India clusters' },
+      { tier: 'Safety', metric: 'PPE & SWL Compliance Rate', target: '100%', escalation: 'Site Safety Supervisor stop-work authority' },
     ],
     complianceShield: [
-      { regulation: 'Digital Personal Data Protection (DPDP) Act 2023', standard: 'CCTV Data Privacy & Camera Angle Signage', coverage: 'All public surveillance zones sign-posted; restricted access to recorded footage' },
-      { regulation: 'Indian Evidence Act (Section 65B)', standard: 'Electronic Evidence Certificate Compliance', coverage: 'Video footage exports accompanied by valid legal Section 65B compliance certificates' },
-      { regulation: 'ISO 27001:2022', standard: 'Information Security Access Control', coverage: 'Restricted biometric entry into CCTV control rooms; zero mobile phone recording' }
+      { regulation: 'Factories Act 1948 & BOCW Act', standard: 'Height-Work & Lifting Appliance Compliance', coverage: 'Form 35 medicals, ESIC & Workmen Compensation cover from Shift 1' },
     ],
     faqs: [
-      { question: 'Can OperateServices monitor existing client CCTV camera installations?', answer: 'Yes. OperateServices operators are trained on all major Video Management Software (VMS) platforms and can seamlessly take over and monitor client-owned analog, IP, or hybrid camera networks.' },
-      { question: 'How is client privacy and video footage confidentiality protected?', answer: 'OperateServices enforces strict ISO 27001 data governance. CCTV control rooms have biometric access restrictions, USB ports are physically disabled, and all operators sign legally binding Non-Disclosure Agreements (NDAs).' },
-      { question: 'What happens when an operator detects an intruder on camera?', answer: 'The operator instantly locks the PTZ camera onto the target, alerts the nearest ground patrol guard via dedicated two-way VHF radio, triggers perimeter strobe lights, and escalates to the Shift Supervisor within 30 seconds.' },
-      { question: 'Does OperateServices provide remote cloud-based off-site surveillance monitoring?', answer: 'Yes. OperateServices maintains a centralized 24/7 Command and Control Center capable of streaming and monitoring remote warehouse and plant feeds with automated AI tripwire detection.' },
-      { question: 'Can OperateServices provide Section 65B electronic evidence certificates for police FIRs?', answer: 'Yes. OperateServices control room managers are certified to issue Section 65B certificates under the Indian Evidence Act to ensure video footage is legally admissible in court.' }
-    ]
+      { question: 'Can OperateServices mobilize 50 to 100+ Khalasis and Riggers quickly for a plant expansion or mill change?', answer: 'Yes. Khalasi and Rigger gangs represent our highest-strength deployment force (up to 75+ Khalasis & 25+ Riggers per single site roster) across West Bengal and Pan-India steel belts.' },
+    ],
   },
-
-  // 4. Night Patrol
-  'night-patrol': {
-    slug: 'night-patrol',
+  'plant-shutdown-turnaround-manpower': {
+    slug: 'plant-shutdown-turnaround-manpower',
     operationalScope: [
-      'Mobile and foot night security patrols covering expansive industrial parks, construction sites, and remote warehouses.',
-      'Checking and securing all boundary gates, warehouse shutter padlocks, emergency exits, and scrap yards.',
-      'Active deterrence of night-time perimeter trespass, copper cable theft, diesel siphonage, and illegal dumping.',
-      'Supervisory midnight spot-checks to ensure all static on-duty guards remain awake, vigilant, and alert.'
+      'Complete 15–45 day Annual Turnaround (TAR) & Emergency Breakdown squads combining Welders, MW Fitters, Pipe Fitters, Riggers, Khalasis, Foremen & Safety Supervisors.',
+      '24x7 back-to-back shift coverage for boiler tube maintenance, kiln relining, heat exchanger hydrotesting & turbine overhauls.',
     ],
     trainingStandards: {
-      title: 'Tactical Night Patrolling & Perimeter Defense Specialist',
-      hours: '140 Hours Specialized Night Operations Training',
-      certification: 'Certified Guard Tour Specialist & Tactical Flashlight Operator',
-      modules: [
-        'Night vision tactics, stealth approach, and illumination techniques.',
-        'Inspection of tamper-evident seal tags on container bays and warehouse roll-up shutters.',
-        'High-risk night confrontation protocols and emergency QRT distress calls.',
-        'Incident documentation and morning handover reporting.'
-      ]
+      title: 'Turnaround PTW, LOTO & Confined Space Rapid Readiness',
+      hours: '48-Hour Shutdown Mobilization Protocol',
+      certification: 'ISO 45001 Permit-to-Work & Form 35 Pre-Cleared Teams',
+      modules: ['Permit-to-Work (PTW) shift coordination', 'LOTO & vessel confined-space watch', 'OT fatigue management'],
     },
-    gearAndTechnology: [
-      'Digital RFID guard tour data recorder wand with anti-tamper sensors',
-      'Ultra-high lumen tactical searchlight with strobe defense capability',
-      'Heavy-duty safety baton, reflective high-visibility night jacket (EN ISO 20471)',
-      'GPS-tracked patrol vehicle / motorcycle for large industrial acreage',
-      'Cellular-enabled body-worn camera with infrared night vision recording'
-    ],
+    gearAndTechnology: ['Full Shutdown PPE Packs (Arc/FR/Harness)', 'Biometric Outage Muster Attendance', 'VHF Coordination Radios'],
     sops: [
-      {
-        code: 'SOP-NP-01',
-        title: 'Warehouse Shutter & Padlock Integrity Verification',
-        objective: 'Zero unauthorized access into dark warehouses or store rooms after business hours.',
-        protocol: 'Patrol officer physically shakes every padlock, inspects door seals, and logs the tag number on the mobile inspection checklist between 22:00 and 05:00 hours.'
-      },
-      {
-        code: 'SOP-NP-02',
-        title: 'Trespasser Apprehension & Safe Detainment Protocol',
-        objective: 'Safely neutralize perimeter breaches without excessive use of force.',
-        protocol: 'Officer maintains 5-meter safety buffer, activates body-worn video, commands suspect to halt, alerts partner via radio, and detains suspect at main security gate until local police arrival.'
-      }
+      { code: 'SOP-TAR-01', title: 'Rapid Gate-Pass & Medical Clearance', objective: 'Zero gate delay on Day 1 of plant shutdown.', protocol: 'Aadhaar KYC, ESIC Pehchan, Form 35 medicals & police records compiled digitally 48h prior to outage start.' },
     ],
     slaMatrix: [
-      { tier: 'Patrol Frequency', metric: 'Full Perimeter Circuit Sweeps', target: 'Every 45 Minutes', escalation: 'Missed checkpoint triggers automated SMS to Field Manager' },
-      { tier: 'Supervisory', metric: 'Night Flying Squad Surprise Audits', target: '2x Every Night', escalation: 'Area Supervisor physical inspection logged on central portal' },
-      { tier: 'Incident', metric: 'Midnight Intrusion Response Time', target: '< 4 Minutes', escalation: 'Immediate siren alarm + Mobile Patrol Vehicle intercept' }
+      { tier: 'Outage SLA', metric: 'Multi-Trade Turnaround Readiness', target: '48–72 Hours', escalation: 'Dedicated Engineer Supervisor & Foreman on-site coordination' },
     ],
     complianceShield: [
-      { regulation: 'Factories Act 1948 (Section 36)', standard: 'Night Shift Occupational Safety & Illumination', coverage: 'All patrol personnel equipped with PPE, high-vis jackets & communication' },
-      { regulation: 'State Private Security Agency Rules', standard: 'Night Guard Antecedent Verification', coverage: '100% night personnel thoroughly vetted with zero criminal records' },
-      { regulation: 'Minimum Wages Act', standard: 'Statutory Night Shift Allowance Compliance', coverage: 'Compliant with all state overtime and night duty compensatory wage norms' }
+      { regulation: 'CLRA Form-VI / ISMW / Factories Act', standard: '2.0x Overtime & Short-Term Outage Registration', coverage: 'Complete wage, ESIC/WC, and EPF remittance transparency' },
     ],
     faqs: [
-      { question: 'How do you verify that night guards do not fall asleep on duty?', answer: 'OperateServices enforces two foolproof accountability mechanisms: (1) Mandatory RFID checkpoint wanding every 45 minutes, where missed tags alert the 24/7 control room, and (2) Mobile Field Officers conduct random surprise spot checks between 01:00 AM and 04:30 AM.' },
-      { question: 'What equipment do night patrol officers carry?', answer: 'Each night patrol guard is equipped with high-lumen tactical torches, two-way VHF radios, RFID wands, defensive batons, reflective safety jackets, and body-worn night-vision cameras.' },
-      { question: 'Can OperateServices provide motorized mobile patrol vehicles for large industrial estates?', answer: 'Yes. For sprawling industrial estates, logistics parks, and SEZs exceeding 20 acres, OperateServices deploys GPS-tracked security patrol motorcycles or branded light four-wheelers.' },
-      { question: 'How are perimeter wall breaches handled during night shifts?', answer: 'Guards immediately illuminate the breach zone, sound a warning horn, alert the gatehouse via radio, and cordon off the area while the mobile patrol intercepts the intruder.' },
-      { question: 'Are daily night patrol logs shared with client management?', answer: 'Yes. An automated digital patrol report containing time-stamped RFID scans, shutter verification logs, and incident photos is emailed to client management by 07:30 AM every morning.' }
-    ]
+      { question: 'Do you handle 24-hour rotating shifts during refinery, power, or cement plant shutdowns?', answer: 'Yes. We provide complete Day & Night shutdown crews led by Shift Foremen, Diploma/Engineer Supervisors, and dedicated Safety Supervisors.' },
+    ],
   },
-
-  // 5. Executive Protection
-  'executive-protection': {
-    slug: 'executive-protection',
+  'industrial-safety-engineering-supervision': {
+    slug: 'industrial-safety-engineering-supervision',
     operationalScope: [
-      'Close protection details (CPD / Personal Security Officers - PSOs) for C-suite executives, visiting dignitaries, and ultra-high-net-worth individuals.',
-      'Route reconnaissance, advance venue security sweeps, and secure transit planning.',
-      'Close-in physical protection during public appearances, press conferences, and corporate shareholder meetings.',
-      'Emergency extraction planning, motorcade security driving, and tactical threat avoidance.'
+      'B.Tech / BE Engineer Supervisors, Mechanical & Electrical Diploma Supervisors, NEBOSH/IOSH Safety Supervisors, and Shift Foremen.',
+      'Daily Toolbox Talks (TBT), Permit-to-Work audits, WPS/PQR weld tracking, BOQ billing reconciliation & client DPR submissions.',
     ],
     trainingStandards: {
-      title: 'Executive Protection & Close Protection Officer (CPO) Standard',
-      hours: '200 Hours Advanced Protective Operations',
-      certification: 'Certified Close Protection Officer (CPO) & Defensive Driving Certified',
-      modules: [
-        'Threat assessment, advance reconnaissance, and protective formation movements.',
-        'Defensive and evasive motorcade driving, ambush breakout tactics.',
-        'Unarmed combat, weapon disarming, and VIP shielding techniques.',
-        'Corporate etiquette, international protocol, and confidential corporate communications.'
-      ]
+      title: 'Engineering Execution & NEBOSH/IOSH Industrial Governance',
+      hours: 'Verified Technical Qualification & Safety Audit Check',
+      certification: 'B.Tech / Diploma / ADIS / NEBOSH IGC',
+      modules: ['Daily Toolbox Talks & Risk Assessments', 'Weld & NDT QA/QC tracking', 'LOTO & Scaffolding safety audits'],
     },
-    gearAndTechnology: [
-      'Tailored corporate formal business suit or discreet covert executive attire',
-      'Concealed firearm holster with licensed firearm (for armed PSOs)',
-      'Concealed wireless acoustic earpiece and VIP distress communications button',
-      'Tactical covert ballistic protection vest (Level IIIA ultra-lightweight)',
-      'Secure encrypted mobile communications device with real-time GPS tracking'
-    ],
+    gearAndTechnology: ['PPE Supervisor Gear', 'Digital DPR & Muster Tablets', 'Gas Detector / Anemometer Monitoring Awareness'],
     sops: [
-      {
-        code: 'SOP-EP-01',
-        title: 'Advance Route & Venue Reconnaissance',
-        objective: 'Identify threat vectors, primary and secondary hospital routes, and safe havens.',
-        protocol: 'Advance security officer conducts physical sweep of destination 2 hours prior to VIP arrival, checks emergency exits, coordinates with hotel/event security, and verifies private elevators.'
-      },
-      {
-        code: 'SOP-EP-02',
-        title: 'Emergency VIP Extraction & Cover Protocol',
-        objective: 'Instantly shield and evacuate VIP during hostile mobbing or violent threat.',
-        protocol: 'Bodyguard executes body-cover technique shielding the principal, communicates code-red to the security driver, and directs VIP into armored transport via pre-cleared secondary exit.'
-      }
+      { code: 'SOP-HSE-01', title: 'Daily Pre-Shift Toolbox & Permit Audit', objective: 'Zero-accident site governance across multi-trade gangs.', protocol: 'Safety Supervisor & Foreman conduct 10-minute TBT and inspect PPE/permits before shift work begins.' },
     ],
     slaMatrix: [
-      { tier: 'Strategic', metric: 'Executive Escort Mobilization Time', target: '< 6 Hours', escalation: 'Rapid deployment unit based in Tier-1 metros' },
-      { tier: 'Tactical', metric: 'Threat Identification & Shielding', target: '< 2 Seconds', escalation: 'Immediate physical shielding and vehicle evacuation' },
-      { tier: 'Operational', metric: 'VIP Itinerary Confidentiality', target: '100% Enforced', escalation: 'Strict NDA enforcement with zero social media footprint' }
+      { tier: 'Reporting', metric: 'Daily Progress & Attendance DPR', target: 'Before 10:00 AM Daily', escalation: 'Engineer Supervisor escalation to client project head' },
     ],
     complianceShield: [
-      { regulation: 'Arms Act 1959', standard: 'Concealed Carry License for Armed PSOs', coverage: 'All armed PSOs hold legally valid personal arms licenses endorsed for executive protection' },
-      { regulation: 'PSARA Act 2005', standard: 'Registered PSO Deployment Model', coverage: 'All personnel deployed under authorized statutory private security empanelment' },
-      { regulation: 'Corporate Governance & Indemnity', standard: 'Executive Liability & Professional Indemnity', coverage: 'Backed by comprehensive professional indemnity and third-party risk coverage' }
+      { regulation: 'ISO 45001:2018 & Factories Act Sec 40B', standard: 'Qualified Safety Supervision Mandate', coverage: 'Verified statutory payroll + indemnity cover' },
     ],
     faqs: [
-      { question: 'What background and qualifications do OperateServices Personal Security Officers (PSOs) possess?', answer: 'OperateServices PSOs are elite veterans from the Indian Special Forces (Para SF, NSG, MARCOS), Special Protection Group (SPG), or state VIP protection wings with extensive close protection experience.' },
-      { question: 'Can OperateServices provide discreet, suit-wearing security officers who blend into corporate boardrooms?', answer: 'Yes. Our executive protection officers are trained in corporate etiquette, discreet presence, and diplomacy, wearing sharp executive suits without drawing unwanted public attention.' },
-      { question: 'Can OperateServices provide armed PSOs for outstation travel across India?', answer: 'Yes. OperateServices maintains a roster of armed PSOs holding all-India arms license endorsements, capable of providing seamless security coverage during interstate corporate travel.' },
-      { question: 'Does OperateServices offer advance route reconnaissance and security drivers?', answer: 'Yes. Every executive detail includes advance route surveys, safe room identification, hospital liaisons, and certified defensive drivers skilled in evasive maneuvering.' },
-      { question: 'How is client confidentiality guaranteed?', answer: 'Every executive protection officer signs a comprehensive Non-Disclosure Agreement (NDA). Officers are strictly barred from photography, social media usage, or discussing client schedules.' }
-    ]
+      { question: 'Can we bundle Safety Supervisors, Foremen, and Engineer Supervisors with workmen crews?', answer: 'Yes. Standard OperateServices deployments pair workmen crews directly with ratio-matched Foremen, Safety Supervisors, Diploma Supervisors, and Engineer Supervisors under one unified SLA.' },
+    ],
   },
-
-  // 6. Fire Fighting
-  'fire-fighting': {
-    slug: 'fire-fighting',
-    operationalScope: [
-      '24/7 dedicated industrial and commercial fire station operations and fire watch squads.',
-      'Daily maintenance and pressure testing of fire hydrant systems, diesel pump sets, and jockey pumps.',
-      'Hot-work permit inspection and continuous fire watch during plant welding, cutting, and brazing operations.',
-      'Execution of quarterly fire evacuation drills, employee fire safety training, and assembly point headcount audits.',
-      'First response firefighting, hazardous chemical foam deployment, and smoke ventilation during fire emergencies.'
-    ],
-    trainingStandards: {
-      title: 'Industrial Fire & Rescue Specialist Standard',
-      hours: '160 Hours Certified Fire Academy Curriculum',
-      certification: 'National Fire Service College (NFSC) / State Fire Service Certified',
-      modules: [
-        'Chemistry of combustion, Class A/B/C/D fire extinguishment techniques.',
-        'Breathing Apparatus (SCBA) operation, smoke room search and rescue drills.',
-        'Industrial fire tender pump operation, foam induction, and high-pressure hose laying.',
-        'NBC (National Building Code 2016 Part 4) statutory compliance and fire audit protocols.'
-      ]
-    },
-    gearAndTechnology: [
-      'NFPA-compliant fire proximity turnout suits with flame-retardant Nomex/Kevlar layering',
-      'Self-Contained Breathing Apparatus (SCBA) 300-bar positive pressure cylinders',
-      'Heavy-duty fire axes, crowbars, hydraulic bolt cutters, and emergency evacuation ropes',
-      'Thermal imaging camera (TIC) for hot-spot detection inside smoke-filled premises',
-      'Calibrated combustible gas & oxygen deficiency atmospheric detectors'
-    ],
-    sops: [
-      {
-        code: 'SOP-FF-01',
-        title: 'Daily Fire Pump House Testing & Logging',
-        objective: 'Guarantee 100% automatic fire sprinkler and hydrant line pressure.',
-        protocol: 'Fire technician tests jockey pump start pressure (7 kg/cm²), main electrical pump (5 kg/cm²), and diesel generator pump (4 kg/cm²) every morning at 08:30 AM, recording fuel levels and battery voltage.'
-      },
-      {
-        code: 'SOP-FF-02',
-        title: 'Hot-Work Fire Permit & Continuous Watch',
-        objective: 'Prevent welding sparks from igniting flammable vapors or combustible inventory.',
-        protocol: 'Technician conducts atmospheric gas test, removes combustibles within 10 meters, wets surrounding floors, stands by with 2x 9kg DCP extinguishers, and maintains fire watch for 60 minutes post-welding.'
-      }
-    ],
-    slaMatrix: [
-      { tier: 'Emergency', metric: 'Fire Alarm Turnout & Water Delivery', target: '< 60 Seconds', escalation: 'Full fire crew deployment + Civic Fire Station Dial 101 call' },
-      { tier: 'Preventive', metric: 'Fire Extinguisher Monthly Inspection', target: '100% Asset Log', escalation: 'Pressure gauge and seal tag audit completed monthly' },
-      { tier: 'Drill', metric: 'Plant-Wide Fire Evacuation Drill', target: 'Every 90 Days', escalation: 'Formal audit report submitted to Safety Committee' }
-    ],
-    complianceShield: [
-      { regulation: 'National Building Code (NBC) 2016 Part 4', standard: 'Fire and Life Safety Code Compliance', coverage: 'Fire systems maintained in accordance with NBC occupancy guidelines' },
-      { regulation: 'Factories Act 1948 (Section 38)', standard: 'Precautions in Case of Fire', coverage: 'Trained personnel on duty 24/7 ensuring full factory inspection compliance' },
-      { regulation: 'State Fire Service Act & Rules', standard: 'Annual Fire Safety Audit Certification', coverage: 'Support provided for obtaining and renewing State Fire Department Fire NOCs' }
-    ],
-    faqs: [
-      { question: 'Are OperateServices firefighting personnel certified by state fire academies?', answer: 'Yes. OperateServices fire officers hold certifications from recognized state fire academies or the National Fire Service College (NFSC) with rigorous training in industrial fire rescue.' },
-      { question: 'Can OperateServices help our factory or commercial tower obtain a Fire NOC?', answer: 'Yes. Our fire safety engineers conduct end-to-end NBC Part 4 audits, test hydrant pressures, verify fire doors, and facilitate documentation required for Fire NOC issuance and renewal.' },
-      { question: 'Does OperateServices conduct fire evacuation drills for our workforce?', answer: 'Yes. OperateServices organizes scheduled plant-wide and office fire evacuation drills, training employees on emergency escape routes, assembly point counts, and hand-operated fire extinguisher usage.' },
-      { question: 'What is included in the daily fire pump room maintenance service?', answer: 'Our fire technicians inspect pressure switches, test jockey and diesel engine auto-starts, check fuel tanks and battery hydrometers, and log all readings in the official Fire Register.' },
-      { question: 'Can OperateServices provide specialized chemical foam firefighting for chemical/solvent plants?', answer: 'Yes. OperateServices deploys specialized chemical foam induction equipment, AFFF foam concentrates, and hazardous material responders trained for Class-B hydrocarbon emergencies.' }
-    ]
-  },
-
-  // 7. Event Security
-  'event-security': {
-    slug: 'event-security',
-    operationalScope: [
-      'Comprehensive crowd management and physical security for corporate AGMs, concerts, trade fairs, and exhibitions.',
-      'Multi-gate attendee screening with Door Frame Metal Detectors (DFMD) and Handheld Metal Detectors (HHMD).',
-      'VIP backstage security, green room protection, and speaker escort management.',
-      'Stage perimeter barricade reinforcement and emergency medical evacuation lane management.'
-    ],
-    trainingStandards: {
-      title: 'Crowd Dynamics & Event Security Management',
-      hours: '100 Hours Event-Specific Training',
-      certification: 'Certified Crowd Controller & Emergency Evacuation Marshal',
-      modules: [
-        'Crowd psychology, surge prevention, and bottleneck identification.',
-        'Ticket and RFID wristband counterfeit detection, bag search legalities.',
-        'De-escalation of intoxicated or disorderly patrons.',
-        'Coordination with municipal authorities, traffic police, and medical EMS.'
-      ]
-    },
-    gearAndTechnology: [
-      'Multi-zone walkthrough Door Frame Metal Detectors (DFMD)',
-      'Handheld metal detectors with audio and vibration alert settings',
-      'Color-coded security wristbands, UV verification torches, and barcode scanners',
-      'High-visibility security steward vests and crowd-control guide batons',
-      'Multi-channel event control room radio network with discreet earpieces'
-    ],
-    sops: [
-      {
-        code: 'SOP-ES-01',
-        title: 'Multi-Tier Ingress Screening Protocol',
-        objective: 'Prevent contraband, weapons, and alcohol from entering event premises.',
-        protocol: 'Tier 1 verifies tickets/wristbands; Tier 2 conducts gender-segregated frisking booths with female guards; Tier 3 inspects bags with metal detectors before turnstile admission.'
-      },
-      {
-        code: 'SOP-ES-02',
-        title: 'Stage Surge & Barricade Failure Containment',
-        objective: 'Protect artists and VIPs from crowd collapse or stage jumping.',
-        protocol: 'Buffer zone guards form interlocking arm barrier facing crowd; Quick Reaction Team extracts artist backstage while security marshals open lateral relief gates to relieve pressure.'
-      }
-    ],
-    slaMatrix: [
-      { tier: 'Deployment', metric: 'Full Event Security Detachment Mobilization', target: '< 24 Hours Notice', escalation: 'Central event reserve squad mobilized' },
-      { tier: 'Throughput', metric: 'Per-Lane Ingress Screening Speed', target: '20 Attendees / Min', escalation: 'Additional screening lanes opened within 5 minutes' },
-      { tier: 'Medical', metric: 'Injured Patron Extraction to First Aid Tent', target: '< 90 Seconds', escalation: 'On-site medical team handover with zero crowd panic' }
-    ],
-    complianceShield: [
-      { regulation: 'Police Amusement & Public Performance Licensing', standard: 'City Police Commissionerate Permission', coverage: 'Security deployment plans coordinated with local police licensing officers' },
-      { regulation: 'Disaster Management Act 2005', standard: 'Crowd Safety & Evacuation Norms', coverage: 'Compliant with National Disaster Management Authority (NDMA) crowd management guidelines' },
-      { regulation: 'Female Guard Frisking Norms', standard: 'CrPC Female Search Privacy Protocols', coverage: 'Enclosed female frisking booths operated exclusively by verified female security guards' }
-    ],
-    faqs: [
-      { question: 'How far in advance must we book event security services?', answer: 'While OperateServices can mobilize detachments of 50+ personnel within 24–48 hours for urgent requirements, we recommend 5–7 days advance booking for large events to allow site reconnaissance and police coordination.' },
-      { question: 'Do you provide female security guards for female attendee frisking?', answer: 'Yes. OperateServices maintains dedicated squads of trained female security guards who manage private, enclosed frisking booths in full accordance with statutory guidelines.' },
-      { question: 'Can OperateServices assist with local police permissions and traffic management?', answer: 'Yes. Our senior event managers liaise directly with the local Police Commissionerate, Traffic Police, and Municipal Fire Department to secure permissions and plan traffic flow.' },
-      { question: 'What equipment does OperateServices supply for event security?', answer: 'OperateServices supplies walkthrough DFMD metal detectors, handheld scanners, crowd-control queue managers, two-way radios, baggage inspection tables, and UV ticket verifiers.' },
-      { question: 'What is your maximum single-event personnel deployment capacity?', answer: 'OperateServices has successfully deployed up to 500+ security guards, bouncers, supervisors, and marshals for multi-day international expos and stadium-scale gatherings.' }
-    ]
-  },
-
-  // 8. Industrial Security
-  'industrial-security': {
-    slug: 'industrial-security',
-    operationalScope: [
-      'Comprehensive plant protection for steel rolling mills, automotive manufacturing, chemical plants, and heavy engineering facilities.',
-      'Weighbridge security, gross-tare truck weight calibration verification, and scrap metal anti-theft operations.',
-      'Perimeter boundary defense against local union agitation, encroachment, and unauthorized material dumping.',
-      'Contract labor biometric registration, gate pass issuance, and PPE enforcement (helmets, safety shoes, eye protection).'
-    ],
-    trainingStandards: {
-      title: 'Heavy Industry & Plant Defense Security Standard',
-      hours: '160 Hours Heavy Industrial Guard Training',
-      certification: 'Certified Industrial Plant Guard (CIPG) & Hazmat First Responder',
-      modules: [
-        'Weighbridge fraud tactics: duplicate slips, axle hanging, and water ballast tricks.',
-        'Material gate pass systems: Returnable (RGP), Non-Returnable (NRGP), scrap manifests.',
-        'Hazardous material signage (Hazchem), chemical emergency evacuation protocols.',
-        'Industrial labor dispute management, picket line containment, and peaceful gate control.'
-      ]
-    },
-    gearAndTechnology: [
-      'Heavy-duty industrial safety footwear (IS 15298 steel toe) and certified hard hat (IS 2925)',
-      'Under-vehicle inspection trolley mirror (UVIM) with wide-angle convex mirror and LED bar',
-      'Electronic weighbridge tamper-evident seal tags and computerized weight audit terminal',
-      'Night-vision infrared binoculars for sprawling boundary wall observation',
-      'Explosion-proof intrinsically safe two-way radio transceivers for chemical zones'
-    ],
-    sops: [
-      {
-        code: 'SOP-IND-01',
-        title: 'Weighbridge Anti-Fraud Verification Protocol',
-        objective: 'Eliminate payload fraud, scrap metal diversion, and tare weight tampering.',
-        protocol: 'Guard verifies all four truck axles are on the scale, driver is outside the cab, checks for water tank drainage, records gross weight, and personally inspects empty tare weight upon departure.'
-      },
-      {
-        code: 'SOP-IND-02',
-        title: 'Scrap Yard Loading & Dispatch Escort',
-        objective: 'Zero high-value copper, brass, or alloy pilferage concealed beneath scrap iron.',
-        protocol: 'Dedicated security supervisor oversees entire scrap loading process, photographs cargo layers, seals container doors with numbered barcoded wire seals, and escorts truck to final exit.'
-      }
-    ],
-    slaMatrix: [
-      { tier: 'Shrinkage', metric: 'Material Gate Loss / Pilferage Rate', target: '0.00% Tolerated', escalation: 'Instant investigation + 100% financial liability recovery mechanism' },
-      { tier: 'Mobilization', metric: 'Plant Emergency Strike / Agitation Squad', target: '< 90 Minutes', escalation: 'Specialized Industrial QRT detachment dispatched from regional hub' },
-      { tier: 'Safety', metric: 'Plant Gate PPE Enforcement Rate', target: '100% Strict Entry', escalation: 'Zero admittance for workers lacking mandatory safety gear' }
-    ],
-    complianceShield: [
-      { regulation: 'Factories Act 1948', standard: 'Occupational Safety, Health and Welfare', coverage: 'All personnel trained in factory health, safety, and hazardous material protocols' },
-      { regulation: 'PSARA Act 2005 & State Rules', standard: 'Industrial Establishment Guarding License', coverage: '100% legal compliance across West Bengal industrial corridors & national zones' },
-      { regulation: 'Contract Labour (R&A) Act 1970', standard: 'Form-V Principal Employer Registration', coverage: 'Full statutory compliance with contractor licensing and monthly audit dockets' }
-    ],
-    faqs: [
-      { question: 'How does OperateServices prevent weighbridge and scrap metal theft at heavy industrial plants?', answer: 'OperateServices enforces strict two-man weighbridge verification: guards ensure all wheels are centered on the scale deck, inspect underneath truck chassis with convex mirrors, cross-check driver weight, and verify tare weights after unloading.' },
-      { question: 'How do you handle contract labor unrest, gate gheraos, or union agitations?', answer: 'OperateServices guards are trained in disciplined, non-violent containment. Our senior officers maintain active intelligence with local police authorities to de-escalate tensions while keeping factory access open.' },
-      { question: 'Are your industrial guards trained in factory safety and PPE compliance?', answer: 'Yes. All guards complete mandatory factory safety training and enforce strict PPE checks (safety helmets, steel-toe boots, high-vis vests) before admitting workers through plant turnstiles.' },
-      { question: 'Can OperateServices provide specialized guards for chemical and explosive manufacturing units?', answer: 'Yes. We deploy guards trained in Hazchem codes, explosion-proof radio usage, static electricity precautions, and chemical plant safety protocols.' },
-      { question: 'What documentation is provided to client audit committees?', answer: 'We supply weekly weighbridge discrepancy logs, visitor registers, scrap dispatch manifests, and monthly statutory wage compliance dockets.' }
-    ]
-  },
-
   // 9. Housekeeping
   'housekeeping': {
     slug: 'housekeeping',
@@ -752,7 +412,7 @@ export const ENTERPRISE_SERVICE_DETAILS: Record<string, EnterpriseServiceDetail>
       {
         code: 'SOP-FC-01',
         title: 'Roof-Top Dual-Anchor Rigging Verification',
-        objective: '100% fail-safe anchor security before any technician suspends over building edge.',
+        objective: '100% fail-safe anchor integrity before any technician suspends over building edge.',
         protocol: 'Rope access supervisor tests rooftop structural anchor points (minimum 15 kN rated), rigs independent main and backup lines, installs edge protectors, and signs Daily Rigging Clearance Certificate.'
       },
       {
@@ -952,7 +612,7 @@ export const ENTERPRISE_SERVICE_DETAILS: Record<string, EnterpriseServiceDetail>
       { regulation: 'Equal Opportunity & Non-Discrimination Policy', standard: 'Ethical Workplace Diversity Norms', coverage: 'Zero discrimination across gender, caste, religion, or age in screening processes' }
     ],
     faqs: [
-      { question: 'What executive and technical roles does OperateServices specialize in placing?', answer: 'OperateServices specializes in mid-to-senior leadership roles in manufacturing, logistics, facility management, security leadership, corporate administration, and industrial plant engineering.' },
+      { question: 'What executive and technical roles does OperateServices specialize in placing?', answer: 'OperateServices specializes in mid-to-senior leadership roles in manufacturing, logistics, facility management, HSE safety leadership, corporate administration, and industrial plant engineering.' },
       { question: 'What is your placement replacement guarantee period?', answer: 'OperateServices provides a comprehensive 90-day free replacement guarantee. If a placed candidate leaves or is separated within 90 days, we provide a qualified replacement at no extra charge.' },
       { question: 'How does OperateServices conduct background verification on candidates?', answer: 'We conduct a stringent 3-point check: educational certificate verification with universities, EPFO PF deposit history checks to prove authentic employment, and telephonic reference checks with past managers.' },
       { question: 'What is your commercial fee structure for permanent placement services?', answer: 'Our standard commercial success fee ranges from 8.33% to 12.5% of the candidate\'s Annual Gross Cost to Company (CTC), payable only upon successful onboarding of the selected candidate.' },
@@ -1134,7 +794,7 @@ export const ENTERPRISE_SERVICE_DETAILS: Record<string, EnterpriseServiceDetail>
     faqs: [
       { question: 'Does OperateServices supply licensed forklift and reach truck operators?', answer: 'Yes. All OperateServices MHE (Material Handling Equipment) operators possess valid transport authority licenses, heavy equipment endorsements, and undergo practical maneuvering assessments before deployment at customer sites.' },
       { question: 'How quickly can OperateServices scale up manpower during festive surge seasons?', answer: 'We maintain regional talent benches in key logistics corridors (Dankuni, Uluberia, Bhiwandi, Bilaspur). For Diwali, Big Billion Days, and seasonal spikes, we can scale operations from 50 to 500+ workers within 48 to 72 hours.' },
-      { question: 'How do you prevent shrinkage and material pilferage in high-value warehouses?', answer: 'We integrate physical security with logistics manpower: pocketless uniforms, mandatory metal-detector frisking at turnaround gates, CCTV coverage over packing stations, and dual-signoff gatepass reconciliations.' },
+      { question: 'How do you prevent shrinkage and material pilferage in high-value warehouses?', answer: 'We integrate strict supervisory controls with logistics manpower: numbered dock manifests, RFID/barcode scanning checkpoints, bay supervisor tallies, and dual-signoff dispatch reconciliations.' },
       { question: 'Who is responsible for workplace injuries or accidents during material handling?', answer: 'OperateServices is the direct employer of record. All workers are covered under ESIC and comprehensive Group Personal Accident Insurance from Day 1, indemnifying the client from all workmen compensation claims.' },
       { question: 'What is the 1/6th reliever formula and why is it mandatory?', answer: 'Under Indian Labour Laws, every worker deployed in continuous 24/7 or 6-day operations is legally entitled to one paid day of rest per week. OperateServices incorporates a 1/6th (16.67%) trained reliever ratio into all commercial rate cards to guarantee 100% station attendance without illegal overtime.' }
     ]
@@ -1171,7 +831,7 @@ export const ENTERPRISE_SERVICE_DETAILS: Record<string, EnterpriseServiceDetail>
       {
         code: 'SOP-MFG-01',
         title: 'Machine Pre-Start Inspection & Emergency Stop Calibration',
-        objective: 'Verify machine safety guards and interlocks are functioning before energizing motors.',
+        objective: 'Verify machine safety interlocks and emergency stops are functioning before energizing motors.',
         protocol: 'Operator conducts physical check of safety curtains, checks lubricating oil levels, tests red mushroom emergency-stop button, verifies dust extraction ducts are clear, and logs machine readiness in daily shopfloor logbook before initiating production run.'
       },
       {
@@ -1524,7 +1184,7 @@ export const ENTERPRISE_SERVICE_DETAILS: Record<string, EnterpriseServiceDetail>
         'Low-center-of-gravity jacking, toe-lift skates & crowbar balancing',
         'Anti-static ESD bubble wrapping for IT racks & TFT displays',
         'Modular partition & acoustic panel hardware labeling',
-        'Building freight-lift floor protection & corridor corner guarding'
+        'Building freight-lift floor protection & corridor corner buffering'
       ]
     },
     gearAndTechnology: [

@@ -12,15 +12,15 @@ interface EvidenceTrustEngineProps {
 }
 
 const PARAMETERS = [
-  { id: 1, name: 'PSARA Jurisdiction', badge: 'Form-V Licensed', category: 'authority', summary: 'Compliant under the Private Security Agencies (Regulation) Act 2005 with verified Home Department registration and Police PCC protocols.' },
-  { id: 2, name: 'ISO 9001:2015 & 45001', badge: 'IAF Audited', category: 'authority', summary: 'Audited Quality Management and Occupational Health & Safety systems covering guard drills, LOTO electrical SOPs, and cleanrooms.' },
-  { id: 3, name: 'West Bengal & National Reach', badge: '852+ Cities', category: 'authority', summary: 'Rapid deployment infrastructure across 147 West Bengal industrial corridors (Kolkata, Dankuni, Haldia, Durgapur) and 852+ cities nationwide.' },
-  { id: 4, name: 'Turnkey Crew Capacity', badge: '1 to 500+ Staff', category: 'deployment', summary: 'Deploy single weighbridge security posts or 300+ warehouse loaders, IFM cleaners, and factory helpers within 24–72 hours.' },
-  { id: 5, name: '4-Stage SLA Onboarding', badge: 'Zero Gap Roll-Call', category: 'deployment', summary: '1. Site Vulnerability Survey -> 2. Zone A/B Cost Sheet -> 3. Police PCC & ESIC Issue -> 4. Day-1 Biometric Supervisor Handover.' },
-  { id: 6, name: 'Reliever Bench Pool', badge: '< 4hr Backfill', category: 'deployment', summary: 'Mandatory 1/6th weekly-off reliever allocation guarantees zero unmanned factory gates or stopped 3PL conveyor lines.' },
-  { id: 7, name: 'Industry Sector Mastery', badge: '15 Sectors', category: 'experience', summary: 'Proven governance across steel plants, petrochemical docks, cold chains, 3PL hubs, hospitals, IT SEZs, and PSU universities.' },
+  { id: 1, name: 'CLRA Form-VI & Form 35', badge: 'Labour Dept Licensed', category: 'authority', summary: 'Active State & Central CLRA registration covering industrial plant & shutdown deployments with Aadhaar KYC, Police verification, and Form 35 medicals.' },
+  { id: 2, name: 'ISO 45001:2018 & 9001:2015', badge: 'IAF Audited', category: 'authority', summary: 'Audited OH&S Safety and Quality Management systems covering 6G/MIG welding QA/QC, LOTO electrical isolation, SWL rigging & cleanroom SOPs.' },
+  { id: 3, name: 'West Bengal & National Reach', badge: '852+ Cities', category: 'authority', summary: 'Rapid deployment hubs across West Bengal (Kolkata, Dankuni, Haldia, Durgapur) and heavy industry belts in Odisha, Chhattisgarh, Gujarat, MH & TN.' },
+  { id: 4, name: 'Turnkey Crew Capacity', badge: '226+ Workmen Scale', category: 'deployment', summary: 'Deploy targeted trade squads or full 230+ personnel shutdown rosters (Welders, MW Fitters, Fabricators, Riggers, Khalasis, Helpers) within 48–72 hours.' },
+  { id: 5, name: '4-Stage SLA Onboarding', badge: 'Zero Delay Gate Entry', category: 'deployment', summary: '1. Plant Scope Audit -> 2. Coupon/Skill Trade Test -> 3. Form 35 Medical & ESIC Pehchan -> 4. Foreman & Biometric Shift Handover.' },
+  { id: 6, name: 'Reliever Bench Pool', badge: '< 4hr Backfill', category: 'deployment', summary: 'Mandatory 1/6th weekly-off reliever allocation guarantees zero interrupted furnace, rolling-mill, or 3PL dispatch shifts.' },
+  { id: 7, name: 'Heavy Industrial Sectors', badge: '18 Verticals', category: 'experience', summary: 'Proven governance across steel mills, refineries, captive thermal power, aluminium smelters, cement kilns, foundries, 3PL hubs & IT SEZs.' },
   { id: 8, name: 'EPF & ESIC Pass-Through', badge: '100% TRRN Proof', category: 'compliance', summary: 'Monthly UAN Electronic Challan-cum-Return (ECR) and ESIC Form 5 remittance receipts submitted directly to Principal Employers.' },
-  { id: 9, name: 'WB Zone A/B & State Parity', badge: 'Zero Undercutting', category: 'compliance', summary: 'Exact Gazette-notified Basic + VDA, 8.33% Statutory Bonus, and LWF provisioning preventing union friction or labour notices.' },
+  { id: 9, name: 'Pan-India State Wage Parity', badge: 'Zero Undercutting', category: 'compliance', summary: 'Exact Gazette-notified Basic + VDA, 2x Factories Act OT, 8.33% Statutory Bonus, and LWF provisioning preventing union friction or labour notices.' },
 ] as const;
 
 export default function EvidenceTrustEngine({

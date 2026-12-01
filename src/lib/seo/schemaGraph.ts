@@ -25,11 +25,12 @@ export function buildOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@id': ENTITY_ORG_ID,
-    '@type': ['Organization', 'EmploymentAgency', 'LocalBusiness'],
+    '@type': ['Organization', 'EmploymentAgency', 'ProfessionalService'],
     name: 'OperateServices',
-    legalName: 'OperateServices Enterprise Workforce & Security Pvt. Ltd.',
-    alternateName: 'OperateServices PSARA Security, IFM & B2B Manpower',
+    legalName: 'OperateServices Industrial Workforce & Manpower Supply',
+    alternateName: 'OperateServices — Reliable Industrial & Manufacturing Manpower, On Demand',
     url: SITE_URL,
+    foundingDate: '2018',
     logo: {
       '@type': 'ImageObject',
       url: `${SITE_URL}/images/operateservices_logo.webp`,
@@ -37,7 +38,8 @@ export function buildOrganizationSchema() {
       height: 512,
     },
     image: `${SITE_URL}/images/operateservices_logo.webp`,
-    description: 'Enterprise B2B PSARA industrial security, Integrated Facility Management (IFM), and bulk warehouse/factory staffing across West Bengal (Kolkata, Dankuni, Uluberia, Haldia, Durgapur) and 852+ Pan-India industrial corridors.',
+    description:
+      'Pan-India B2B Industrial & Manufacturing Manpower Supply: coupon-tested MIG/TIG/6G Welders, Millwright & Pipe Fitters, Fabricators, SWL Riggers, Khalasi Crews, Safety Supervisors, Soft IFM, MEP & CLRA Payroll across West Bengal and India.',
     email: 'contact@operateservices.com',
     telephone: '+91-33-4000-8900',
     priceRange: '₹₹',
@@ -57,13 +59,31 @@ export function buildOrganizationSchema() {
       postalCode: '700091',
       addressCountry: 'IN',
     },
+    hasCredential: [
+      {
+        '@type': 'EducationalOccupationalCredential',
+        credentialCategory: 'CLRA Form-VI Contract Labour License',
+        recognizedBy: { '@type': 'GovernmentOrganization', name: 'Office of the Labour Commissioner (State & Central Sphere)' },
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        credentialCategory: 'ISO 45001:2018 Occupational Health & Safety Certification',
+        recognizedBy: { '@type': 'Organization', name: 'International Organization for Standardization' },
+      },
+      {
+        '@type': 'EducationalOccupationalCredential',
+        credentialCategory: 'ISO 9001:2015 Quality Management Certification',
+        recognizedBy: { '@type': 'Organization', name: 'International Organization for Standardization' },
+      },
+    ],
     knowsAbout: [
-      'PSARA Licensed Industrial & Gate Security Guards',
-      'Integrated Facility Management (IFM) & Mechanized Housekeeping',
-      'Bulk Warehouse Loading, Hamali & Reach Truck Staffing',
-      'CLRA Act Form V, EPF Section 7A & ESIC Statutory Payroll Shield',
-      'ITI HT/LT Electrical, HVAC Chiller & Plant Utility Maintenance',
-      'West Bengal Zone A/B, Maharashtra & Karnataka Minimum Wage Compliance',
+      'Certified MIG, TIG & 6G IBR Welders Supply',
+      'Millwright Fitters, Pipe Fitters & Structural Fabricators',
+      'SWL Certified Riggers & Bulk Khalasi Erection Crews',
+      'Plant Shutdown & Annual Turnaround (TAR) Manpower',
+      'NEBOSH/DISH Safety Supervisors, Engineer & Diploma Supervision',
+      'CLRA Act Form-VI, BOCW, EPF Section 7A & ESIC Statutory Payroll',
+      'Integrated Facility Management (IFM), MEP & Warehouse Hamali Staffing',
     ],
     contactPoint: [
       {
@@ -76,7 +96,7 @@ export function buildOrganizationSchema() {
       {
         '@type': 'ContactPoint',
         telephone: '+91-33-4000-8900',
-        contactType: '24x7 QRT & guard deployment desk',
+        contactType: '24x7 turnaround & trade deployment desk',
         areaServed: 'IN',
         availableLanguage: ['English', 'Bengali', 'Hindi'],
       },

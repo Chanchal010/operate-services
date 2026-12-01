@@ -19,7 +19,7 @@ export function DynamicHomeFaqs() {
             Frequently Asked Questions — West Bengal &amp; Pan-India Hub
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600">
-            PSARA licensing, WB Zone A/B minimum wages, EPF/ESIC audit compliance, and rapid B2B mobilization.
+            CLRA Form-VI licensing, WB Zone A/B minimum wages, EPF/ESIC audit compliance, and rapid B2B mobilization.
           </p>
         </div>
 

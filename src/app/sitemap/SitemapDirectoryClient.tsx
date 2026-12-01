@@ -26,7 +26,7 @@ export default function SitemapDirectoryClient() {
             <li><Link href="/" className="hover:underline">Home — OperateServices</Link></li>
             <li><Link href="/procurement" className="hover:underline">Enterprise Procurement Hub</Link></li>
             <li><Link href="/rate-card-calculator" className="hover:underline">WB / MH / KA Wage Calculator</Link></li>
-            <li><Link href="/compliance" className="hover:underline">PSARA, CLRA &amp; EPF Compliance Shield</Link></li>
+            <li><Link href="/compliance" className="hover:underline">CLRA, Factories Act &amp; EPF Compliance Shield</Link></li>
             <li><Link href="/credentials" className="hover:underline">Statutory Credentials Vault</Link></li>
             <li><Link href="/tenders" className="hover:underline">GeM &amp; PSU Tenders</Link></li>
             <li><Link href="/request-audit" className="hover:underline">Request Compliance Audit</Link></li>
@@ -34,7 +34,7 @@ export default function SitemapDirectoryClient() {
             <li><Link href="/clients" className="hover:underline">Client Sectors &amp; References</Link></li>
             <li><Link href="/case-studies" className="hover:underline">Enterprise Case Studies</Link></li>
             <li><Link href="/insights" className="hover:underline">Regulatory Insights</Link></li>
-            <li><Link href="/sectors" className="hover:underline">15 Industry Sectors</Link></li>
+            <li><Link href="/sectors" className="hover:underline">{ACS_INDUSTRIES.length} Industry Sectors</Link></li>
           </ul>
         </div>
 

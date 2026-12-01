@@ -40,40 +40,40 @@ const MENUS_CONFIG: MenuDefinition[] = [
   {
     id: 'b2b-services',
     label: 'B2B SERVICES',
-    title: 'PSARA SECURITY, IFM & INDUSTRIAL MANPOWER',
-    featuredLink: { label: 'View All 26 Services →', href: '/services' },
+    title: 'INDUSTRIAL TRADES, SHUTDOWN, IFM & MANPOWER',
+    featuredLink: { label: 'View All 23+ Services →', href: '/services' },
     columns: [
       {
-        heading: 'PSARA Security & IFM',
+        heading: 'Fabrication, Shutdown & Rigging',
         items: [
           {
-            id: 'security-safety',
-            label: 'Security & Safety Services',
-            href: '/services/security-safety',
-            desc: 'PSARA-licensed industrial gate & unarmed/armed guarding',
+            id: 'welder-supply',
+            label: 'Certified MIG, TIG & 6G Welders',
+            href: '/services/mig-tig-arc-welder-supply',
+            desc: 'Coupon-tested structural, pipe & IBR welders (<2% NDT rework)',
           },
           {
-            id: 'housekeeping',
-            label: 'Mechanized Housekeeping',
-            href: '/services/housekeeping',
-            desc: 'Scrubber-driers, GMP cleanrooms & corporate janitorial',
+            id: 'fitter-fabricator',
+            label: 'Millwright Fitters & Fabricators',
+            href: '/services/millwright-fitter-fabricator-supply',
+            desc: 'MW fitters, pipe fitters & blueprint structural fabricators',
           },
           {
-            id: 'ifm',
-            label: 'Integrated Facility Management (IFM)',
-            href: '/services/integrated-facility-management',
-            desc: 'Single-vendor guarding + Soft FM + MEP + horticulture',
+            id: 'khalasi-rigger',
+            label: 'Khalasi & SWL Rigger Crews',
+            href: '/services/khalasi-rigger-crew-supply',
+            desc: '50–100+ heavy lifting riggers, crane signalmen & erection gangs',
           },
           {
-            id: 'horticulture',
-            label: 'Campus Horticulture & Grounds',
-            href: '/services/horticulture',
-            desc: 'Landscaping, nursery & green-belt site maintenance',
+            id: 'shutdown-tar',
+            label: 'Plant Shutdown & Turnaround Squads',
+            href: '/services/plant-shutdown-turnaround-manpower',
+            desc: '48h mobilization with Foremen, Engineer & Safety Supervisors',
           },
         ],
       },
       {
-        heading: 'Blue-Collar & MEP Trades',
+        heading: 'Blue-Collar, IFM & MEP Trades',
         items: [
           {
             id: 'loading-unloading',
@@ -94,10 +94,10 @@ const MENUS_CONFIG: MenuDefinition[] = [
             desc: 'Shift production helpers, welders, fitters & loaders',
           },
           {
-            id: 'mep-trades',
-            label: 'HT/LT Electricians, HVAC & Plumbing',
-            href: '/services/industrial-electrician-contractors',
-            desc: 'Licensed wiremen, chiller ops, DG & STP technicians',
+            id: 'ifm-mep',
+            label: 'Integrated Facility (IFM) & MEP Techs',
+            href: '/services/integrated-facility-management',
+            desc: 'Mechanized housekeeping, HT/LT electricians, HVAC & chillers',
           },
         ],
       },
@@ -116,19 +116,19 @@ const MENUS_CONFIG: MenuDefinition[] = [
             id: 'rate-calculator',
             label: 'Statutory Rate Card Calculator',
             href: '/rate-card-calculator',
-            desc: 'Live WB Zone A/B, MH & KA wages + EPF 13% + ESIC 3.25%',
+            desc: 'WB Zone A/B, OR, JH, CG, GJ, MH & KA wages + EPF & ESIC',
           },
           {
             id: 'agency-comparison',
             label: 'Agency Comparison Matrix',
             href: '/procurement/agency-comparison',
-            desc: 'PSARA, EPF, ESIC & SLA governance comparison',
+            desc: 'CLRA Form-VI, EPF, ESIC & ISO 45001 governance comparison',
           },
           {
             id: 'tenders',
             label: 'GeM & PSU Tender Readiness',
             href: '/tenders',
-            desc: 'Audit-verified SAC 998525 & ISO 9001:2015 bids',
+            desc: 'Audit-verified SAC 998519/998525 & ISO 9001:2015 bids',
           },
           {
             id: 'request-audit',
@@ -143,7 +143,7 @@ const MENUS_CONFIG: MenuDefinition[] = [
         items: [
           {
             id: 'compliance',
-            label: 'PSARA, CLRA, EPF & ESIC Shield',
+            label: 'CLRA, Factories Act, EPF & ESIC Shield',
             href: '/compliance',
             desc: '100% pass-through NEFT & downloadable TRRN proofs',
           },
@@ -151,19 +151,19 @@ const MENUS_CONFIG: MenuDefinition[] = [
             id: 'credentials',
             label: 'Statutory Credentials Vault',
             href: '/credentials',
-            desc: 'PSARA licenses, ISO certificates & CA turnover docs',
+            desc: 'CLRA licenses, ISO 45001/9001 certificates & CA turnover docs',
           },
           {
             id: 'wb-hubs',
             label: 'West Bengal 23-District Hubs',
             href: '/location/state/west-bengal',
-            desc: '147+ active industrial clusters across WB Zone A & B',
+            desc: '150+ active industrial clusters across WB Zone A & B',
           },
           {
             id: 'quote',
             label: 'Get Custom B2B Site Quote',
             href: '/quote',
-            desc: 'Turnkey manpower & guarding quote within 4 hours',
+            desc: 'Turnkey manpower & shutdown quote within 4 hours',
           },
         ],
       },
@@ -172,7 +172,7 @@ const MENUS_CONFIG: MenuDefinition[] = [
   {
     id: 'bulk-hiring',
     label: 'BULK WORKFORCE',
-    title: 'B2B BLUE-COLLAR MOBILIZATION & DEPLOYMENT',
+    title: 'B2B INDUSTRIAL & PLANT MOBILIZATION',
     featuredLink: { label: 'Hire Workers Hub →', href: '/hire-workers' },
     columns: [
       {
@@ -180,21 +180,21 @@ const MENUS_CONFIG: MenuDefinition[] = [
         items: [
           {
             id: 'hire-workers',
-            label: 'Hire Verified Bulk Workers',
+            label: 'Hire Verified Industrial Trades',
             href: '/hire-workers',
-            desc: 'Browse 13 B2B trades across 575+ hubs nationwide',
+            desc: 'Welders, MW fitters, Khalasis, loaders & helpers nationwide',
           },
           {
             id: 'for-companies',
             label: 'For Companies (SLAs & Payroll)',
             href: '/for-companies',
-            desc: 'Submit corporate shift manpower & IFM requirements',
+            desc: 'Submit plant turnaround, fabrication & IFM requirements',
           },
           {
             id: 'for-contractors',
             label: 'For EPC & Site Contractors',
             href: '/for-contractors',
-            desc: 'Mobilize masons, welders, electricians & helpers rapidly',
+            desc: 'Mobilize welders, fitters, riggers, Khalasis & helpers rapidly',
           },
           {
             id: 'post-job',
@@ -209,9 +209,9 @@ const MENUS_CONFIG: MenuDefinition[] = [
         items: [
           {
             id: 'jobs-board',
-            label: 'Open Trade & Security Deployments',
+            label: 'Open Trade & Plant Deployments',
             href: '/jobs',
-            desc: 'Search active roles by trade, shift & WB/India city',
+            desc: 'Search active roles by trade, shift & WB/India corridor',
           },
           {
             id: 'directory',
@@ -223,7 +223,7 @@ const MENUS_CONFIG: MenuDefinition[] = [
             id: 'guides',
             label: 'Hiring & Compliance Guides',
             href: '/guides',
-            desc: 'Statutory playbooks for plant & warehouse managers',
+            desc: 'Statutory playbooks for plant & turnaround managers',
           },
         ],
       },
@@ -233,12 +233,12 @@ const MENUS_CONFIG: MenuDefinition[] = [
     id: 'about',
     label: 'SECTORS & ABOUT',
     title: 'INDUSTRY VERTICALS, INSIGHTS & COMPANY',
-    featuredLink: { label: 'Explore 15 Sectors →', href: '/sectors' },
+    featuredLink: { label: 'Explore 18 Sectors →', href: '/sectors' },
     columns: [
       {
         heading: 'Sectors & Evidence',
         items: [
-          { id: 'sectors', label: '15 Industry Verticals', href: '/sectors' },
+          { id: 'sectors', label: '18 Industry Verticals', href: '/sectors' },
           { id: 'case-studies', label: 'Enterprise Case Studies', href: '/case-studies' },
           { id: 'insights', label: 'Labour Law & IFM Insights', href: '/insights' },
           { id: 'clients', label: 'Client Roster & Sectors', href: '/clients' },
@@ -530,7 +530,7 @@ export function Header({
                 {activeMegaMenu.title}
               </h2>
               <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-                Audit-ready PSARA security, ISO-aligned Integrated Facility Management &amp; bulk CLRA deployment across West Bengal and 852+ hubs.
+                Audit-ready MIG/TIG/6G welders, Millwright fitters, Khalasi teams, ISO-aligned Integrated Facility Management &amp; bulk CLRA deployment across West Bengal and 857+ hubs.
               </p>
               {activeMegaMenu.featuredLink && (
                 <Link

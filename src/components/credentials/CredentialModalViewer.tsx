@@ -6,25 +6,25 @@ import { ShieldCheck, FileText, X, CheckCircle2 } from 'lucide-react';
 
 const CREDENTIALS = [
   {
-    id: 'psara',
-    title: 'PSARA Statutory License & Guard Training Compliance',
-    code: 'Private Security Agencies (Regulation) Act, 2005',
-    summary: 'Authorized private security governance covering West Bengal and multi-state operational deployments with mandatory Police PCC & 160-hour guard curriculum.',
+    id: 'clra-factories',
+    title: 'CLRA Form-VI License, BOCW & Form 35 Compliance',
+    code: 'Contract Labour (R&A) Act 1970 & Factories Act 1948',
+    summary: 'Authorized Central and State Contract Labour compliance covering skilled fabrication trades, plant shutdowns, and factory helper deployments with Form 35 medicals and Police KYC.',
     highlights: [
-      'Physical & QR-digital Gate Audit Folder per industrial plant',
-      'Mandatory Police Character Certificate (PCC) verification before post induction',
-      'Compliance under West Bengal Controlling Authority Home Department norms',
+      'Digital Gate-Pass Audit Binder per industrial plant (Aadhaar + Police + Form 35)',
+      'ASME Sec IX / IBR 3G/4G/6G coupon pass records & SWL rigger certificates',
+      'Compliance across West Bengal, Odisha, Jharkhand, Gujarat, MH & TN corridors',
     ],
   },
   {
     id: 'iso-qms',
-    title: 'ISO 9001:2015 & ISO 45001 Operational Systems',
-    code: 'Quality Management & Occupational Health/Safety',
-    summary: 'Audited operating frameworks governing shift handovers, guard patrolling verification, LOTO electrical permits, and cleanroom MSDS sanitation.',
+    title: 'ISO 45001:2018 (OH&S) & ISO 9001:2015 Systems',
+    code: 'Occupational Health, Safety & Quality Management',
+    summary: 'Audited operating frameworks governing hot-work welding permits, confined-space LOTO isolation, crane rigging SWL checks, and cleanroom IFM sanitation.',
     highlights: [
-      'Quarterly internal SLA audits across client sites',
-      'Documented emergency & fire-drill response checklists',
-      'Mechanized IFM chemical dosing & equipment PPM logs',
+      'Pre-deployment safety inductions & daily Toolbox Talks (TBT)',
+      'DISH/NEBOSH accredited Safety Supervisor site audits',
+      'Mechanized IFM chemical dosing & preventive MEP maintenance logs',
     ],
   },
   {

@@ -1,15 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://operateservices.com/sitemap-west-bengal.xml</loc>
+    <loc>https://operateservices.com/sitemap-fabrication-welding.xml</loc>
     <lastmod>2026-12-01</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://operateservices.com/sitemap-maharashtra.xml</loc>
+    <loc>https://operateservices.com/sitemap-shutdown-rigging.xml</loc>
     <lastmod>2026-12-01</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://operateservices.com/sitemap-karnataka.xml</loc>
+    <loc>https://operateservices.com/sitemap-facility.xml</loc>
+    <lastmod>2026-12-01</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://operateservices.com/sitemap-manpower.xml</loc>
+    <lastmod>2026-12-01</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://operateservices.com/sitemap-horticulture.xml</loc>
     <lastmod>2026-12-01</lastmod>
   </sitemap>
   <sitemap>
@@ -25,23 +33,7 @@
     <lastmod>2026-12-01</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://operateservices.com/sitemap-b2b-hire.xml</loc>
-    <lastmod>2026-12-01</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://operateservices.com/sitemap-jobs.xml</loc>
-    <lastmod>2026-12-01</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://operateservices.com/sitemap-corridors.xml</loc>
-    <lastmod>2026-12-01</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://operateservices.com/sitemap-industrial-parks.xml</loc>
-    <lastmod>2026-12-01</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://operateservices.com/sitemap-wb-matrix-security.xml</loc>
+    <loc>https://operateservices.com/sitemap-wb-matrix-fabrication.xml</loc>
     <lastmod>2026-12-01</lastmod>
   </sitemap>
   <sitemap>
@@ -53,19 +45,31 @@
     <lastmod>2026-12-01</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://operateservices.com/sitemap-security.xml</loc>
+    <loc>https://operateservices.com/sitemap-corridors.xml</loc>
     <lastmod>2026-12-01</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://operateservices.com/sitemap-facility.xml</loc>
+    <loc>https://operateservices.com/sitemap-industrial-parks.xml</loc>
     <lastmod>2026-12-01</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://operateservices.com/sitemap-manpower.xml</loc>
+    <loc>https://operateservices.com/sitemap-b2b-hire.xml</loc>
     <lastmod>2026-12-01</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://operateservices.com/sitemap-horticulture.xml</loc>
+    <loc>https://operateservices.com/sitemap-jobs.xml</loc>
+    <lastmod>2026-12-01</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://operateservices.com/sitemap-west-bengal.xml</loc>
+    <lastmod>2026-12-01</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://operateservices.com/sitemap-maharashtra.xml</loc>
+    <lastmod>2026-12-01</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://operateservices.com/sitemap-karnataka.xml</loc>
     <lastmod>2026-12-01</lastmod>
   </sitemap>
   <sitemap>

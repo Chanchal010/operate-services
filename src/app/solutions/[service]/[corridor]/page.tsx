@@ -276,7 +276,7 @@ export default async function ServiceCorridorPage({ params }: PageProps) {
                 </div>
               </div>
 
-              {/* Sidebar: Industrial Risk & Safety Guardrails */}
+              {/* Sidebar: Industrial Risk & Safety Controls */}
               <div className="space-y-6">
                 <div className="bg-slate-900 text-white rounded-2xl p-6 shadow-md border border-slate-800">
                   <h3 className="text-base font-bold mb-4 flex items-center gap-2">
