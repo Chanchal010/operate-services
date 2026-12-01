@@ -66,10 +66,16 @@ export function filterJobs(jobs: JobPosting[], query: JobSearchQuery): JobPostin
 }
 
 export function formatHourlyRange(min: number, max: number): string {
-  if (min === max) {
-    return `$${min}/hr`;
+  if (min >= 1000) {
+    if (min === max) {
+      return `₹${min.toLocaleString('en-IN')}/mo`;
+    }
+    return `₹${min.toLocaleString('en-IN')}–₹${max.toLocaleString('en-IN')}/mo`;
   }
-  return `$${min}–$${max}/hr`;
+  if (min === max) {
+    return `₹${min}/hr`;
+  }
+  return `₹${min}–₹${max}/hr`;
 }
 
 export function validateApplicationForm(data: ApplicationFormData): ValidationResult {

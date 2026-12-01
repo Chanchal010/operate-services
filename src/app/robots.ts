@@ -1,41 +1,49 @@
 import type { MetadataRoute } from 'next';
+import { siteConfig } from '@/lib/config';
 
 export default function robots(): MetadataRoute.Robots {
-  const envUrl = process.env.NEXT_PUBLIC_SITE_URL;
-  const baseUrl =
-    envUrl && !envUrl.includes('localhost')
-      ? envUrl.replace(/\/$/, '')
-      : 'https://operateservices.com';
-
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: [
-          '/api/',
-          '/*?q=',
-          '/*?filter=',
-          '/*?sort=',
-          '/*?page=',
-          '/*?search=',
-        ],
+        disallow: ['/api/', '/_next/', '/admin/', '/quote?*', '/*?s=*', '/*?q=*', '/*?filter='],
       },
-      {
-        // Generative Engine & AI Search Bots (Perplexity, ChatGPT, Claude, Gemini)
-        userAgent: [
-          'GPTBot',
-          'OAI-SearchBot',
-          'PerplexityBot',
-          'ClaudeBot',
-          'Applebot',
-          'Google-Extended',
-          'Amazonbot',
-        ],
-        allow: '/',
-        disallow: ['/api/'],
-      },
+      { userAgent: 'GPTBot', allow: '/' },
+      { userAgent: 'ChatGPT-User', allow: '/' },
+      { userAgent: 'OAI-SearchBot', allow: '/' },
+      { userAgent: 'Google-Extended', allow: '/' },
+      { userAgent: 'ClaudeBot', allow: '/' },
+      { userAgent: 'anthropic-ai', allow: '/' },
+      { userAgent: 'PerplexityBot', allow: '/' },
+      { userAgent: 'Amazonbot', allow: '/' },
+      { userAgent: 'Applebot-Extended', allow: '/' },
+      { userAgent: 'Applebot', allow: '/' },
+      { userAgent: 'Bingbot', allow: '/' },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: [
+      `${siteConfig.url}/sitemap.xml`,
+      `${siteConfig.url}/sitemap-west-bengal.xml`,
+      `${siteConfig.url}/sitemap-maharashtra.xml`,
+      `${siteConfig.url}/sitemap-karnataka.xml`,
+      `${siteConfig.url}/sitemap-manpower-combos.xml`,
+      `${siteConfig.url}/sitemap-manpower-combos-mh.xml`,
+      `${siteConfig.url}/sitemap-manpower-combos-ka.xml`,
+      `${siteConfig.url}/sitemap-b2b-hire.xml`,
+      `${siteConfig.url}/sitemap-jobs.xml`,
+      `${siteConfig.url}/sitemap-corridors.xml`,
+      `${siteConfig.url}/sitemap-industrial-parks.xml`,
+      `${siteConfig.url}/sitemap-wb-matrix-security.xml`,
+      `${siteConfig.url}/sitemap-wb-matrix-facility.xml`,
+      `${siteConfig.url}/sitemap-wb-matrix-manpower.xml`,
+      `${siteConfig.url}/sitemap-security.xml`,
+      `${siteConfig.url}/sitemap-facility.xml`,
+      `${siteConfig.url}/sitemap-manpower.xml`,
+      `${siteConfig.url}/sitemap-horticulture.xml`,
+      `${siteConfig.url}/sitemap-cities.xml`,
+      `${siteConfig.url}/sitemap-states.xml`,
+      `${siteConfig.url}/sitemap-core.xml`,
+    ],
+    host: siteConfig.url,
   };
 }

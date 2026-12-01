@@ -9,6 +9,10 @@ import { SolutionsBand } from '@/components/SolutionsBand';
 import { ExpertiseSection } from '@/components/ExpertiseSection';
 import { InsightsSection } from '@/components/InsightsSection';
 import { PartnershipSection } from '@/components/PartnershipSection';
+import { IntegratedSolutionsSection } from '@/components/home/IntegratedSolutionsSection';
+import { ComplianceShieldAndCorridors } from '@/components/home/ComplianceShieldAndCorridors';
+import { CorporateTrustSuite } from '@/components/home/CorporateTrustSuite';
+import { DynamicHomeFaqs } from '@/components/home/DynamicHomeFaqs';
 import { Footer } from '@/components/Footer';
 import {
   InfoDrawerModal,
@@ -108,8 +112,8 @@ export function HomePortalView() {
 
       <main id="main-content" className="flex-1">
         <HeroSection
-          onExploreSolutions={() => router.push('/solutions')}
-          onFindJob={() => focusJobSearch(true)}
+          onExploreSolutions={() => router.push('/procurement')}
+          onFindJob={() => router.push('/hire-workers')}
         />
 
         <JobSearchSection
@@ -135,19 +139,27 @@ export function HomePortalView() {
           onApplyJob={(job) => setActiveJobModal(job)}
         />
 
-        <SolutionsBand onExploreSolutions={() => router.push('/solutions')} />
+        <IntegratedSolutionsSection />
+
+        <ComplianceShieldAndCorridors />
+
+        <SolutionsBand onExploreSolutions={() => router.push('/procurement')} />
+
+        <CorporateTrustSuite />
 
         <ExpertiseSection
-          onLearnMore={() => setInfoMode('about')}
+          onLearnMore={() => router.push('/credentials')}
           onPlayVideo={() => setVideoOpen(true)}
         />
 
         <InsightsSection
           onSelectArticle={(article) => setActiveInsight(article)}
-          onViewAllInsights={() => setActiveInsight(INSIGHTS_DATA[0])}
+          onViewAllInsights={() => router.push('/insights')}
         />
 
         <PartnershipSection />
+
+        <DynamicHomeFaqs />
       </main>
 
       <Footer

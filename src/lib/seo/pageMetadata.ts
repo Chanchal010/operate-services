@@ -14,9 +14,9 @@ export function buildRoleCorridorMetadata(role: IndustrialRole, corridor: Indust
   const maxWage = Math.max(role.baseHourlyRange.max, corridor.wageBenchmark.maxHourly);
   const canonicalUrl = `${SITE_URL}/careers/${role.slug}/${corridor.slug}`;
 
-  const title = `${role.title} Jobs in ${corridor.name} | $${minWage}–$${maxWage}/hr`;
-  const description = `Immediate openings for ${role.title} in ${corridor.name}, ${corridor.stateCode}. Deploy with leading industrial facilities across ${corridor.keyZones.slice(0, 2).join(' and ')}. Guaranteed pay rates from $${minWage} to $${maxWage}/hr with weekly pay and full health benefits.`;
-  const keywords = `${role.title} jobs in ${corridor.name}, ${role.shortTitle} hiring ${corridor.stateCode}, industrial ${role.shortTitle} ${corridor.metroArea}, ${corridor.slug} welding mechanic jobs`;
+  const title = `${role.title} in ${corridor.name} | ₹${minWage.toLocaleString('en-IN')}–₹${maxWage.toLocaleString('en-IN')}/mo`;
+  const description = `Active B2B deployment for ${role.title} in ${corridor.name}, ${corridor.stateCode}. Servicing industrial facilities across ${corridor.keyZones.slice(0, 2).join(' and ')}. Statutory pay ₹${minWage.toLocaleString('en-IN')} to ₹${maxWage.toLocaleString('en-IN')}/mo with EPF & ESIC.`;
+  const keywords = `${role.title} ${corridor.name}, ${role.shortTitle} ${corridor.stateCode}, industrial ${role.shortTitle} ${corridor.metroArea}, ${corridor.slug}`;
 
   return {
     title,
@@ -41,7 +41,7 @@ export function buildRoleCorridorMetadata(role: IndustrialRole, corridor: Indust
       description,
       url: canonicalUrl,
       siteName: 'OperateServices',
-      locale: 'en_US',
+      locale: 'en_IN',
       type: 'website',
       images: [
         {
@@ -67,7 +67,7 @@ export function buildRoleCorridorMetadata(role: IndustrialRole, corridor: Indust
 export function buildServiceCorridorMetadata(service: IndustrialService, corridor: IndustrialCorridor): Metadata {
   const canonicalUrl = `${SITE_URL}/solutions/${service.slug}/${corridor.slug}`;
   const title = `${service.name} in ${corridor.name} | Enterprise Workforce`;
-  const description = `Deploy verified ${service.shortName} across ${corridor.name}, ${corridor.stateCode}. Rapid ${corridor.deploymentSlaHours}h SLA response, guaranteed OSHA compliance, and dedicated on-premise coordination for facilities in ${corridor.keyZones.slice(0, 2).join(' and ')}.`;
+  const description = `Deploy verified ${service.shortName} across ${corridor.name}, ${corridor.stateCode}. Rapid ${corridor.deploymentSlaHours}h SLA response, guaranteed PSARA/EPF/ESIC compliance, and dedicated on-premise supervision for facilities in ${corridor.keyZones.slice(0, 2).join(' and ')}.`;
   const keywords = `${service.name} ${corridor.name}, ${service.shortName} supplier ${corridor.stateCode}, industrial staffing ${corridor.metroArea}, workforce solutions ${corridor.slug}`;
 
   return {
@@ -93,7 +93,7 @@ export function buildServiceCorridorMetadata(service: IndustrialService, corrido
       description,
       url: canonicalUrl,
       siteName: 'OperateServices',
-      locale: 'en_US',
+      locale: 'en_IN',
       type: 'website',
       images: [
         {

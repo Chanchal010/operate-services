@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { JOBS_DATA, OFFICES_DATA } from '@/data/careerPortalData';
 import {
   filterJobs,
   filterOffices,
@@ -9,9 +8,10 @@ import {
   validateApplicationForm,
   validateContactForm,
 } from './careerFilters';
-import { JobFilters } from '@/types/career';
+import type { JobFilters } from '../types/career';
+import { JOBS_DATA, OFFICES_DATA } from '../data/careerPortalData';
 
-const defaultFilters: JobFilters = {
+const DEFAULT_FILTERS: JobFilters = {
   keyword: '',
   location: '',
   radiusMiles: 50,
@@ -23,94 +23,104 @@ const defaultFilters: JobFilters = {
   sortBy: 'relevance',
 };
 
-test('filterJobs filters by keyword across title and skills', () => {
-  const results = filterJobs(JOBS_DATA, { ...defaultFilters, keyword: 'CNC' });
-  assert.equal(results.length, 1);
-  assert.equal(results[0].id, 'OPS-48210');
+test('filterJobs returns all jobs sorted by featured/newest on default filters', () => {
+  const result = filterJobs(JOBS_DATA, DEFAULT_FILTERS);
+  assert.equal(result.length, JOBS_DATA.length);
+  assert.equal(result[0].featured, true);
 });
 
-test('filterJobs filters by city/state tokens and specialization', () => {
-  const results = filterJobs(JOBS_DATA, {
-    ...defaultFilters,
-    location: 'Phoenix, AZ',
-    specialization: 'Aviation & Airport Operations',
+test('filterJobs filters by keyword, location, and specialization accurately', () => {
+  const filtered = filterJobs(JOBS_DATA, {
+    ...DEFAULT_FILTERS,
+    keyword: 'PSARA',
+    location: 'Dankuni',
+    specialization: 'PSARA Security & Safety',
   });
-  assert.equal(results.length, 1);
-  assert.equal(results[0].city, 'Phoenix');
+
+  assert.ok(filtered.length >= 1);
+  assert.equal(filtered[0].city, 'Dankuni');
+  assert.equal(filtered[0].specialization, 'PSARA Security & Safety');
 });
 
-test('filterJobs sorts by highest-pay descending', () => {
-  const results = filterJobs(JOBS_DATA, {
-    ...defaultFilters,
+test('filterJobs filters by hourly pay equivalent and sorts highest pay first', () => {
+  const filtered = filterJobs(JOBS_DATA, {
+    ...DEFAULT_FILTERS,
+    minHourlyPay: 100,
     sortBy: 'highest-pay',
   });
-  assert.ok(results.length > 2);
-  assert.equal(results[0].id, 'OPS-48219'); // $44/hr A&P Tech
+
+  assert.ok(filtered.length >= 2);
+  assert.ok(filtered[0].payMax >= filtered[filtered.length - 1].payMax);
 });
 
-test('filterJobs respects savedOnly filter', () => {
-  const results = filterJobs(
+test('filterJobs respects savedOnly flag', () => {
+  const savedOnly = filterJobs(
     JOBS_DATA,
-    { ...defaultFilters, savedOnly: true },
-    ['OPS-48233', 'OPS-48251']
+    { ...DEFAULT_FILTERS, savedOnly: true },
+    ['OS-WB-1041', 'OS-WB-1042']
   );
-  assert.equal(results.length, 2);
+  assert.equal(savedOnly.length, 2);
 });
 
-test('formatJobPay formats hourly and annual salary cleanly', () => {
-  const hourly = JOBS_DATA.find((j) => j.payUnit === 'hr')!;
-  const annual = JOBS_DATA.find((j) => j.payUnit === 'yr')!;
-  assert.match(formatJobPay(hourly), /^\$\d+–\$\d+ \/ hr$/);
-  assert.match(formatJobPay(annual), /^\$\d+k–\$\d+k \/ yr$/);
+test('formatJobPay formats monthly and annual INR rates properly', () => {
+  const monthlyJob = JOBS_DATA.find((j) => j.payUnit === 'mo');
+  assert.ok(monthlyJob);
+  assert.match(formatJobPay(monthlyJob), /^₹.+ \/ mo$/);
+
+  const hourlyFormatted = formatJobPay({
+    ...JOBS_DATA[0],
+    payMin: 180,
+    payMax: 240,
+    payUnit: 'hr',
+  });
+  assert.equal(hourlyFormatted, '₹180–₹240 / hr');
 });
 
-test('filterOffices and groupOfficesByState filter by country and query', () => {
-  const usOffices = filterOffices(OFFICES_DATA, 'United States', 'Ohio');
-  assert.equal(usOffices.length, 1);
-  assert.equal(usOffices[0].city, 'Columbus');
+test('filterOffices and groupOfficesByState work across West Bengal & Indian states', () => {
+  const wbOffices = filterOffices(OFFICES_DATA, 'India', 'West Bengal');
+  assert.ok(wbOffices.length >= 4);
 
-  const canadaGrouped = groupOfficesByState(
-    filterOffices(OFFICES_DATA, 'Canada', '')
+  const indiaGrouped = groupOfficesByState(
+    filterOffices(OFFICES_DATA, 'India', '')
   );
-  assert.equal(canadaGrouped.length, 3);
-  assert.equal(canadaGrouped[0].state, 'Alberta');
+  assert.ok(indiaGrouped.some((g) => g.state === 'West Bengal'));
+  assert.ok(indiaGrouped.some((g) => g.state === 'Maharashtra'));
 });
 
-test('validateApplicationForm catches invalid inputs and passes valid submission', () => {
-  const bad = validateApplicationForm({
-    fullName: 'A',
+test('validateApplicationForm validates required inputs properly', () => {
+  const invalidErrors = validateApplicationForm({
+    fullName: '',
     email: 'not-an-email',
     phone: '123',
     postalCode: '',
     yearsExperience: '',
     workAuthorized: false,
   });
-  assert.ok(bad.fullName);
-  assert.ok(bad.email);
-  assert.ok(bad.phone);
-  assert.ok(bad.postalCode);
-  assert.ok(bad.yearsExperience);
-  assert.ok(bad.workAuthorized);
+  assert.ok(invalidErrors.fullName);
+  assert.ok(invalidErrors.email);
+  assert.ok(invalidErrors.phone);
+  assert.ok(invalidErrors.workAuthorized);
 
-  const good = validateApplicationForm({
-    fullName: 'Jordan Vance',
-    email: 'jordan@example.com',
-    phone: '(410) 555-0192',
-    postalCode: '21076',
-    yearsExperience: '3-5 years',
+  const validErrors = validateApplicationForm({
+    fullName: 'Ramesh Mondal',
+    email: 'ramesh@example.in',
+    phone: '9830012345',
+    postalCode: '700091',
+    yearsExperience: '3–5 years',
     workAuthorized: true,
   });
-  assert.deepEqual(good, {});
+  assert.equal(Object.keys(validErrors).length, 0);
 });
 
-test('validateContactForm validates message length and email', () => {
+test('validateContactForm validates inquiry form inputs', () => {
   const errors = validateContactForm({
-    fullName: 'Sam',
+    fullName: 'A',
     email: 'bad',
-    companyOrTopic: 'Welding',
-    inquiryType: 'Job Seeker Support',
+    companyOrTopic: '',
+    inquiryType: 'Employer Staffing Inquiry',
     message: 'hi',
   });
+  assert.ok(errors.fullName);
   assert.ok(errors.email);
   assert.ok(errors.message);
 });

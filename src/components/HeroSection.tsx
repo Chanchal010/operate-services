@@ -47,16 +47,16 @@ export function HeroSection({ onExploreSolutions, onFindJob }: HeroSectionProps)
       <div className="relative z-10 max-w-[1600px] mx-auto w-full px-6 sm:px-10 lg:px-16 pt-20 pb-36 sm:pt-28 sm:pb-44 lg:pt-36 lg:pb-52">
         <div className="max-w-2xl lg:max-w-3xl">
           <h1
-            className="text-5xl sm:text-7xl lg:text-[84px] xl:text-[96px] font-extrabold uppercase tracking-tight leading-[0.95] text-white"
+            className="text-4xl sm:text-6xl lg:text-[72px] xl:text-[82px] font-extrabold uppercase tracking-tight leading-[0.98] text-white"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            OperateServices Staffing &amp; Services
+            PSARA Security, IFM &amp; Bulk B2B Workforce
           </h1>
           <p className="mt-5 text-2xl sm:text-3xl lg:text-4xl font-semibold text-white/95 leading-snug">
-            Powering Businesses &amp; Advancing Careers
+            West Bengal Priority &amp; Pan-India Enterprise Deployment
           </p>
-          <p className="mt-5 text-lg sm:text-xl text-slate-200 leading-relaxed max-w-xl">
-            Drive toward a more productive and powerful future with North America’s most trusted staffing agency and services provider.
+          <p className="mt-5 text-lg sm:text-xl text-slate-200 leading-relaxed max-w-2xl">
+            Deploy PSARA-licensed security guards, mechanized facility teams, warehouse Hamali loaders, and CLRA-compliant plant workers across Kolkata, Dankuni, Haldia, Durgapur &amp; 852+ cities.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-5">
@@ -65,7 +65,7 @@ export function HeroSection({ onExploreSolutions, onFindJob }: HeroSectionProps)
               onClick={onExploreSolutions}
               className="inline-flex items-center gap-3 px-8 py-4 rounded-full border-2 border-[#F09200] text-[#F09200] hover:bg-[#F09200] hover:text-[#001C36] text-base sm:text-lg font-bold transition-all shadow-md whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>I&apos;m Looking For Solutions</span>
+              <span>Explore B2B Services &amp; SLAs</span>
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </button>
             <button
@@ -73,7 +73,7 @@ export function HeroSection({ onExploreSolutions, onFindJob }: HeroSectionProps)
               onClick={onFindJob}
               className="inline-flex items-center gap-3 px-8 py-4 rounded-full border-2 border-white text-white hover:bg-white hover:text-[#001C36] text-base sm:text-lg font-bold transition-all shadow-md whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>I&apos;m Looking For A Job</span>
+              <span>Hire Bulk Crew &amp; Staff</span>
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>

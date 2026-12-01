@@ -17,21 +17,21 @@ export interface WorkWithUsFormValues {
 export type FormFieldErrors = Partial<Record<keyof WorkWithUsFormValues, string>>;
 
 export const STAFFING_NEEDS_AREAS: string[] = [
-  'Aviation & Airport Operations',
-  'Construction',
-  'Distribution & Logistics',
-  'Facilities & Maintenance',
-  'Manufacturing & Production',
+  'PSARA Security & Gate Guarding',
+  'Warehouse Loading & Hamali Crews',
+  'Industrial Factory & Karkhana Workers',
+  'Commercial Housekeeping & Office Support',
+  'HT/LT Electricians, Plumbers & HVAC Techs',
 ];
 
 export const OUTSOURCED_SERVICES_AREAS: string[] = [
-  'Automation, Robotics and Installation Services',
-  'Comprehensive Maintenance Services',
-  'Construction Support Services',
-  'Facilities Management',
-  'General Conditions',
-  'Manufacturing Support Services',
-  'Prefabrication, Assembly and Installation',
+  'Integrated Facility Management (IFM)',
+  'Mechanized Corporate Housekeeping (Soft FM ROI)',
+  'Third-Party CLRA Payroll & Statutory Compliance',
+  'On-Premise Warehouse Workforce Management',
+  'Commercial Shifting & Machinery Rigging',
+  'GeM & Govt/PSU Security Tender Deployment',
+  'Horticulture & Industrial Campus Upkeep',
 ];
 
 export function getAreaOfNeedOptions(inquiryType: InquiryType): string[] {
@@ -59,7 +59,7 @@ export function validateWorkWithUsForm(values: WorkWithUsFormValues): FormFieldE
     errors.company = 'Company is required.';
   }
   if (!values.postalCode.trim() || values.postalCode.trim().length < 3) {
-    errors.postalCode = 'Valid Postal Code is required.';
+    errors.postalCode = 'Valid PIN / Postal Code is required.';
   }
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!values.businessEmail.trim() || !emailRegex.test(values.businessEmail.trim())) {

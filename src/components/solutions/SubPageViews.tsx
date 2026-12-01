@@ -14,48 +14,48 @@ interface SubPageViewsProps {
 const SAMPLE_JOBS = [
   {
     id: 'j1',
-    title: 'Industrial Maintenance Technician — 2nd Shift',
-    location: 'Columbus, OH',
-    category: 'Skilled Trades',
-    pay: '$31–$36/hr',
+    title: 'PSARA Industrial Security Guard — Gate Control',
+    location: 'Dankuni, WB',
+    category: 'PSARA Security',
+    pay: '₹14,500–₹18,500/mo',
   },
   {
     id: 'j2',
-    title: 'CNC Machinist (Setup & Operate)',
-    location: 'Charlotte, NC',
-    category: 'Manufacturing',
-    pay: '$28–$34/hr',
+    title: 'ITI Licensed HT/LT Electrician & DG Operator',
+    location: 'Salt Lake Sector V, Kolkata',
+    category: 'Industrial Factory & MEP',
+    pay: '₹21,000–₹27,000/mo',
   },
   {
     id: 'j3',
-    title: 'Commercial Construction Site Coordinator',
-    location: 'Dallas, TX',
-    category: 'Construction',
-    pay: '$29–$35/hr',
+    title: 'Mechanized Housekeeping & Sanitization Supervisor',
+    location: 'Rajarhat New Town, WB',
+    category: 'Facility Management & IFM',
+    pay: '₹15,000–₹19,500/mo',
   },
   {
     id: 'j4',
-    title: 'Distribution Reach-Truck Forklift Operator',
-    location: 'Indianapolis, IN',
-    category: 'Distribution & Logistics',
-    pay: '$22–$25/hr',
+    title: 'Forklift & Reach Truck MHE Operator',
+    location: 'Uluberia NH-16, WB',
+    category: 'Warehouse & Logistics',
+    pay: '₹17,500–₹22,500/mo',
   },
   {
     id: 'j5',
-    title: 'A&P Aviation Maintenance Mechanic',
-    location: 'Savannah, GA',
-    category: 'Aviation',
-    pay: '$36–$44/hr',
+    title: 'Warehouse Loader / Unloader (Hamali Team)',
+    location: 'Bhiwandi / Chakan, MH',
+    category: 'Warehouse & Logistics',
+    pay: '₹16,000–₹20,500/mo',
   },
 ];
 
 const OFFICE_LOCATIONS = [
-  { city: 'Hanover, MD (Corporate HQ)', region: 'Northeast', phone: '(410) 579-4000' },
-  { city: 'Chicago, IL', region: 'Midwest', phone: '(312) 555-0148' },
-  { city: 'Dallas, TX', region: 'South', phone: '(214) 555-0193' },
-  { city: 'Charlotte, NC', region: 'Southeast', phone: '(704) 555-0162' },
-  { city: 'Phoenix, AZ', region: 'West', phone: '(602) 555-0184' },
-  { city: 'Toronto, ON', region: 'Canada', phone: '(416) 555-0129' },
+  { city: 'Kolkata Sector V (HQ)', region: 'West Bengal', phone: '+91 33 4000 8900' },
+  { city: 'Dankuni & Uluberia NH-16/19', region: 'West Bengal', phone: '+91 33 4000 8905' },
+  { city: 'Durgapur & Haldia Steel/Dock', region: 'West Bengal', phone: '+91 343 254 8900' },
+  { city: 'Pune Chakan MIDC & Bhiwandi', region: 'Maharashtra', phone: '+91 20 4800 8900' },
+  { city: 'Bengaluru Peenya & Hoskote', region: 'Karnataka', phone: '+91 80 4700 8900' },
+  { city: 'Delhi NCR / Manesar', region: 'Pan-India', phone: '+91 11 4500 8900' },
 ];
 
 export function SubPageViews({
@@ -123,12 +123,11 @@ export function SubPageViews({
                 aria-label="Filter jobs by trade category"
                 className="rounded-full bg-white text-[#081C31] px-5 py-3.5 text-sm font-semibold focus:outline-2 focus:outline-[#F09200] cursor-pointer"
               >
-                <option value="All">All Categories</option>
-                <option value="Skilled Trades">Skilled Trades</option>
-                <option value="Manufacturing">Manufacturing</option>
-                <option value="Construction">Construction</option>
-                <option value="Distribution & Logistics">Distribution &amp; Logistics</option>
-                <option value="Aviation">Aviation</option>
+                <option value="All">All Verticals</option>
+                <option value="PSARA Security">PSARA Security</option>
+                <option value="Facility Management & IFM">Facility Management &amp; IFM</option>
+                <option value="Warehouse & Logistics">Warehouse &amp; Logistics</option>
+                <option value="Industrial Factory & MEP">Industrial Factory &amp; MEP</option>
               </select>
             </div>
           </div>
@@ -180,7 +179,7 @@ export function SubPageViews({
   }
 
   if (pageId === 'locations') {
-    const regions = ['All', 'Northeast', 'Midwest', 'South', 'Southeast', 'West', 'Canada'];
+    const regions = ['All', 'West Bengal', 'Maharashtra', 'Karnataka', 'Pan-India'];
     const offices = OFFICE_LOCATIONS.filter(
       (o) => regionFilter === 'All' || o.region === regionFilter
     );
@@ -282,7 +281,7 @@ export function SubPageViews({
               </div>
             </div>
             <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-              Access timesheets, benefits, W-2 tax documents, direct deposit preferences, and assignment details.
+              Access digital attendance sheets, ESIC medical cards, UAN EPF passbooks, and monthly salary slips.
             </p>
             <form
               className="mt-8 space-y-5"

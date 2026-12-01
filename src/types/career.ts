@@ -6,16 +6,16 @@ export type RoutePath =
   | '/solutions';
 
 export type SpecializationCategory =
-  | 'Aviation & Airport Operations'
-  | 'Construction'
-  | 'Distribution & Logistics'
-  | 'Facilities & Maintenance'
-  | 'Manufacturing & Production'
+  | 'PSARA Security & Safety'
+  | 'Facility Management & IFM'
+  | 'Warehouse & Logistics'
+  | 'Industrial Factory & MEP'
+  | 'Payroll & Contract Staffing'
   | 'Internal Corporate';
 
 export type EmploymentType = 'Contract' | 'Contract-to-Hire' | 'Direct Placement';
 export type ShiftType = '1st Shift' | '2nd Shift' | '3rd Shift' | 'Rotating';
-export type CountryCode = 'United States' | 'Canada' | 'United Kingdom';
+export type CountryCode = 'India';
 
 export interface NavChildItem {
   id: string;
@@ -47,7 +47,7 @@ export interface JobListing {
   country: CountryCode;
   payMin: number;
   payMax: number;
-  payUnit: 'hr' | 'yr';
+  payUnit: 'hr' | 'mo' | 'yr';
   shift: ShiftType;
   employmentType: EmploymentType;
   postedDaysAgo: number;
@@ -72,7 +72,7 @@ export interface OfficeLocation {
   hours: string;
   specializations: SpecializationCategory[];
   openJobsCount: number;
-  region: 'West' | 'Midwest' | 'South' | 'Northeast' | 'Canada' | 'Europe';
+  region: 'West Bengal' | 'Maharashtra' | 'Karnataka' | 'Delhi NCR' | 'Tamil Nadu' | 'Pan-India';
 }
 
 export interface SpecializationDetail {

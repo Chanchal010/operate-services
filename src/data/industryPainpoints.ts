@@ -1,7 +1,6 @@
 /**
  * src/data/industryPainpoints.ts
- * Enterprise Industry Risk Profiles, Safety Regulations & Operational Pain Points
- * Powers dynamic local injection vector for OperateServices PSEO
+ * Indian B2B Statutory Compliance Frameworks & Operational Risk Profiles
  */
 
 export interface IndustryRiskProfile {
@@ -16,121 +15,105 @@ export interface IndustryRiskProfile {
 
 export const INDUSTRY_RISK_PROFILES: Record<string, IndustryRiskProfile> = {
   petrochemical: {
-    sector: 'Petrochemical & Refining',
+    sector: 'Petrochemical, Refinery & Dock Terminals',
     criticalHazards: [
-      'Volatile organic compounds (VOC) and H2S gas exposure',
-      'High-pressure steam and hydrocarbon line leaks during hot work',
-      'Confined space atmospheric hazards in distillation columns and storage tanks',
+      'Flammable vapour and tank-farm boundary breaches in restricted zones',
+      'Unauthorized hot-work or uninspected contractor entry inside tank dykes',
+      'Heavy drum & FIBC bag handling strains along port loading jetties',
     ],
     complianceFramework: [
-      'OSHA 1910.119 (Process Safety Management of Highly Hazardous Chemicals)',
-      'API 570 Piping Inspection & API 653 Tank Maintenance Standards',
-      'TWIC (Transportation Worker Identification Credential) Port Security',
+      'PSARA Act 2005 Valid State Security Agency License & Police PCC',
+      'Factories Act 1948 Section 41A–H Hazardous Process Safety Compliance',
+      'CLRA 1970 Principal Employer Liability & Mandatory EPF/ESIC Coverage',
     ],
-    typicalDowntimeCostPerHour: '$45,000 – $120,000 / hour',
-    mitigationStrategy: 'Deploy only DISA-cleared, drug-tested welders and pipefitters with certified continuous atmospheric monitoring and dedicated hole-watch attendants.',
-    kpisGuaranteed: ['Zero OSHA Recordable Incidents', '100% DISA / TWIC Clearance Prior to Gate Arrival', '< 0.5% Radiographic Weld Reject Rate'],
+    typicalDowntimeCostPerHour: '₹3,50,000 – ₹12,00,000 / hour',
+    mitigationStrategy: 'Deploy Ex-Servicemen safety supervisors, ATEX-aware gate guards, and licensed forklift operators backed by daily breathalyzer and Police PCC checks.',
+    kpisGuaranteed: ['Zero Unverified Gate Entries', '100% ESIC & Workmen Compensation Coverage', '< 4h Emergency Guard Replacement SLA'],
     procurementChecklist: [
-      'Proof of current DISA drug & alcohol pool membership',
-      'TWIC credentials verified on biometric card readers',
-      'ASME Section IX 6G pipe weld qualification test coupons on file',
-      'Current safety manual and OSHA 300A logs for the past 3 consecutive years',
-    ],
-  },
-  aerospace: {
-    sector: 'Aerospace & Aviation Operations',
-    criticalHazards: [
-      'Foreign Object Debris (FOD) contamination in jet engine intakes and flight control bays',
-      'Aircraft on Ground (AOG) severe revenue loss due to technician shortages',
-      'Non-conforming torque or fastener fatigue in pressurized cabin assemblies',
-    ],
-    complianceFramework: [
-      'FAA Part 145 Certified Repair Station Personnel Requirements',
-      'AS9100D Aerospace Quality Management System Standards',
-      'FAA DOT Drug & Alcohol Mandatory Testing Program (14 CFR Part 120)',
-    ],
-    typicalDowntimeCostPerHour: '$25,000 – $80,000 / hour (AOG)',
-    mitigationStrategy: 'Rigid shadow-board tool accountability, FAA logbook verification, and pre-badged SIDA mechanics ready for on-demand tarmac deployment.',
-    kpisGuaranteed: ['Zero FOD Incidents Guarantee', '100% Verified FAA Airframe & Powerplant Certifications', '4-Hour Emergency AOG Dispatch SLA'],
-    procurementChecklist: [
-      'Active FAA A&P certificate verification on FAA airmen registry',
-      'Pre-cleared 10-year FBI fingerprint background check for SIDA badge',
-      'Documented tooling calibration records traceable to NIST standards',
-      'Compliance with AS9100 counterfeit part avoidance procedures',
-    ],
-  },
-  automotive: {
-    sector: 'Automotive & Advanced Stamping',
-    criticalHazards: [
-      'Stamping press pinch point and high-tonnage mechanical hydraulic failures',
-      'Robotic welding cell interlock bypasses and flash burns',
-      'High-speed assembly line stoppages cascading across Tier-1 supply chains',
-    ],
-    complianceFramework: [
-      'IATF 16949 Automotive Quality Management Standards',
-      'OSHA 1910.217 Mechanical Power Presses & Machine Guarding',
-      'NFPA 79 Electrical Standard for Industrial Machinery',
-    ],
-    typicalDowntimeCostPerHour: '$50,000 – $150,000 / hour',
-    mitigationStrategy: 'On-site cross-trained multi-craft mechanics and automated shift relief rosters ensuring continuous stamping and robotic welding throughput.',
-    kpisGuaranteed: ['99.8% Shift Fill Rate', 'Zero Machine Guarding Violations', '< 15-Minute Response Time to Unscheduled Press Faults'],
-    procurementChecklist: [
-      'Documented Lockout/Tagout (LOTO) authorized personnel certifications',
-      'Fanuc/ABB robotic programming safety certificates',
-      'Comprehensive General Liability and Umbrella Insurance ($10M+ coverage)',
-      'Proven Tier-1 JIT (Just-In-Time) labor continuity plan',
+      'Valid PSARA license covering operational district',
+      'Updated EPF TRRN & ESIC Challan remittance proofs',
+      'Signed Police Character Certificate (PCC) per deployed guard',
+      'Hazardous PPE & fire-watch drill logbooks',
     ],
   },
   logistics: {
-    sector: 'Logistics, Warehousing & E-Commerce',
+    sector: 'Warehousing, 3PL Logistics & Cold Chain Hubs',
     criticalHazards: [
-      'Forklift-pedestrian collisions at high-density blind intersections',
-      'Ergonomic musculoskeletal injuries from repetitive manual carton loading',
-      'Severe seasonal peak turnover causing trailer detention fees and SLA penalties',
+      'High absenteeism causing 32-ft container detention and missed e-commerce cutoffs',
+      'Material pilferage during night-shift loading and unverified gate dispatch',
+      'Forklift-pedestrian dock collisions in high-throughput cross-dock lanes',
     ],
     complianceFramework: [
-      'OSHA 1910.178 Powered Industrial Trucks Safety Standard',
-      'ANSI/ITSDF B56.1 Safety Standard for Low Lift and High Lift Trucks',
-      'Department of Transportation (DOT) Dock Safety & Wheel Chocking Regulations',
+      'Contract Labour (Regulation & Abolition) Act Form V & XIII Compliance',
+      'West Bengal / State Minimum Wages Act Zone A & B Schedules',
+      'EPF Section 7A & ESIC 3.25% Employer Remittance Compliance',
     ],
-    typicalDowntimeCostPerHour: '$15,000 – $40,000 / hour (Trailer Detention & Missed Sort Windows)',
-    mitigationStrategy: 'Embedded on-premise coordinators, digital telematics speed tracking, structured warm-up stretches, and certified equipment operators.',
-    kpisGuaranteed: ['< 85-Minute Average Trailer Unload Time', 'Zero Forklift Tip-Overs or Structural Rack Collisions', '100% OSHA 1910.178 Operator Badge Compliance'],
+    typicalDowntimeCostPerHour: '₹75,000 – ₹2,50,000 / hour (Vehicle Detention)',
+    mitigationStrategy: 'Dedicated on-site muster supervisors with 15% bench pool, weighbridge security integration, and pre-tested forklift operators.',
+    kpisGuaranteed: ['99.4% Daily Shift Roster Fill Rate', 'Zero Unaccounted Gate Dispatch', '100% Bank NEFT Wage Payment by 7th'],
     procurementChecklist: [
-      'OSHA 1910.178 formal classroom and practical driving evaluation records',
-      'Workers’ Compensation Experience Modification Rate (EMR) below 0.85',
-      'Daily breathalyzer and random screening protocols',
-      'WMS integration capability for digital performance KPI tracking',
+      'Proof of state CLRA Labour License matching sanctioned headcount',
+      'Verified LMV/HMV license & rack test record for MHE operators',
+      'Minimum wage compliance sheet showing zero illegal undercutting',
+      'ESIC Pehchan cards active prior to day-one gate punch',
     ],
   },
-  semiconductor: {
-    sector: 'Semiconductor & Cleanroom Manufacturing',
+  manufacturing: {
+    sector: 'Heavy Engineering, Steel & Continuous Manufacturing',
     criticalHazards: [
-      'Ultra-pure chemical gas line leaks (silane, arsine, phosphine)',
-      'Microscopic particulate contamination ruining wafer yields (ISO Class 3/4 cleanrooms)',
-      'Electrostatic Discharge (ESD) catastrophic failures on micro-electronics',
+      'Electric arc-flash & transformer panel faults during shift handovers',
+      'Unregistered contract workers triggering Principal Employer labour notices',
+      'Shop-floor housekeeping oil/scrap slip hazards and 5S non-compliance',
     ],
     complianceFramework: [
-      'SEMI S2 Environmental, Health, and Safety Guideline for Semiconductor Equipment',
-      'ISO 14644-1 Cleanrooms and Associated Controlled Environments',
-      'OSHA 1910.120 Hazardous Waste Operations and Emergency Response (HAZWOPER)',
+      'Factories Act 1948 & State Factories Rules Safety Registers',
+      'WB State Licensing Board Wireman Permit (for HT/LT Electricians)',
+      'PSARA Gate Security + EPF/ESIC Zero-Default Statutory Guarantee',
     ],
-    typicalDowntimeCostPerHour: '$100,000 – $300,000 / hour',
-    mitigationStrategy: 'Cleanroom protocol certified technicians, high-purity orbital welders, and strict ESD apparel auditing at all gowning airlocks.',
-    kpisGuaranteed: ['Zero Protocol Contamination Violations', '100% Orbital TIG Weld Helium Mass Spectrometer Leak-Test Pass Rate', 'Continuous Cleanroom Garb Compliance'],
+    typicalDowntimeCostPerHour: '₹2,00,000 – ₹8,50,000 / hour',
+    mitigationStrategy: 'ITI-certified MEP technicians following strict LOTO protocols alongside PSARA gate control and statutory third-party payroll shielding.',
+    kpisGuaranteed: ['Zero PE Show-Cause Notices', '100% LOTO & Insulated PPE Adherence', 'Sub-24h Technical Backfill SLA'],
     procurementChecklist: [
-      'ISO 14644 cleanroom protocol certification records',
-      'High-purity orbital welding certifications on 316L VIM/VAR tubing',
-      'Comprehensive cleanroom behavioral and gowning training logs',
-      'Non-disclosure agreements and IP security protocols signed by all staff',
+      'Valid ITI trade certificates and Electrical Wireman permits',
+      '3-month historical EPF ECR & ESIC payment acknowledgements',
+      'Bank-verified muster roll and statutory Bonus/LWF provisioning',
+      'Site-specific ESIC accident escalation & emergency tie-up SOP',
+    ],
+  },
+  cleanroom: {
+    sector: 'IT/ITES Campuses, Pharma Cleanrooms & Hospitals',
+    criticalHazards: [
+      'Cross-contamination or improper biomedical/chemical waste segregation',
+      'Unauthorized visitor tailgating in 24/7 SEZ data centers and lobbies',
+      'Chiller & AHU uptime degradation impacting server or GMP temperatures',
+    ],
+    complianceFramework: [
+      'ISO 9001:2015, ISO 14001 & ISO 45001 Integrated Management Systems',
+      'Bio-Medical Waste Management Rules & MSDS Chemical Safety',
+      'Shops & Establishments + PSARA Security & ESIC Mandatory Compliance',
+    ],
+    typicalDowntimeCostPerHour: '₹1,50,000 – ₹6,00,000 / hour',
+    mitigationStrategy: 'GMP-trained mechanized housekeeping crews using color-coded HEPA tools, VMS lobby guards, and licensed HVAC/BMS operators.',
+    kpisGuaranteed: ['> 98% Monthly SLAs Score', '100% Biodegradable MSDS Chemicals', '24x7 HVAC & DG Log Integrity'],
+    procurementChecklist: [
+      'ISO 9001 & ISO 45001 audited certification copies',
+      'Police verification certificates for all campus guards & night janitors',
+      'Equipment deployment list (ride-on scrubbers, single-disc machines)',
+      'Comprehensive Public Liability & Employee Compensation coverage',
     ],
   },
 };
 
 export function getIndustryRiskProfile(sectorKey: string): IndustryRiskProfile {
   const clean = sectorKey.toLowerCase();
-  for (const [k, v] of Object.entries(INDUSTRY_RISK_PROFILES)) {
-    if (clean.includes(k)) return v;
+  if (clean.includes('petro') || clean.includes('port') || clean.includes('maritime')) {
+    return INDUSTRY_RISK_PROFILES.petrochemical;
   }
-  return INDUSTRY_RISK_PROFILES.manufacturing || INDUSTRY_RISK_PROFILES.logistics;
+  if (clean.includes('it') || clean.includes('cleanroom') || clean.includes('pharma') || clean.includes('hospital')) {
+    return INDUSTRY_RISK_PROFILES.cleanroom;
+  }
+  if (clean.includes('logistic') || clean.includes('warehouse') || clean.includes('3pl')) {
+    return INDUSTRY_RISK_PROFILES.logistics;
+  }
+  return INDUSTRY_RISK_PROFILES.manufacturing;
 }

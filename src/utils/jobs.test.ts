@@ -77,8 +77,10 @@ test('filterJobs matches city, state, or zip and category filter', () => {
 });
 
 test('formatHourlyRange formats range and single rate cleanly', () => {
-  assert.equal(formatHourlyRange(26, 32), '$26–$32/hr');
-  assert.equal(formatHourlyRange(30, 30), '$30/hr');
+  assert.equal(formatHourlyRange(26, 32), '₹26–₹32/hr');
+  assert.equal(formatHourlyRange(30, 30), '₹30/hr');
+  assert.equal(formatHourlyRange(14500, 18500), '₹14,500–₹18,500/mo');
+  assert.equal(formatHourlyRange(22000, 22000), '₹22,000/mo');
 });
 
 test('validateApplicationForm rejects invalid inputs and accepts valid data', () => {

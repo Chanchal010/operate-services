@@ -5,10 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronDown, ChevronUp, Globe, Menu, X } from 'lucide-react';
 import { OperateServicesLogo } from './OperateServicesLogo';
-import {
-  LOCALE_OPTIONS,
-  type LocaleOption,
-} from '@/data/solutionsData';
+import { LOCALE_OPTIONS } from '@/data/solutionsData';
 
 export interface HeaderProps {
   onNavigateSection?: (sectionId: string) => void;
@@ -19,16 +16,15 @@ export interface HeaderProps {
   onSelectCategory?: (category: string) => void;
 }
 
-type MenuKey = 'career-paths' | 'specializations' | 'insights' | 'about';
+type MenuKey = 'b2b-services' | 'govt-psu' | 'bulk-hiring' | 'about';
 
 interface NavColumn {
   heading?: string;
   items: {
     id: string;
     label: string;
-    category?: string;
-    keyword?: string;
-    view?: string;
+    href: string;
+    desc?: string;
   }[];
 }
 
@@ -36,97 +32,225 @@ interface MenuDefinition {
   id: MenuKey;
   label: string;
   title: string;
+  featuredLink?: { label: string; href: string };
   columns: NavColumn[];
 }
 
 const MENUS_CONFIG: MenuDefinition[] = [
   {
-    id: 'career-paths',
-    label: 'CAREER PATHS',
-    title: 'CAREER PATHS',
+    id: 'b2b-services',
+    label: 'B2B SERVICES',
+    title: 'PSARA SECURITY, IFM & INDUSTRIAL MANPOWER',
+    featuredLink: { label: 'View All 26 Services →', href: '/services' },
     columns: [
       {
-        heading: 'Skilled Trades',
+        heading: 'PSARA Security & IFM',
         items: [
-          { id: 'maint-tech', label: 'Industrial Maintenance Technician', keyword: 'Maintenance Mechanic', category: 'Skilled Trades' },
-          { id: 'cnc-mach', label: 'CNC Machinist & Toolmaker', keyword: 'CNC', category: 'Manufacturing' },
-          { id: 'welder', label: 'MIG / TIG Welder & Fabricator', keyword: 'Welder', category: 'Skilled Trades' },
-          { id: 'electrician', label: 'Licensed Electrician & Journeyman', keyword: 'Electrician', category: 'Skilled Trades' },
+          {
+            id: 'security-safety',
+            label: 'Security & Safety Services',
+            href: '/services/security-safety',
+            desc: 'PSARA-licensed industrial gate & unarmed/armed guarding',
+          },
+          {
+            id: 'housekeeping',
+            label: 'Mechanized Housekeeping',
+            href: '/services/housekeeping',
+            desc: 'Scrubber-driers, GMP cleanrooms & corporate janitorial',
+          },
+          {
+            id: 'ifm',
+            label: 'Integrated Facility Management (IFM)',
+            href: '/services/integrated-facility-management',
+            desc: 'Single-vendor guarding + Soft FM + MEP + horticulture',
+          },
+          {
+            id: 'horticulture',
+            label: 'Campus Horticulture & Grounds',
+            href: '/services/horticulture',
+            desc: 'Landscaping, nursery & green-belt site maintenance',
+          },
         ],
       },
       {
-        heading: 'Operations & Logistics',
+        heading: 'Blue-Collar & MEP Trades',
         items: [
-          { id: 'warehouse', label: 'Warehouse & Fulfillment Specialist', keyword: 'Warehouse', category: 'Distribution & Logistics' },
-          { id: 'assembly', label: 'Manufacturing & Assembly Operator', keyword: 'Assembler', category: 'Manufacturing' },
-          { id: 'heavy-equip', label: 'Heavy Equipment Operator', keyword: 'Equipment', category: 'Construction' },
-          { id: 'aviation-mech', label: 'A&P Aviation Maintenance Mechanic', keyword: 'Aviation', category: 'Aviation' },
+          {
+            id: 'loading-unloading',
+            label: 'Warehouse Loading & Unloading (Hamali)',
+            href: '/services/loading-unloading-labour',
+            desc: 'Dedicated container gangs across NH-16 & NH-19',
+          },
+          {
+            id: 'warehouse-supply',
+            label: 'Warehouse Manpower & Reach Truck',
+            href: '/services/warehouse-manpower-supply',
+            desc: 'Forklift operators, pickers, packers & dock clerks',
+          },
+          {
+            id: 'factory-workers',
+            label: 'Industrial Factory & Karkhana Workers',
+            href: '/services/industrial-factory-workers',
+            desc: 'Shift production helpers, welders, fitters & loaders',
+          },
+          {
+            id: 'mep-trades',
+            label: 'HT/LT Electricians, HVAC & Plumbing',
+            href: '/services/industrial-electrician-contractors',
+            desc: 'Licensed wiremen, chiller ops, DG & STP technicians',
+          },
         ],
       },
     ],
   },
   {
-    id: 'specializations',
-    label: 'SPECIALIZATIONS',
-    title: 'SPECIALIZATIONS',
+    id: 'govt-psu',
+    label: 'GOVT & COMPLIANCE',
+    title: 'PROCUREMENT, RATE CARDS & STATUTORY SHIELD',
+    featuredLink: { label: 'Open Procurement Center →', href: '/procurement' },
     columns: [
       {
+        heading: 'Procurement & Calculators',
         items: [
-          { id: 'aviation-jobs', label: 'Aviation & Airport Operations Jobs', category: 'Aviation' },
-          { id: 'construction-jobs', label: 'Construction Jobs', category: 'Construction' },
-          { id: 'distribution-jobs', label: 'Distribution & Logistics Jobs', category: 'Distribution & Logistics' },
+          {
+            id: 'rate-calculator',
+            label: 'Statutory Rate Card Calculator',
+            href: '/rate-card-calculator',
+            desc: 'Live WB Zone A/B, MH & KA wages + EPF 13% + ESIC 3.25%',
+          },
+          {
+            id: 'agency-comparison',
+            label: 'Agency Comparison Matrix',
+            href: '/procurement/agency-comparison',
+            desc: 'PSARA, EPF, ESIC & SLA governance comparison',
+          },
+          {
+            id: 'tenders',
+            label: 'GeM & PSU Tender Readiness',
+            href: '/tenders',
+            desc: 'Audit-verified SAC 998525 & ISO 9001:2015 bids',
+          },
+          {
+            id: 'request-audit',
+            label: 'Book Site Compliance Audit',
+            href: '/request-audit',
+            desc: 'Principal Employer CLRA Form V & Section 7A review',
+          },
         ],
       },
       {
+        heading: 'Governance & Vault',
         items: [
-          { id: 'facilities-jobs', label: 'Facilities & Maintenance Jobs', category: 'Facilities & Maintenance' },
-          { id: 'manufacturing-jobs', label: 'Manufacturing & Production Jobs', category: 'Manufacturing' },
+          {
+            id: 'compliance',
+            label: 'PSARA, CLRA, EPF & ESIC Shield',
+            href: '/compliance',
+            desc: '100% pass-through NEFT & downloadable TRRN proofs',
+          },
+          {
+            id: 'credentials',
+            label: 'Statutory Credentials Vault',
+            href: '/credentials',
+            desc: 'PSARA licenses, ISO certificates & CA turnover docs',
+          },
+          {
+            id: 'wb-hubs',
+            label: 'West Bengal 23-District Hubs',
+            href: '/location/state/west-bengal',
+            desc: '147+ active industrial clusters across WB Zone A & B',
+          },
+          {
+            id: 'quote',
+            label: 'Get Custom B2B Site Quote',
+            href: '/quote',
+            desc: 'Turnkey manpower & guarding quote within 4 hours',
+          },
         ],
       },
     ],
   },
   {
-    id: 'insights',
-    label: 'INSIGHTS',
-    title: 'INSIGHTS',
+    id: 'bulk-hiring',
+    label: 'BULK WORKFORCE',
+    title: 'B2B BLUE-COLLAR MOBILIZATION & DEPLOYMENT',
+    featuredLink: { label: 'Hire Workers Hub →', href: '/hire-workers' },
     columns: [
       {
-        heading: 'Careers',
+        heading: 'Enterprise Hiring Hubs',
         items: [
-          { id: 'advancing-your-career', label: 'Advancing Your Career', view: 'advancing-your-career' },
-          { id: 'how-to-get-a-job', label: 'How to Get a Job', view: 'how-to-get-a-job' },
+          {
+            id: 'hire-workers',
+            label: 'Hire Verified Bulk Workers',
+            href: '/hire-workers',
+            desc: 'Browse 13 B2B trades across 575+ hubs nationwide',
+          },
+          {
+            id: 'for-companies',
+            label: 'For Companies (SLAs & Payroll)',
+            href: '/for-companies',
+            desc: 'Submit corporate shift manpower & IFM requirements',
+          },
+          {
+            id: 'for-contractors',
+            label: 'For EPC & Site Contractors',
+            href: '/for-contractors',
+            desc: 'Mobilize masons, welders, electricians & helpers rapidly',
+          },
+          {
+            id: 'post-job',
+            label: 'Post Bulk Manpower Requirement',
+            href: '/post-job',
+            desc: 'Fast-track requirement dispatch across India',
+          },
         ],
       },
       {
-        heading: 'Solutions',
+        heading: 'Directories & Roles',
         items: [
-          { id: 'workplace-management', label: 'Workforce Management', view: 'workplace-management' },
-          { id: 'how-to-hire', label: 'How to Hire', view: 'how-to-hire' },
-          { id: 'market-trends', label: 'Market Trends', view: 'market-trends' },
-          { id: 'white-papers', label: 'White Papers', view: 'white-papers' },
-          { id: 'case-studies', label: 'Case Studies', view: 'case-studies' },
+          {
+            id: 'jobs-board',
+            label: 'Open Trade & Security Deployments',
+            href: '/jobs',
+            desc: 'Search active roles by trade, shift & WB/India city',
+          },
+          {
+            id: 'directory',
+            label: 'Service & Location Directory',
+            href: '/directory',
+            desc: 'Explore city localities & trade clusters',
+          },
+          {
+            id: 'guides',
+            label: 'Hiring & Compliance Guides',
+            href: '/guides',
+            desc: 'Statutory playbooks for plant & warehouse managers',
+          },
         ],
       },
     ],
   },
   {
     id: 'about',
-    label: 'ABOUT US',
-    title: 'ABOUT US',
+    label: 'SECTORS & ABOUT',
+    title: 'INDUSTRY VERTICALS, INSIGHTS & COMPANY',
+    featuredLink: { label: 'Explore 15 Sectors →', href: '/sectors' },
     columns: [
       {
-        heading: 'News & Events',
+        heading: 'Sectors & Evidence',
         items: [
-          { id: 'news', label: 'News', view: 'news' },
-          { id: 'operateservices-in-the-media', label: 'OperateServices in the Media', view: 'operateservices-in-the-media' },
+          { id: 'sectors', label: '15 Industry Verticals', href: '/sectors' },
+          { id: 'case-studies', label: 'Enterprise Case Studies', href: '/case-studies' },
+          { id: 'insights', label: 'Labour Law & IFM Insights', href: '/insights' },
+          { id: 'clients', label: 'Client Roster & Sectors', href: '/clients' },
         ],
       },
       {
+        heading: 'Company & Locations',
         items: [
-          { id: 'diversity-equity-inclusion', label: 'Diversity, Equity and Inclusion', view: 'diversity-equity-inclusion' },
-          { id: 'corporate-social-responsibility', label: 'Corporate Social Responsibility', view: 'corporate-social-responsibility' },
-          { id: 'leadership', label: 'Leadership', view: 'leadership' },
-          { id: 'military-affairs', label: 'Military Affairs', view: 'military-affairs' },
+          { id: 'about-us', label: 'About OperateServices India', href: '/about' },
+          { id: 'pan-india-locations', label: 'Pan-India Hubs (852+ Cities)', href: '/location' },
+          { id: 'careers', label: 'Workforce Careers & Benefits', href: '/careers' },
+          { id: 'contact', label: 'Contact Kolkata HQ', href: '/contact' },
         ],
       },
     ],
@@ -134,17 +258,12 @@ const MENUS_CONFIG: MenuDefinition[] = [
 ];
 
 export function Header({
-  onNavigateSection,
-  onOpenLocations,
-  onOpenAbout,
   onOpenSearchJobs,
-  onOpenContact,
-  onSelectCategory,
 }: HeaderProps) {
   const router = useRouter();
   const [openMenuId, setOpenMenuId] = useState<MenuKey | null>(null);
   const [langOpen, setLangOpen] = useState(false);
-  const [activeLocale, setActiveLocale] = useState('us-en');
+  const [activeLocale, setActiveLocale] = useState('in-wb');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
 
@@ -202,76 +321,6 @@ export function Header({
     });
   };
 
-  const handleItemSelect = (item: { id: string; category?: string; keyword?: string; view?: string }) => {
-    setOpenMenuId(null);
-    setLangOpen(false);
-    setMobileOpen(false);
-
-    if (item.keyword) {
-      router.push(`/jobs?keyword=${encodeURIComponent(item.keyword)}`);
-      return;
-    }
-
-    if (item.category) {
-      if (onSelectCategory) {
-        onSelectCategory(item.category);
-      } else {
-        router.push(`/jobs?specialization=${encodeURIComponent(item.category)}`);
-      }
-      return;
-    }
-
-    if (item.view) {
-      const aboutViews = [
-        'news',
-        'operateservices-in-the-media',
-        'diversity-equity-inclusion',
-        'corporate-social-responsibility',
-        'leadership',
-        'military-affairs',
-      ];
-      if (aboutViews.includes(item.view)) {
-        router.push(`/about-us#${item.view}`);
-        return;
-      }
-      router.push(`/solutions?view=${item.view}`);
-      return;
-    }
-
-    router.push(`/solutions?view=${item.id}`);
-  };
-
-  const handleUtilityAction = (actionId: 'locations' | 'contact' | 'contractor-login' | 'employer') => {
-    setOpenMenuId(null);
-    setLangOpen(false);
-    setMobileOpen(false);
-
-    if (actionId === 'locations') {
-      if (onOpenLocations) {
-        onOpenLocations();
-      } else {
-        router.push('/locations');
-      }
-      return;
-    }
-    if (actionId === 'contact') {
-      if (onOpenContact) {
-        onOpenContact();
-      } else {
-        router.push('/solutions#contactus');
-      }
-      return;
-    }
-    if (actionId === 'contractor-login') {
-      router.push('/careers#contractors');
-      return;
-    }
-    if (actionId === 'employer') {
-      router.push('/solutions');
-      return;
-    }
-  };
-
   const activeMegaMenu = MENUS_CONFIG.find((m) => m.id === openMenuId) || null;
 
   return (
@@ -290,7 +339,6 @@ export function Header({
 
       <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-12">
         <div className="flex items-center justify-between h-20 sm:h-22 lg:h-24">
-          {/* Brand Logo */}
           <Link
             href="/"
             onClick={() => {
@@ -303,178 +351,106 @@ export function Header({
             <OperateServicesLogo variant="dark" />
           </Link>
 
-          {/* Desktop 2-Tier Navigation (Exact Screenshot Layout) */}
           <nav
             className="hidden lg:flex flex-col items-end justify-center gap-2.5"
             aria-label="Primary Navigation"
           >
             {/* Top Utility Row */}
-            <div className="flex items-center gap-6">
+            <div className="flex items-center gap-5">
               <Link
-                href="/locations"
-                onClick={(e) => {
-                  if (onOpenLocations) {
-                    e.preventDefault();
-                    setOpenMenuId(null);
-                    onOpenLocations();
-                  }
-                }}
-                className="text-[11px] font-semibold tracking-wider uppercase text-[#081C31] underline underline-offset-4 decoration-[#081C31]/60 hover:text-[#00558C] hover:decoration-[#00558C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                LOCATIONS
-              </Link>
-              <Link
-                href="/solutions#contactus"
-                onClick={(e) => {
-                  if (onOpenContact) {
-                    e.preventDefault();
-                    setOpenMenuId(null);
-                    onOpenContact();
-                  }
-                }}
-                className="text-[11px] font-semibold tracking-wider uppercase text-[#081C31] underline underline-offset-4 decoration-[#081C31]/60 hover:text-[#00558C] hover:decoration-[#00558C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                CONTACT US
-              </Link>
-              <Link
-                href="/careers#contractors"
+                href="/location/state/west-bengal"
                 onClick={() => setOpenMenuId(null)}
-                className="text-[11px] font-semibold tracking-wider uppercase text-[#081C31] underline underline-offset-4 decoration-[#081C31]/60 hover:text-[#00558C] hover:decoration-[#00558C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="text-[11px] font-semibold tracking-wider uppercase text-[#00558C] hover:text-[#001C36] transition-colors whitespace-nowrap shrink-0"
               >
-                CONTRACTOR LOGIN
+                WEST BENGAL HUBS
               </Link>
               <Link
-                href="/solutions"
+                href="/location"
                 onClick={() => setOpenMenuId(null)}
-                className="ml-1 px-4 py-1.5 rounded-full bg-[#F3F4F6] hover:bg-slate-200 text-[#475569] hover:text-[#081C31] text-[11px] font-semibold tracking-wider uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="text-[11px] font-semibold tracking-wider uppercase text-[#081C31] underline underline-offset-4 decoration-[#081C31]/60 hover:text-[#00558C] transition-colors whitespace-nowrap shrink-0"
               >
-                I&apos;M AN EMPLOYER
+                852+ LOCATIONS
+              </Link>
+              <Link
+                href="/rate-card-calculator"
+                onClick={() => setOpenMenuId(null)}
+                className="text-[11px] font-semibold tracking-wider uppercase text-[#081C31] underline underline-offset-4 decoration-[#081C31]/60 hover:text-[#00558C] transition-colors whitespace-nowrap shrink-0"
+              >
+                RATE CALCULATOR
+              </Link>
+              <Link
+                href="/request-audit"
+                onClick={() => setOpenMenuId(null)}
+                className="text-[11px] font-semibold tracking-wider uppercase text-[#081C31] underline underline-offset-4 decoration-[#081C31]/60 hover:text-[#00558C] transition-colors whitespace-nowrap shrink-0"
+              >
+                REQUEST AUDIT
+              </Link>
+              <Link
+                href="/for-companies"
+                onClick={() => setOpenMenuId(null)}
+                className="ml-1 px-4 py-1.5 rounded-full bg-[#F09200] hover:bg-[#d98300] text-[#001C36] text-[11px] font-bold tracking-wider uppercase transition-colors whitespace-nowrap shrink-0"
+              >
+                FOR COMPANIES (B2B)
               </Link>
             </div>
 
             {/* Bottom Main Navigation Row */}
-            <div className="flex items-center gap-8">
-              {/* SEARCH JOBS */}
+            <div className="flex items-center gap-7">
               <Link
-                href="/jobs"
+                href="/hire-workers"
                 onClick={(e) => {
                   setOpenMenuId(null);
-                  if (onOpenSearchJobs) {
+                  if (onOpenSearchJobs && window.location.pathname === '/jobs') {
                     e.preventDefault();
                     onOpenSearchJobs();
                   }
                 }}
-                className="py-1 text-[14px] font-bold tracking-wide uppercase text-[#081C31] hover:text-[#00558C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="py-1 text-[13.5px] font-bold tracking-wide uppercase text-[#081C31] hover:text-[#00558C] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
-                SEARCH JOBS
+                HIRE STAFF
               </Link>
 
-              {/* CAREER PATHS Dropdown */}
-              <button
-                type="button"
-                aria-expanded={openMenuId === 'career-paths'}
-                onMouseEnter={() => {
-                  cancelClose();
-                  setLangOpen(false);
-                  hoverOpenedRef.current = { id: 'career-paths', ts: Date.now() };
-                  setOpenMenuId('career-paths');
-                }}
-                onClick={() => handleNavTriggerClick('career-paths')}
-                className={`inline-flex items-center gap-1.5 py-1 text-[14px] font-bold tracking-wide uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  openMenuId === 'career-paths' ? 'text-[#00558C]' : 'text-[#081C31] hover:text-[#00558C]'
-                }`}
-              >
-                <span>CAREER PATHS</span>
-                {openMenuId === 'career-paths' ? (
-                  <ChevronUp className="w-3.5 h-3.5 stroke-[2.4]" aria-hidden="true" />
-                ) : (
-                  <ChevronDown className="w-3.5 h-3.5 stroke-[2.4]" aria-hidden="true" />
-                )}
-              </button>
+              {MENUS_CONFIG.map((menu) => {
+                const isOpen = openMenuId === menu.id;
+                return (
+                  <button
+                    key={menu.id}
+                    type="button"
+                    aria-expanded={isOpen}
+                    onMouseEnter={() => {
+                      cancelClose();
+                      setLangOpen(false);
+                      hoverOpenedRef.current = { id: menu.id, ts: Date.now() };
+                      setOpenMenuId(menu.id);
+                    }}
+                    onClick={() => handleNavTriggerClick(menu.id)}
+                    className={`inline-flex items-center gap-1.5 py-1 text-[13.5px] font-bold tracking-wide uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      isOpen ? 'text-[#00558C]' : 'text-[#081C31] hover:text-[#00558C]'
+                    }`}
+                  >
+                    <span>{menu.label}</span>
+                    {isOpen ? (
+                      <ChevronUp className="w-3.5 h-3.5 stroke-[2.4]" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="w-3.5 h-3.5 stroke-[2.4]" aria-hidden="true" />
+                    )}
+                  </button>
+                );
+              })}
 
-              {/* SPECIALIZATIONS Dropdown */}
-              <button
-                type="button"
-                aria-expanded={openMenuId === 'specializations'}
-                onMouseEnter={() => {
-                  cancelClose();
-                  setLangOpen(false);
-                  hoverOpenedRef.current = { id: 'specializations', ts: Date.now() };
-                  setOpenMenuId('specializations');
-                }}
-                onClick={() => handleNavTriggerClick('specializations')}
-                className={`inline-flex items-center gap-1.5 py-1 text-[14px] font-bold tracking-wide uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  openMenuId === 'specializations' ? 'text-[#00558C]' : 'text-[#081C31] hover:text-[#00558C]'
-                }`}
-              >
-                <span>SPECIALIZATIONS</span>
-                {openMenuId === 'specializations' ? (
-                  <ChevronUp className="w-3.5 h-3.5 stroke-[2.4]" aria-hidden="true" />
-                ) : (
-                  <ChevronDown className="w-3.5 h-3.5 stroke-[2.4]" aria-hidden="true" />
-                )}
-              </button>
-
-              {/* SOLUTIONS Link */}
               <Link
-                href="/solutions"
+                href="/quote"
                 onClick={() => setOpenMenuId(null)}
-                className="py-1 text-[14px] font-bold tracking-wide uppercase text-[#081C31] hover:text-[#00558C] transition-colors whitespace-nowrap shrink-0"
+                className="py-1 text-[13.5px] font-bold tracking-wide uppercase text-[#00558C] hover:text-[#001C36] transition-colors whitespace-nowrap shrink-0"
               >
-                SOLUTIONS
+                GET QUOTE
               </Link>
 
-              {/* INSIGHTS Dropdown */}
-              <button
-                type="button"
-                aria-expanded={openMenuId === 'insights'}
-                onMouseEnter={() => {
-                  cancelClose();
-                  setLangOpen(false);
-                  hoverOpenedRef.current = { id: 'insights', ts: Date.now() };
-                  setOpenMenuId('insights');
-                }}
-                onClick={() => handleNavTriggerClick('insights')}
-                className={`inline-flex items-center gap-1.5 py-1 text-[14px] font-bold tracking-wide uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  openMenuId === 'insights' ? 'text-[#00558C]' : 'text-[#081C31] hover:text-[#00558C]'
-                }`}
-              >
-                <span>INSIGHTS</span>
-                {openMenuId === 'insights' ? (
-                  <ChevronUp className="w-3.5 h-3.5 stroke-[2.4]" aria-hidden="true" />
-                ) : (
-                  <ChevronDown className="w-3.5 h-3.5 stroke-[2.4]" aria-hidden="true" />
-                )}
-              </button>
-
-              {/* ABOUT US Dropdown */}
-              <button
-                type="button"
-                aria-expanded={openMenuId === 'about'}
-                onMouseEnter={() => {
-                  cancelClose();
-                  setLangOpen(false);
-                  hoverOpenedRef.current = { id: 'about', ts: Date.now() };
-                  setOpenMenuId('about');
-                }}
-                onClick={() => handleNavTriggerClick('about')}
-                className={`inline-flex items-center gap-1.5 py-1 text-[14px] font-bold tracking-wide uppercase transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  openMenuId === 'about' ? 'text-[#00558C]' : 'text-[#081C31] hover:text-[#00558C]'
-                }`}
-              >
-                <span>ABOUT US</span>
-                {openMenuId === 'about' ? (
-                  <ChevronUp className="w-3.5 h-3.5 stroke-[2.4]" aria-hidden="true" />
-                ) : (
-                  <ChevronDown className="w-3.5 h-3.5 stroke-[2.4]" aria-hidden="true" />
-                )}
-              </button>
-
-              {/* Language / Region Globe Dropdown */}
+              {/* State / Region Globe Dropdown */}
               <div className="relative">
                 <button
                   type="button"
-                  aria-label="Language selection"
+                  aria-label="Regional market selection"
                   aria-expanded={langOpen}
                   onClick={() => {
                     setOpenMenuId(null);
@@ -488,8 +464,8 @@ export function Header({
                 {langOpen && (
                   <div
                     role="menu"
-                    aria-label="Language and region options"
-                    className="absolute right-0 mt-3 w-64 bg-white rounded-md shadow-[0_14px_40px_rgba(2,26,50,0.16)] border border-slate-100 py-5 px-6 z-50"
+                    aria-label="Regional state hubs"
+                    className="absolute right-0 mt-3 w-72 bg-white rounded-md shadow-[0_14px_40px_rgba(2,26,50,0.16)] border border-slate-100 py-5 px-6 z-50"
                   >
                     <ul className="divide-y divide-slate-200">
                       {LOCALE_OPTIONS.map((loc) => {
@@ -501,6 +477,7 @@ export function Header({
                               onClick={() => {
                                 setActiveLocale(loc.code);
                                 setLangOpen(false);
+                                router.push(loc.href);
                               }}
                               className="w-full flex items-center justify-between text-left group cursor-pointer"
                             >
@@ -527,77 +504,73 @@ export function Header({
             </div>
           </nav>
 
-          {/* Mobile Menu Trigger */}
-          <div className="flex lg:hidden items-center gap-3">
-            <button
-              type="button"
-              onClick={() => handleUtilityAction('employer')}
-              className="px-3.5 py-1.5 rounded-full bg-[#F3F4F6] text-[#081C31] text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shadow-xs"
-            >
-              Employer
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenSearchJobs()}
-              className="px-3.5 py-1.5 rounded-full bg-[#001C36] text-white text-[11px] font-bold uppercase tracking-wider whitespace-nowrap shadow-xs"
-            >
-              Jobs
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileOpen}
-              className="p-2 rounded-lg text-[#081C31] hover:bg-slate-100 transition-colors cursor-pointer"
-            >
-              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            className="lg:hidden p-2 rounded-md text-[#001C36] hover:bg-slate-100"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
 
-      {/* Desktop Dropdown Mega-Menu (Matches SPECIALIZATIONS & other options from screenshot) */}
+      {/* Desktop Mega-Menu */}
       {activeMegaMenu && (
         <div
-          className="hidden lg:block absolute left-0 right-0 top-full z-40 px-6 sm:px-10"
           onMouseEnter={cancelClose}
+          onMouseLeave={scheduleClose}
+          className="hidden lg:block fixed left-0 right-0 top-24 bg-white border-t border-slate-100 shadow-[0_20px_50px_rgba(2,26,50,0.12)] z-40"
         >
-          <div className="max-w-[780px] ml-auto mr-10 bg-white shadow-[0_22px_50px_rgba(2,26,50,0.20)] border border-slate-200/80 rounded-xl px-10 py-8">
-            <h3 className="font-display text-[20px] font-bold tracking-wide text-[#00558C] uppercase mb-6 border-b border-slate-100 pb-2">
-              {activeMegaMenu.title}
-            </h3>
-
-            <div className="grid grid-cols-2 gap-8">
-              {activeMegaMenu.columns.map((col, idx) => (
-                <div
-                  key={idx}
-                  className={`${idx > 0 ? 'border-l border-slate-200 pl-8' : 'pr-4'}`}
+          <div className="max-w-[1300px] mx-auto px-12 py-10 flex items-start justify-between gap-10">
+            <div className="max-w-xs">
+              <h2 className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#00558C]">
+                {activeMegaMenu.title}
+              </h2>
+              <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                Audit-ready PSARA security, ISO-aligned Integrated Facility Management &amp; bulk CLRA deployment across West Bengal and 852+ hubs.
+              </p>
+              {activeMegaMenu.featuredLink && (
+                <Link
+                  href={activeMegaMenu.featuredLink.href}
+                  onClick={() => setOpenMenuId(null)}
+                  className="inline-flex items-center gap-1.5 mt-4 text-xs font-bold uppercase tracking-wider text-[#F09200] hover:underline"
                 >
-                  {col.heading && (
-                    <div className="text-[15px] font-bold text-[#081C31] mb-3">
-                      {col.heading}
-                    </div>
-                  )}
+                  {activeMegaMenu.featuredLink.label}
+                </Link>
+              )}
+            </div>
 
-                  {col.items.length > 0 && (
-                    <ul className="space-y-3">
-                      {col.items.map((item) => (
-                        <li key={item.id}>
-                          <button
-                            type="button"
-                            onClick={() => handleItemSelect(item)}
-                            className={`block text-left text-[14px] leading-snug transition-colors cursor-pointer ${
-                              col.heading
-                                ? 'font-normal text-[#475569] hover:text-[#00558C]'
-                                : 'font-semibold text-[#081C31] hover:text-[#00558C]'
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
+            <div className="flex items-start gap-12 flex-1">
+              {activeMegaMenu.columns.map((col, idx) => (
+                <div key={idx} className="flex-1">
+                  {col.heading && (
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#001C36] pb-2 mb-3 border-b border-slate-200">
+                      {col.heading}
+                    </h3>
                   )}
+                  <ul className="space-y-3">
+                    {col.items.map((leaf) => (
+                      <li key={leaf.id}>
+                        <Link
+                          href={leaf.href}
+                          onClick={() => setOpenMenuId(null)}
+                          className="group block text-left"
+                        >
+                          <div className="text-sm font-bold text-[#081C31] group-hover:text-[#00558C] transition-colors">
+                            {leaf.label}
+                          </div>
+                          {leaf.desc && (
+                            <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">
+                              {leaf.desc}
+                            </p>
+                          )}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
@@ -607,57 +580,47 @@ export function Header({
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-slate-200 max-h-[calc(100vh-80px)] overflow-y-auto px-6 py-5 space-y-5 shadow-xl">
-          {/* Mobile Utility Row */}
-          <div className="grid grid-cols-2 gap-2.5 pb-4 border-b border-slate-200">
-            <button
-              type="button"
-              onClick={() => handleUtilityAction('locations')}
-              className="text-left px-3 py-2.5 rounded-lg bg-slate-50 text-[12px] font-bold uppercase tracking-wider text-[#081C31] hover:bg-slate-100"
+        <div className="lg:hidden bg-white border-t border-slate-200 px-6 py-6 space-y-5 shadow-lg max-h-[85vh] overflow-y-auto">
+          <div className="flex flex-wrap gap-3 pb-4 border-b border-slate-200">
+            <Link
+              href="/location/state/west-bengal"
+              onClick={() => setMobileOpen(false)}
+              className="text-xs font-semibold uppercase tracking-wider text-[#00558C] underline underline-offset-4"
             >
-              LOCATIONS
-            </button>
-            <button
-              type="button"
-              onClick={() => handleUtilityAction('contact')}
-              className="text-left px-3 py-2.5 rounded-lg bg-slate-50 text-[12px] font-bold uppercase tracking-wider text-[#081C31] hover:bg-slate-100"
+              WEST BENGAL
+            </Link>
+            <Link
+              href="/rate-card-calculator"
+              onClick={() => setMobileOpen(false)}
+              className="text-xs font-semibold uppercase tracking-wider text-[#081C31] underline underline-offset-4"
             >
-              CONTACT US
-            </button>
-            <button
-              type="button"
-              onClick={() => handleUtilityAction('contractor-login')}
-              className="text-left px-3 py-2.5 rounded-lg bg-slate-50 text-[12px] font-bold uppercase tracking-wider text-[#081C31] hover:bg-slate-100"
+              RATE CARD
+            </Link>
+            <Link
+              href="/request-audit"
+              onClick={() => setMobileOpen(false)}
+              className="text-xs font-semibold uppercase tracking-wider text-[#081C31] underline underline-offset-4"
             >
-              CONTRACTOR LOGIN
-            </button>
-            <button
-              type="button"
-              onClick={() => handleUtilityAction('employer')}
-              className="text-left px-3 py-2.5 rounded-lg bg-sky-50 text-[12px] font-bold uppercase tracking-wider text-[#00558C] hover:bg-sky-100"
+              AUDIT
+            </Link>
+            <Link
+              href="/for-companies"
+              onClick={() => setMobileOpen(false)}
+              className="px-3.5 py-1.5 rounded-full bg-[#F09200] text-[#001C36] text-xs font-bold uppercase tracking-wider"
             >
-              I&apos;M AN EMPLOYER
-            </button>
+              FOR COMPANIES (B2B)
+            </Link>
           </div>
 
-          {/* Main Links */}
-          <div className="space-y-1">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                if (onOpenSearchJobs) {
-                  onOpenSearchJobs();
-                } else {
-                  router.push('/jobs');
-                }
-              }}
-              className="w-full text-left py-2.5 text-[15px] font-bold uppercase tracking-wide text-[#081C31] hover:text-[#00558C] border-b border-slate-100 cursor-pointer"
+          <div className="space-y-2">
+            <Link
+              href="/hire-workers"
+              onClick={() => setMobileOpen(false)}
+              className="block w-full text-left py-2.5 text-[15px] font-bold uppercase tracking-wide text-[#081C31] hover:text-[#00558C] border-b border-slate-100"
             >
-              SEARCH JOBS
-            </button>
+              HIRE BULK WORKERS
+            </Link>
 
-            {/* Accordions for CAREER PATHS, SPECIALIZATIONS, INSIGHTS, ABOUT US */}
             {MENUS_CONFIG.map((menu) => {
               const expanded = mobileExpanded === menu.id;
               return (
@@ -685,21 +648,19 @@ export function Header({
                               {col.heading}
                             </div>
                           )}
-                          {col.items.length > 0 && (
-                            <ul className="space-y-2 pl-2 border-l border-slate-200">
-                              {col.items.map((leaf) => (
-                                <li key={leaf.id}>
-                                  <button
-                                    type="button"
-                                    onClick={() => handleItemSelect(leaf)}
-                                    className="block text-left py-1 text-[13px] text-[#334155] hover:text-[#00558C]"
-                                  >
-                                    {leaf.label}
-                                  </button>
-                                </li>
-                              ))}
-                            </ul>
-                          )}
+                          <ul className="space-y-2 pl-2 border-l border-slate-200">
+                            {col.items.map((leaf) => (
+                              <li key={leaf.id}>
+                                <Link
+                                  href={leaf.href}
+                                  onClick={() => setMobileOpen(false)}
+                                  className="block text-left py-1 text-[13px] text-[#334155] hover:text-[#00558C]"
+                                >
+                                  {leaf.label}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       ))}
                     </div>
@@ -709,41 +670,12 @@ export function Header({
             })}
 
             <Link
-              href="/solutions"
+              href="/quote"
               onClick={() => setMobileOpen(false)}
-              className="block w-full text-left py-2.5 text-[15px] font-bold uppercase tracking-wide text-[#081C31] hover:text-[#00558C] border-b border-slate-100"
+              className="block w-full text-left py-2.5 text-[15px] font-bold uppercase tracking-wide text-[#00558C] border-b border-slate-100"
             >
-              SOLUTIONS
+              REQUEST B2B QUOTE
             </Link>
-          </div>
-
-          {/* Mobile Region Selection */}
-          <div className="pt-2">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
-              Region &amp; Language
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {LOCALE_OPTIONS.map((loc) => {
-                const isSelected = activeLocale === loc.code;
-                return (
-                  <button
-                    key={loc.code}
-                    type="button"
-                    onClick={() => {
-                      setActiveLocale(loc.code);
-                      setMobileOpen(false);
-                    }}
-                    className={`px-3.5 py-1.5 rounded-md text-xs font-semibold ${
-                      isSelected
-                        ? 'bg-[#001C36] text-white'
-                        : 'bg-slate-100 text-[#081C31]'
-                    }`}
-                  >
-                    {loc.country} ({loc.lang})
-                  </button>
-                );
-              })}
-            </div>
           </div>
         </div>
       )}

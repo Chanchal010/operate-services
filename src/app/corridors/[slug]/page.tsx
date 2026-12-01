@@ -1,278 +1,149 @@
-import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import {
-  INDUSTRIAL_CORRIDORS,
-  getAllCorridors,
-  getCorridorBySlug,
-} from '@/data/industrialCorridors';
-import {
-  INDUSTRIAL_ROLES,
-  getAllIndustrialRoles,
-} from '@/data/industrialRoles';
-import {
-  INDUSTRIAL_SERVICES,
-  getAllServices,
-} from '@/data/industrialServices';
-import {
-  buildOrganizationSchema,
-  buildBreadcrumbSchema,
-  buildFaqSchema,
-  buildPersonAuthorSchema,
-  serializeJsonLd,
-  SITE_URL,
-} from '@/lib/seo/schemaGraph';
-import { RelatedCorridors } from '@/components/seo/RelatedCorridors';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
-import { EditorialAuthorBox, DEFAULT_EDITORIAL_REVIEWERS } from '@/components/seo/EditorialAuthorBox';
-import {
-  ShieldCheck,
-  Building2,
-  DollarSign,
-  Briefcase,
-  Wrench,
-  Truck,
-  ArrowRight,
-  HardHat,
-} from 'lucide-react';
+import { PageShell } from '@/components/layout/PageShell';
+import ComplianceTrustSection from '@/components/common/ComplianceTrustSection';
+import { getAllCorridors, getCorridorBySlug } from '@/lib/corridors';
+import { buildFaqSchema } from '@/lib/schema';
+import { siteConfig } from '@/lib/config';
+import { CheckCircle2, MapPin, ShieldCheck, ArrowRight } from 'lucide-react';
 
-interface PageProps {
-  params: Promise<{
-    slug: string;
-  }>;
-}
+export const dynamicParams = true;
 
 export async function generateStaticParams() {
   return getAllCorridors().map((c) => ({ slug: c.slug }));
 }
 
-export const dynamicParams = true;
-
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const corridor = getCorridorBySlug(slug);
   if (!corridor) return {};
 
-  const title = `${corridor.name} Industrial Workforce & Staffing Hub`;
-  const description = `Comprehensive industrial staffing, certified trades, and workforce solutions across ${corridor.name} (${corridor.stateCode}). Serving ${corridor.keyZones.slice(0, 3).join(', ')} with high-capacity staffing and 24h turnaround SLAs.`;
-  const canonicalUrl = `${SITE_URL}/corridors/${corridor.slug}`;
-
   return {
-    title,
-    description,
-    alternates: { canonical: canonicalUrl },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true },
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      siteName: 'OperateServices',
-      locale: 'en_US',
-      type: 'website',
-    },
+    title: `${corridor.name} — PSARA Security, IFM & Bulk Manpower`,
+    description: corridor.description,
+    alternates: { canonical: `${siteConfig.url}/corridors/${corridor.slug}` },
   };
 }
 
-export default async function CorridorHubPage({ params }: PageProps) {
+export default async function CorridorDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const corridor = getCorridorBySlug(slug);
   if (!corridor) notFound();
 
-  const canonicalUrl = `${SITE_URL}/corridors/${corridor.slug}`;
-  const roles = getAllIndustrialRoles();
-  const services = getAllServices();
-
-  const faqs = [
-    {
-      question: `What industries predominate the ${corridor.name}?`,
-      answer: `The ${corridor.name} is primarily anchored by ${corridor.corridorType} operations, including heavy manufacturing, continuous processing, and high-velocity logistics across ${corridor.keyZones.join(', ')}.`,
-    },
-    {
-      question: `What is the prevailing wage benchmark in ${corridor.shortName}?`,
-      answer: `Wages across ${corridor.shortName} range from $${corridor.wageBenchmark.minHourly}.00 to $${corridor.wageBenchmark.maxHourly}.00 per hour depending on trade specialization, certified skill ratings, and overtime requirements under ${corridor.prevailingWageLaw}.`,
-    },
-  ];
-
-  const reviewer = DEFAULT_EDITORIAL_REVIEWERS.executive;
-  const schemaGraph = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      buildOrganizationSchema(),
-      buildBreadcrumbSchema(
-        [
-          { name: 'Home', url: '/' },
-          { name: 'Locations', url: '/locations' },
-          { name: corridor.name, url: canonicalUrl },
-        ],
-        canonicalUrl
-      ),
-      buildFaqSchema(faqs),
-      buildPersonAuthorSchema({
-        name: reviewer.name,
-        jobTitle: reviewer.role,
-        description: reviewer.bio,
-      }),
-    ].filter(Boolean),
-  };
+  const faqSchema = buildFaqSchema(corridor.faqs);
+  const allCorridors = getAllCorridors().filter((c) => c.slug !== corridor.slug).slice(0, 6);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaGraph) }}
-      />
-      <Header />
-      <main id="main-content" className="flex-1 bg-slate-50">
-        <div className="bg-white border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 text-xs text-slate-500 flex items-center space-x-2">
-            <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/locations" className="hover:text-slate-900 transition-colors">Locations</Link>
-            <span>/</span>
-            <span className="font-semibold text-slate-900">{corridor.shortName}</span>
+    <PageShell
+      crumbs={[
+        { name: 'Home', url: '/' },
+        { name: 'Industrial Corridors', url: '/location' },
+        { name: corridor.name, url: `/corridors/${corridor.slug}` },
+      ]}
+      badge={`${corridor.state} · ${corridor.region}`}
+      title={corridor.heroHeadline || corridor.name}
+      subtitle={corridor.description}
+      extraSchema={faqSchema}
+      ctaPrimary={{ label: 'Request Corridor Deployment', href: '/quote' }}
+      ctaSecondary={{ label: 'Calculate Zone Minimum Wages', href: '/rate-card-calculator' }}
+    >
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5">
+          <div className="text-xs font-bold uppercase text-slate-500">Turnaround SLA</div>
+          <div className="text-lg font-extrabold text-[#F09200] mt-1">{corridor.deploymentMetrics.turnaroundHours}</div>
+        </div>
+        <div className="bg-white rounded-2xl border border-slate-200 p-5">
+          <div className="text-xs font-bold uppercase text-slate-500">Reserve Bench Strength</div>
+          <div className="text-lg font-extrabold text-[#001C36] mt-1">{corridor.deploymentMetrics.benchStrength}</div>
+        </div>
+        <div className="bg-white rounded-2xl border border-slate-200 p-5">
+          <div className="text-xs font-bold uppercase text-slate-500">Supervisory Ratio</div>
+          <div className="text-lg font-extrabold text-[#00558C] mt-1">{corridor.deploymentMetrics.supervisoryRatio}</div>
+        </div>
+        <div className="bg-white rounded-2xl border border-slate-200 p-5">
+          <div className="text-xs font-bold uppercase text-slate-500">Patrol Technology</div>
+          <div className="text-sm font-bold text-[#001C36] mt-1">{corridor.deploymentMetrics.patrolTechnology}</div>
+        </div>
+      </div>
+
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-4">
+          <h2 className="text-xl font-extrabold text-[#001C36]">Key Industrial &amp; Logistics Estates</h2>
+          <div className="space-y-3">
+            {corridor.keyIndustrialZones.map((zone) => (
+              <div key={zone.name} className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-[#F09200] shrink-0 mt-1" />
+                <div>
+                  <div className="font-bold text-sm text-[#001C36]">{zone.name}</div>
+                  <div className="text-xs text-[#00558C] font-semibold mt-0.5">{zone.location}</div>
+                  <p className="text-xs text-slate-600 mt-1">{zone.focus}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Hero Section */}
-        <section className="bg-slate-900 text-white py-14 sm:py-20 relative overflow-hidden border-b border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-            <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/30 mb-4">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                Strategic Industrial Corridor • {corridor.stateCode}
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-4">
-                {corridor.name}
-              </h1>
-
-              <p className="text-base sm:text-lg text-slate-300 mb-8 leading-relaxed">
-                OperateServices provides turnkey skilled trades staffing, high-volume industrial recruiting, and embedded workforce leadership across the {corridor.metroArea} industrial complex.
-              </p>
-
-              {/* Corridor Metrics */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
-                  <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1">
-                    <Building2 className="w-3 h-3 text-sky-400" /> Facilities
-                  </div>
-                  <div className="text-lg sm:text-xl font-black text-white mt-1">
-                    {corridor.activeFacilitiesCount}+ Active
-                  </div>
-                </div>
-
-                <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
-                  <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1">
-                    <DollarSign className="w-3 h-3 text-emerald-400" /> Wage Range
-                  </div>
-                  <div className="text-lg sm:text-xl font-black text-white mt-1">
-                    ${corridor.wageBenchmark.minHourly}–${corridor.wageBenchmark.maxHourly}<span className="text-xs font-normal text-slate-400">/hr</span>
-                  </div>
-                </div>
-
-                <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
-                  <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1">
-                    <HardHat className="w-3 h-3 text-amber-400" /> Corridor Type
-                  </div>
-                  <div className="text-lg sm:text-xl font-black text-white mt-1 truncate">
-                    {corridor.corridorType}
-                  </div>
-                </div>
-
-                <div className="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
-                  <div className="text-[11px] uppercase tracking-wider text-slate-400 font-bold flex items-center gap-1">
-                    <Truck className="w-3 h-3 text-indigo-400" /> Turnaround
-                  </div>
-                  <div className="text-lg sm:text-xl font-black text-white mt-1">
-                    {corridor.deploymentSlaHours}h SLA
-                  </div>
-                </div>
-              </div>
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-5">
+          <h2 className="text-xl font-extrabold text-[#001C36]">State Compliance Framework</h2>
+          <div className="p-4 rounded-xl bg-[#001C36] text-white space-y-2 text-xs sm:text-sm">
+            <div className="flex items-center gap-2 font-bold text-[#F09200]">
+              <ShieldCheck className="w-4 h-4" />
+              <span>{corridor.stateComplianceFramework.psaraRule}</span>
             </div>
+            <p className="text-slate-200">{corridor.stateComplianceFramework.minimumWageAuthority}</p>
+            <p className="text-emerald-300 font-semibold">{corridor.stateComplianceFramework.statutoryAssurance}</p>
           </div>
-        </section>
-
-        {/* Available Skilled Trades in this Corridor */}
-        <section className="py-12 bg-white border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-              <Wrench className="w-5 h-5 text-sky-600" /> Skilled Trades Placement in {corridor.shortName}
-            </h2>
-            <p className="text-sm text-slate-600 mb-6">
-              Browse immediate open positions and deployment gangs for certified tradespeople across this corridor.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {roles.map((r) => (
-                <Link
-                  key={r.slug}
-                  href={`/careers/${r.slug}/${corridor.slug}`}
-                  className="p-4 bg-slate-50 hover:bg-sky-50/50 border border-slate-200 hover:border-sky-300 rounded-xl transition-all group flex flex-col justify-between"
-                >
-                  <div>
-                    <h3 className="font-bold text-slate-900 group-hover:text-sky-600 text-sm">
-                      {r.title}
-                    </h3>
-                    <p className="text-xs text-slate-500 mt-1 line-clamp-2">{r.responsibilities[0]}</p>
-                  </div>
-                  <div className="flex items-center justify-between mt-4 pt-3 border-t border-slate-200 text-xs font-semibold text-sky-600">
-                    <span>${Math.max(r.baseHourlyRange.min, corridor.wageBenchmark.minHourly)} – ${Math.max(r.baseHourlyRange.max, corridor.wageBenchmark.maxHourly)}/hr</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Enterprise Staffing Solutions in this Corridor */}
-        <section className="py-12 bg-slate-50 border-b border-slate-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-2">
-              <Briefcase className="w-5 h-5 text-sky-600" /> B2B Workforce Solutions in {corridor.shortName}
-            </h2>
-            <p className="text-sm text-slate-600 mb-6">
-              Contractor and enterprise staffing programs engineered for manufacturing plants and logistics hubs.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {services.map((s) => (
-                <Link
-                  key={s.slug}
-                  href={`/solutions/${s.slug}/${corridor.slug}`}
-                  className="p-4 bg-white hover:bg-sky-50/50 border border-slate-200 hover:border-sky-300 rounded-xl transition-all group"
-                >
-                  <h3 className="font-bold text-slate-900 group-hover:text-sky-600 text-sm mb-1">
-                    {s.name}
-                  </h3>
-                  <p className="text-xs text-slate-600 line-clamp-2">{s.tagline}</p>
-                  <div className="mt-3 text-xs font-semibold text-sky-600 flex items-center gap-1">
-                    Deploy Solution ({s.deploymentSlaHours}h SLA) <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Rotational Internal Linking Mesh */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
-          <RelatedCorridors
-            currentCorridorSlug={corridor.slug}
-            basePath="/corridors"
-            prefix="Corridor:"
-            title="Explore Other Major North American & Global Corridors"
-          />
-          <EditorialAuthorBox reviewer={reviewer} />
+          <ul className="space-y-2 text-sm text-slate-700">
+            {corridor.operationalCapabilities.map((cap) => (
+              <li key={cap.title} className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <span>
+                  <strong>{cap.title}:</strong> {cap.description}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </main>
-      <Footer />
-    </div>
+      </section>
+
+      <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-4">
+        <h2 className="text-xl font-extrabold text-[#001C36]">Corridor FAQs</h2>
+        {corridor.faqs.map((faq) => (
+          <div key={faq.question} className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
+            <h3 className="font-bold text-sm text-[#001C36]">{faq.question}</h3>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1.5">{faq.answer}</p>
+          </div>
+        ))}
+      </section>
+
+      <ComplianceTrustSection cityName={corridor.state} />
+
+      <section className="bg-white rounded-2xl border border-slate-200 p-6">
+        <h3 className="text-sm font-bold uppercase tracking-wider text-[#001C36] mb-4">
+          Nearby Industrial Corridors
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {allCorridors.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/corridors/${c.slug}`}
+              className="p-3 rounded-xl bg-[#F8FAFC] hover:bg-[#001C36] hover:text-white border border-slate-200 text-xs font-bold flex items-center justify-between transition-colors"
+            >
+              <span className="truncate">{c.name}</span>
+              <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+            </Link>
+          ))}
+        </div>
+      </section>
+    </PageShell>
   );
 }

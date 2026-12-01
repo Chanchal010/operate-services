@@ -1,10 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react';
 import { OperateServicesLogo } from './OperateServicesLogo';
-import { INDUSTRIAL_CORRIDORS } from '@/data/industrialCorridors';
+import { siteConfig } from '@/lib/config';
+import { ACS_CITIES, ACS_STATES } from '@/lib/cities';
+import { ACS_SERVICES, ACS_SERVICE_CATEGORIES } from '@/lib/services';
+import { getAllCorridors } from '@/lib/corridors';
 
 export interface FooterProps {
   onOpenLocations?: () => void;
@@ -13,77 +15,86 @@ export interface FooterProps {
   onNavigateSection?: (sectionId: string) => void;
 }
 
-export function Footer({
-  onOpenLocations,
-  onOpenAbout,
-  onOpenPolicy,
-  onNavigateSection,
-}: FooterProps) {
-  const router = useRouter();
+const ENTERPRISE_LINKS = [
+  { label: 'About Us', href: '/about' },
+  { label: 'Hire Bulk Workers', href: '/hire-workers' },
+  { label: 'For Companies (B2B)', href: '/for-companies' },
+  { label: 'For EPC Contractors', href: '/for-contractors' },
+  { label: 'Post Bulk Requirement', href: '/post-job' },
+  { label: 'Govt & PSU Procurement', href: '/procurement' },
+  { label: 'Agency Comparison Matrix', href: '/procurement/agency-comparison' },
+  { label: 'Statutory Rate Card Calculator', href: '/rate-card-calculator' },
+  { label: 'Compliance & PE Indemnity', href: '/compliance' },
+  { label: 'Statutory Credentials Vault', href: '/credentials' },
+  { label: 'GeM & PSU Tender Readiness', href: '/tenders' },
+  { label: 'Book Site Compliance Audit', href: '/request-audit' },
+  { label: 'Enterprise Case Studies', href: '/case-studies' },
+  { label: 'Regulatory Insights Library', href: '/insights' },
+  { label: '15 Industry Sectors', href: '/sectors' },
+  { label: 'Client Roster', href: '/clients' },
+  { label: 'HTML Sitemap Directory', href: '/sitemap' },
+  { label: 'Contact Kolkata HQ', href: '/contact' },
+];
+
+export function Footer({}: FooterProps) {
+  const topCities = ACS_CITIES.filter((c) => c.tier <= 2).slice(0, 40);
+  const corridors = getAllCorridors();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleLocationsClick = () => {
-    if (onOpenLocations) {
-      onOpenLocations();
-    } else {
-      router.push('/locations');
-    }
-  };
-
-  const handleAboutClick = () => {
-    if (onOpenAbout) {
-      onOpenAbout();
-    } else {
-      router.push('/about-us');
-    }
-  };
-
-  const handleNewsClick = () => {
-    if (onNavigateSection) {
-      onNavigateSection('insights');
-    } else {
-      router.push('/about-us#news');
-    }
-  };
-
-  const handleContractorResourcesClick = () => {
-    if (onOpenPolicy) {
-      onOpenPolicy('Contractor Resources');
-    } else {
-      router.push('/careers#contractors');
-    }
-  };
-
-  const handlePolicyClick = (policyTitle: string) => {
-    if (onOpenPolicy) {
-      onOpenPolicy(policyTitle);
-    } else {
-      router.push('/about-us');
-    }
-  };
-
   return (
-    <footer className="relative bg-[#001C36] text-white pt-24 pb-16 lg:pt-32 lg:pb-20">
+    <footer className="relative bg-[#001C36] text-white pt-20 pb-14" role="contentinfo">
       <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-white/10">
-          <div className="md:col-span-4 flex flex-col justify-between gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+          {/* Brand Column */}
+          <div className="md:col-span-4 flex flex-col justify-between gap-6">
             <div>
-              <a
-                href="#top"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTop();
-                }}
-                aria-label="OperateServices Home"
-              >
+              <Link href="/" aria-label="OperateServices Home">
                 <OperateServicesLogo variant="light" size="lg" />
-              </a>
-              <p className="mt-5 text-base text-slate-300 leading-relaxed max-w-sm">
-                Our People Are Everything. Connecting specialized talent with leading industrial, manufacturing, logistics, and engineering employers across North America.
+              </Link>
+              <p className="mt-5 text-sm text-slate-300 leading-relaxed max-w-md">
+                OperateServices is India&apos;s enterprise B2B <strong className="text-white font-semibold">PSARA Security Agency</strong>,{' '}
+                <strong className="text-white font-semibold">Integrated Facility Management (IFM)</strong>, and{' '}
+                <strong className="text-white font-semibold">Bulk CLRA Workforce</strong> partner — prioritizing West Bengal (Kolkata, Dankuni, Uluberia, Haldia, Durgapur) and {ACS_CITIES.length}+ cities Pan-India.
               </p>
+
+              <div className="mt-5 space-y-2.5 text-sm text-slate-300">
+                <a
+                  href={`tel:${siteConfig.phone.replace(/[^+\d]/g, '')}`}
+                  className="flex items-center gap-2 hover:text-[#F09200] transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-[#F09200] shrink-0" />
+                  <span>{siteConfig.phone} (24x7 Command Desk)</span>
+                </a>
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="flex items-center gap-2 hover:text-[#F09200] transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-[#F09200] shrink-0" />
+                  <span>{siteConfig.email}</span>
+                </a>
+                <div className="flex items-start gap-2 text-xs text-slate-400">
+                  <MapPin className="w-4 h-4 text-[#F09200] shrink-0 mt-0.5" />
+                  <span>
+                    {siteConfig.address.streetAddress}, {siteConfig.address.addressLocality},{' '}
+                    {siteConfig.address.addressRegion} — {siteConfig.address.postalCode}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2 mt-5">
+                <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-white/10 text-[#F09200] border border-white/15">
+                  PSARA Licensed
+                </span>
+                <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-white/10 text-sky-300 border border-white/15">
+                  ISO 9001:2015 &amp; 45001
+                </span>
+                <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-white/10 text-emerald-300 border border-white/15">
+                  CLRA · EPF · ESIC Ready
+                </span>
+              </div>
             </div>
 
             <div>
@@ -92,212 +103,162 @@ export function Footer({
                 onClick={scrollToTop}
                 className="inline-flex items-center gap-3 text-sm font-semibold text-slate-200 hover:text-[#F09200] transition-colors cursor-pointer"
               >
-                <span className="w-10 h-10 rounded-full bg-white text-[#001C36] flex items-center justify-center shadow-md">
-                  <ArrowUp className="w-5 h-5" aria-hidden="true" />
+                <span className="w-9 h-9 rounded-full bg-white text-[#001C36] flex items-center justify-center shadow-md">
+                  <ArrowUp className="w-4 h-4" aria-hidden="true" />
                 </span>
                 <span>Back to top</span>
               </button>
             </div>
           </div>
 
+          {/* Core Services Column */}
+          <div className="md:col-span-3">
+            <h3 className="text-xs font-bold tracking-[0.16em] uppercase text-[#F09200] mb-4 pb-2 border-b border-white/10">
+              B2B Services &amp; Trades
+            </h3>
+            <ul className="space-y-1.5 text-sm text-slate-300">
+              {ACS_SERVICE_CATEGORIES.map((cat) => (
+                <li key={cat.slug}>
+                  <Link
+                    href={`/services/${cat.slug}`}
+                    className="hover:text-[#F09200] transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <span className="text-[#F09200]">›</span>
+                    <span>{cat.name}</span>
+                  </Link>
+                </li>
+              ))}
+              {ACS_SERVICES.filter((s) =>
+                [
+                  'security-guard',
+                  'integrated-facility-management',
+                  'loading-unloading-labour',
+                  'warehouse-manpower-supply',
+                  'industrial-factory-workers',
+                  'industrial-electrician-contractors',
+                  'commercial-plumbing-contractors',
+                  'hvac-ac-maintenance-staffing',
+                  'housekeeping',
+                  'commercial-shifting-relocation-labour',
+                ].includes(s.slug)
+              ).map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="text-xs text-slate-400 hover:text-white transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <span className="text-slate-500">›</span>
+                    <span>{s.shortName}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Enterprise & Compliance Column */}
+          <div className="md:col-span-3">
+            <h3 className="text-xs font-bold tracking-[0.16em] uppercase text-[#F09200] mb-4 pb-2 border-b border-white/10">
+              Enterprise &amp; Statutory Hub
+            </h3>
+            <ul className="grid grid-cols-1 gap-1.5 text-xs text-slate-300">
+              {ENTERPRISE_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="hover:text-[#F09200] transition-colors inline-flex items-center gap-1.5">
+                    <span className="text-[#F09200]">›</span>
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Cities & States Hub Column */}
           <div className="md:col-span-2">
-            <h3 className="text-sm font-bold tracking-[0.16em] uppercase text-[#F09200]">
-              Company
+            <h3 className="text-xs font-bold tracking-[0.16em] uppercase text-[#F09200] mb-4 pb-2 border-b border-white/10">
+              India Hubs ({ACS_CITIES.length}+)
             </h3>
-            <ul className="mt-5 space-y-3.5 text-[15px] text-slate-200">
-              <li>
-                <Link
-                  href="/careers"
-                  className="hover:text-white hover:underline underline-offset-4 text-left"
-                >
-                  Career Opportunities
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/jobs"
-                  className="hover:text-white hover:underline underline-offset-4 text-left"
-                >
-                  Search Open Jobs
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/solutions"
-                  className="hover:text-white hover:underline underline-offset-4 text-left"
-                >
-                  Workforce Solutions
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/locations"
-                  onClick={(e) => {
-                    if (onOpenLocations) {
-                      e.preventDefault();
-                      handleLocationsClick();
-                    }
-                  }}
-                  className="hover:text-white hover:underline underline-offset-4 text-left"
-                >
-                  Locations
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about-us#news"
-                  onClick={(e) => {
-                    if (onNavigateSection) {
-                      e.preventDefault();
-                      handleNewsClick();
-                    }
-                  }}
-                  className="hover:text-white hover:underline underline-offset-4 text-left"
-                >
-                  News &amp; Events
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/careers#contractors"
-                  onClick={(e) => {
-                    if (onOpenPolicy) {
-                      e.preventDefault();
-                      handleContractorResourcesClick();
-                    }
-                  }}
-                  className="hover:text-white hover:underline underline-offset-4 text-left"
-                >
-                  Contractor Resources
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about-us"
-                  onClick={(e) => {
-                    if (onOpenAbout) {
-                      e.preventDefault();
-                      handleAboutClick();
-                    }
-                  }}
-                  className="hover:text-white hover:underline underline-offset-4 text-left"
-                >
-                  About OperateServices
-                </Link>
-              </li>
-            </ul>
-          </div>
+            <div className="flex flex-wrap gap-1.5 mb-4">
+              {ACS_STATES.slice(0, 8).map((state) => {
+                const stateSlug =
+                  ACS_CITIES.find((c) => c.state === state)?.stateSlug ??
+                  state.toLowerCase().replace(/\s+/g, '-');
+                return (
+                  <Link
+                    key={state}
+                    href={`/location/state/${stateSlug}`}
+                    className="text-[11px] bg-white/10 hover:bg-[#F09200] hover:text-[#001C36] text-slate-200 px-2 py-1 rounded transition-colors font-medium"
+                  >
+                    {state}
+                  </Link>
+                );
+              })}
+            </div>
 
-          <div className="md:col-span-3">
-            <h3 className="text-sm font-bold tracking-[0.16em] uppercase text-[#F09200]">
-              Website
-            </h3>
-            <ul className="mt-5 space-y-3.5 text-[15px] text-slate-200">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handlePolicyClick('Labor Condition Applications (LCA)')}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer text-left"
+            <div className="flex flex-wrap gap-1.5">
+              {topCities.slice(0, 20).map((city, idx) => (
+                <Link
+                  key={city.slug}
+                  href={`/location/${city.slug}`}
+                  className="text-[11px] text-slate-400 hover:text-white transition-colors"
                 >
-                  LCA
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handlePolicyClick('Code of Conduct')}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer text-left"
-                >
-                  Code Of Conduct
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handlePolicyClick('Terms & Conditions')}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer text-left"
-                >
-                  Terms &amp; Conditions
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handlePolicyClick('Privacy Notices')}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer text-left"
-                >
-                  Privacy Notices
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-3">
-            <h3 className="text-sm font-bold tracking-[0.16em] uppercase text-[#F09200]">
-              Compliance
-            </h3>
-            <ul className="mt-5 space-y-3.5 text-[15px] text-slate-200">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handlePolicyClick('CA Notice At Collection')}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer text-left"
-                >
-                  CA Notice At Collection
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handlePolicyClick('Cookie Notice')}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer text-left"
-                >
-                  Cookie Notice
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handlePolicyClick('Mandatory Notices')}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer text-left"
-                >
-                  Mandatory Notices
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => handlePolicyClick('Accessibility Commitment')}
-                  className="hover:text-white hover:underline underline-offset-4 cursor-pointer text-left"
-                >
-                  Accessibility
-                </button>
-              </li>
-            </ul>
+                  {city.name}
+                  {idx < 19 ? ' ·' : ''}
+                </Link>
+              ))}
+            </div>
+            <Link
+              href="/location"
+              className="inline-flex items-center gap-1 mt-3 text-xs font-bold text-[#F09200] hover:underline"
+            >
+              Browse All {ACS_CITIES.length}+ Cities →
+            </Link>
           </div>
         </div>
 
-        {/* Regional Industrial Corridors Crawl Hub (Zero-Orphan Internal Mesh) */}
-        <div className="py-10 border-b border-white/10">
-          <h3 className="text-xs font-bold tracking-[0.16em] uppercase text-[#F09200] mb-4">
-            Regional Industrial Corridors &amp; Staffing Hubs
+        {/* West Bengal & Pan-India Corridors Crawl Hub */}
+        <div className="py-8 border-b border-white/10">
+          <h3 className="text-xs font-bold tracking-[0.16em] uppercase text-[#F09200] mb-3.5">
+            Priority Industrial Corridors &amp; Logistics Belts
           </h3>
-          <div className="flex flex-wrap gap-x-5 gap-y-2.5 text-xs text-slate-300">
-            {INDUSTRIAL_CORRIDORS.map((corridor) => (
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-300">
+            {corridors.map((c) => (
               <Link
-                key={corridor.slug}
-                href={`/corridors/${corridor.slug}`}
-                className="hover:text-white hover:underline underline-offset-4 transition-colors"
+                key={c.slug}
+                href={`/corridors/${c.slug}`}
+                className="hover:text-[#F09200] hover:underline underline-offset-4 transition-colors"
               >
-                {corridor.name} ({corridor.stateCode})
+                {c.name}
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="pt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-300">
-          <p>© 2026 OperateServices, Inc. All rights reserved.</p>
-          <p>Equal Opportunity Employer · Minority / Female / Disability / Veteran</p>
+        {/* Popular Enterprise Keyword Links */}
+        <div className="py-6 border-b border-white/10 flex flex-wrap gap-2 text-xs">
+          {[
+            { label: 'PSARA Security Guards Kolkata', href: '/services/security-guard/kolkata' },
+            { label: 'Facility Management Dankuni', href: '/services/facility-management/dankuni' },
+            { label: 'Warehouse Loading Uluberia', href: '/services/loading-unloading-labour/uluberia' },
+            { label: 'Hire Warehouse Loaders', href: '/hire-workers/loader-unloader' },
+            { label: 'Hire Factory Helpers', href: '/hire-workers/factory-worker-helper' },
+            { label: 'GeM Security Guides', href: '/procurement' },
+            { label: 'WB Zone A/B Wage Calculator', href: '/rate-card-calculator' },
+            { label: 'Privacy Policy', href: '/privacy-policy' },
+            { label: 'Terms of Service', href: '/terms-of-service' },
+          ].map((tag) => (
+            <Link
+              key={tag.href}
+              href={tag.href}
+              className="px-2.5 py-1 rounded bg-white/5 hover:bg-[#F09200]/20 text-slate-300 hover:text-[#F09200] border border-white/10 transition-colors"
+            >
+              {tag.label}
+            </Link>
+          ))}
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-300">
+          <p>© {new Date().getFullYear()} OperateServices Enterprise Workforce &amp; Security. All rights reserved.</p>
+          <p>PSARA Act 2005 · CLRA Act 1970 · EPF Section 7A · ESIC Compliant Employer</p>
         </div>
       </div>
     </footer>

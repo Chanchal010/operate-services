@@ -7,16 +7,16 @@ import { BreadcrumbBar } from '@/components/seo/BreadcrumbBar';
 import { buildBreadcrumbSchema, buildFaqSchema, serializeJsonLd, SITE_URL } from '@/lib/seo/schemaGraph';
 
 export const metadata: Metadata = {
-  title: 'Search Industrial & Skilled Trades Jobs',
+  title: 'PSARA Security, IFM & Warehouse Workforce Roles',
   description:
-    'Search open jobs across aviation, CNC machining, welding, electrical, maintenance, warehousing, and logistics with OperateServices. Apply today.',
+    'Search active deployments for PSARA guards, loader gangs, ITI HT/LT electricians, HVAC techs, and IFM supervisors across Kolkata, Dankuni, Haldia, Pune & Bengaluru.',
   alternates: {
     canonical: 'https://operateservices.com/jobs',
   },
   openGraph: {
-    title: 'Search Industrial & Skilled Trades Jobs | OperateServices',
+    title: 'PSARA Security, IFM & Warehouse Workforce Roles | OperateServices',
     description:
-      'Search open jobs across aviation, CNC machining, welding, electrical, maintenance, warehousing, and logistics with OperateServices. Apply today.',
+      'Search active deployments for PSARA guards, loader gangs, ITI HT/LT electricians, HVAC techs, and IFM supervisors across Kolkata, Dankuni, Haldia, Pune & Bengaluru.',
     url: 'https://operateservices.com/jobs',
     siteName: 'OperateServices',
     type: 'website',
@@ -25,14 +25,14 @@ export const metadata: Metadata = {
 
 const JOBS_FAQS = [
   {
-    question: 'How do I apply for skilled trades or manufacturing jobs at OperateServices?',
+    question: 'How do I join a deployed workforce roster at OperateServices?',
     answer:
-      'Use the keyword and location filters on the OperateServices job board to select a role and submit your application directly to a local branch recruiter within two minutes.',
+      'Filter open deployments by trade and city (Kolkata, Dankuni, Uluberia, Haldia, Durgapur, Pune, or Bengaluru) and submit your Aadhaar/skill profile in two minutes.',
   },
   {
-    question: 'Are benefits and weekly pay included on contract-to-hire positions?',
+    question: 'Are statutory WB/State Minimum Wages, EPF and ESIC included?',
     answer:
-      'Yes. All active W-2 contractors receive weekly direct deposit, overtime pay at 1.5x where eligible, and optional health, dental, vision, and 401(k) coverage.',
+      'Yes. All deployed associates receive statutory minimum wages via direct bank NEFT before the 7th, plus Day-1 EPF (13%) and ESIC (3.25%) medical protection.',
   },
 ];
 

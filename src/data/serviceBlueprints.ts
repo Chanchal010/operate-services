@@ -1,6 +1,6 @@
 /**
  * src/data/serviceBlueprints.ts
- * Standard Operating Procedures (SOPs) & Service Blueprints for OperateServices
+ * Standard Operating Procedures (SOPs) for PSARA Security, IFM & Bulk Staffing
  */
 
 export interface ServiceBlueprint {
@@ -18,96 +18,96 @@ export interface ServiceBlueprint {
 }
 
 export const SERVICE_BLUEPRINTS: Record<string, ServiceBlueprint> = {
-  'technical-skilled-trades-staffing': {
-    slug: 'technical-skilled-trades-staffing',
-    name: 'Technical & Skilled Trades Staffing',
+  'psara-industrial-security-guards': {
+    slug: 'psara-industrial-security-guards',
+    name: 'PSARA Industrial & Gate Security',
     sopSteps: [
       {
         stepNumber: 1,
-        title: 'Rigorous Hands-On Skills Testing',
-        detail: 'Candidates complete practical weld coupon tests, CNC programming simulations, or electrical diagnostic bench exams before client submission.',
+        title: 'Aadhaar KYC & Police PCC Screening',
+        detail: 'Every guard completes local PSARA background verification, Police Character Certificate filing, and UAN/ESIC generation prior to gate deployment.',
       },
       {
         stepNumber: 2,
-        title: 'Credential & Background Dossier Compilation',
-        detail: 'Comprehensive verification of state licenses, AWS/ASME stamps, 10-panel drug screens, and past employer tenure audits.',
+        title: 'Gate Pass, Weighbridge & Vehicle SOP Mapping',
+        detail: 'Post instructions map inward e-way bill checks, contractor muster registers, and material-out gate authorization signatures.',
       },
       {
         stepNumber: 3,
-        title: 'Site-Specific Safety Induction',
-        detail: 'Mandatory completion of facility safety rules, LOTO procedures, PPE verification, and emergency evacuation protocols prior to clocking in.',
+        title: '24x7 Shift Parading & GPS Night Patrols',
+        detail: 'QR-coded checkpoint scans and random night-officer visits ensure zero sleeping-on-duty incidents across dark perimeter zones.',
       },
       {
         stepNumber: 4,
-        title: 'Ongoing Quality & Production Checkpoints',
-        detail: 'Weekly supervisory check-ins with client floor managers to ensure weld X-ray pass rates, machining tolerances, and shift punctuality.',
+        title: 'Monthly Statutory Dossier Submission',
+        detail: 'Downloadable EPF ECR, ESIC Challan, WB/State LWF, and NEFT bank salary proof delivered with the monthly tax invoice.',
       },
     ],
     deployedEquipment: [
-      'Calibrated Auto-Darkening Welding Helmets & Flame-Resistant Leathers',
-      'Fluke True-RMS Multimeters & Arc-Flash Rated Hand Tools',
-      'PPE Kits (Steel-Toe Metatarsal Boots, Z87.1 Safety Glasses, Cut-Level 5 Gloves)',
-      'Digital Calipers, Micrometers & Inspection Gauges',
+      'Garrett-Grade HHMD Metal Detectors & Under-Vehicle Mirrors',
+      'GPS / QR Guard-Tour Patrol Verification Terminals',
+      'VHF Long-Range Walkie-Talkies & High-Beam Perimeter Torches',
+      'Full Uniform Kit (Crest, Lanyard, Whistle, Safety Boots & Monsoon Gear)',
     ],
     personnelProfiles: [
-      'Certified Journeyman Welders with 6G ASME pipe stamps',
-      'Experienced Industrial Mechanics with CMRP or NCCER credentials',
-      'Multi-axis CNC Machinists proficient in Mastercam and G-Code editing',
-      'Licensed Industrial Electricians with NFPA 70E Arc Flash certifications',
+      'Ex-Servicemen & Retd. Paramilitary Site Security Officers',
+      'PSARA-Trained Unarmed Male & Female Frisking Guards',
+      'NPB Licensed Armed Gunmen for Vaults & Cash Bays',
+      'Certified Industrial Fire-Watch & First-Aid Marshals',
     ],
     complianceGuarantees: [
-      '100% Drug Screen & DISA / TWIC clearance on file',
-      'Full statutory payroll taxes, workers comp, and general liability indemnification',
-      '48-hour no-cost replacement guarantee if a technician fails client standards',
+      '100% WB & Multi-State PSARA Licensing Compliance',
+      'Exact Statutory Minimum Wage (Zone A/B) + EPF 13% + ESIC 3.25%',
+      'Sub-4-Hour Immediate Reliever SLA Across Every Shift',
     ],
-    reportingCadence: 'Daily digital shift attendance, weekly productivity scores, and bi-weekly safety audit logs.',
+    reportingCadence: 'Daily digital shift muster, morning parade strength sheet, and monthly statutory compliance binder.',
   },
-  'high-volume-recruiting': {
-    slug: 'high-volume-recruiting',
-    name: 'High-Volume Industrial & Logistics Recruiting',
+  'bulk-warehouse-hamali-staffing': {
+    slug: 'bulk-warehouse-hamali-staffing',
+    name: 'Bulk Warehouse, Loading & Factory Staffing',
     sopSteps: [
       {
         stepNumber: 1,
-        title: 'Automated Demand & Capacity Forecasting',
-        detail: 'Client production forecasts and trailer schedules are converted into exact daily shift headcount requirements.',
+        title: 'Shift Capacity & Zone-Wise Rate Card Alignment',
+        detail: 'Throughput volumes (daily trucks/cartons) are mapped into transparent WB Zone A/B, MH, or KA statutory rate cards.',
       },
       {
         stepNumber: 2,
-        title: 'Rapid Talent Intake & Screening Pipeline',
-        detail: 'High-volume digital application screening, automated background checks, and physical agility assessments.',
+        title: 'Local Hub Mobilization & Medical/ESIC Enrollment',
+        detail: 'Local cluster desks mobilize verified workers within 15 km commuting radius with Day-1 ESIC coverage and active bank accounts.',
       },
       {
         stepNumber: 3,
-        title: 'Cohort Orientation & Badge Issuance',
-        detail: 'Group safety training, facility walk-through, timeclock registration, and locker assignments completed in structured cohorts.',
+        title: 'Bay Supervisor Induction & Safety PPE Issue',
+        detail: 'Steel-toe shoes, hi-vis vests, and safe dock-loading drills conducted before team allocation across bays.',
       },
       {
         stepNumber: 4,
-        title: 'Dynamic Roster Management & Absenteeism Backfill',
-        detail: 'Daily 15% bench pool ready on 60-minute notice to backfill unexpected absences and keep lines running at 100% capacity.',
+        title: 'Live Bench Backfill & Bank NEFT Disbursal',
+        detail: 'Daily 10% reserve pool prevents line stoppages, while 100% of wages clear via direct bank transfer by the 7th of each month.',
       },
     ],
     deployedEquipment: [
-      'Biometric & RFID Timeclock Terminals',
-      'Hi-Visibility Safety Vests & Anti-Fatigue Insoles',
-      'RF Inventory Scanners & Holsters',
-      'Ergonomic Back-Support Belts for Heavy Lifting',
+      'Biometric Fingerprint & Geo-Fenced Shift Attendance App',
+      'Steel-Toe Composite Safety Shoes & Hi-Visibility Vests',
+      'Heavy-Duty Handling Gloves & Back-Support Lifting Belts',
+      'Digital Dock Check-In & Overtime Tracking Consoles',
     ],
     personnelProfiles: [
-      'OSHA 1910.178 Certified Forklift & Reach Truck Operators',
-      'Experienced Container Destuffers & Pallet Builders',
-      'High-Speed Order Pickers & RF Scanner Operators',
-      'Assembly Line Operators trained in 5S lean manufacturing principles',
+      'Dedicated Loading / Unloading (Hamali) Dock Gangs',
+      'HMV/LMV Licensed Forklift & High-Reach Stacker Operators',
+      'RF Scanner Pickers, Packers & Inventory Cycle Counters',
+      '5S Trained Factory Production Helpers & Machine Feeders',
     ],
     complianceGuarantees: [
-      '99.4% Shift Roster Fill Rate guarantee',
-      '100% I-9 E-Verify employment eligibility compliance',
-      'Zero unauthorized overtime billing without written client authorization',
+      '99.4% Daily Shift Roster Fill Rate Guarantee',
+      'Full CLRA Form V & Form XIII Statutory Registration Coverage',
+      'Zero Hidden Markups or Section 7A Joint-Liability Exposure',
     ],
-    reportingCadence: 'Real-time shift clock-in dashboards, daily headcount variance reports, and weekly turnover analysis.',
+    reportingCadence: 'Daily shift attendance punch reports, overtime approval logs, and certified monthly EPF/ESIC challans.',
   },
 };
 
 export function getServiceBlueprint(serviceSlug: string): ServiceBlueprint {
-  return SERVICE_BLUEPRINTS[serviceSlug] || SERVICE_BLUEPRINTS['technical-skilled-trades-staffing'];
+  return SERVICE_BLUEPRINTS[serviceSlug] || SERVICE_BLUEPRINTS['psara-industrial-security-guards'];
 }

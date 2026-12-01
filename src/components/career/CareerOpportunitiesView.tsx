@@ -129,18 +129,18 @@ export const CareerOpportunitiesView: React.FC<CareerOpportunitiesViewProps> = (
 
         <div className="relative z-10 max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-12 pt-16 sm:pt-20 pb-28 sm:pb-36 text-center">
           <p className="text-sm font-bold tracking-wider uppercase text-[#00A3E0] mb-3">
-            Career Opportunities at OperateServices
+            Workforce &amp; Deployment Opportunities
           </p>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight max-w-4xl mx-auto leading-tight mb-4">
-            Find Industrial &amp; Skilled Trades Jobs That Build Your Future
+            Industrial Security, IFM &amp; Factory Workforce Roles Across India
           </h1>
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Direct placement, contract-to-hire, and skilled trade assignments backed by weekly pay, comprehensive benefits, and dedicated local recruiters across 13+ industrial corridors.
+            Direct bank NEFT salary by the 7th, Day-1 EPF (13%) &amp; ESIC (3.25%) medical protection, and steady industrial deployment across West Bengal &amp; 852+ hubs.
           </p>
         </div>
       </section>
 
-      {/* Floating Aerotek-style Search Box Card (Matches Screenshot Exactly) */}
+      {/* Floating Workforce Search Box Card */}
       <section className="relative z-20 px-4 sm:px-8 lg:px-12 -mt-16 sm:-mt-24 pb-12">
         <div className="max-w-[1280px] mx-auto">
           <div className="bg-white rounded-3xl shadow-[0_24px_60px_rgba(0,28,54,0.16)] border border-slate-100 p-8 sm:p-12">
@@ -236,10 +236,10 @@ export const CareerOpportunitiesView: React.FC<CareerOpportunitiesViewProps> = (
       {/* Main Section Heading (Exact Screenshot Typography) */}
       <section className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-12 pt-6 pb-12 text-center">
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#001C36] tracking-tight">
-          Find Industrial &amp; Skilled Trades Jobs With OperateServices
+          PSARA Security, IFM &amp; Warehouse Roles With OperateServices
         </h2>
         <p className="text-base sm:text-lg text-slate-600 max-w-3xl mx-auto mt-4 leading-relaxed">
-          From aviation MRO and precision CNC machining to logistics automation and high-voltage commercial electrical trades, our specialized teams connect you with verified employers paying top-of-market hourly wages.
+          From PSARA gate guarding and mechanized IFM housekeeping to Dankuni warehouse loading and HT/LT electrical engineering, our deployments enforce strict statutory minimum wages.
         </p>
       </section>
 
@@ -247,16 +247,16 @@ export const CareerOpportunitiesView: React.FC<CareerOpportunitiesViewProps> = (
       <div className="border-y border-slate-200 bg-[#001428] text-white">
         <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-12 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
           <div>
-            <div className="font-mono tabular-nums text-3xl sm:text-4xl font-extrabold text-white">300,000+</div>
-            <div className="text-xs text-slate-300 mt-1 uppercase tracking-wider font-semibold">Annual contractor placements</div>
+            <div className="font-mono tabular-nums text-3xl sm:text-4xl font-extrabold text-white">14,500+</div>
+            <div className="text-xs text-slate-300 mt-1 uppercase tracking-wider font-semibold">Active deployed personnel</div>
           </div>
           <div>
-            <div className="font-mono tabular-nums text-3xl sm:text-4xl font-extrabold text-white">200+</div>
-            <div className="text-xs text-slate-300 mt-1 uppercase tracking-wider font-semibold">Local recruiting offices</div>
+            <div className="font-mono tabular-nums text-3xl sm:text-4xl font-extrabold text-white">852+</div>
+            <div className="text-xs text-slate-300 mt-1 uppercase tracking-wider font-semibold">Pan-India &amp; 147 WB hubs</div>
           </div>
           <div>
-            <div className="font-mono tabular-nums text-3xl sm:text-4xl font-extrabold text-[#00A3E0]">Weekly Pay</div>
-            <div className="text-xs text-slate-300 mt-1 uppercase tracking-wider font-semibold">Direct deposit &amp; W-2 benefits</div>
+            <div className="font-mono tabular-nums text-3xl sm:text-4xl font-extrabold text-[#00A3E0]">Direct NEFT</div>
+            <div className="text-xs text-slate-300 mt-1 uppercase tracking-wider font-semibold">Paid by 7th · EPF &amp; ESIC</div>
           </div>
           <div>
             <div className="font-mono tabular-nums text-3xl sm:text-4xl font-extrabold text-white">40+ Years</div>
@@ -292,7 +292,7 @@ export const CareerOpportunitiesView: React.FC<CareerOpportunitiesViewProps> = (
               <ul className="mt-6 space-y-3 text-sm text-[#081C31]">
                 <li className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#00558C] mt-0.5 shrink-0" aria-hidden="true" />
-                  <span>Weekly W-2 direct deposit with overtime eligibility</span>
+                  <span>Direct NEFT bank salary by the 7th with statutory EPF &amp; ESIC</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <Check className="w-4 h-4 text-[#00558C] mt-0.5 shrink-0" aria-hidden="true" />
@@ -458,7 +458,7 @@ export const CareerOpportunitiesView: React.FC<CareerOpportunitiesViewProps> = (
               OperateServices Contractor Benefits
             </h2>
             <p className="text-slate-600 mt-3 leading-relaxed text-base">
-              Every OperateServices contractor is hired as a W-2 employee with dependable weekly pay and access to benefits designed to protect you and your family on and off the job site.
+              Every OperateServices associate is enrolled on statutory payroll with timely bank salary transfers, UAN EPF portability, and Day-1 ESIC family medical coverage.
             </p>
             <div className="mt-8 p-6 rounded-2xl bg-white border border-slate-200 shadow-xs">
               <div className="flex items-center gap-3 mb-2">
@@ -599,7 +599,7 @@ export const CareerOpportunitiesView: React.FC<CareerOpportunitiesViewProps> = (
               Frequently Asked Questions
             </h2>
             <p className="text-slate-600 mt-3 leading-relaxed text-base">
-              Answers about contract timelines, W-2 benefits, and applying through OperateServices.
+              Answers about statutory WB/state minimum wages, EPF &amp; ESIC benefits, and applying through OperateServices.
             </p>
             <div className="mt-8 flex flex-col gap-3.5 items-start">
               <button

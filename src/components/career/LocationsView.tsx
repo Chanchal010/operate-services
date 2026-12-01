@@ -15,14 +15,14 @@ import { OFFICES_DATA, SPECIALIZATIONS_DATA } from '@/data/careerPortalData';
 import { CountryCode, OfficeLocation } from '@/types/career';
 import { filterOffices, groupOfficesByState } from '@/utils/careerFilters';
 
-const COUNTRIES: CountryCode[] = ['United States', 'Canada', 'United Kingdom'];
+const COUNTRIES: CountryCode[] = ['India'];
 
 export const LocationsView: React.FC = () => {
   const router = useRouter();
-  const [selectedCountry, setSelectedCountry] = useState<CountryCode>('United States');
+  const [selectedCountry, setSelectedCountry] = useState<CountryCode>('India');
   const [query, setQuery] = useState('');
   const [specializationFilter, setSpecializationFilter] = useState('All');
-  const [selectedOfficeId, setSelectedOfficeId] = useState<string>('off-md-hanover');
+  const [selectedOfficeId, setSelectedOfficeId] = useState<string>('off-wb-kolkata');
 
   const filteredOffices = useMemo(
     () =>
@@ -52,13 +52,13 @@ export const LocationsView: React.FC = () => {
         <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-12 py-12 lg:py-16">
           <div className="max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-wider text-[#00A3E0] mb-2">
-              Our Global Offices
+              West Bengal &amp; Pan-India Hub Network
             </p>
             <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-balance">
-              OperateServices Locations Across North America &amp; Europe
+              OperateServices Deployment Hubs Across West Bengal &amp; India
             </h1>
             <p className="text-slate-300 mt-4 leading-relaxed text-base">
-              With over 200 local recruiting hubs, OperateServices teams live and work in the industrial communities we serve. Search by city, state, province, or postal code to connect with a nearby branch.
+              With 147+ West Bengal deployment zones and 852+ Indian hubs, OperateServices local teams oversee PSARA guards, IFM crews, and bulk warehouse manpower directly inside key industrial corridors.
             </p>
           </div>
 

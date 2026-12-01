@@ -75,151 +75,129 @@ export const IMG_AVIATION_AUTO = '/images/industry_aviation_automotive_179475411
 export const IMG_HEALTHCARE_SCIENCE = '/images/industry_healthcare_lifesciences_1794754117210.webp';
 
 export const TOP_UTILITY_LINKS = [
-  { id: 'search-jobs', label: 'SEARCH JOBS', href: '#search-jobs' },
-  { id: 'locations', label: 'LOCATIONS', href: '#locations' },
-  { id: 'contact-us', label: 'CONTACT US', href: '#contactus' },
-  { id: 'contractor-login', label: 'CONTRACTOR LOGIN', href: '#contractor-login' },
+  { id: 'search-jobs', label: 'HIRE BULK STAFF', href: '/hire-workers' },
+  { id: 'locations', label: 'PAN-INDIA HUBS', href: '/location' },
+  { id: 'contact-us', label: 'REQUEST AUDIT', href: '/request-audit' },
+  { id: 'contractor-login', label: 'RATE CALCULATOR', href: '/rate-card-calculator' },
 ] as const;
 
 export const MAIN_NAV_MENUS: TopNavMenu[] = [
   {
     id: 'solutions',
-    label: 'SOLUTIONS',
-    title: 'SOLUTIONS',
+    label: 'B2B SERVICES',
+    title: 'B2B SERVICES',
     columns: [
       {
         heading: {
-          id: 'staffing-solutions',
-          label: 'Staffing',
-          href: '/solutions/staffing',
+          id: 'security-solutions',
+          label: 'PSARA Security',
+          href: '/services/industrial-security-guards',
         },
         items: [
           {
-            id: 'high-volume-recruiting',
-            label: 'High-Volume Recruiting',
-            href: '/solutions/staffing/high-volume-recruiting',
+            id: 'industrial-security-guards',
+            label: 'Industrial Security Guards',
+            href: '/services/industrial-security-guards',
+            description: 'PSARA-licensed 24/7 factory & warehouse gate security with Police PCC.',
           },
           {
-            id: 'vendor-on-premise',
-            label: 'Vendor On-Premise',
-            href: '/solutions/staffing/vendor-on-premise',
+            id: 'armed-security-guards',
+            label: 'Armed Guards & Ex-Servicemen',
+            href: '/services/armed-security-guards',
+            description: 'Cash transit, bullion & high-security plant perimeter protection.',
+          },
+          {
+            id: 'corporate-security',
+            label: 'Corporate & IT Park Security',
+            href: '/services/corporate-office-security',
+            description: 'VMS reception security, CCTV monitoring & female frisking marshals.',
           },
         ],
       },
       {
         heading: {
-          id: 'industrial-services',
-          label: 'Industrial Services',
-          href: '/solutions/industrial-services',
+          id: 'ifm-manpower',
+          label: 'IFM & Bulk Manpower',
+          href: '/services/integrated-facility-management',
         },
         items: [
           {
-            id: 'comprehensive-maintenance-services',
-            label: 'Comprehensive Maintenance Services',
-            href: '/solutions/services/comprehensive-maintenance-services',
+            id: 'integrated-facility-management',
+            label: 'Integrated Facility Management',
+            href: '/services/integrated-facility-management',
+            description: 'Consolidated soft housekeeping, MEP engineering & campus maintenance.',
           },
           {
-            id: 'facilities-management-services',
-            label: 'Facilities Management Services',
-            href: '/solutions/services/facilities-management-services',
+            id: 'loading-unloading-labour',
+            label: 'Warehouse & Hamali Gangs',
+            href: '/services/loading-unloading-labour',
+            description: 'Dedicated dock loading teams, forklift operators & 3PL bay manpower.',
           },
           {
-            id: 'manufacturing-support-services',
-            label: 'Manufacturing Support Services',
-            href: '/solutions/services/manufacturing-support-services',
-          },
-          {
-            id: 'automation-robotics-installation',
-            label: 'Automation, Robotics & Installation Services',
-            href: '/solutions/services/automation-robotics-installation',
+            id: 'contract-payroll-management',
+            label: 'CLRA Contract Payroll',
+            href: '/services/contract-payroll-management',
+            description: '100% Principal Employer indemnity across EPF, ESIC, LWF & Bonus.',
           },
         ],
-      },
-      {
-        heading: {
-          id: 'construction-services',
-          label: 'Construction Services',
-          href: '/solutions/construction-services',
-        },
-        items: [
-          {
-            id: 'construction-support-services',
-            label: 'Construction Support Services',
-            href: '/solutions/services/construction-support-services',
-          },
-          {
-            id: 'general-conditions',
-            label: 'General Conditions',
-            href: '/solutions/services/general-conditions',
-          },
-          {
-            id: 'prefabrication-assembly-installation',
-            label: 'Prefabrication, Assembly & Installation',
-            href: '/solutions/services/prefabrication-assembly-installation',
-          },
-        ],
-      },
-      {
-        heading: {
-          id: 'services-experts',
-          label: 'Services Experts',
-          href: '/solutions/services-experts',
-        },
-        items: [],
       },
     ],
   },
   {
     id: 'industries',
-    label: 'INDUSTRIES',
-    title: 'INDUSTRIES',
+    label: 'SECTORS & HUBS',
+    title: 'SECTORS & HUBS',
     columns: [
       {
+        heading: {
+          id: 'wb-corridors',
+          label: 'West Bengal Priority Corridors',
+          href: '/corridors/kolkata-dankuni-nh19-logistics-corridor',
+        },
         items: [
-          { id: 'automotive', label: 'Automotive', href: '/solutions/industries/automotive' },
           {
-            id: 'aviation',
-            label: 'Aviation & Airport Operations',
-            href: '/solutions/industries/aviation',
+            id: 'kolkata-dankuni',
+            label: 'Kolkata–Dankuni NH-19 Logistics',
+            href: '/corridors/kolkata-dankuni-nh19-logistics-corridor',
           },
           {
-            id: 'construction-energy',
-            label: 'Construction & Energy',
-            href: '/solutions/industries/construction-energy',
+            id: 'uluberia-howrah',
+            label: 'Howrah–Uluberia NH-16 Freight Belt',
+            href: '/corridors/howrah-uluberia-nh16-freight-corridor',
+          },
+          {
+            id: 'haldia-petrochem',
+            label: 'Haldia Dock & Petrochemical Zone',
+            href: '/corridors/haldia-petrochemical-dock-corridor',
+          },
+          {
+            id: 'durgapur-asansol',
+            label: 'Durgapur–Asansol Steel Belt',
+            href: '/corridors/durgapur-asansol-steel-corridor',
           },
         ],
       },
       {
+        heading: {
+          id: 'industry-verticals',
+          label: 'Industry Verticals',
+          href: '/sectors',
+        },
         items: [
           {
-            id: 'consumer-industrial-products',
-            label: 'Consumer & Industrial Products',
-            href: '/solutions/industries/consumer-industrial-products',
+            id: 'manufacturing-plants',
+            label: 'Manufacturing & Heavy Engineering',
+            href: '/sectors/manufacturing-heavy-engineering',
           },
           {
-            id: 'data-centers',
-            label: 'Data Centers',
-            href: '/solutions/industries/data-center-workforce-solutions',
+            id: 'warehousing-logistics',
+            label: 'Warehousing, 3PL & Cold Chain',
+            href: '/sectors/warehousing-3pl-logistics',
           },
           {
-            id: 'distribution-supply-chain',
-            label: 'Distribution & Logistics',
-            href: '/solutions/industries/distribution-supply-chain',
-          },
-        ],
-      },
-      {
-        items: [
-          {
-            id: 'government-services',
-            label: 'Government Services',
-            href: '/solutions/industries/government-services',
-          },
-          { id: 'healthcare', label: 'Healthcare', href: '/solutions/industries/healthcare' },
-          {
-            id: 'life-sciences',
-            label: 'Life Sciences',
-            href: '/solutions/industries/life-sciences',
+            id: 'it-parks-campuses',
+            label: 'IT Parks, Hospitals & Pharma Cleanrooms',
+            href: '/sectors/it-ites-corporate-campuses',
           },
         ],
       },
@@ -227,85 +205,97 @@ export const MAIN_NAV_MENUS: TopNavMenu[] = [
   },
   {
     id: 'insights',
-    label: 'INSIGHTS',
-    title: 'INSIGHTS',
+    label: 'COMPLIANCE & GUIDES',
+    title: 'COMPLIANCE & GUIDES',
     columns: [
       {
         heading: {
-          id: 'careers-insights',
-          label: 'Careers',
-          href: '/insights/careers',
+          id: 'procurement-hub',
+          label: 'Enterprise Procurement',
+          href: '/procurement',
         },
         items: [
           {
-            id: 'advancing-your-career',
-            label: 'Advancing Your Career',
-            href: '/insights/advancing-your-career',
+            id: 'compliance-shield',
+            label: 'PSARA, CLRA, EPF & ESIC Shield',
+            href: '/compliance',
+            description: 'Zero-default Principal Employer indemnification & Section 7A safety.',
           },
           {
-            id: 'how-to-get-a-job',
-            label: 'How to Get a Job',
-            href: '/insights/how-to-get-a-job',
+            id: 'rate-card-calculator',
+            label: 'WB / MH / KA Wage Calculator',
+            href: '/rate-card-calculator',
+            description: 'Interactive Zone A/B statutory CTC and minimum wage estimator.',
+          },
+          {
+            id: 'gem-tenders',
+            label: 'GeM & PSU Tender Readiness',
+            href: '/tenders',
+            description: 'Verify ISO, PSARA & audited manpower tender credentials.',
           },
         ],
       },
       {
-        heading: {
-          id: 'solutions-insights',
-          label: 'Solutions',
-          href: '/insights/solutions',
-        },
         items: [
           {
-            id: 'workplace-management',
-            label: 'Workplace Management',
-            href: '/insights/workplace-management',
+            id: 'case-studies',
+            label: 'Verified Deployment Case Studies',
+            href: '/case-studies',
           },
-          { id: 'how-to-hire', label: 'How to Hire', href: '/insights/how-to-hire' },
-          { id: 'market-trends', label: 'Market Trends', href: '/insights/market-trends' },
-          { id: 'white-papers', label: 'White Papers', href: '/insights/white-papers' },
-          { id: 'case-studies', label: 'Case Studies', href: '/insights/case-studies' },
+          {
+            id: 'insights-library',
+            label: 'Labour Law & IFM Insights',
+            href: '/insights',
+          },
         ],
       },
     ],
   },
   {
     id: 'about',
-    label: 'ABOUT US',
-    title: 'ABOUT US',
+    label: 'B2B HIRING & COMPANY',
+    title: 'B2B HIRING & COMPANY',
     columns: [
       {
         heading: {
-          id: 'news-and-events',
-          label: 'News & Events',
-          href: '/about-us/news-and-events',
+          id: 'bulk-hiring-hub',
+          label: 'Bulk Blue-Collar Hiring',
+          href: '/for-companies',
         },
         items: [
-          { id: 'news', label: 'News', href: '/about-us/news-and-events/news' },
           {
-            id: 'operateservices-in-the-media',
-            label: 'OperateServices in the Media',
-            href: '/about-us/news-and-events/media',
+            id: 'for-companies',
+            label: 'For Companies (SLAs & Bulk Crew)',
+            href: '/for-companies',
+          },
+          {
+            id: 'for-contractors',
+            label: 'For EPC & Site Contractors',
+            href: '/for-contractors',
+          },
+          {
+            id: 'post-job',
+            label: 'Post Bulk Manpower Requirement',
+            href: '/post-job',
           },
         ],
       },
       {
         items: [
           {
-            id: 'diversity-equity-inclusion',
-            label: 'Diversity, Equity and Inclusion',
-            href: '/about-us/diversity-equity-and-inclusion',
+            id: 'about-operate',
+            label: 'About OperateServices India',
+            href: '/about',
           },
           {
-            id: 'corporate-social-responsibility',
-            label: 'Corporate Social Responsibility',
-            href: '/about-us/corporate-social-responsibility',
+            id: 'credentials-vault',
+            label: 'Statutory Credentials Vault',
+            href: '/credentials',
           },
-          { id: 'leadership', label: 'Leadership', href: '/about-us/leadership' },
           {
-            id: 'military-affairs',
-            label: 'Military Affairs',
-            href: '/about-us/military-affairs',
+            id: 'contact-desk',
+            label: 'Request Custom Site Quote',
+            href: '/quote',
           },
         ],
       },
@@ -314,458 +304,269 @@ export const MAIN_NAV_MENUS: TopNavMenu[] = [
 ];
 
 export const LOCALE_OPTIONS: LocaleOption[] = [
-  { code: 'ca-fr', country: 'Canada', lang: 'FR', href: '/fr-ca' },
-  { code: 'uk-en', country: 'United Kingdom', lang: 'EN', href: '/en-gb' },
-  { code: 'us-en', country: 'United States', lang: 'EN', href: '/en', active: true },
+  { code: 'in-wb', country: 'West Bengal (HQ)', lang: 'EN', href: '/location/state/west-bengal', active: true },
+  { code: 'in-mh', country: 'Maharashtra', lang: 'EN', href: '/location/state/maharashtra' },
+  { code: 'in-ka', country: 'Karnataka', lang: 'EN', href: '/location/state/karnataka' },
+  { code: 'in-pan', country: 'Pan-India (852+ Cities)', lang: 'EN', href: '/location' },
 ];
 
 export const WORKFORCE_SOLUTIONS_CARDS: SolutionCard[] = [
   {
-    id: 'construction-support-services',
-    title: 'Construction Support Services',
-    href: '/solutions/services/construction-support-services',
+    id: 'psara-industrial-security',
+    title: 'PSARA Industrial & Gate Security',
+    href: '/services/industrial-security-guards',
     summary:
-      'Dedicated site logistics, general conditions labor, and skilled trade support to keep commercial and industrial builds on schedule.',
+      'Licensed unarmed guards, ex-servicemen gunmen, gate pass control, and 24x7 night-patrol QRTs across West Bengal & Pan-India plants.',
   },
   {
-    id: 'manufacturing-support-services',
-    title: 'Manufacturing Support Services',
-    href: '/solutions/services/manufacturing-support-services',
+    id: 'integrated-facility-management',
+    title: 'Integrated Facility Management (IFM)',
+    href: '/services/integrated-facility-management',
     summary:
-      'Managed production support, assembly teams, and quality inspection programs tailored to plant throughput goals.',
+      'Mechanized floor scrubbing, GMP cleanroom housekeeping, STP/WTP operation, and HT/LT electrical engineering under single-invoice SLAs.',
   },
   {
-    id: 'staffing-solutions',
-    title: 'Staffing Solutions',
-    href: '/solutions/staffing',
+    id: 'warehouse-hamali-logistics',
+    title: 'Bulk Warehouse & Hamali Staffing',
+    href: '/hire-workers',
     summary:
-      'Contract, contract-to-hire, and direct placement recruiting across light industrial, skilled trades, and facility operations.',
+      'Mobilize 15 to 300+ loaders, forklift operators, pickers, and factory shift helpers across Dankuni, Uluberia, Haldia, Bhiwandi & Chakan.',
   },
   {
-    id: 'comprehensive-maintenance-services',
-    title: 'Comprehensive Maintenance Services',
-    href: '/solutions/services/comprehensive-maintenance-services',
+    id: 'clra-payroll-compliance',
+    title: 'CLRA Payroll & Statutory Shield',
+    href: '/compliance',
     summary:
-      'Preventive maintenance, equipment uptime management, and multi-craft technical teams embedded in your operations.',
+      'Principal Employer protection with live WB Zone A/B, MH & KA minimum wages, EPF 13%, ESIC 3.25%, Bonus & downloadable TRRN/Challan dossiers.',
   },
 ];
 
 export const IMPACT_STATS: StatMetric[] = [
   {
-    id: 'offices',
-    target: 250,
+    id: 'hubs',
+    target: 852,
     suffix: '+',
-    label: 'Offices',
+    label: 'Indian Cities & Hubs',
     description:
-      'We operate a unified network of hundreds of offices across North America. Our broad reach allows us to provide faster and seamless workforce solutions that help you move your operations forward.',
+      'Rapid mobilization infrastructure across 147 West Bengal industrial clusters (Kolkata, Dankuni, Haldia, Durgapur) and 852+ Pan-India logistics and manufacturing cities.',
   },
   {
-    id: 'contractors',
-    target: 170000,
+    id: 'crew',
+    target: 14500,
     suffix: '+',
-    label: 'Contractors',
+    label: 'Active Deployed Staff',
     description:
-      'As one of the largest industrial and skilled trades staffing companies in North America, we can provide a team of skilled workers — plus leadership and supervision — to execute entire projects or programs.',
+      'PSARA-verified security guards, IFM housekeeping teams, HT/LT electricians, and warehouse loaders working under verified EPF, ESIC, and CLRA compliance.',
   },
   {
-    id: 'clients',
-    target: 13000,
-    suffix: '+',
-    label: 'Clients',
+    id: 'slas',
+    target: 99.4,
+    suffix: '%',
+    label: 'Statutory Audit Pass Rate',
     description:
-      'OperateServices helps thousands of ambitious organizations hire reliable workers — and manage their projects, programs and operations — each year. Let’s do the same for you.',
+      'Zero Principal Employer Section 7A notices with 100% digital bank NEFT wage disbursal by the 7th of every month and pre-audited monthly ECR challan binders.',
   },
 ];
 
 export const INDUSTRY_CARDS: IndustryCard[] = [
   {
-    id: 'consumer-industrial-products',
-    title: 'Consumer & Industrial Products',
+    id: 'manufacturing-heavy-engineering',
+    title: 'Manufacturing & Heavy Steel Plants',
     description:
-      'OperateServices supports 10,500+ chemical manufacturing, electronics, food and beverage, industrial equipment, retail and ecommerce companies each year.',
-    href: '/solutions/industries/consumer-industrial-products',
+      'Supporting continuous-process factories across Durgapur, Haldia, Jamshedpur, Chakan, and Peenya with ITI welders, mill helpers, and 24/7 perimeter security.',
+    href: '/sectors/manufacturing-heavy-engineering',
     image: IMG_MANUFACTURING_SUPPLY,
     imagePosition: 'object-left',
   },
   {
-    id: 'distribution-supply-chain',
-    title: 'Distribution & Supply Chain',
+    id: 'warehousing-3pl-logistics',
+    title: 'Warehousing, 3PL & Cold Chain Hubs',
     description:
-      'Our supply chain experts fine tune the production lines and distribution centers that power North America.',
-    href: '/solutions/industries/distribution-supply-chain',
+      'Dedicated container loading gangs, reach-truck operators, and weighbridge gate security across NH-16 Uluberia, NH-19 Dankuni, Bhiwandi, and Hoskote.',
+    href: '/sectors/warehousing-3pl-logistics',
     image: IMG_MANUFACTURING_SUPPLY,
     imagePosition: 'object-right',
   },
   {
-    id: 'government-services',
-    title: 'Government Services',
+    id: 'it-ites-corporate-campuses',
+    title: 'IT Parks, SEZs & Corporate Towers',
     description:
-      'We help hundreds of government organizations overcome persistent hiring and operational challenges, whether it’s shipbuilding, infrastructure, DOD or university maintenance programs.',
-    href: '/solutions/industries/government-services',
-    image: IMG_CONSTRUCTION_SHIPYARD,
+      'Mechanized soft IFM, BMS HVAC chiller maintenance, VMS lobby security, and horticulture across Salt Lake Sector V, Rajarhat New Town, Whitefield, and BKC.',
+    href: '/sectors/it-ites-corporate-campuses',
+    image: IMG_HEALTHCARE_SCIENCE,
     imagePosition: 'object-center',
     inlineLink: {
-      text: 'maintenance programs',
-      targetId: 'facilities-management-services',
+      text: 'Integrated Facility Management',
+      targetId: 'integrated-facility-management',
     },
   },
   {
-    id: 'life-sciences',
-    title: 'Life Sciences',
+    id: 'pharma-hospitals-cleanrooms',
+    title: 'Pharma Cleanrooms & Multi-Specialty Hospitals',
     description:
-      'We provide industrial-strength manufacturing, distribution and maintenance solutions for 800+ medical device, pharma, diagnostics and contract manufacturing organizations each year.',
-    href: '/solutions/industries/life-sciences',
+      'GMP-compliant sanitation teams, patient support ward boys, biomedical waste handling, and sterile corridor access control across Kolkata, Hyderabad & Ahmedabad.',
+    href: '/sectors/healthcare-hospitals-pharma',
     image: IMG_HEALTHCARE_SCIENCE,
     imagePosition: 'object-bottom',
   },
   {
-    id: 'construction-energy',
-    title: 'Construction & Energy',
+    id: 'ports-petrochemicals-terminals',
+    title: 'Ports, Petrochemicals & Tank Farms',
     description:
-      'From construction project services to industrial and skilled trades staffing, we support 3,000+ commercial, institutional, industrial, land development, renewable energy and public works organizations each year.',
-    href: '/solutions/industries/construction-energy',
+      'Explosive-zone gate monitoring, fire-watch marshals, FIBC drum handling, and HSE-certified turnarounds for Haldia Dock, Paradip, and Dahej corridors.',
+    href: '/sectors/ports-petrochemicals-energy',
     image: IMG_CONSTRUCTION_SHIPYARD,
     imagePosition: 'object-left',
   },
   {
-    id: 'aviation',
-    title: 'Aviation & Airport Operations',
+    id: 'psu-gem-government-infrastructure',
+    title: 'GeM, PSU & Government Campuses',
     description:
-      'We help 370+ airports and aviation organizations rise to the challenge of flexing demand every year.',
-    href: '/solutions/industries/aviation',
-    image: IMG_AVIATION_AUTO,
-    imagePosition: 'object-left',
+      'Audit-ready statutory manpower outsourcing, university campus IFM, and licensed security contracts structured strictly to GFR & GeM Service Level Agreements.',
+    href: '/tenders',
+    image: IMG_CONSTRUCTION_SHIPYARD,
+    imagePosition: 'object-center',
   },
   {
-    id: 'automotive',
-    title: 'Automotive',
+    id: 'automotive-ev-tier1-plants',
+    title: 'Automotive, EV & Ancillary OEMs',
     description:
-      'OperateServices offers dedicated support and quality talent for the assembly and production of vehicles — while taking away the pressures of workforce management — for 590 automotive companies every year.',
-    href: '/solutions/industries/automotive',
+      'Zero-downtime 3-shift press operators, forklift tuggers, and factory sanitization teams across Singur, Sanand, Chakan, and Oragadam.',
+    href: '/sectors/automotive-ev-components',
     image: IMG_AVIATION_AUTO,
     imagePosition: 'object-right',
   },
   {
-    id: 'healthcare',
-    title: 'Healthcare',
+    id: 'airports-rail-cargo-terminals',
+    title: 'Cargo Terminals & Dry Ports (ICD)',
     description:
-      'We help hospitals, health systems, physician clinics and other medical facilities stay within health system budgets by optimizing their EVS, facilities and maintenance and food service operations.',
-    href: '/solutions/industries/healthcare',
-    image: IMG_HEALTHCARE_SCIENCE,
-    imagePosition: 'object-top',
+      'Bonded cargo yard security, material tally clerks, and terminal facility upkeep around NSCBI Kolkata Air Cargo, Bagdogra, and Durgapur Aerotropolis.',
+    href: '/sectors/airports-aviation-cargo',
+    image: IMG_AVIATION_AUTO,
+    imagePosition: 'object-left',
   },
 ];
 
 export const PAGE_DETAILS_BY_ID: Record<string, PageDetailContent> = {
-  'staffing-solutions': {
-    id: 'staffing-solutions',
+  'psara-industrial-security': {
+    id: 'psara-industrial-security',
     category: 'Solutions',
-    title: 'Staffing Solutions',
-    subtitle: 'Flexible, Scalable Light Industrial & Skilled Trades Talent',
+    title: 'PSARA Industrial & Gate Security',
+    subtitle: 'Licensed Guarding, Weighbridge Control & 24/7 QRT Support',
     summary:
-      'Whether you need a single certified specialist or hundreds of production workers to meet seasonal peaks, OperateServices delivers pre-vetted talent backed by local market teams.',
+      'OperateServices deploys PSARA-certified guards, ex-servicemen supervisors, and night-patrol quick response teams tailored for factories, logistics parks, and SEZs.',
     highlights: [
       {
-        title: 'Contract & Contract-to-Hire',
-        detail: 'Scale headcount up or down in lockstep with production schedules while evaluating talent on the job.',
+        title: '100% Police PCC & Aadhaar Verified',
+        detail: 'Complete physical & digital credential dossiers maintained at your site gate before shift induction.',
       },
       {
-        title: 'Direct Placement',
-        detail: 'Targeted recruiting for permanent technicians, supervisors, and maintenance leaders.',
-      },
-      {
-        title: 'Safety-First Onboarding',
-        detail: 'Site-specific OSHA orientation, PPE readiness, and ongoing safety check-ins.',
+        title: 'Weighbridge & E-Way Bill Reconciliation',
+        detail: 'Trained gate supervisors stop pilferage through dual inward/outward material pass audits.',
       },
     ],
     metrics: [
-      { value: '250+', label: 'North American Offices' },
-      { value: '170,000+', label: 'Active Contractors Annually' },
-      { value: '13,000+', label: 'Client Partners Served' },
+      { value: '< 4 hrs', label: 'Reliever SLA' },
+      { value: '100%', label: 'PSARA Compliant' },
+      { value: '24/7', label: 'Night GPS Patrols' },
     ],
     rolesOrCapabilities: [
-      'Assemblers & Production Operators',
-      'Forklift & Material Handlers',
-      'CNC Machinists & Welders',
-      'Industrial Maintenance Mechanics',
-      'Licensed Electricians & HVAC Techs',
-      'Quality Control Inspectors',
+      'Unarmed Industrial Guard',
+      'Armed Ex-Serviceman Gunman',
+      'Female Frisking Guard',
+      'Fire Safety Marshal',
     ],
   },
-  'high-volume-recruiting': {
-    id: 'high-volume-recruiting',
+  'integrated-facility-management': {
+    id: 'integrated-facility-management',
     category: 'Solutions',
-    title: 'High-Volume Recruiting',
-    subtitle: 'Rapid Ramp-Up for Seasonal Peaks, New Shifts & Facility Launches',
+    title: 'Integrated Facility Management (IFM)',
+    subtitle: 'Hard MEP Engineering + Soft Mechanized Housekeeping',
     summary:
-      'When order volume surges or a new distribution hub opens, our dedicated recruiting hubs source, screen, and onboard large cohorts without sacrificing retention or safety.',
+      'Unify housekeeping, cleanroom sanitation, HT/LT electrical engineering, chiller maintenance, and horticulture into a single compliant vendor SLA.',
     highlights: [
       {
-        title: '48-Hour Cohort Mobilization',
-        detail: 'Pre-built local talent pipelines aligned to your shift patterns and wage bands.',
+        title: 'Mechanized Floor & Glass Care',
+        detail: 'Ride-on scrubber dryers, industrial vacuums, and biodegradable MSDS chemical dosing.',
       },
       {
-        title: 'Dedicated On-Site Coordinators',
-        detail: 'First-day orientation, badge check-in, and early-shift attendance tracking.',
-      },
-      {
-        title: 'Retention Analytics',
-        detail: 'Weekly turnover diagnostics and shift-level coaching to improve 90-day retention.',
+        title: 'Licensed MEP & DG Maintenance',
+        detail: 'ITI-certified wiremen, HVAC operators, and STP/WTP technicians maintaining 99.8% uptime.',
       },
     ],
     metrics: [
-      { value: '30–500+', label: 'Workers Deployed Per Ramp' },
-      { value: '94%', label: 'First-Day Show Rate' },
-      { value: '24/7', label: 'Shift Coverage Support' },
+      { value: '18–22%', label: 'Vendor Consolidation Savings' },
+      { value: 'ISO 45001', label: 'Safety Standard' },
+      { value: '100%', label: 'Digital PPM Logs' },
     ],
     rolesOrCapabilities: [
-      'Pick/Pack & Fulfillment Associates',
-      'Shipping & Receiving Clerks',
-      'Machine Operators',
-      'Sanitation & Food Production',
-      'Line Leads & Shift Coordinators',
+      'Mechanized Housekeeper',
+      'HT/LT Licensed Electrician',
+      'HVAC Chiller Operator',
+      'Campus Gardener',
     ],
   },
-  'vendor-on-premise': {
-    id: 'vendor-on-premise',
+  'bulk-warehouse-manpower': {
+    id: 'bulk-warehouse-manpower',
     category: 'Solutions',
-    title: 'Vendor On-Premise (VOP)',
-    subtitle: 'Embedded Workforce Leadership Inside Your Facility',
+    title: 'Bulk Warehouse, Loading & Factory Staffing',
+    subtitle: 'Managed Hamali Gangs, Reach Truck Operators & Shift Helpers',
     summary:
-      'An on-site OperateServices program manager works alongside your plant or warehouse leadership to own scheduling, safety walks, coaching, and continuous workforce optimization.',
+      'Zero-friction bulk deployment across West Bengal Zone A/B and Pan-India logistics corridors with dedicated on-site muster supervisors.',
     highlights: [
       {
-        title: 'Single Point of Accountability',
-        detail: 'One embedded leader handles requisitions, timekeeping, coaching, and shift handoffs.',
+        title: 'CLRA Form V & PE Shield',
+        detail: 'OperateServices acts as compliant contractor with verified EPF TRRN, ESIC Challans, and Bonus reserves.',
       },
       {
-        title: 'Real-Time Attendance & Productivity KPIs',
-        detail: 'Weekly operational scorecards tied directly to your throughput targets.',
-      },
-      {
-        title: 'Culture & Safety Alignment',
-        detail: 'Co-branded onboarding and joint safety huddles on the floor.',
+        title: '72-Hour Bulk Mobilization',
+        detail: 'Ramp 20 to 250+ loaders, packers, and helpers rapidly during festive or plant capacity surges.',
       },
     ],
     metrics: [
-      { value: '28%', label: 'Average Attrition Reduction' },
-      { value: '100%', label: 'On-Site Shift Coverage' },
-      { value: '40+', label: 'Years Operational Heritage' },
+      { value: '99.4%', label: 'Shift Roster Fill' },
+      { value: '7th', label: 'NEFT Salary Date' },
+      { value: '147+', label: 'WB Active Hubs' },
     ],
     rolesOrCapabilities: [
-      'Embedded Program Managers',
-      'Shift Supervisors & Leads',
-      'Safety & Compliance Auditors',
-      'Workforce Forecasting & Scheduling',
-    ],
-  },
-  'comprehensive-maintenance-services': {
-    id: 'comprehensive-maintenance-services',
-    category: 'Solutions',
-    title: 'Comprehensive Maintenance Services',
-    subtitle: 'Managed Preventive & Corrective Maintenance for Maximum Equipment Uptime',
-    summary:
-      'Reduce unplanned downtime and extend asset life with an outsourced maintenance team managed by OperateServices supervisors under clear SLA performance guarantees.',
-    highlights: [
-      {
-        title: 'Preventive & Predictive Maintenance',
-        detail: 'Structured PM schedules, vibration/thermal inspections, and CMMS work-order execution.',
-      },
-      {
-        title: 'Multi-Craft Technical Teams',
-        detail: 'PLC technicians, millwrights, industrial electricians, and HVAC specialists.',
-      },
-      {
-        title: 'Outcome-Based SLAs',
-        detail: 'Measured on mean time between failures (MTBF), PM completion, and line availability.',
-      },
-    ],
-    metrics: [
-      { value: '98.4%', label: 'Target PM Compliance' },
-      { value: '22%', label: 'Downtime Reduction' },
-      { value: '365', label: 'Days/Year Coverage' },
-    ],
-    rolesOrCapabilities: [
-      'PLC & Controls Technicians',
-      'Industrial Millwrights',
-      'Licensed Plant Electricians',
-      'Reliability Engineers',
-      'CMMS Planners & Schedulers',
-    ],
-  },
-  'construction-support-services': {
-    id: 'construction-support-services',
-    category: 'Solutions',
-    title: 'Construction Support Services',
-    subtitle: 'Skilled Trades, Site Logistics & General Conditions Labor Under One Partner',
-    summary:
-      'Keep critical-path construction schedules moving with reliable site support, safety coordination, material handling, and specialty skilled trades.',
-    highlights: [
-      {
-        title: 'Site Logistics & Material Management',
-        detail: 'Receiving, laydown yard organization, and crane/hoist coordination.',
-      },
-      {
-        title: 'Safety & Jobsite Readiness',
-        detail: 'Fire watch, perimeter control, dust/debris management, and OSHA 10/30 compliance.',
-      },
-      {
-        title: 'Specialty Trade Mobilization',
-        detail: 'Carpenters, ironworkers, pipefitters, and MEP support crews across North America.',
-      },
-    ],
-    metrics: [
-      { value: '3,000+', label: 'Construction & Energy Clients' },
-      { value: 'OSHA', label: 'Aligned Field Protocols' },
-      { value: '250+', label: 'Local Recruiting Hubs' },
-    ],
-    rolesOrCapabilities: [
-      'General Conditions Labor',
-      'MEP Helpers & Apprentices',
-      'Site Safety Coordinators',
-      'Composite Cleanup & Logistics Crews',
-    ],
-  },
-  'manufacturing-support-services': {
-    id: 'manufacturing-support-services',
-    category: 'Solutions',
-    title: 'Manufacturing Support Services',
-    subtitle: 'Scalable Production & Quality Workcells Managed for Throughput',
-    summary:
-      'Offload non-core production lines, sub-assembly, kitting, and quality containment to managed OperateServices teams so your core engineers stay focused on growth.',
-    highlights: [
-      {
-        title: 'Managed Workcells & Sub-Assembly',
-        detail: 'Full shift supervision, SOP adherence, and unit-cost accountability.',
-      },
-      {
-        title: 'Quality Containment & Sorting',
-        detail: 'Rapid response inspection and rework teams to prevent line stoppages.',
-      },
-      {
-        title: 'Kitting & Packaging Operations',
-        detail: 'Dedicated teams integrated directly with your ERP/WMS workflows.',
-      },
-    ],
-    metrics: [
-      { value: '10,500+', label: 'Industrial Clients Supported' },
-      { value: '99.2%', label: 'Quality Pass Benchmark' },
-      { value: '24h', label: 'Containment Mobilization' },
-    ],
-    rolesOrCapabilities: [
-      'Production Cell Leads',
-      'Quality Containment Inspectors',
-      'Electro-Mechanical Assemblers',
-      'Line Material Coordinators',
+      'Loading / Unloading Gang',
+      'Forklift & Reach Truck Driver',
+      'RF Picker / Packer',
+      'Production Helper',
     ],
   },
 };
 
 export function getDetailContent(id: string): PageDetailContent {
-  if (PAGE_DETAILS_BY_ID[id]) return PAGE_DETAILS_BY_ID[id];
-
-  // Dynamically generate rich domain-authentic content for any nested navbar item or industry card
-  const industryMatch = INDUSTRY_CARDS.find((c) => c.id === id);
-  if (industryMatch) {
-    return {
-      id: industryMatch.id,
-      category: 'Industries',
-      title: industryMatch.title,
-      subtitle: `Specialized Industrial Staffing & Managed Services for ${industryMatch.title}`,
-      summary: industryMatch.description,
+  return (
+    PAGE_DETAILS_BY_ID[id] ?? {
+      id,
+      category: 'Solutions',
+      title: 'Enterprise B2B Workforce & Facility Solutions',
+      subtitle: 'PSARA Security · Integrated Facility Management · Bulk CLRA Manpower',
+      summary:
+        'Explore OperateServices West Bengal and Pan-India B2B workforce, security, and facility governance solutions structured around exact statutory minimum wages.',
       highlights: [
         {
-          title: 'Industry-Aligned Recruiting',
-          detail: `Recruiters specialized in ${industryMatch.title} compliance, certifications, and shift demands.`,
+          title: 'West Bengal Priority & Pan-India Scale',
+          detail: 'Dedicated rapid deployment across Kolkata, Dankuni, Uluberia, Haldia, Durgapur, and 852+ cities nationwide.',
         },
         {
-          title: 'Consultative Safety & Risk Management',
-          detail: 'Dedicated Health & Safety specialists embedded into onboarding and client site reviews.',
-        },
-        {
-          title: 'Scalable Workforce Models',
-          detail: 'Seamlessly shift between contingent staffing, VOP, and outsourced operational services.',
+          title: 'Zero Principal Employer Compliance Risk',
+          detail: 'Monthly EPF ECR, ESIC Challans, WB LWF, and Police PCC verification delivered automatically.',
         },
       ],
       metrics: [
-        { value: '250+', label: 'North American Offices' },
-        { value: '40+ Yrs', label: 'Industry Expertise' },
-        { value: 'Best of Staffing', label: 'Client & Talent Winner' },
+        { value: '852+', label: 'Indian Cities' },
+        { value: '14,500+', label: 'Active Crew' },
+        { value: '99.4%', label: 'SLA Fill Rate' },
       ],
       rolesOrCapabilities: [
-        'Skilled Trades & Technicians',
-        'Production & Operations Teams',
-        'Facility & Preventive Maintenance',
-        'Quality & Compliance Specialists',
+        'PSARA Industrial Security Guards',
+        'Integrated Facility Management (IFM)',
+        'Warehouse Loaders & Forklift Operators',
+        'HT/LT Electricians & Factory Technicians',
       ],
-    };
-  }
-
-  // Search MAIN_NAV_MENUS for any nested item
-  for (const menu of MAIN_NAV_MENUS) {
-    for (const col of menu.columns) {
-      if (col.heading?.id === id) {
-        return {
-          id,
-          category: menu.id === 'about' ? 'About Us' : menu.id === 'insights' ? 'Insights' : 'Solutions',
-          title: col.heading.label,
-          subtitle: `${menu.title} · ${col.heading.label}`,
-          summary: `Explore how OperateServices delivers ${col.heading.label.toLowerCase()} capabilities tailored to industrial, skilled trades, and facility operations across North America.`,
-          highlights: col.items.map((item) => ({
-            title: item.label,
-            detail: `Dedicated operational support and vetted talent delivery under our ${item.label} practice.`,
-          })),
-          metrics: [
-            { value: '250+', label: 'Local Offices' },
-            { value: '170,000+', label: 'Contractors' },
-            { value: '13,000+', label: 'Clients Served' },
-          ],
-          rolesOrCapabilities: col.items.map((i) => i.label),
-        };
-      }
-      const found = col.items.find((i) => i.id === id);
-      if (found) {
-        const catMap: Record<TopNavMenu['id'], PageDetailContent['category']> = {
-          solutions: 'Solutions',
-          industries: 'Industries',
-          insights: 'Insights',
-          about: 'About Us',
-        };
-        return {
-          id: found.id,
-          category: catMap[menu.id],
-          title: found.label,
-          subtitle: `OperateServices ${menu.title} · Specialized Practice`,
-          summary: `OperateServices delivers proven ${found.label.toLowerCase()} programs designed to help industrial, construction, and enterprise teams execute reliably and safely.`,
-          highlights: [
-            {
-              title: 'Dedicated Practice Leadership',
-              detail: `Experienced subject-matter experts guiding ${found.label} strategy and execution.`,
-            },
-            {
-              title: 'North American Reach',
-              detail: 'Supported by 250+ local offices and deep regional candidate networks.',
-            },
-            {
-              title: 'Safety & Compliance First',
-              detail: 'Consultative Health & Safety guidance integrated into every engagement.',
-            },
-          ],
-          metrics: [
-            { value: '40+ Yrs', label: 'Proven Experience' },
-            { value: '94%', label: 'Fill & Attendance Benchmark' },
-            { value: '250+', label: 'Unified Offices' },
-          ],
-          rolesOrCapabilities: [
-            'Program Assessment & Scoping',
-            'Safety & Risk Alignment',
-            'Workforce Deployment & Supervision',
-            'Continuous KPI Reporting',
-          ],
-        };
-      }
     }
-  }
-
-  return PAGE_DETAILS_BY_ID['staffing-solutions'];
+  );
 }

@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "npm run generate:llms && next build --webpack && npm run validate:seo",
+    "build": "npm run generate:sitemaps && npm run generate:llms && next build --webpack && npm run validate:seo",
     "build:clean": "next build --webpack",
+    "generate:sitemaps": "tsx scripts/generate-sitemaps.ts",
     "generate:llms": "tsx scripts/generate-llms.ts",
     "submit:indexnow": "tsx scripts/submit-indexnow.ts",
     "validate:seo": "node scripts/validate-build.mjs",

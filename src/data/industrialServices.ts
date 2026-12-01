@@ -1,13 +1,13 @@
 /**
  * src/data/industrialServices.ts
- * B2B Enterprise Staffing & Industrial Workforce Services Registry
+ * B2B Enterprise Security, IFM & Bulk Staffing Services Registry
  */
 
 export interface IndustrialService {
   slug: string;
   name: string;
   shortName: string;
-  category: 'Staffing' | 'On-Premise Management' | 'Turnaround Services' | 'Technical Staffing';
+  category: 'PSARA Security' | 'Integrated Facility Management' | 'Bulk Warehouse Staffing' | 'CLRA Payroll';
   tagline: string;
   description: string;
   targetIndustries: string[];
@@ -19,132 +19,90 @@ export interface IndustrialService {
 
 export const INDUSTRIAL_SERVICES: IndustrialService[] = [
   {
-    slug: 'technical-skilled-trades-staffing',
-    name: 'Technical & Skilled Trades Staffing Solutions',
-    shortName: 'Skilled Trades Staffing',
-    category: 'Technical Staffing',
-    tagline: 'Vetted, certified journeymen and technical operators deployed with zero ramp-up delay.',
-    description: 'Direct procurement and deployment of pre-qualified welders (AWS/ASME), precision CNC machinists, industrial millwrights, PLC technicians, and heavy equipment operators. Backed by rigorous hands-on weld testing, credential validation, and full OSHA safety compliance.',
-    targetIndustries: ['Heavy Manufacturing', 'Automotive', 'Petrochemical', 'Aviation', 'Pre-Engineered Buildings'],
-    deploymentSlaHours: 24,
+    slug: 'psara-industrial-security-guards',
+    name: 'PSARA Industrial & Factory Gate Security Services',
+    shortName: 'PSARA Gate Security',
+    category: 'PSARA Security',
+    tagline: 'Police-verified, PSARA-trained guards & ex-servicemen supervisors on 24/7 rotating shifts.',
+    description: 'End-to-end industrial perimeter protection, weighbridge & e-way bill audit logging, GPS night patrolling, and rapid QRT relief across West Bengal and Pan-India plants.',
+    targetIndustries: ['Manufacturing', 'Warehousing & 3PL', 'Petrochemical', 'IT Parks & SEZs', 'Hospitals'],
+    deploymentSlaHours: 12,
     kpisGuaranteed: [
-      '100% Drug Screen & Background Verification',
-      'Certified Weld Coupon Radiographic Testing Verification',
-      '< 1.8% First-Month Voluntary Turnover',
-      '48-Hour Free Replacement Guarantee'
+      '100% PSARA License & Police PCC Verification on Gate Dossier',
+      '< 4 Hour Guard Reliever Guarantee Across All 3 Shifts',
+      'Zero Principal Employer EPF/ESIC Default Liability',
+      'Biometric Muster & Night QRT Audit Compliance',
     ],
     deliverables: [
-      'Complete OSHA 10/30 training dossier',
-      'Digital skill matrix and weld test coupon certifications',
-      'Daily electronic time tracking and prevailing wage auditing'
+      'Monthly digital EPF ECR & ESIC Challan binder attached to GST invoice',
+      'Complete Aadhaar KYC, PCC & 160-hr training dossiers per guard',
+      'Fortnightly field officer night surprise-check audit report',
     ],
     featured: true,
   },
   {
-    slug: 'high-volume-recruiting',
-    name: 'High-Volume Industrial & Logistics Recruiting',
-    shortName: 'High-Volume Staffing',
-    category: 'Staffing',
-    tagline: 'Rapid deployment of 50 to 500+ shift workers for peak seasonal demand and plant expansions.',
-    description: 'Enterprise high-volume hiring engine designed for massive fulfillment centers, automotive assembly lines, and seasonal e-commerce peaks. Delivers hundreds of pre-screened material handlers, pickers, forklift drivers, and machine operators on predictable shift schedules.',
-    targetIndustries: ['Logistics & Warehousing', 'E-Commerce', 'Consumer Goods', 'Packaging', 'Food Processing'],
+    slug: 'integrated-facility-management',
+    name: 'Integrated Facility Management (IFM) & MEP Engineering',
+    shortName: 'Integrated Facility Management',
+    category: 'Integrated Facility Management',
+    tagline: 'Single-vendor soft housekeeping, GMP cleanroom sanitization, and HT/LT MEP utilities.',
+    description: 'Consolidated facility management combining mechanized floor scrubbing, corporate janitorial teams, certified electricians, HVAC chiller operators, STP/WTP upkeep, and horticulture.',
+    targetIndustries: ['IT/ITES Campuses', 'Hospitals & Pharma', 'Commercial Towers', 'Clean Manufacturing'],
+    deploymentSlaHours: 24,
+    kpisGuaranteed: [
+      '99.6% Daily Shift Attendance via Site Supervisor Muster',
+      'ISO 45001 Safety & MSDS Biodegradable Chemical Protocol',
+      '20%+ Cost Optimization via Hard + Soft Vendor Consolidation',
+    ],
+    deliverables: [
+      'Daily digitized washroom, cleanroom & lobby sanitation checklists',
+      'Preventive maintenance schedules for DG sets, transformers & chillers',
+      '100% WB/MH/KA minimum wage & CLRA statutory compliance guarantee',
+    ],
+    featured: true,
+  },
+  {
+    slug: 'bulk-warehouse-hamali-staffing',
+    name: 'Bulk Warehouse Loading, Forklift & Logistics Staffing',
+    shortName: 'Bulk Warehouse Staffing',
+    category: 'Bulk Warehouse Staffing',
+    tagline: 'Rapid mobilization of 15 to 300+ loaders, pickers, and certified forklift operators.',
+    description: 'High-volume warehouse and factory staffing engineered for Dankuni NH-19, Uluberia NH-16, Haldia, Bhiwandi, and Hoskote 3PL belts with dedicated on-site shift supervisors.',
+    targetIndustries: ['E-Commerce Fulfilment', 'Cold Chain & FMCG', '3PL Logistics Parks', 'Port CFS Yards'],
+    deploymentSlaHours: 16,
+    kpisGuaranteed: [
+      '99.4% Daily Roster Fill Rate Even During Festive Peaks',
+      'Licensed Forklift & Reach Truck Operators Pre-Tested on Racks',
+      'Sub-24 Hour Absenteeism Bench Backfill Guarantee',
+    ],
+    deliverables: [
+      'Dedicated on-site muster supervisor per 40-worker bay team',
+      'Aadhaar KYC, bank NEFT payroll before 7th & ESIC Pehchan Card',
+      'Safety PPE issue (steel-toe shoes, hi-vis vests, helmets)',
+    ],
+    featured: true,
+  },
+  {
+    slug: 'clra-contract-payroll-management',
+    name: 'Zero-Risk CLRA Contract Payroll & Statutory Staffing',
+    shortName: 'CLRA Contract Payroll',
+    category: 'CLRA Payroll',
+    tagline: 'Seamless payroll transfer, Form V compliance & statutory indemnification for industrial plants.',
+    description: 'Transfer existing blue-collar and factory contract teams onto OperateServices statutory payroll with exact WB Zone A/B, Maharashtra & Karnataka wage adherence and zero Section 7A risk.',
+    targetIndustries: ['Heavy Engineering', 'Steel & Cement', 'FMCG Factories', 'PSU & GeM Projects'],
     deploymentSlaHours: 48,
     kpisGuaranteed: [
-      '99.4% Shift Roster Fill Rate Guarantee',
-      'Sub-24h Backfill SLA for Unplanned Absences',
-      'On-Site Badge & Biometric Timeclock Synchronization'
+      'Zero Section 7A EPF / ESIC Principal Employer Litigation Risk',
+      '100% Direct-to-Bank NEFT Salary Credit by the 7th Monthly',
+      'Automated CLRA Form V / XIII / XVII Digital Inspection Binder',
     ],
     deliverables: [
-      'Dedicated on-site recruiting managers',
-      'Customized pre-hire aptitude & physical agility screening',
-      'Weekly headcount attrition & retention analytics dashboard'
+      'Immediate Form V principal employer certificate & labour license coverage',
+      'Downloadable UAN TRRN & ESIC Chalan proof prior to invoice settlement',
+      'Annual Bonus, LWF & Gratuity reserve accounting transparency',
     ],
     featured: true,
   },
-  {
-    slug: 'on-premise-workforce-management',
-    name: 'On-Premise Workforce & Vendor Neutral Management',
-    shortName: 'On-Premise Management',
-    category: 'On-Premise Management',
-    tagline: 'Embedded leadership managing check-in, safety adherence, attendance, and shift optimization.',
-    description: 'OperateServices places experienced operational supervisors directly inside your facility to handle daily shift check-ins, biometric attendance logging, continuous PPE compliance, coaching, and immediate backfill dispatch, freeing plant leadership to focus on production quotas.',
-    targetIndustries: ['Automotive Stamping', 'Distribution Hubs', 'Aerospace Assembly', 'Chemical Manufacturing'],
-    deploymentSlaHours: 12,
-    kpisGuaranteed: [
-      'Zero Idle Time on Shift Changeover',
-      '100% OSHA 300 Recordable Compliance Logging',
-      'Daily Overtime Variance Held Below 2.0%'
-    ],
-    deliverables: [
-      'Dedicated on-site coordinator desk inside facility',
-      'Daily digitized shift handover and muster reports',
-      'Incident management & first-line dispute resolution protocol'
-    ],
-    featured: true,
-  },
-  {
-    slug: 'aviation-maintenance-turnaround',
-    name: 'Aviation Maintenance & Rapid Turnaround Staffing',
-    shortName: 'Aviation Turnaround Staffing',
-    category: 'Turnaround Services',
-    tagline: 'FAA-certified A&P mechanics, avionics specialists, and SIDA-badged flightline support.',
-    description: 'Specialized aerospace workforce solutions delivering FAA Part 147 licensed A&P mechanics, avionics technicians, sheet metal riveters, and ramp ground handlers for airline maintenance bases, regional repair stations, and aircraft manufacturing programs.',
-    targetIndustries: ['Commercial Aviation', 'Air Cargo Hubs', 'Defense Aerospace', 'MRO Repair Stations'],
-    deploymentSlaHours: 24,
-    kpisGuaranteed: [
-      '100% FAA Part 145 Compliance and Drug & Alcohol Testing',
-      'Airport SIDA Badge Cleared Prior to Arrival',
-      'Zero Aircraft-on-Ground (AOG) Labor Bottlenecks'
-    ],
-    deliverables: [
-      'Airworthiness release logbook credential verification',
-      'FAA-mandated recurrent training logs and tooling signoffs',
-      'Rapid AOG mobilization squad'
-    ],
-    featured: true,
-  },
-  {
-    slug: 'plant-shutdown-turnaround-staffing',
-    name: 'Plant Shutdown, Outage & Turnaround Workforce',
-    shortName: 'Plant Turnaround Teams',
-    category: 'Turnaround Services',
-    tagline: 'Short-duration, high-intensity labor surge for refinery, chemical, and utility outages.',
-    description: 'Turnkey staffing for scheduled plant shutdowns, catalytic revamps, boiler outages, and manufacturing line retooling. We supply specialized gangs of pipefitters, 6G pipe welders, millwrights, riggers, and safety attendants working around the clock to meet critical startup deadlines.',
-    targetIndustries: ['Petrochemical Refineries', 'Power Generation', 'Pulp & Paper Mills', 'Chemical Processing'],
-    deploymentSlaHours: 12,
-    kpisGuaranteed: [
-      'Zero Shift Delay Startup Guarantee',
-      '100% Confined Space & Hole-Watch Certified Personnel',
-      'Daily Real-Time Progress Burn-Down Reporting'
-    ],
-    deliverables: [
-      'Comprehensive pre-outage safety orientation dossiers',
-      'Dedicated turnarounds superintendent and tool room managers',
-      '24/7 dual-shift rotating schedule coordination'
-    ],
-    featured: true,
-  },
-  {
-    slug: 'warehouse-crossdock-operations',
-    name: 'Warehouse Operations & Cross-Dock Labor Solutions',
-    shortName: 'Cross-Dock Operations',
-    category: 'Staffing',
-    tagline: 'High-throughput loading, container destuffing, and inventory management teams.',
-    description: 'Skilled logistics gangs engineered for fast-paced cross-dock freight sorting, high-cube pallet racking, container destuffing, and reverse logistics. Our certified equipment operators and dock specialists integrate seamlessly with your WMS (Manhattan, Blue Yonder, SAP).',
-    targetIndustries: ['3PL Logistics Providers', 'Port Intermodal Terminals', 'Retail Distribution', 'Cold Chain'],
-    deploymentSlaHours: 18,
-    kpisGuaranteed: [
-      'Average Unload Time < 85 Minutes per 53ft Trailer',
-      '< 0.01% Freight Handling Damage Claims',
-      '100% OSHA 1910.178 Forklift Certified Fleet Operators'
-    ],
-    deliverables: [
-      'Inbound/outbound freight verification logs',
-      'Dock safety inspection and slip-sheet verification protocol',
-      'Flexible surge staffing model for holiday & promotional spikes'
-    ],
-    featured: true,
-  }
 ];
 
 export function getAllServices(): IndustrialService[] {

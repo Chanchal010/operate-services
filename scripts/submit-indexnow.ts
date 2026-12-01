@@ -2,63 +2,46 @@
  * scripts/submit-indexnow.ts
  * ============================================================
  * OperateServices — Instant IndexNow Search Submission Engine
- * Submits all active canonical PSEO URLs in batches of 10,000
- * directly to https://api.indexnow.org/indexnow
- * Instantly triggers Bing, Copilot, ChatGPT Search, and Yandex.
- *
- * Usage: npx tsx scripts/submit-indexnow.ts
+ * Reads generated segmented XML sitemaps and submits priority
+ * canonical URLs in batches of 10,000 to api.indexnow.org.
  * ============================================================
  */
 
-import { getAllCorridors } from '../src/data/industrialCorridors';
-import { getAllIndustrialRoles } from '../src/data/industrialRoles';
-import { getAllServices } from '../src/data/industrialServices';
+import fs from 'node:fs';
+import path from 'node:path';
 
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
 const HOST = 'operateservices.com';
 const KEY = '5c2975189b34469d8d51b24a0659536d';
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
-const BASE_URL = `https://${HOST}`;
+const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
 
-async function collectAllUrls(): Promise<string[]> {
-  const urls: string[] = [
-    `${BASE_URL}`,
-    `${BASE_URL}/careers`,
-    `${BASE_URL}/jobs`,
-    `${BASE_URL}/solutions`,
-    `${BASE_URL}/locations`,
-    `${BASE_URL}/about-us`,
-  ];
+const PRIORITY_SITEMAPS = [
+  'sitemap-core.xml',
+  'sitemap-corridors.xml',
+  'sitemap-industrial-parks.xml',
+  'sitemap-west-bengal.xml',
+  'sitemap-manpower-combos.xml',
+  'sitemap-b2b-hire.xml',
+  'sitemap-jobs.xml',
+];
 
-  const corridors = getAllCorridors();
-  const roles = getAllIndustrialRoles().filter((r) => r.indexabilityStatus === 'eligible');
-  const services = getAllServices();
-
-  // Corridor Hubs
-  for (const c of corridors) {
-    urls.push(`${BASE_URL}/corridors/${c.slug}`);
-  }
-
-  // Trade Roles × Corridors
-  for (const r of roles) {
-    for (const c of corridors) {
-      urls.push(`${BASE_URL}/careers/${r.slug}/${c.slug}`);
+function extractUrlsFromSitemaps(): string[] {
+  const urls: string[] = [];
+  for (const file of PRIORITY_SITEMAPS) {
+    const fullPath = path.join(PUBLIC_DIR, file);
+    if (!fs.existsSync(fullPath)) continue;
+    const xml = fs.readFileSync(fullPath, 'utf8');
+    for (const match of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      urls.push(match[1].trim());
     }
   }
-
-  // B2B Services × Corridors
-  for (const s of services) {
-    for (const c of corridors) {
-      urls.push(`${BASE_URL}/solutions/${s.slug}/${c.slug}`);
-    }
-  }
-
   return [...new Set(urls)];
 }
 
 async function submitBatches(urls: string[]) {
   const BATCH_SIZE = 10000;
-  console.log(`🚀 Starting IndexNow submission for ${urls.length} canonical URLs...`);
+  console.log(`🚀 Starting IndexNow submission for ${urls.length} priority canonical URLs...`);
 
   for (let i = 0; i < urls.length; i += BATCH_SIZE) {
     const chunk = urls.slice(i, i + BATCH_SIZE);
@@ -72,28 +55,27 @@ async function submitBatches(urls: string[]) {
     try {
       const res = await fetch(INDEXNOW_ENDPOINT, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-        },
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
         body: JSON.stringify(payload),
       });
 
-      console.log(`📡 Submitted batch ${Math.floor(i / BATCH_SIZE) + 1} (${chunk.length} URLs): HTTP ${res.status} ${res.statusText}`);
-      if (res.status === 200 || res.status === 202) {
-        console.log(`✅ IndexNow successfully acknowledged batch! Bing & AI search engines notified.`);
-      } else {
-        const text = await res.text();
-        console.warn(`⚠️ IndexNow response message:`, text);
+      console.log(`📡 Batch ${Math.floor(i / BATCH_SIZE) + 1} (${chunk.length} URLs): HTTP ${res.status} ${res.statusText}`);
+      if (res.status !== 200 && res.status !== 202) {
+        console.warn('⚠️ IndexNow message:', await res.text());
       }
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      console.error(`❌ Failed to submit batch to IndexNow:`, msg);
+      console.error('❌ IndexNow error:', msg);
     }
   }
 }
 
 async function main() {
-  const urls = await collectAllUrls();
+  const urls = extractUrlsFromSitemaps();
+  if (urls.length === 0) {
+    console.warn('No sitemap URLs found. Run npm run generate:sitemaps first.');
+    return;
+  }
   await submitBatches(urls);
 }
 

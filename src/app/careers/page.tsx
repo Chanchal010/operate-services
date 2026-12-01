@@ -14,16 +14,16 @@ import {
 } from '@/lib/seo/schemaGraph';
 
 export const metadata: Metadata = {
-  title: 'Career Opportunities',
+  title: 'Workforce Careers & Statutory Benefits',
   description:
-    'Explore industrial, manufacturing, aviation, and skilled trades careers with OperateServices. Enjoy weekly pay, great benefits, and dedicated recruiters.',
+    'Explore PSARA security guard, mechanized IFM housekeeping, warehouse Hamali loader, and ITI technician deployments across West Bengal & Pan-India with EPF & ESIC.',
   alternates: {
     canonical: 'https://operateservices.com/careers',
   },
   openGraph: {
-    title: 'Career Opportunities | OperateServices',
+    title: 'Workforce Careers & Statutory Benefits | OperateServices',
     description:
-      'Explore industrial, manufacturing, aviation, and skilled trades careers with OperateServices. Enjoy weekly pay, great benefits, and dedicated recruiters.',
+      'Explore PSARA security guard, mechanized IFM housekeeping, warehouse Hamali loader, and ITI technician deployments across West Bengal & Pan-India with EPF & ESIC.',
     url: 'https://operateservices.com/careers',
     siteName: 'OperateServices',
     type: 'website',

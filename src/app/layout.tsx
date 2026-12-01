@@ -21,26 +21,24 @@ const siteBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://operateservices
 export const metadata: Metadata = {
   metadataBase: new URL(siteBaseUrl),
   title: {
-    default: 'OperateServices Staffing & Services | Recruiting & Staffing Agency',
+    default: 'OperateServices | PSARA Security, IFM & Bulk B2B Workforce (West Bengal & Pan-India)',
     template: '%s | OperateServices',
   },
   description:
-    'Recruiting & Staffing Agency — Powering Businesses & Advancing Careers across manufacturing, engineering, logistics, and skilled trades.',
+    'PSARA industrial security guards, Integrated Facility Management (IFM), and CLRA-compliant bulk warehouse/factory staffing across West Bengal (Kolkata, Dankuni, Uluberia, Haldia, Durgapur) and 852+ Indian cities.',
   keywords: [
     'OperateServices',
-    'staffing agency',
-    'recruiting agency',
-    'workforce solutions',
-    'manufacturing staffing',
-    'skilled trades staffing',
-    'logistics staffing',
-    'engineering staffing',
-    'industrial maintenance mechanic',
-    'MIG welders',
-    'contract-to-hire',
-    'direct placement staffing',
+    'PSARA security guard agency West Bengal',
+    'security guard company Kolkata',
+    'Integrated Facility Management IFM Kolkata',
+    'warehouse loading unloading hamali labour Dankuni',
+    'bulk factory manpower staffing India',
+    'CLRA EPF ESIC statutory contractor',
+    'GeM security manpower vendor West Bengal',
+    'WB Zone A Zone B minimum wage calculator',
+    'HT LT electrician HVAC technician staffing',
   ],
-  authors: [{ name: 'OperateServices, Inc.' }],
+  authors: [{ name: 'OperateServices Enterprise Workforce & Security' }],
   creator: 'OperateServices',
   publisher: 'OperateServices',
   formatDetection: {
@@ -67,26 +65,26 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
+    locale: 'en_IN',
     url: siteBaseUrl,
     siteName: 'OperateServices',
-    title: 'OperateServices Staffing & Services',
+    title: 'OperateServices | PSARA Security, IFM & Bulk B2B Workforce',
     description:
-      'Recruiting & Staffing Agency — Powering Businesses & Advancing Careers across manufacturing, engineering, logistics, and skilled trades.',
+      'Enterprise PSARA security guards, Integrated Facility Management (IFM), and bulk CLRA warehouse/factory staffing across West Bengal & 852+ Indian cities.',
     images: [
       {
         url: '/images/hero_workforce_team_1794749051365.webp',
         width: 1376,
         height: 768,
-        alt: 'OperateServices Staffing & Workforce Solutions',
+        alt: 'OperateServices PSARA Security, IFM & B2B Workforce',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'OperateServices Staffing & Services',
+    title: 'OperateServices | PSARA Security, IFM & Bulk B2B Workforce',
     description:
-      'Powering Businesses & Advancing Careers across manufacturing, engineering, logistics, and skilled trades.',
+      'PSARA security guards, Integrated Facility Management, and bulk B2B staffing across West Bengal & Pan-India.',
     images: ['/images/hero_workforce_team_1794749051365.webp'],
   },
   robots: {
@@ -111,21 +109,21 @@ export default function RootLayout({
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': ['Organization', 'EmploymentAgency'],
+        '@type': ['Organization', 'EmploymentAgency', 'LocalBusiness'],
         '@id': `${siteBaseUrl}/#organization`,
         name: 'OperateServices',
         url: siteBaseUrl,
         logo: `${siteBaseUrl}/images/operateservices_logo.webp`,
         description:
-          'Recruiting & Staffing Agency — Powering Businesses & Advancing Careers across manufacturing, engineering, logistics, and skilled trades.',
-        telephone: '(888) 237-6835',
+          'Enterprise PSARA industrial security, Integrated Facility Management (IFM), and bulk CLRA warehouse/factory staffing across West Bengal & 852+ Indian cities.',
+        telephone: '+91-33-4000-8900',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '7301 Parkway Drive',
-          addressLocality: 'Hanover',
-          addressRegion: 'MD',
-          postalCode: '21076',
-          addressCountry: 'US',
+          streetAddress: 'Plot 14, Block EN, Sector V, Salt Lake Electronics Complex',
+          addressLocality: 'Kolkata',
+          addressRegion: 'WB',
+          postalCode: '700091',
+          addressCountry: 'IN',
         },
       },
       {

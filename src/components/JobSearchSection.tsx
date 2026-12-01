@@ -23,7 +23,7 @@ interface JobSearchSectionProps {
   onApplyJob: (job: JobPosting) => void;
 }
 
-const CATEGORIES = ['All', 'Manufacturing', 'Skilled Trades', 'Logistics', 'Engineering'];
+const CATEGORIES = ['All', 'PSARA Security', 'IFM & Housekeeping', 'Warehouse & Logistics', 'Factory & MEP'];
 
 export function JobSearchSection({
   keywords,
@@ -52,7 +52,7 @@ export function JobSearchSection({
       <div className="max-w-[1600px] mx-auto">
         <div className="bg-white rounded-3xl shadow-[0_24px_60px_rgba(0,28,54,0.14)] border border-slate-100 p-8 sm:p-12 lg:p-16">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#001C36] text-center tracking-tight">
-            Find your next job
+            Search Active B2B Deployments &amp; Workforce Roles
           </h2>
 
           <form
@@ -64,7 +64,7 @@ export function JobSearchSection({
                 htmlFor="job-keywords-input"
                 className="block text-base sm:text-lg font-bold text-[#001C36] mb-2"
               >
-                I&apos;m Looking For:
+                Role or Trade:
               </label>
               <input
                 ref={searchInputRef}
@@ -72,7 +72,7 @@ export function JobSearchSection({
                 type="text"
                 value={keywords}
                 onChange={(e) => onKeywordsChange(e.target.value)}
-                placeholder="Job Title, Industry, Keywords"
+                placeholder="PSARA Guard, Loader, IFM Supervisor, Electrician"
                 className="w-full h-14 sm:h-16 px-5 sm:px-6 rounded-xl border border-slate-300 bg-white text-base sm:text-lg text-[#081C31] placeholder:text-slate-400 focus:outline-none focus:border-[#00558C] focus:ring-2 focus:ring-[#00558C]/20"
               />
             </div>
@@ -82,14 +82,14 @@ export function JobSearchSection({
                 htmlFor="job-location-input"
                 className="block text-base sm:text-lg font-bold text-[#001C36] mb-2"
               >
-                Somewhere Near:
+                Industrial Hub / City:
               </label>
               <input
                 id="job-location-input"
                 type="text"
                 value={location}
                 onChange={(e) => onLocationChange(e.target.value)}
-                placeholder="City, State Or Zip"
+                placeholder="Kolkata, Dankuni, Uluberia, Haldia or Pune"
                 className="w-full h-14 sm:h-16 px-5 sm:px-6 rounded-xl border border-slate-300 bg-white text-base sm:text-lg text-[#081C31] placeholder:text-slate-400 focus:outline-none focus:border-[#00558C] focus:ring-2 focus:ring-[#00558C]/20"
               />
             </div>

@@ -11,16 +11,22 @@ export function normalizeHourlyEquivalent(job: JobListing): number {
   if (job.payUnit === 'hr') {
     return job.payMax;
   }
+  if (job.payUnit === 'mo') {
+    return Math.round((job.payMax / 208) * 100) / 100;
+  }
   return Math.round((job.payMax / 2080) * 100) / 100;
 }
 
 export function formatJobPay(job: JobListing): string {
   if (job.payUnit === 'hr') {
-    return `$${job.payMin}–$${job.payMax} / hr`;
+    return `₹${job.payMin.toLocaleString('en-IN')}–₹${job.payMax.toLocaleString('en-IN')} / hr`;
   }
-  const minK = Math.round(job.payMin / 1000);
-  const maxK = Math.round(job.payMax / 1000);
-  return `$${minK}k–$${maxK}k / yr`;
+  if (job.payUnit === 'mo') {
+    return `₹${job.payMin.toLocaleString('en-IN')}–₹${job.payMax.toLocaleString('en-IN')} / mo`;
+  }
+  const minL = (job.payMin / 100000).toFixed(1).replace(/\.0$/, '');
+  const maxL = (job.payMax / 100000).toFixed(1).replace(/\.0$/, '');
+  return `₹${minL}L–₹${maxL}L / yr`;
 }
 
 export function filterJobs(

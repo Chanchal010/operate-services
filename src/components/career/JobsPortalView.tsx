@@ -414,7 +414,7 @@ export const JobsPortalView: React.FC = () => {
                 </label>
                 <span className="font-mono tabular-nums text-xs font-bold text-[#00558C]">
                   {filters.minHourlyPay > 0
-                    ? `$${filters.minHourlyPay}+ / hr`
+                    ? `₹${(filters.minHourlyPay * 208).toLocaleString('en-IN')}+ / mo`
                     : 'Any'}
                 </span>
               </div>
@@ -422,8 +422,8 @@ export const JobsPortalView: React.FC = () => {
                 id="min-pay-range"
                 type="range"
                 min={0}
-                max={40}
-                step={2}
+                max={150}
+                step={10}
                 value={filters.minHourlyPay}
                 onChange={(e) =>
                   setFilters((p) => ({

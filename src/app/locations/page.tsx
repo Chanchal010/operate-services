@@ -6,16 +6,16 @@ import { BreadcrumbBar } from '@/components/seo/BreadcrumbBar';
 import { buildBreadcrumbSchema, serializeJsonLd, SITE_URL } from '@/lib/seo/schemaGraph';
 
 export const metadata: Metadata = {
-  title: 'Office Locations',
+  title: 'West Bengal & Pan-India Hubs',
   description:
-    'Find an OperateServices staffing and recruiting office near you across the United States. Over 200 local branches ready to assist your workforce.',
+    'Find OperateServices B2B deployment hubs across West Bengal (Kolkata Sector V, Dankuni, Uluberia, Haldia, Durgapur, Siliguri) and 852+ Indian cities.',
   alternates: {
     canonical: 'https://operateservices.com/locations',
   },
   openGraph: {
-    title: 'Office Locations | OperateServices',
+    title: 'West Bengal & Pan-India Hubs | OperateServices',
     description:
-      'Find an OperateServices staffing and recruiting office near you across the United States. Over 200 local branches ready to assist your workforce.',
+      'Find OperateServices B2B deployment hubs across West Bengal (Kolkata Sector V, Dankuni, Uluberia, Haldia, Durgapur, Siliguri) and 852+ Indian cities.',
     url: 'https://operateservices.com/locations',
     siteName: 'OperateServices',
     type: 'website',

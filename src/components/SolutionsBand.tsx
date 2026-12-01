@@ -48,13 +48,13 @@ export function SolutionsBand({ onExploreSolutions }: SolutionsBandProps) {
 
         <div className="lg:col-span-6 lg:pl-6">
           <p className="text-sm font-bold tracking-[0.16em] uppercase text-[#F09200]">
-            Staffing Solutions &amp; Services
+            Enterprise Procurement &amp; B2B Governance
           </p>
-          <h2 className="mt-4 text-4xl sm:text-5xl lg:text-[56px] xl:text-[64px] font-bold leading-[1.05] text-white">
-            Partnerships Built to Solve What&apos;s Next
+          <h2 className="mt-4 text-4xl sm:text-5xl lg:text-[54px] xl:text-[60px] font-bold leading-[1.05] text-white">
+            Zero Principal Employer Risk Across Every Site
           </h2>
           <p className="mt-6 text-lg sm:text-xl lg:text-2xl text-slate-200 leading-relaxed max-w-2xl font-normal">
-            As a leading staffing agency and services provider, we relentlessly uncover and solve our clients’ toughest challenges to create a better tomorrow. We treat your business as our own, fostering consultative partnerships that center on people, operational excellence and stellar performance.
+            Combine PSARA-licensed gate guarding, ISO-driven Integrated Facility Management, and statutory CLRA contract manpower under one transparent invoice—with downloadable UAN EPF ECR, ESIC 3.25% Challans, and WB Zone A/B wage parity every month.
           </p>
 
           <div className="mt-10">
@@ -63,7 +63,7 @@ export function SolutionsBand({ onExploreSolutions }: SolutionsBandProps) {
               onClick={onExploreSolutions}
               className="inline-flex items-center gap-3 px-9 py-4 rounded-full bg-[#F09200] hover:bg-[#D98200] text-[#001C36] text-base sm:text-lg font-bold transition-all shadow-lg whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Explore Business Solutions</span>
+              <span>Explore Procurement &amp; SLAs</span>
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>

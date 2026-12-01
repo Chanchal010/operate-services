@@ -8,14 +8,14 @@ import {
 
 const validForm: WorkWithUsFormValues = {
   inquiryType: 'Staffing Needs',
-  areaOfNeed: 'Manufacturing & Production',
-  firstName: 'Jordan',
-  lastName: 'Miller',
-  company: 'Midwest Precision Works',
-  postalCode: '43215',
-  businessEmail: 'jordan.miller@midwestprecision.com',
-  contactPhone: '614-555-0192',
-  comments: 'Need 18 second-shift CNC operators and 2 maintenance techs.',
+  areaOfNeed: 'Warehouse Loading & Hamali Crews',
+  firstName: 'Subhajit',
+  lastName: 'Sen',
+  company: 'Bengal Logistics & Cold Chain Pvt Ltd',
+  postalCode: '712311',
+  businessEmail: 'subhajit.sen@bengallogistics.in',
+  contactPhone: '9830012345',
+  comments: 'Need 25 second-shift loaders and 4 gate security guards at Dankuni.',
   emailOptIn: true,
   humanVerified: true,
 };
@@ -24,11 +24,11 @@ test('getAreaOfNeedOptions cascades dynamically based on Inquiry Type', () => {
   assert.deepEqual(getAreaOfNeedOptions(''), []);
   const staffing = getAreaOfNeedOptions('Staffing Needs');
   assert.equal(staffing.length, 5);
-  assert.ok(staffing.includes('Distribution & Logistics'));
+  assert.ok(staffing.includes('PSARA Security & Gate Guarding'));
 
   const services = getAreaOfNeedOptions('Outsourced Services');
   assert.equal(services.length, 7);
-  assert.ok(services.includes('Comprehensive Maintenance Services'));
+  assert.ok(services.includes('Integrated Facility Management (IFM)'));
 });
 
 test('validateWorkWithUsForm accepts a complete valid submission', () => {

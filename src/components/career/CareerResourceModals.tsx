@@ -83,7 +83,7 @@ export const CareerResourceModals: React.FC<CareerResourceModalsProps> = ({
       return;
     }
     setLoginStatus(
-      `Verification code sent to ${loginEmail.trim()}. Check your inbox to open your timesheet & W-2 portal.`
+      `Verification code sent to ${loginEmail.trim()}. Check your inbox to open your muster roll & EPF/ESIC portal.`
     );
   };
 
@@ -295,7 +295,7 @@ export const CareerResourceModals: React.FC<CareerResourceModalsProps> = ({
             </div>
             <form onSubmit={handleLoginSubmit} className="py-5 space-y-4">
               <p className="text-sm text-slate-600">
-                Access weekly e-Timecard submission, direct deposit pay stubs, W-2 tax forms, and benefit enrollment.
+                Access digital muster attendance logs, monthly salary slips, Form 16 / EPF passbooks, and ESIC cards.
               </p>
               <div>
                 <label htmlFor="contractor-email" className="block text-xs font-medium text-slate-700 mb-1">
@@ -590,7 +590,7 @@ export const CareerResourceModals: React.FC<CareerResourceModalsProps> = ({
                       type="text"
                       value={talentForm.location}
                       onChange={(e) => setTalentForm((f) => ({ ...f, location: e.target.value }))}
-                      placeholder="e.g. Columbus, OH or Inland Empire, CA"
+                      placeholder="e.g. Kolkata Sector V, Dankuni, or Chakan Pune"
                       className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-[#00558C]"
                     />
                   </div>
@@ -606,12 +606,12 @@ export const CareerResourceModals: React.FC<CareerResourceModalsProps> = ({
                     onChange={(e) => setTalentForm((f) => ({ ...f, specialization: e.target.value }))}
                     className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-[#00558C]"
                   >
-                    <option value="Manufacturing & Production">Manufacturing & Production</option>
-                    <option value="Aviation & Airport Operations">Aviation & Airport Operations</option>
-                    <option value="Construction">Construction</option>
-                    <option value="Distribution & Logistics">Distribution & Logistics</option>
-                    <option value="Facilities & Maintenance">Facilities & Maintenance</option>
-                    <option value="Internal Corporate">Internal Careers at OperateServices</option>
+                    <option value="PSARA Security & Safety">PSARA Security &amp; Safety</option>
+                    <option value="Facility Management & IFM">Facility Management &amp; IFM</option>
+                    <option value="Warehouse & Logistics">Warehouse &amp; Logistics</option>
+                    <option value="Industrial Factory & MEP">Industrial Factory &amp; MEP</option>
+                    <option value="Payroll & Contract Staffing">Payroll &amp; Contract Staffing</option>
+                    <option value="Internal Corporate">Internal Corporate</option>
                   </select>
                 </div>
 

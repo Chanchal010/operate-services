@@ -27,8 +27,8 @@ export function buildOrganizationSchema() {
     '@id': ENTITY_ORG_ID,
     '@type': ['Organization', 'EmploymentAgency', 'LocalBusiness'],
     name: 'OperateServices',
-    legalName: 'OperateServices Industrial Workforce LLC',
-    alternateName: 'OperateServices Workforce & Skilled Trades',
+    legalName: 'OperateServices Enterprise Workforce & Security Pvt. Ltd.',
+    alternateName: 'OperateServices PSARA Security, IFM & B2B Manpower',
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
@@ -37,48 +37,48 @@ export function buildOrganizationSchema() {
       height: 512,
     },
     image: `${SITE_URL}/images/operateservices_logo.webp`,
-    description: 'Premier industrial staffing, skilled trades placement, and operational workforce solutions across North American manufacturing belts, logistics corridors, and aviation complexes.',
+    description: 'Enterprise B2B PSARA industrial security, Integrated Facility Management (IFM), and bulk warehouse/factory staffing across West Bengal (Kolkata, Dankuni, Uluberia, Haldia, Durgapur) and 852+ Pan-India industrial corridors.',
     email: 'contact@operateservices.com',
-    telephone: '+1-800-555-OPERATE',
-    priceRange: '$$',
+    telephone: '+91-33-4000-8900',
+    priceRange: '₹₹',
     openingHoursSpecification: [
       {
         '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '07:00',
-        closes: '18:00',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '09:00',
+        closes: '18:30',
       },
     ],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: '100 Industrial Parkway, Suite 500',
-      addressLocality: 'Houston',
-      addressRegion: 'TX',
-      postalCode: '77002',
-      addressCountry: 'US',
+      streetAddress: 'Plot 14, Block EN, Sector V, Salt Lake Electronics Complex',
+      addressLocality: 'Kolkata',
+      addressRegion: 'WB',
+      postalCode: '700091',
+      addressCountry: 'IN',
     },
     knowsAbout: [
-      'Certified Welder & Pipefitter Staffing',
-      'Industrial Maintenance Mechanic & Millwright Deployment',
-      'Precision CNC Machinist Placement',
-      'FAA Part 145 Aircraft Maintenance Staffing',
-      'High-Volume Warehouse & Cross-Dock Logistics Operations',
-      'OSHA 1910 & NFPA 70E Safety Compliance',
+      'PSARA Licensed Industrial & Gate Security Guards',
+      'Integrated Facility Management (IFM) & Mechanized Housekeeping',
+      'Bulk Warehouse Loading, Hamali & Reach Truck Staffing',
+      'CLRA Act Form V, EPF Section 7A & ESIC Statutory Payroll Shield',
+      'ITI HT/LT Electrical, HVAC Chiller & Plant Utility Maintenance',
+      'West Bengal Zone A/B, Maharashtra & Karnataka Minimum Wage Compliance',
     ],
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        telephone: '+1-800-555-OPERATE',
-        contactType: 'enterprise sales',
-        areaServed: 'US',
-        availableLanguage: ['English', 'Spanish'],
+        telephone: '+91-33-4000-8900',
+        contactType: 'enterprise B2B procurement',
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Bengali', 'Hindi'],
       },
       {
         '@type': 'ContactPoint',
-        telephone: '+1-800-555-OPERATE',
-        contactType: 'tradesperson recruiting',
-        areaServed: 'US',
-        availableLanguage: ['English', 'Spanish'],
+        telephone: '+91-33-4000-8900',
+        contactType: '24x7 QRT & guard deployment desk',
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Bengali', 'Hindi'],
       },
     ],
     sameAs: [
@@ -139,13 +139,13 @@ export function buildJobPostingSchema({
     '@type': 'JobPosting',
     '@id': `${canonicalUrl}#jobposting`,
     title: `${role.title} — ${corridor.name}`,
-    description: `<h3>Immediate Hiring: ${role.title} in ${corridor.name} (${corridor.stateCode})</h3>
-      <p>OperateServices is actively deploying certified ${role.title} across premier manufacturing and industrial facilities in ${corridor.name}. Key assignment zones include ${corridor.keyZones.slice(0, 3).join(', ')}.</p>
-      <h4>Guaranteed Compensation & Benefits:</h4>
+    description: `<h3>Active B2B Deployment: ${role.title} in ${corridor.name} (${corridor.stateCode})</h3>
+      <p>OperateServices is actively deploying vetted ${role.title} across factories, 3PL parks, and campuses in ${corridor.name}. Key deployment zones include ${corridor.keyZones.slice(0, 3).join(', ')}.</p>
+      <h4>Guaranteed Statutory Pay &amp; Benefits:</h4>
       <ul>
-        <li>Base Pay: $${minWage}.00 – $${maxWage}.00 per hour (W2 with Overtime at 1.5x)</li>
-        <li>Comprehensive Medical, Dental, Vision, and 401(k) retirement options</li>
-        <li>Weekly direct deposit with real-time digital pay stubs</li>
+        <li>Monthly Pay: ₹${minWage.toLocaleString('en-IN')} – ₹${maxWage.toLocaleString('en-IN')}/month (Direct Bank NEFT with Statutory EPF 13% &amp; ESIC 3.25%)</li>
+        <li>Day-1 ESIC cashless medical cover, UAN EPF portability, and WB/State Minimum Wage adherence</li>
+        <li>Paid Overtime at 2.0x statutory schedule &amp; safety PPE gear provided</li>
       </ul>
       <h4>Key Responsibilities:</h4>
       <ul>
@@ -173,17 +173,17 @@ export function buildJobPostingSchema({
         '@type': 'PostalAddress',
         addressLocality: corridor.metroArea,
         addressRegion: corridor.stateCode,
-        addressCountry: 'US',
+        addressCountry: 'IN',
       },
     },
     baseSalary: {
       '@type': 'MonetaryAmount',
-      currency: 'USD',
+      currency: 'INR',
       value: {
         '@type': 'QuantitativeValue',
         minValue: minWage,
         maxValue: maxWage,
-        unitText: 'HOUR',
+        unitText: 'MONTH',
       },
     },
     industry: role.category,
@@ -192,7 +192,7 @@ export function buildJobPostingSchema({
     responsibilities: role.responsibilities.join('; '),
     applicantLocationRequirements: {
       '@type': 'Country',
-      name: 'United States',
+      name: 'India',
     },
   };
 }

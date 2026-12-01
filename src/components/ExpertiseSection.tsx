@@ -17,15 +17,15 @@ export function ExpertiseSection({ onLearnMore, onPlayVideo }: ExpertiseSectionP
       <div className="max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
         <div className="lg:col-span-5">
           <p className="text-sm font-bold tracking-[0.16em] uppercase text-[#00558C]">
-            Workforce Expertise
+            Workforce Expertise Across India
           </p>
-          <h2 className="mt-4 text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] font-bold leading-[1.05] text-[#001C36]">
-            The Standard for Staffing &amp; Services
+          <h2 className="mt-4 text-4xl sm:text-5xl lg:text-[52px] xl:text-[58px] font-bold leading-[1.05] text-[#001C36]">
+            The Standard for PSARA Security, IFM &amp; Bulk Manpower
           </h2>
           <p className="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed font-normal">
-            Trusted by more than <span className="font-bold text-[#001C36] tabular-nums">18,000</span> clients and{' '}
-            <span className="font-bold text-[#001C36] tabular-nums">170,000</span> contractors annually, OperateServices has spent{' '}
-            <span className="font-bold text-[#001C36] tabular-nums">40</span> years setting the bar as a valued staffing agency. In a quickly evolving labor market, who will you trust with your future?
+            Operating across <span className="font-bold text-[#001C36] tabular-nums">147</span> West Bengal industrial hubs and{' '}
+            <span className="font-bold text-[#001C36] tabular-nums">852+</span> Indian cities with{' '}
+            <span className="font-bold text-[#001C36] tabular-nums">14,500+</span> verified personnel, OperateServices delivers zero-default EPF/ESIC compliance and sub-24h site mobilization.
           </p>
 
           <div className="mt-10">
@@ -34,7 +34,7 @@ export function ExpertiseSection({ onLearnMore, onPlayVideo }: ExpertiseSectionP
               onClick={onLearnMore}
               className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#001C36] hover:bg-[#00558C] text-white text-base sm:text-lg font-bold transition-all shadow-md whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span>Learn More About OperateServices</span>
+              <span>View Statutory Credentials Vault</span>
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>

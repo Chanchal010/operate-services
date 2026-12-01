@@ -39,20 +39,20 @@ export const AboutUsView: React.FC = () => {
               Our People Are Everything
             </h1>
             <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
-              OperateServices brings specialized industrial recruiting and workforce solutions to communities across North America and Europe. We listen closely, match capabilities with precision, and stand beside every contractor and client from day one.
+              OperateServices brings PSARA-licensed industrial security, Integrated Facility Management (IFM), and bulk statutory CLRA manpower solutions to factories, IT parks, and logistics hubs across West Bengal and 852+ Indian cities.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                href="/jobs"
+                href="/hire-workers"
                 className="px-6 py-3 rounded-lg bg-[#E85D04] hover:bg-[#CF5102] text-white text-sm font-bold tracking-wide uppercase transition-colors shadow-sm"
               >
-                Explore Open Jobs
+                Hire Bulk Workforce
               </Link>
               <Link
-                href="/locations"
+                href="/location"
                 className="px-6 py-3 rounded-lg border border-white/25 hover:bg-white/10 text-white text-sm font-bold tracking-wide uppercase transition-colors"
               >
-                Explore 200+ Locations
+                Explore 852+ Hubs
               </Link>
             </div>
           </div>
@@ -160,9 +160,9 @@ export const AboutUsView: React.FC = () => {
               Skilled work thrives when every qualified candidate has equitable access to apprenticeships, certifications, and leadership growth. Our regional Employee Resource Groups and bias-free skills evaluations widen talent pipelines across manufacturing and skilled trades.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm text-[#081C31] font-medium">
-              <li>· Skills-first technical assessments across welding, CNC, and aviation</li>
-              <li>· Partnerships with regional technical colleges and community trade centers</li>
-              <li>· Transparent pay-band benchmarking for all contract roles</li>
+              <li>· PSARA Police PCC verification, Aadhaar KYC, and trade skill benchmarking</li>
+              <li>· Partnerships with NSDC Skill India centers &amp; ITI institutes across West Bengal</li>
+              <li>· Transparent WB Zone A/B, Maharashtra &amp; Karnataka statutory pay structures</li>
             </ul>
           </div>
 

@@ -126,7 +126,7 @@ export function RelatedTrades({
                 {r.title}
               </div>
               <div className="text-xs text-slate-500 mt-1">
-                ${r.baseHourlyRange.min} – ${r.baseHourlyRange.max}/hr • {r.category}
+                ₹{r.baseHourlyRange.min.toLocaleString('en-IN')} – ₹{r.baseHourlyRange.max.toLocaleString('en-IN')}/mo • {r.category}
               </div>
             </Link>
           );
