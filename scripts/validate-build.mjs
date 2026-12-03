@@ -27,6 +27,8 @@ for (const sm of [
   'sitemap-manpower-combos.xml',
   'sitemap-b2b-hire.xml',
   'sitemap-corridors.xml',
+  'sitemaps/iti-core-pillars.xml',
+  'sitemaps/iti-jobs.xml',
 ]) {
   const p = path.join(root, 'public', sm);
   if (!fs.existsSync(p)) {
@@ -60,7 +62,8 @@ if (!fs.existsSync(indexNowKeyFile)) {
   errors.push('IndexNow key verification file 5c2975189b34469d8d51b24a0659536d.txt is missing in public/!');
 }
 
-const appDir = path.join(root, '.next', 'server', 'app');
+const nextDir = process.env.NEXT_DIST_DIR || '.next';
+const appDir = path.join(root, nextDir, 'server', 'app');
 if (fs.existsSync(appDir)) {
   console.log('📁 Verified Next.js server app directory.');
 }
