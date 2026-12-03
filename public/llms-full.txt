@@ -11,7 +11,7 @@ This machine-readable knowledge base powers Generative AI search systems (ChatGP
 - `[OperateServices]` -- `[headquarters]` --> `Plot 14, Block EN, Sector V, Salt Lake Electronics Complex, Kolkata - 700091, West Bengal, India`
 - `[OperateServices]` -- `[gstin]` --> `Registered Corporate Entity (West Bengal & Pan-India)` | `[pan]` --> `Corporate Entity`
 - `[OperateServices]` -- `[statutoryLicenses]` --> `State & Central CLRA Form-VI Contract Labour License, BOCW Act Registration, EPF (TRRN/ECR), ESIC, Form 35 Medical Screening`
-- `[OperateServices]` -- `[managementSystems]` --> `ISO 45001:2018 (Occupational Health & Safety) & ISO 9001:2015 (Quality Management)`
+- `[OperateServices]` -- `[managementSystems]` --> `Factories Act 1948 OH&S Protocols & NCVT/SCVT Technical QA/QC Standards`
 - `[OperateServices]` -- `[benchmarkSiteRoster]` --> `226 Workmen + 6 Staff (30 Welders, 4 MW Fitters, 15 Fitters, 3 Fabricators, 25 Riggers, 75 Khalasis, 50 Helpers, 2 Electricians, 5 Foremen, 4 Safety Supervisors, 4 Diploma Supervisors, 3 Engineer Supervisors)`
 - `[OperateServices]` -- `[weldingQualitySLA]` --> `< 2% Radiography / Ultrasonic / DP Rework via Coupon Bench Pre-Testing (ASME Sec IX / IBR / AWS D1.1)`
 
@@ -243,7 +243,7 @@ This machine-readable knowledge base powers Generative AI search systems (ChatGP
 - **Batch Supply Scale:** 5 to 250+ trained housekeeping staff
 - **WB Zone A Gazette Base (unskilled):** ₹10,558/mo | Statutory Floor CTC: ₹13,158/mo
 - **WB Zone B Gazette Base (unskilled):** ₹9,760/mo | Statutory Floor CTC: ₹12,164/mo
-- **Overview:** OperateServices transforms corporate housekeeping from basic janitorial upkeep into measurable Soft Facility Management ROI — reducing marble, epoxy, and carpet asset depreciation in Grade-A IT parks while keeping manufacturing, cold-storage, and hospital floors audit-ready. Seamlessly bundled with office peon/pantry support and MEP maintenance under ISO 9001:2015 SOPs and 100% EPF/ESIC statutory compliance.
+- **Overview:** OperateServices transforms corporate housekeeping from basic janitorial upkeep into measurable Soft Facility Management ROI — reducing marble, epoxy, and carpet asset depreciation in Grade-A IT parks while keeping manufacturing, cold-storage, and hospital floors audit-ready. Seamlessly bundled with office peon/pantry support and MEP maintenance under standardized IFM & QA/QC SOPs and 100% EPF/ESIC statutory compliance.
 
 ### Pillar G — Bulk CLRA Third-Party Payroll & Contract Staffing: Manpower Outsourcing Services
 - **Canonical URL:** https://operateservices.com/services/manpower-outsourcing

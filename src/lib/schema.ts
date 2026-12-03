@@ -59,7 +59,7 @@ export function buildOrganizationSchema() {
           "HVAC, Chiller Plant & Cold Storage Refrigeration Maintenance Staffing",
           "Mechanized Housekeeping, Commercial Cleaning & Corporate Office Support (Peon/Pantry)",
           "Commercial Office Shifting, Warehouse Rack Dismantling & Heavy Machinery Rigging",
-          "ISO 45001:2018 Hot-Work Welding, LOTO & SWL Rigging Safety Protocols",
+          "Factories Act OH&S & PTW Hot-Work Welding, LOTO & SWL Rigging Safety Protocols",
         ],
         areaServed: [
           { "@type": "AdministrativeArea", name: "West Bengal" },
@@ -132,7 +132,7 @@ export function buildOrganizationSchema() {
             return false;
           }
         }),
-        // Statutory CLRA, ISO 45001 & BOCW Credentials — critical for B2G/B2B procurement trust signals
+        // Statutory CLRA, Factories Act OH&S & BOCW Credentials — critical for B2G/B2B procurement trust signals
         hasCredential: [
           {
             "@type": "EducationalOccupationalCredential",
@@ -146,7 +146,7 @@ export function buildOrganizationSchema() {
           },
           {
             "@type": "EducationalOccupationalCredential",
-            name: "ISO 45001:2018 Occupational Health & Safety Certification",
+            name: "Factories Act 1948 & BOCW Safety Compliance",
             credentialCategory: "Safety Management Certification",
             recognizedBy: {
               "@type": "Organization",
@@ -155,7 +155,7 @@ export function buildOrganizationSchema() {
           },
           {
             "@type": "EducationalOccupationalCredential",
-            name: "ISO 9001:2015 Certification",
+            name: "NCVT / SCVT & EPF/ESIC Statutory Compliance",
             credentialCategory: "Quality Management Certification",
             recognizedBy: {
               "@type": "Organization",
@@ -487,7 +487,7 @@ export function buildCityLocalBusinessSchema({
       },
       {
         "@type": "EducationalOccupationalCredential",
-        name: "ISO 9001:2015 Quality Management System",
+        name: "NCVT / SCVT / PM-SETU & Factories Act Compliance",
         credentialCategory: "Quality Management Certification",
       },
     ],
@@ -580,7 +580,7 @@ export function buildWBServiceAreaSchema({
       },
       {
         '@type': 'EducationalOccupationalCredential',
-        name: 'ISO 9001:2015 Quality Management System',
+        name: 'NCVT / SCVT / PM-SETU & Factories Act Compliance',
         credentialCategory: 'Quality Management Certification',
       },
     ],
@@ -695,12 +695,12 @@ export function buildMHServiceAreaSchema({
         credentialCategory: 'Government Statutory Labour License',
         recognizedBy: {
           '@type': 'GovernmentOrganization',
-          name: 'Controlling Authority & ADGP (Special Operations), Maharashtra Police',
+          name: 'Office of the Labour Commissioner, Government of Maharashtra',
         },
       },
       {
         '@type': 'EducationalOccupationalCredential',
-        name: 'ISO 9001:2015 Quality Management System',
+        name: 'NCVT / SCVT / PM-SETU & Factories Act Compliance',
         credentialCategory: 'Quality Management Certification',
       },
     ],
@@ -818,7 +818,7 @@ export function buildKAServiceAreaSchema({
       },
       {
         '@type': 'EducationalOccupationalCredential',
-        name: 'ISO 9001:2015 Quality Management System',
+        name: 'NCVT / SCVT / PM-SETU & Factories Act Compliance',
         credentialCategory: 'Quality Management Certification',
       },
     ],

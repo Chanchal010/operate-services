@@ -91,7 +91,7 @@ export const INDUSTRIAL_ROLES: IndustrialRole[] = [
     category: 'Supervision & HSE',
     socCode: 'NCO 3257.01',
     certifications: ['BE/Diploma Engineering OR NEBOSH IGC / IOSH / DISH HSE', '10+ Years Foreman Site Leadership'],
-    oshaRequired: ['ISO 45001 Permit-to-Work (PTW) Issuer', 'Toolbox Talk (TBT), LOTO & Confined-Space Gas Audits'],
+    oshaRequired: ['Factories Act Permit-to-Work (PTW) Issuer', 'Toolbox Talk (TBT), LOTO & Confined-Space Gas Audits'],
     equipmentHandled: ['Multi-Gas Detectors', 'Laser Distance Meters', 'Digital DPR & QA/QC Weld Log Tablets'],
     baseHourlyRange: { min: 28000, max: 52000 },
     responsibilities: [

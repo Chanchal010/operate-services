@@ -54,7 +54,7 @@ export function SolutionsBand({ onExploreSolutions }: SolutionsBandProps) {
             Zero Principal Employer Risk Across Every Site
           </h2>
           <p className="mt-6 text-lg sm:text-xl lg:text-2xl text-slate-200 leading-relaxed max-w-2xl font-normal">
-            Consolidate certified MIG/TIG/6G welders, Millwright fitters, Khalasi shutdown teams, ISO-driven Integrated Facility Management, and CLRA contract manpower under one transparent invoice—with downloadable UAN EPF ECR, ESIC 3.25% Challans, and Zone A/B wage parity every month.
+            Consolidate certified MIG/TIG/6G welders, Millwright fitters, Khalasi shutdown teams, SLA-driven Integrated Facility Management, and CLRA contract manpower under one transparent invoice—with downloadable UAN EPF ECR, ESIC 3.25% Challans, and Zone A/B wage parity every month.
           </p>
 
           <div className="mt-10">

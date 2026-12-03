@@ -298,7 +298,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       minimumWageZone: "West Bengal Zone A (Dankuni Municipality / Hooghly Belt)",
       applicableSchedule: "Freight Logistics & Warehousing Schedule",
       ecrTransparency: "100% on-time EPFO and ESIC filing by the 15th of each month, with copies attached to monthly client billing.",
-      auditGuarantee: "Zero legal non-compliances across past 10 years of industrial shift techniciansing operations in the Dankuni corridor.",
+      auditGuarantee: "Zero legal non-compliances across past 10 years of industrial technical shift operations operations in the Dankuni corridor.",
     },
     recommendedPersonnelStructure: [
       {
@@ -482,7 +482,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     totalArea: "1,445 Acres of Heavy & Medium Industrial Estate",
     heroHeadline: "Bulk Factory Workforce, Skilled Industrial Trades & Industrial Muster & Gate Operations for Panagarh Industrial Park",
     overview:
-      "Spanning 1,445 acres directly along National Highway 19 (old NH-2) in Paschim Bardhaman, WBIDC's Panagarh Industrial Park hosts anchor fertilizer, chemical, engineering, and textile installations near Kazi Nazrul Islam Airport (Andal). OperateServices provides CLRA-licensed factory floor helpers, ITI welders and fitters, HT/LT electricians, heavy rigging labor, and 24/7 anti-pilferage gate shift techniciansing.",
+      "Spanning 1,445 acres directly along National Highway 19 (old NH-2) in Paschim Bardhaman, WBIDC's Panagarh Industrial Park hosts anchor fertilizer, chemical, engineering, and textile installations near Kazi Nazrul Islam Airport (Andal). OperateServices provides CLRA-licensed factory floor helpers, ITI welders and fitters, HT/LT electricians, heavy rigging labor, and 24/7 anti-pilferage gate technical shift operations.",
     proximities: [
       {
         destination: "National Highway 19 (NH-19 / GT Road)",
@@ -573,7 +573,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       {
         question: "Can OperateServices mobilize factory floor helpers and ITI trades at Panagarh Industrial Park within 48 hours?",
         answer:
-          "Yes. From our nearby Durgapur-Andal staging hub, OperateServices deploys tested factory helpers, ITI fitters/welders, electricians, and CLRA & ISO 45001 shift technicians within 24 to 48 hours.",
+          "Yes. From our nearby Durgapur-Andal staging hub, OperateServices deploys tested factory helpers, ITI fitters/welders, electricians, and CLRA Form-VI & Factories Act shift technicians within 24 to 48 hours.",
       },
       {
         question: "Which wage zone applies to Panagarh Industrial Park?",
@@ -593,7 +593,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     totalArea: "1,166 Acres of Heavy Industrial & Engineering Estate",
     heroHeadline: "Skilled Machine Operators, Rigging Labor & Plant workforce operations for Vidyasagar Industrial Park",
     overview:
-      "Strategically developed across 1,166 acres along NH-16 (old NH-6) just 60 km from Haldia Port, WBIDC's Vidyasagar Industrial Park hosts earthmoving machinery giants, auto-ancillaries, and heavy engineering plants. OperateServices deploys CNC/lathe helpers, ITI welders, heavy shifting crews, industrial plumbers, and CLRA & ISO 45001 workforce operations forces.",
+      "Strategically developed across 1,166 acres along NH-16 (old NH-6) just 60 km from Haldia Port, WBIDC's Vidyasagar Industrial Park hosts earthmoving machinery giants, auto-ancillaries, and heavy engineering plants. OperateServices deploys CNC/lathe helpers, ITI welders, heavy shifting crews, industrial plumbers, and CLRA Form-VI & Factories Act workforce operations forces.",
     proximities: [
       {
         destination: "National Highway 16 (NH-16 / Bombay Road)",
@@ -651,7 +651,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         responsibilities: "Fabrication support, component assembly, material rigging, and floor maintenance.",
       },
       {
-        role: "CLRA & ISO 45001 Industrial shift technicians & Weighbridge Controllers",
+        role: "CLRA Form-VI & Factories Act Industrial shift technicians & Weighbridge Controllers",
         ratioOrCount: "4 per shift",
         responsibilities: "Access screening, tool-room loss prevention, and trailer weighment audit.",
       },
@@ -733,7 +733,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         responsibilities: "Export carton packing, container stuffing, material movement, and floor cleanliness.",
       },
       {
-        role: "ETP Plumbers, Electricians & CLRA & ISO 45001 Sentries",
+        role: "ETP Plumbers, Electricians & CLRA Form-VI & Factories Act Shift Technicians",
         ratioOrCount: "Tailored per unit shift",
         responsibilities: "Effluent pump operation, electrical switchboard upkeep, and gate access control.",
       },
@@ -786,7 +786,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       },
       {
         step: "Frisking & Finished Export Protection",
-        procedure: "Trained male/female frisking sentries conducting shift-end checks for export manufacturing units.",
+        procedure: "Trained male/female frisking shift technicians conducting shift-end checks for export manufacturing units.",
         techEnabler: "HHMD Screening & Biometric Shift Logs",
       },
     ],
@@ -899,7 +899,7 @@ export const WB_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       {
         role: "Electricians, Fitters & Weighbridge workforce operations",
         ratioOrCount: "Scaled per furnace shift",
-        responsibilities: "Panel/motor maintenance, weighbridge calibration checks, and 24/7 perimeter shift techniciansing.",
+        responsibilities: "Panel/motor maintenance, weighbridge calibration checks, and 24/7 perimeter technical shift operations.",
       },
     ],
     faqs: [
@@ -924,7 +924,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Pune",
     wageZone: "Zone I",
     totalArea: "7,500+ Acres across Phases I, II, III, IV & V",
-    heroHeadline: "Integrated Industrial Workforce, Assembly Technicians & CLRA & ISO 45001 workforce operations for Chakan MIDC",
+    heroHeadline: "Integrated Industrial Workforce, Assembly Technicians & CLRA Form-VI & Factories Act workforce operations for Chakan MIDC",
     overview:
       "Chakan MIDC is the nerve center of Indian automotive manufacturing, housing global OEMs including Mercedes-Benz, Volkswagen Group, Bajaj Auto, and Mahindra. OperateServices operates as an Integrated B2B Workforce & Facility Partner, deploying automated ANPR Industrial Muster & Gate Operations, dispute-free loading gangs, licensed HT electricians, and assembly helpers.",
     proximities: [
@@ -1015,7 +1015,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         responsibilities: "Gate operations oversight, emergency response coordination, and local police liaison.",
       },
       {
-        role: "Gate & Weighbridge workforce operations Sentries",
+        role: "Gate & Weighbridge workforce operations Shift Technicians",
         ratioOrCount: "4 to 8 Personnel per Gate",
         responsibilities: "Inward/outward material gate passes, UVIS scanning, and driver breathalyzer screening.",
       },
@@ -1161,7 +1161,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     totalArea: "10,000 Acres (Shendra & Bidkin Nodes)",
     heroHeadline: "Smart City Workforce, Industrial Electricians & workforce operations for AURIC Shendra-Bidkin",
     overview:
-      "AURIC is India first planned greenfield smart industrial city under the Delhi-Mumbai Industrial Corridor (DMIC), featuring 10,000 acres of underground plug-and-play utilities, optical fiber networking, and smart drainage. OperateServices provides high-tech facility management, electrical technicians, and CLRA & ISO 45001 workforce operations.",
+      "AURIC is India first planned greenfield smart industrial city under the Delhi-Mumbai Industrial Corridor (DMIC), featuring 10,000 acres of underground plug-and-play utilities, optical fiber networking, and smart drainage. OperateServices provides high-tech facility management, electrical technicians, and CLRA Form-VI & Factories Act workforce operations.",
     proximities: [
       {
         destination: "Chhatrapati Sambhajinagar Airport / Railway",
@@ -1241,7 +1241,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     totalArea: "2,140+ Acres (Specialty Chemical, Fertilizer & Pharma Zone)",
     heroHeadline: "Hazchem Trained Blue-Collar Labor, ETP Technicians & workforce operations for Taloja MIDC",
     overview:
-      "Taloja MIDC is Maharashtra premier Red Zone chemical and metallurgical estate, housing major fertilizer plants, chemical synthesizers, and cold chain logistics. OperateServices provides certified Hazchem helpers, Effluent Treatment Plant (ETP) operators, fire safety wardens, and CLRA & ISO 45001 workforce operations.",
+      "Taloja MIDC is Maharashtra premier Red Zone chemical and metallurgical estate, housing major fertilizer plants, chemical synthesizers, and cold chain logistics. OperateServices provides certified Hazchem helpers, Effluent Treatment Plant (ETP) operators, fire safety wardens, and CLRA Form-VI & Factories Act workforce operations.",
     proximities: [
       {
         destination: "JNPT Nhava Sheva Sea Port",
@@ -1341,7 +1341,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     ],
     mobilizationProtocols: [
       {
-        feature: "24x7 Factory Outer Perimeter shift techniciansing",
+        feature: "24x7 Factory Outer Perimeter technical shift operations",
         detail: "Roving night workforce operations supervisory inspection preventing unauthorized access along highway-facing boundaries.",
       },
     ],
@@ -1382,7 +1382,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     totalArea: "3,500+ Acres (Foundry, Textile & Auto Cluster)",
     heroHeadline: "Foundry Labor, Heavy Machine Riggers & workforce operations for Kagal 5-Star MIDC",
     overview:
-      "Kagal Five-Star MIDC in Kolhapur is a powerhouse for automotive castings, foundries, and export textiles. OperateServices provides heavy foundry helpers, pattern shop workers, ETP operators, and CLRA & ISO 45001 workforce operations across the Kolhapur-Belagavi industrial corridor.",
+      "Kagal Five-Star MIDC in Kolhapur is a powerhouse for automotive castings, foundries, and export textiles. OperateServices provides heavy foundry helpers, pattern shop workers, ETP operators, and CLRA Form-VI & Factories Act workforce operations across the Kolhapur-Belagavi industrial corridor.",
     proximities: [
       {
         destination: "Kolhapur City Center / Railway",
@@ -1538,7 +1538,7 @@ export const MAHARASHTRA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     mobilizationProtocols: [
       {
         feature: "Coastal Chemical Zone workforce operations supervisory inspection",
-        detail: "24x7 workforce operations sentries monitoring boundaries adjacent to public water discharge channels.",
+        detail: "24x7 workforce operations shift technicians monitoring boundaries adjacent to public water discharge channels.",
       },
     ],
     statutoryCompliance: {
@@ -1576,7 +1576,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Bengaluru Urban",
     wageZone: "Zone 1",
     totalArea: "40+ Square Kilometers (10,000+ Manufacturing Units)",
-    heroHeadline: "Integrated Industrial Workforce, CNC Machine Operators & CLRA & ISO 45001 workforce operations for Peenya",
+    heroHeadline: "Integrated Industrial Workforce, CNC Machine Operators & CLRA Form-VI & Factories Act workforce operations for Peenya",
     overview:
       "Peenya is South Asia largest small-to-medium manufacturing estate, housing precision engineering, CNC tooling, aerospace machining, and electroplating. OperateServices delivers union-mitigated contract labor, licensed HT/LT electricians, machine fitters, and 24x7 enterprise workforce operations.",
     proximities: [
@@ -1645,7 +1645,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
         responsibilities: "Lathe loading, deburring, drilling, component washing, and quality checks.",
       },
       {
-        role: "CLRA & ISO 45001 Industrial skilled industrial workers",
+        role: "CLRA Form-VI & Factories Act Industrial skilled industrial workers",
         ratioOrCount: "4 to 12 shift technicians per Gate",
         responsibilities: "Biometric access control, vehicle search, and material inward/outward registers.",
       },
@@ -1703,14 +1703,14 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       {
         feature: "Thermal PTZ Perimeter Defense",
         detail:
-          "Long-range thermal cameras and vibration detection sensors shift techniciansing aerospace SEZ boundaries.",
+          "Long-range thermal cameras and vibration detection sensors technical shift operations aerospace SEZ boundaries.",
       },
     ],
     statutoryCompliance: {
       minimumWageZone: "Zone 1 (Greater Bengaluru Authority)",
       applicableSchedule: "Karnataka Minimum Wages Act — Engineering Schedule Zone 1",
       ecrTransparency: "100% digital wage slips, EPF ECRs, and KLWF annual remittances",
-      auditGuarantee: "ADGP Internal workforce operations Division CLRA Form-VI statutory compliant compliance and strict background vetting",
+      auditGuarantee: "Karnataka Labour Department CLRA Form-VI registration, EPF/ESIC audit transparency, and Aadhaar/Form 35 background vetting",
     },
     recommendedPersonnelStructure: [
       {
@@ -1720,7 +1720,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       },
       {
         role: "Armed Aerospace workforce operations Sentry",
-        ratioOrCount: "4 to 12 Armed Sentries",
+        ratioOrCount: "4 to 12 Armed Shift Technicians",
         responsibilities: "Perimeter defense, bonded vault escort, and server room access monitoring.",
       },
     ],
@@ -1741,7 +1741,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Tumakuru",
     wageZone: "Zone 2",
     totalArea: "8,484 Acres (India Largest Planned Industrial Corridor Node)",
-    heroHeadline: "Bulk Factory Labor, Industrial Electricians & CLRA & ISO 45001 workforce operations for Vasanthanarasapura",
+    heroHeadline: "Bulk Factory Labor, Industrial Electricians & CLRA Form-VI & Factories Act workforce operations for Vasanthanarasapura",
     overview:
       "Vasanthanarasapura is an 8,484-acre mega manufacturing node under the Chennai-Bengaluru Industrial Corridor (CBIC) and National Industrial Corridor Development Corporation (NICDC). Houses a Japan Industrial Township (JIT), machine tool parks, and mega food parks. OperateServices provides bulk blue-collar staffing, logistics gangs, and workforce operations.",
     proximities: [
@@ -1801,7 +1801,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
       {
         question: "Can OperateServices handle large-scale manpower ramp-up in Vasanthanarasapura Tumakuru?",
         answer:
-          "Yes. OperateServices operates a dedicated Tumakuru regional desk capable of mobilizing 100 to 300+ screened blue-collar factory workers and workforce operations sentries within 48 to 72 hours for new plant setups.",
+          "Yes. OperateServices operates a dedicated Tumakuru regional desk capable of mobilizing 100 to 300+ screened blue-collar factory workers and workforce operations shift technicians within 48 to 72 hours for new plant setups.",
       },
     ],
   },
@@ -1816,7 +1816,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     totalArea: "1,410+ Acres across Phases 1 & 2",
     heroHeadline: "JIT Assembly Helpers, Wastewater ETP Techs & Plant workforce operations for Bidadi",
     overview:
-      "Located on the 10-lane Bengaluru-Mysuru Expressway, Bidadi is the automotive epicenter of Karnataka, anchored by Toyota Kirloskar Motor (TKM), Bosch, and Coca-Cola. OperateServices delivers Just-In-Time (JIT) dock helpers, press stamping assistants, ETP operators, and CLRA & ISO 45001 workforce operations.",
+      "Located on the 10-lane Bengaluru-Mysuru Expressway, Bidadi is the automotive epicenter of Karnataka, anchored by Toyota Kirloskar Motor (TKM), Bosch, and Coca-Cola. OperateServices delivers Just-In-Time (JIT) dock helpers, press stamping assistants, ETP operators, and CLRA Form-VI & Factories Act workforce operations.",
     proximities: [
       {
         destination: "Bengaluru City Core / Kengeri",
@@ -1889,7 +1889,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     totalArea: "2,200+ Acres (Bommasandra Phases 1–4, Jigani Industrial Layout)",
     heroHeadline: "Biopharma Facility Services, Heavy Machinery Rigging & workforce operations for Bommasandra-Jigani",
     overview:
-      "Bommasandra-Jigani is an established industrial powerhouse hosting biopharma leaders (Biocon), granite and marble processing, medical electronics, and heavy sheet metal. OperateServices provides biopharma cleanroom janitorial services, heavy machinery rigging crews, ETP operators, and CLRA & ISO 45001 workforce operations.",
+      "Bommasandra-Jigani is an established industrial powerhouse hosting biopharma leaders (Biocon), granite and marble processing, medical electronics, and heavy sheet metal. OperateServices provides biopharma cleanroom janitorial services, heavy machinery rigging crews, ETP operators, and CLRA Form-VI & Factories Act workforce operations.",
     proximities: [
       {
         destination: "Electronic City Tech Park",
@@ -2035,7 +2035,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     totalArea: "6,042 Acres (Bengaluru-Mumbai Industrial Corridor Anchor Node)",
     heroHeadline: "Commercial Vehicle Labor, Foundry Riggers & enterprise industrial manpower for Dharwad BMIC",
     overview:
-      "Dharwad is the primary anchor node of the Bengaluru-Mumbai Industrial Corridor (BMIC) in Karnataka, home to Tata Motors Commercial Vehicles, Marcopolo bus body building, and heavy engineering foundries. OperateServices provides bulk blue-collar workers, machinery riggers, and CLRA & ISO 45001 workforce operations.",
+      "Dharwad is the primary anchor node of the Bengaluru-Mumbai Industrial Corridor (BMIC) in Karnataka, home to Tata Motors Commercial Vehicles, Marcopolo bus body building, and heavy engineering foundries. OperateServices provides bulk blue-collar workers, machinery riggers, and CLRA Form-VI & Factories Act workforce operations.",
     proximities: [
       {
         destination: "Hubballi Airport / Railway Junction",
@@ -2106,7 +2106,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     district: "Dakshina Kannada",
     wageZone: "Zone 2",
     totalArea: "1,500+ Acres (Port-Adjacent Maritime & Chemical Estate)",
-    heroHeadline: "Port Logistics Gangs, ETP Wastewater Techs & Marine shift techniciansing for Baikampady",
+    heroHeadline: "Port Logistics Gangs, ETP Wastewater Techs & Marine technical shift operations for Baikampady",
     overview:
       "Adjacent to New Mangalore Port (NMPT), Baikampady is the premier coastal maritime and chemical manufacturing estate in Karnataka, housing fertilizer plants, petrochemical storage, export marine processing, and cold chains. OperateServices supplies port-adjacent workforce operations, ETP technicians, and cargo handlers.",
     proximities: [
@@ -2141,7 +2141,7 @@ export const KARNATAKA_INDUSTRIAL_PARKS: IndustrialParkData[] = [
     mobilizationProtocols: [
       {
         feature: "Coastal Marine workforce operations supervisory inspection",
-        detail: "24x7 workforce operations sentry watchtowers shift techniciansing maritime-facing cargo boundaries.",
+        detail: "24x7 workforce operations sentry watchtowers technical shift operations maritime-facing cargo boundaries.",
       },
     ],
     statutoryCompliance: {

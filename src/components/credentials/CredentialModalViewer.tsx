@@ -17,13 +17,13 @@ const CREDENTIALS = [
     ],
   },
   {
-    id: 'iso-qms',
-    title: 'ISO 45001:2018 (OH&S) & ISO 9001:2015 Systems',
-    code: 'Occupational Health, Safety & Quality Management',
-    summary: 'Audited operating frameworks governing hot-work welding permits, confined-space LOTO isolation, crane rigging SWL checks, and cleanroom IFM sanitation.',
+    id: 'ohs-ptw-sop',
+    title: 'Factories Act PTW, LOTO & Welding QA/QC SOPs',
+    code: 'Occupational Health, Safety & Quality Governance',
+    summary: 'Documented plant operating frameworks governing hot-work welding permits, confined-space LOTO isolation, crane rigging SWL checks, and cleanroom IFM sanitation.',
     highlights: [
       'Pre-deployment safety inductions & daily Toolbox Talks (TBT)',
-      'DISH/NEBOSH accredited Safety Supervisor site audits',
+      'DISH-compliant Safety Supervisor audits & Form 35 medical clearance',
       'Mechanized IFM chemical dosing & preventive MEP maintenance logs',
     ],
   },

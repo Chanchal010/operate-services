@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const MATRIX_ROWS = [
-  { metric: 'Valid State CLRA Form-VI & ISO 45001 compliant & Police PCC', os: '100% Gate-Site File + PCC Before Entry', broker: 'Often expired or subcontracted' },
+  { metric: 'Valid State CLRA Form-VI & Factories Act compliant & Police PCC', os: '100% Gate-Site File + PCC Before Entry', broker: 'Often expired or subcontracted' },
   { metric: 'EPF 13% & ESIC 3.25% Remittance Proof', os: 'Monthly Employee-Wise UAN ECR & TRRN', broker: 'Bundled / delayed / absent' },
   { metric: 'Weekly-Off Reliever (1/6th Rule)', os: 'Built cleanly into 30/31-day roster', broker: 'Hidden overtime or unmanned gaps' },
   { metric: 'Direct Bank NEFT Wages (By 7th)', os: '100% Electronic UTR Traceability', broker: 'Cash disbursals with deduction disputes' },

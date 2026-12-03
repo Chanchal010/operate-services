@@ -108,7 +108,7 @@ export const STATE_COMPLIANCE_DATA: StateComplianceData[] = [
     minWageEffectiveDate: 'April 2026 – March 2027',
     gazetteNotificationRef: 'Govt. of Karnataka Labour Dept Notification No. KAE 411 LWA 2023',
     labourCommissionerUrl: 'https://labour.karnataka.gov.in/',
-    keyStatutoryActs: ['Karnataka Minimum Wages Act', 'CLRA Form V', 'Karnataka LWF & Bonus Act', 'ISO 45001 Safety'],
+    keyStatutoryActs: ['Karnataka Minimum Wages Act', 'CLRA Form V', 'Karnataka LWF & Bonus Act', 'Factories Act OH&S Safety'],
   },
   {
     state: 'Tamil Nadu',

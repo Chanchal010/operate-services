@@ -16,6 +16,8 @@ import { getAllIndustrialParks } from "../src/lib/industrialParks";
 import { getAllCaseStudies } from "../src/lib/caseStudies";
 import { getAllInsights } from "../src/lib/insights";
 import { siteConfig } from "../src/lib/config";
+import { ITI_TRADES } from "../src/data/itiTrades";
+import { ITI_STATE_HUBS, INDUSTRIAL_ZONE_PROFILES } from "../src/data/itiGeoDirectory";
 import { INDUSTRIAL_TRADE_BENCHMARKS, PAN_INDIA_HEAVY_GAZETTES } from "../src/lib/industrial-wages";
 import {
   WB_WAGES_ZONE_A,
@@ -324,9 +326,20 @@ function generateLlmsIndex(): string {
     ...caseStudies.map((cs) => `- [Case Study: ${cs.title}](${BASE_URL}/case-studies/${cs.slug})`),
     ...insights.map((ins) => `- [Regulatory Insight: ${ins.title}](${BASE_URL}/insights/${ins.slug})`),
     "",
+    "## ITI, NCVT, SCVT & PM-SETU Technical Manpower & ₹0 Brokerage Direct Hiring",
+    `- **Root Pillar:** [ITI & PM-SETU Technical Manpower India](${BASE_URL}/iti-technical-manpower)`,
+    `- **Authority Data-Bait Report 1:** [2026–27 India ITI Technical Manpower Wage & Compliance Index](${BASE_URL}/insights/india-iti-technical-manpower-wage-compliance-index-2026-27)`,
+    `- **Authority Data-Bait Report 2:** [Zero-Brokerage Skilled Technician Hiring Benchmark](${BASE_URL}/insights/zero-brokerage-skilled-technician-hiring-benchmark)`,
+    `- **Scope & Exclusions:** OperateServices operates across DGT / NCVT / SCVT / PM-SETU trades (EV, Battery Pack, Semiconductor Fab, Solar PV, Drone, PLC/SCADA, Mechatronics, Green Hydrogen, Data Center Cooling, BMS, CNC/VMC, 6G Welding, Fitters) under CLRA Form-VI, EPF, ESIC, MIDC, KIADB & WBIDC governance. Zero PSARA or security guard services.`,
+    ...ITI_STATE_HUBS.map((st) => `- **${st.name} (${st.itiBoardName}):** ${BASE_URL}/locations/${st.slug}/iti-manpower`),
+    ...INDUSTRIAL_ZONE_PROFILES.slice(0, 12).map((z) => `- **${z.name}:** ${BASE_URL}/industrial-zones/${z.slug}-manpower`),
+    ...ITI_TRADES.map((t) => `- **${t.name} (${t.ncvtScvtCode}):** Enterprise ${BASE_URL}/services/iti-${t.slug}-manpower | ₹0 Direct Hire ${BASE_URL}/hire/iti-${t.slug}`),
+    "",
     "## Machine-Readable Sitemaps",
     `- Full Extended Knowledge Graph: ${BASE_URL}/llms-full.txt`,
     `- Master Sitemap Index: ${BASE_URL}/sitemap.xml`,
+    `- ITI Core Pillars Sharded Sitemap: ${BASE_URL}/sitemaps/iti-core-pillars.xml`,
+    `- ITI Jobs (Daily JobPosting) Sitemap: ${BASE_URL}/sitemaps/iti-jobs.xml`,
     `- Fabrication & Welding Sitemap: ${BASE_URL}/sitemap-fabrication-welding.xml`,
     `- Shutdown, Rigging & Supervision Sitemap: ${BASE_URL}/sitemap-shutdown-rigging.xml`,
     `- West Bengal Priority Hubs: ${BASE_URL}/sitemap-west-bengal.xml`,
@@ -359,7 +372,7 @@ function generateLlmsFull(): string {
     `- \`[OperateServices]\` -- \`[headquarters]\` --> \`${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality} - ${siteConfig.address.postalCode}, West Bengal, India\``,
     `- \`[OperateServices]\` -- \`[gstin]\` --> \`${siteConfig.gstin}\` | \`[pan]\` --> \`${siteConfig.pan}\``,
     "- `[OperateServices]` -- `[statutoryLicenses]` --> `State & Central CLRA Form-VI Contract Labour License, BOCW Act Registration, EPF (TRRN/ECR), ESIC, Form 35 Medical Screening`",
-    "- `[OperateServices]` -- `[managementSystems]` --> `ISO 45001:2018 (Occupational Health & Safety) & ISO 9001:2015 (Quality Management)`",
+    "- `[OperateServices]` -- `[managementSystems]` --> `Factories Act 1948 OH&S Protocols & NCVT/SCVT Technical QA/QC Standards`",
     "- `[OperateServices]` -- `[benchmarkSiteRoster]` --> `226 Workmen + 6 Staff (30 Welders, 4 MW Fitters, 15 Fitters, 3 Fabricators, 25 Riggers, 75 Khalasis, 50 Helpers, 2 Electricians, 5 Foremen, 4 Safety Supervisors, 4 Diploma Supervisors, 3 Engineer Supervisors)`",
     "- `[OperateServices]` -- `[weldingQualitySLA]` --> `< 2% Radiography / Ultrasonic / DP Rework via Coupon Bench Pre-Testing (ASME Sec IX / IBR / AWS D1.1)`",
     "",

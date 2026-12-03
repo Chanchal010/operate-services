@@ -173,7 +173,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         specification:
           "Guaranteed salary disbursement by the 7th of every calendar month with transparent salary slips reflecting PF UAN, ESIC IP numbers, and West Bengal Zone A industrial rates.",
         operationalOutcome:
-          "Completely eradicated vendor-related labor disputes, establishing a loyal, disciplined shift techniciansing corps with under 2% voluntary monthly attrition.",
+          "Completely eradicated vendor-related labor disputes, establishing a loyal, disciplined technical shift operations corps with under 2% voluntary monthly attrition.",
       },
       {
         layer: "Rapid Incident Response",
@@ -187,7 +187,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     statutoryComplianceFramework: {
       minimumWageZone: "West Bengal Zone A (Hooghly Industrial / Dankuni Municipality Belt)",
       actsGoverned: [
-        "Private industrial staffing agencies (Regulation) Act, 2005 (CLRA & ISO 45001)",
+        "Contract Labour (Regulation & Abolition) Act 1970 & Factories Act 1948",
         "Employees' Provident Funds and Miscellaneous Provisions Act, 1952 (EPFO)",
         "Employees' State Insurance Act, 1948 (ESIC)",
         "Contract Labour (Regulation & Abolition) Act, 1970 (CLRA)",
@@ -328,7 +328,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     solutionArchitecture: [
       {
-        layer: "Executive Front-of-House shift techniciansing",
+        layer: "Executive Front-of-House technical shift operations",
         title: "Bilingual Corporate Concierge & Computerized QR Visitor Management",
         specification:
           "Deployed immaculate corporate-uniformed Site Safety & Operations Supervisor trained in executive hospitality, integrated with cloud-based tablet visitor check-in issuing instant SMS OTP passes and tenant pre-authorization.",
@@ -363,7 +363,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     statutoryComplianceFramework: {
       minimumWageZone: "West Bengal Zone A (Salt Lake / Bidhannagar Municipal Corporation)",
       actsGoverned: [
-        "Private industrial staffing agencies (Regulation) Act, 2005 (CLRA & ISO 45001)",
+        "Contract Labour (Regulation & Abolition) Act 1970 & Factories Act 1948",
         "Contract Labour (Regulation & Abolition) Act, 1970",
         "West Bengal Fire Services Act, 1950",
         "The Building and Other Construction Workers (BOCW) Act",
@@ -438,7 +438,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "cs-03",
     slug: "greater-kolkata-multispeciality-hospital",
     whitepaperCode: "OperateServices-WP-2024-HEALTHCARE-NABH",
-    title: "Specialized Hospital shift techniciansing & Infection-Controlled Soft Services for a 300-Bed Medical Facility",
+    title: "Specialized Hospital technical shift operations & Infection-Controlled Soft Services for a 300-Bed Medical Facility",
     subtitle: "Zero physical altercations in emergency wards over 24 months, 100% NABH biomedical waste segregation, and engineered 35% ambulance gate clearance.",
     sector: "Healthcare & Critical Medical Infrastructure",
     client: "Leading Private Healthcare Provider",
@@ -449,7 +449,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     timeline: "Ongoing 4-Year Retainer (Renewed Annually)",
     heroImage: "/images/industry_healthcare_lifesciences_1794754117210.webp",
     executiveSummary:
-      "A premier 300-bed tertiary multispeciality hospital in Greater Kolkata required a comprehensive overhaul of its hospital shift techniciansing, patient workforce operations, and clinical infection-control soft services. Hospital workforce operations requires a calibrated balance: absolute firm physical deterrence to safeshift technicians doctors and nursing staff from volatile family flare-ups during emergencies, coupled with compassionate, empathetic guidance. On the soft-services front, the hospital demanded zero-contamination sanitation adhering strictly to NABH accreditation guidelines.",
+      "A premier 300-bed tertiary multispeciality hospital in Greater Kolkata required a comprehensive overhaul of its hospital technical shift operations, patient workforce operations, and clinical infection-control soft services. Hospital workforce operations requires a calibrated balance: absolute firm physical deterrence to safeshift technicians doctors and nursing staff from volatile family flare-ups during emergencies, coupled with compassionate, empathetic guidance. On the soft-services front, the hospital demanded zero-contamination sanitation adhering strictly to NABH accreditation guidelines.",
     keyMetrics: [
       {
         value: "Zero",
@@ -535,7 +535,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     statutoryComplianceFramework: {
       minimumWageZone: "West Bengal Zone A (Greater Kolkata Urban Agglomeration)",
       actsGoverned: [
-        "Private industrial staffing agencies (Regulation) Act, 2005 (CLRA & ISO 45001)",
+        "Contract Labour (Regulation & Abolition) Act 1970 & Factories Act 1948",
         "The West Bengal Clinical Establishments Act, 2017",
         "Bio-Medical Waste Management Rules, 2016 (Ministry of Environment)",
         "NABH Standards for Hospitals (5th Edition)",
@@ -600,7 +600,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       organizationType: "Leading Private Multispeciality Hospital Network",
     },
     relatedServices: [
-      { title: "Specialized Healthcare workforce operations & shift techniciansing", slug: "workforce operations-shift technicians-services" },
+      { title: "Specialized Healthcare workforce operations & technical shift operations", slug: "workforce operations-shift technicians-services" },
       { title: "Hospital Infection-Control Housekeeping", slug: "housekeeping" },
       { title: "Healthcare Manpower & Paramedical Support", slug: "manpower-outsourcing" },
       { title: "Disinfection & Pest Management", slug: "pest-control" },
@@ -617,11 +617,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     location: "Dankuni – Uluberia – Panagarh Industrial Axis, West Bengal",
     state: "West Bengal",
     deploymentScope: "3 Multi-Shift Manufacturing & Fulfillment Plants (180+ shift technicians, Factory Operators, Loaders & MEP Techs)",
-    personnelStrength: "64 CLRA & ISO 45001 skilled industrial workers, 72 Factory & Warehouse Helpers/Hamalis, 28 Mechanized Housekeeping Staff, 16 HT/LT Electricians & HVAC Techs",
+    personnelStrength: "64 CLRA Form-VI & Factories Act skilled industrial workers, 72 Factory & Warehouse Helpers/Hamalis, 28 Mechanized Housekeeping Staff, 16 HT/LT Electricians & HVAC Techs",
     timeline: "Deployed in 72 Hours Across 3 Estates (Multi-Year Annual Contract)",
     heroImage: "/images/partnership_warehouse_1794749053094.webp",
     executiveSummary:
-      "Expanding aggressively under the West Bengal Investment Promotion Policy 2026 (WBIP 2026), a multi-plant consumer packaging and cold-chain manufacturer struggled with severe friction from legacy national conglomerates: slow HQ ticket escalations, opaque margin padding masking Zone A/B wage misclassifications, and split unorganized labour brokers handling loading/unloading and utility trades. By consolidating CLRA & ISO 45001 workforce operations, Soft IFM, and Blue-Collar Factory/Warehouse Manpower under OperateServices' single-vendor model backed by our Integrated Command and Response Hub, the client achieved 100% EPF/ESIC/CLRA audit immunity and 99.4% shift attendance.",
+      "Expanding aggressively under the West Bengal Investment Promotion Policy 2026 (WBIP 2026), a multi-plant consumer packaging and cold-chain manufacturer struggled with severe friction from legacy national conglomerates: slow HQ ticket escalations, opaque margin padding masking Zone A/B wage misclassifications, and split unorganized labour brokers handling loading/unloading and utility trades. By consolidating CLRA Form-VI & Factories Act workforce operations, Soft IFM, and Blue-Collar Factory/Warehouse Manpower under OperateServices' single-vendor model backed by our Integrated Command and Response Hub, the client achieved 100% EPF/ESIC/CLRA audit immunity and 99.4% shift attendance.",
     keyMetrics: [
       {
         value: "0%",
@@ -669,7 +669,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         layer: "Integrated Multi-Trade SLA Consolidation",
         title: "Single-Vendor workforce operations + IFM + Blue-Collar Trade Consolidation",
         specification:
-          "Replaced four fragmented contractors with one GeM-empanelled, ISO 9001:2015 certified master SLA covering CLRA & ISO 45001 shift technicians, factory production helpers, Hamali gangs, mechanized housekeeping, and licensed MEP/HVAC technicians.",
+          "Replaced four fragmented contractors with one GeM-empanelled, CLRA & Factories Act compliant master SLA covering CLRA Form-VI & Factories Act shift technicians, factory production helpers, Hamali gangs, mechanized housekeeping, and licensed MEP/HVAC technicians.",
         operationalOutcome:
           "Zero gate demarcation disputes and unified shift handovers monitored 24/7 from the OperateServices Integrated Command and Response Hub.",
       },
@@ -693,7 +693,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     statutoryComplianceFramework: {
       minimumWageZone: "West Bengal Zone A & Zone B Corridor Mapping (Hooghly / Howrah / Paschim Bardhaman)",
       actsGoverned: [
-        "Jan Vishwas (Amendment of Provisions) Act 2026 & CLRA & ISO 45001 2005 Alignment",
+        "Jan Vishwas (Amendment of Provisions) Act 2026 & CLRA Form-VI & Factories Act Alignment",
         "Contract Labour (Regulation & Abolition) Act, 1970 (Section 21(4) Zero-Default Shield)",
         "EPF & MP Act, 1952 (Section 7A Audited Pass-Through)",
         "ESIC Act, 1948 & Workmen's Compensation Coverage",
@@ -705,8 +705,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     operationalSOPs: [
       {
-        category: "Unified Morning Trade & shift techniciansing Parade",
-        protocol: "Simultaneous 06:00 AM briefing across gate sentries, dock Hamali supervisors, factory floor helpers, and DG/HVAC operators logged into the Integrated Command & Response Hub.",
+        category: "Unified Morning Trade & technical shift operations Parade",
+        protocol: "Simultaneous 06:00 AM briefing across gate shift technicians, dock Hamali supervisors, factory floor helpers, and DG/HVAC operators logged into the Integrated Command & Response Hub.",
         auditCycle: "Daily 3-Shift Roll Call",
       },
       {
@@ -740,7 +740,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     clientTestimonial: {
       quote:
-        "Large pan-India agencies gave us rigid layers and zero ownership of our factory helpers or loading crews, while local brokers created huge EPF/CLRA headaches. Switching to OperateServices gave us one accountable partner for CLRA & ISO 45001 shift techniciansing, factory manpower, Hamali teams, and electrical/HVAC maintenance — with direct access to senior operations command and spotless ECR packs every month.",
+        "Large pan-India agencies gave us rigid layers and zero ownership of our factory helpers or loading crews, while local brokers created huge EPF/CLRA headaches. Switching to OperateServices gave us one accountable partner for CLRA Form-VI & Factories Act technical shift operations, factory manpower, Hamali teams, and electrical/HVAC maintenance — with direct access to senior operations command and spotless ECR packs every month.",
       author: "Vice President — Manufacturing & Supply Chain",
       role: "VP Manufacturing",
       organizationType: "FMCG & Cold-Chain Packaging Group (WBIP 2026 Investor)",

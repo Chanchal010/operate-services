@@ -13,7 +13,7 @@ interface EvidenceTrustEngineProps {
 
 const PARAMETERS = [
   { id: 1, name: 'CLRA Form-VI & Form 35', badge: 'Labour Dept Licensed', category: 'authority', summary: 'Active State & Central CLRA registration covering industrial plant & shutdown deployments with Aadhaar KYC, Police verification, and Form 35 medicals.' },
-  { id: 2, name: 'ISO 45001:2018 & 9001:2015', badge: 'IAF Audited', category: 'authority', summary: 'Audited OH&S Safety and Quality Management systems covering 6G/MIG welding QA/QC, LOTO electrical isolation, SWL rigging & cleanroom SOPs.' },
+  { id: 2, name: 'CLRA Form-VI & Factories Act', badge: 'IAF Audited', category: 'authority', summary: 'Audited OH&S Safety and Quality Management systems covering 6G/MIG welding QA/QC, LOTO electrical isolation, SWL rigging & cleanroom SOPs.' },
   { id: 3, name: 'West Bengal & National Reach', badge: '852+ Cities', category: 'authority', summary: 'Rapid deployment hubs across West Bengal (Kolkata, Dankuni, Haldia, Durgapur) and heavy industry belts in Odisha, Chhattisgarh, Gujarat, MH & TN.' },
   { id: 4, name: 'Turnkey Crew Capacity', badge: '226+ Workmen Scale', category: 'deployment', summary: 'Deploy targeted trade squads or full 230+ personnel shutdown rosters (Welders, MW Fitters, Fabricators, Riggers, Khalasis, Helpers) within 48–72 hours.' },
   { id: 5, name: '4-Stage SLA Onboarding', badge: 'Zero Delay Gate Entry', category: 'deployment', summary: '1. Plant Scope Audit -> 2. Coupon/Skill Trade Test -> 3. Form 35 Medical & ESIC Pehchan -> 4. Foreman & Biometric Shift Handover.' },

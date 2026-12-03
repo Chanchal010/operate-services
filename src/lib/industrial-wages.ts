@@ -76,7 +76,7 @@ export const INDUSTRIAL_TRADE_BENCHMARKS: IndustrialTradeBenchmark[] = [
     ncoCode: 'NCO 3257.01',
     skillTier: 'Highly Skilled / Supervisory',
     baseMonthlyRange: { min: 28000, max: 38000 },
-    includesChecklist: ['Hot-Work & Confined Space Audits', 'Factories Act & ISO 45001 Toolbox Talks', 'Incident Zero Reporting'],
+    includesChecklist: ['Hot-Work & Confined Space Audits', 'Factories Act & Factories Act OH&S Toolbox Talks', 'Incident Zero Reporting'],
   },
   {
     tradeSlug: 'diploma-engineer-supervisor',

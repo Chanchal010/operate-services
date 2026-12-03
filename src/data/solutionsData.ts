@@ -496,7 +496,7 @@ export const PAGE_DETAILS_BY_ID: Record<string, PageDetailContent> = {
     ],
     metrics: [
       { value: '18–22%', label: 'Vendor Consolidation Savings' },
-      { value: 'ISO 45001', label: 'Safety Standard' },
+      { value: 'Factories Act OH&S', label: 'Safety Standard' },
       { value: '100%', label: 'Digital PPM Logs' },
     ],
     rolesOrCapabilities: [

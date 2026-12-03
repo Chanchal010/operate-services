@@ -56,7 +56,7 @@ export const ACS_INDUSTRIES: ACSIndustry[] = [
     complianceRequirements: [
       'Factories Act 1948 (Hazardous Process & Hot Work Sections)',
       'Contract Labour (Regulation & Abolition) Act Form-VI State/Central License',
-      'ISO 45001:2018 Permit-to-Work (PTW) & Lockout/Tagout (LOTO) Adherence',
+      'Factories Act OH&S & PTW Permit-to-Work (PTW) & Lockout/Tagout (LOTO) Adherence',
       '100% EPF, ESIC Pehchan & Bank Wage Disbursement by 7th of Month',
     ],
     caseStudy: {
@@ -156,7 +156,7 @@ export const ACS_INDUSTRIES: ACSIndustry[] = [
     acsSolutions: [
       'Exotic metal & SS TIG+ARC 6G pipe welders + Isometric Pipe Fitters pre-tested in workshop coupons',
       'Heavy Rigger & Khalasi gangs for heat-exchanger bundle pulling and catalyst handling',
-      'ISO 45001:2018 & OISD-aligned Safety Supervisors holding accredited DISH/NEBOSH credentials',
+      'Factories Act 1948 & OISD-aligned Safety Supervisors holding accredited DISH/NEBOSH credentials',
       'FR coveralls, gas monitors, and full statutory payroll dossiers submitted 48 hours pre-entry',
     ],
     complianceRequirements: [
@@ -311,7 +311,7 @@ export const ACS_INDUSTRIES: ACSIndustry[] = [
     ],
     acsSolutions: [
       'Pure-argon SS 304/316/Duplex pipe TIG welders + Chemical Reactor Millwright Fitters',
-      'DISH & ISO 45001 inducted Safety Supervisors monitoring confined-space & drum handling',
+      'DISH & Factories Act OH&S inducted Safety Supervisors monitoring confined-space & drum handling',
       '24x7 Utility & MEP Operators (Boiler, ETP, Chiller, Nitrogen PSA & Air Compressor)',
       'Acid-splash PPE kits, SCBA drill familiarity & Form 35 medicals for all staff',
     ],
@@ -565,7 +565,7 @@ export const ACS_INDUSTRIES: ACSIndustry[] = [
     ],
     keyChallenges: [
       'Line stoppages due to sudden attrition of trained assembly, MIG spot-welding & CNC hands',
-      'Strict IATF 16949 & ISO 9001 process traceability and ESD/EV high-voltage handling discipline',
+      'Strict IATF 16949 & documented plant QA/QC process traceability and ESD/EV high-voltage handling discipline',
       'Balancing seasonal OEM ramp-ups with NAPS/NATS apprentice & statutory contract compliance',
       'Need for zero-defect visual & vernier-caliper quality inspection on Tier-1 components',
     ],
@@ -629,7 +629,7 @@ export const ACS_INDUSTRIES: ACSIndustry[] = [
       'Single-invoice Integrated Facility Management (IFM) reducing client vendor overhead by 22%',
     ],
     complianceRequirements: [
-      'ISO 9001:2015 IFM SOPs & ISO 14001 Green Waste Segregation',
+      'Standardized IFM SOPs & Green Waste Segregation',
       'Central/State CLRA Registration & IT-Park Zone-A Statutory Wages',
       'CEA Electrical Safety Licensing for LT/HT Substation Technicians',
       '100% Aadhaar KYC, Police Verification & Bank Payroll Evidence',

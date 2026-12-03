@@ -34,8 +34,8 @@ export const BUYER_INTENTS: Record<BuyerIntentType, BuyerIntentProfile> = {
 
   investigative: {
     id: 'investigative',
-    label: 'ISO 45001 & Trade-Tested Quality',
-    badgeText: 'ISO 45001:2018 & ISO 9001:2015 Certified Partner',
+    label: 'Factories Act OH&S & Trade-Tested Quality',
+    badgeText: 'CLRA Form-VI & NCVT/SCVT Compliant Partner',
     angleDescription:
       'Audited industrial credentials, <2% radiography rework SLA, and proven shutdown turnarounds across India’s core manufacturing belts.',
     heroHeadlineFormula: 'Trusted {serviceName} Partner for {industryName} in {cityName}',
@@ -111,8 +111,8 @@ export function generatePageMetadata({
       break;
 
     case 'investigative':
-      title = `Best ${serviceName} Contractor for ${industryName} in ${cityName} | ISO 45001 Certified - OperateServices`;
-      description = `Looking for trade-tested ${serviceName} in ${cityName}? OperateServices deploys ISO 45001 certified industrial crews with <2% NDT rework rates for manufacturing, steel, power, and logistics sites in ${districtName}.`;
+      title = `Best ${serviceName} Contractor for ${industryName} in ${cityName} | CLRA & PTW Compliant - OperateServices`;
+      description = `Looking for trade-tested ${serviceName} in ${cityName}? OperateServices deploys CLRA & PTW Compliant industrial crews with <2% NDT rework rates for manufacturing, steel, power, and logistics sites in ${districtName}.`;
       break;
 
     case 'operational':

@@ -10,6 +10,16 @@ import { ACS_CITIES } from '@/lib/cities';
 import { buildFaqSchema, buildServiceSchema } from '@/lib/schema';
 import { siteConfig } from '@/lib/config';
 import { CheckCircle2, ArrowRight, MapPin } from 'lucide-react';
+import ITILandingTemplate from '@/components/iti/ITILandingTemplate';
+import { ITI_TRADES, getITITradeBySlug } from '@/data/itiTrades';
+import { ITI_CITY_HUBS } from '@/data/itiGeoDirectory';
+import { buildITIMetaDescription, buildITIMetaTitle, buildLocalizedITIFaqs } from '@/lib/itiContentHelpers';
+import { buildITIServiceGraph } from '@/lib/seo/itiSchemas';
+
+function resolveServiceITITrade(slug: string) {
+  const m = slug.toLowerCase().match(/^iti-(.+)-manpower$/);
+  return m ? getITITradeBySlug(m[1]) : undefined;
+}
 
 const CATEGORY_MAP: Record<string, ACSService['category']> = {
   'fabrication-welding-shutdown': 'fabrication',
@@ -23,7 +33,8 @@ export async function generateStaticParams() {
   const serviceParams = ACS_SERVICES.filter((s) => s.slug !== 'integrated-facility-management').map((s) => ({
     slug: s.slug,
   }));
-  return [...categoryParams, ...serviceParams];
+  const itiTradeParams = ITI_TRADES.map((t) => ({ slug: `iti-${t.slug}-manpower` }));
+  return [...categoryParams, ...serviceParams, ...itiTradeParams];
 }
 
 export async function generateMetadata({
@@ -32,6 +43,17 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const itiTrade = resolveServiceITITrade(slug);
+  if (itiTrade) {
+    return {
+      title: buildITIMetaTitle(`${itiTrade.name} Manpower Supply India | OperateServices`),
+      description: buildITIMetaDescription(
+        `Enterprise ${itiTrade.name} contract staffing (CLRA Form-VI, EPF/ESIC) & ₹0 brokerage direct hire across 40+ Indian hubs. ${itiTrade.ncvtScvtCode}.`
+      ),
+      keywords: itiTrade.keywords.join(', '),
+      alternates: { canonical: `${siteConfig.url}/services/iti-${itiTrade.slug}-manpower` },
+    };
+  }
   const catMeta = ACS_SERVICE_CATEGORIES.find((c) => c.slug === slug);
   if (catMeta) {
     return {
@@ -57,6 +79,43 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const itiTrade = resolveServiceITITrade(slug);
+  if (itiTrade) {
+    const leadCity = ITI_CITY_HUBS[0];
+    const pageUrl = `/services/iti-${itiTrade.slug}-manpower`;
+    const crumbs = [
+      { name: 'Home', url: '/' },
+      { name: 'ITI Technical Manpower', url: '/iti-technical-manpower' },
+      { name: itiTrade.name, url: pageUrl },
+    ];
+    const faqs = buildLocalizedITIFaqs({ trade: itiTrade, variant: 'enterprise' });
+    const jsonLdGraph = buildITIServiceGraph({
+      pageUrl,
+      title: `${itiTrade.name} Technical Manpower Supply India`,
+      description: itiTrade.directAnswerSummary,
+      trade: itiTrade,
+      crumbs,
+      faqs,
+    });
+    return (
+      <ITILandingTemplate
+        mode="enterprise"
+        crumbs={crumbs}
+        badge={`${itiTrade.categoryName} · ${itiTrade.ncvtScvtCode}`}
+        h1Title={`${itiTrade.name} Contract Manpower Supply India`}
+        subtitle={`Pan-India enterprise CLRA deployment and ₹0 brokerage direct sourcing of NCVT, SCVT & PM-SETU verified ${itiTrade.name} specialists across West Bengal, Karnataka, Maharashtra, Gujarat, Tamil Nadu & NCR.`}
+        trade={itiTrade}
+        directAnswer60w={itiTrade.directAnswerSummary}
+        localizedDemandNarrative={`Manufacturing plants, utilities, logistics corridors, and infrastructure assets across India rely on pre-tested ${itiTrade.name} technicians to prevent equipment downtime and rework. OperateServices screens NCVT/SCVT roll credentials and conducts practical evaluations aligned with ${itiTrade.capabilityMatrix[0]?.equipmentAndSkills}.`}
+        deploymentHighlight={`Pan-India ${itiTrade.categoryName} Bench`}
+        localComplianceNote={`Enterprise contracts enforce exact state Minimum Wages Act compliance, Form 35 medical clearance, monthly EPF TRRN ECR proofs, and ESIC 3.25% protection across 40+ industrial cities.`}
+        nearbyITIs={leadCity.nearbyITIs}
+        estates={['Salt Lake Sector V & Dankuni (WB)', 'Peenya & Whitefield (KA)', 'Chakan MIDC & Rabale TTC (MH)', 'Sanand GIDC & Sriperumbudur (Pan-India)']}
+        faqs={faqs}
+        jsonLdGraph={jsonLdGraph}
+      />
+    );
+  }
   const mappedCategory = CATEGORY_MAP[slug];
   if (mappedCategory) {
     const catMeta = ACS_SERVICE_CATEGORIES.find((c) => c.slug === slug)!;

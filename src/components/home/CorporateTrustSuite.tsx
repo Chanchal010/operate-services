@@ -24,8 +24,8 @@ const WHY_CHOOSE = [
   },
   {
     icon: Award,
-    title: 'ISO 45001 & 9001 Governance',
-    desc: 'Audited safety PTW, LOTO interlocks, coupon weld QA/QC & continuous site-level SLA scoring.',
+    title: 'Factories Act & PTW Governance',
+    desc: 'Structured safety PTW, LOTO interlocks, coupon weld QA/QC & continuous site-level SLA scoring.',
   },
   {
     icon: Building2,

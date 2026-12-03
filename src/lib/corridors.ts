@@ -196,7 +196,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       "Engineering Toolrooms & Fabrication Facilities",
     ],
     stateComplianceFramework: {
-      clraAndSafetyRule: "Jharkhand Private industrial staffing agencies (Regulation) Rules",
+      clraAndSafetyRule: "Jharkhand Contract Labour (Regulation & Abolition) Rules & Factories Act 1948",
       minimumWageAuthority: "Department of Labour, Employment, Training & Skill Development, Government of Jharkhand (Engineering Industry Schedule)",
       clraRequirements: "Form V compliance under Jharkhand Contract Labour Rules, mandatory labour license issuance for deployment above statutory thresholds.",
       keyRegulations: [
@@ -301,7 +301,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       "Commercial Offices & Banking Cash Management",
     ],
     stateComplianceFramework: {
-      clraAndSafetyRule: "Jharkhand Private industrial staffing agencies (Regulation) Rules",
+      clraAndSafetyRule: "Jharkhand Contract Labour (Regulation & Abolition) Rules & Factories Act 1948",
       minimumWageAuthority: "Office of the Labour Commissioner, Ranchi, Government of Jharkhand",
       clraRequirements: "Strict compliance with Jharkhand Contract Labour (R&A) Rules; Form V issuance and quarterly statutory returns.",
       keyRegulations: [
@@ -474,7 +474,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
     region: "Hooghly & Howrah Logistics Belt",
     heroHeadline: "Bulk Warehouse Manpower, Hamali Loading Gangs & Industrial Plant Operations for Dankuni–Dhulagarh–Uluberia",
     description:
-      "Dedicated B2B blue-collar manpower supply, container loading/unloading (Hamali/Mutia) gangs, industrial electricians, weighbridge shrinkage controllers, and CLRA & ISO 45001 shift techniciansing across Dankuni, Dhulagarh, Ranihati, Sankrail, Uluberia, and Singur along NH-19 and NH-16.",
+      "Dedicated B2B blue-collar manpower supply, container loading/unloading (Hamali/Mutia) gangs, industrial electricians, material handling supervisors, and CLRA Form-VI & Factories Act technical shift operations across Dankuni, Dhulagarh, Ranihati, Sankrail, Uluberia, and Singur along NH-19 and NH-16.",
     strategicImportance:
       "Converging the Eastern Dedicated Freight Corridor (EDFC) rail terminus in Dankuni with the NH-19 (Delhi Road) and NH-16 (Bombay Road) warehousing belts — and accelerated by the West Bengal Investment Promotion Policy 2026 (WBIP 2026) warehousing, cold-chain, and manufacturing incentives — the Hooghly-Howrah logistics axis processes over 60% of Eastern India's e-commerce, FMCG, cold storage, and automotive distribution volume. Operations across ESR Uluberia and SFA Logistics Park Dankuni fail without zero-shrinkage gate controls and punctual 24/7 shift labor.",
     keyIndustrialZones: [
@@ -523,7 +523,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
         "The Factories Act, 1948 (West Bengal Rules) & Payment of Bonus Act (8.33%)",
       ],
       statutoryAssurance:
-        "All warehouse loaders, machine helpers, electricians, and CLRA & ISO 45001 sentries along the Dankuni-Hooghly belt receive 100% NEFT bank wage transfers by the 7th of each month with complete ECR and ESIC challan verification.",
+        "All warehouse loaders, machine helpers, electricians, and CLRA Form-VI & Factories Act shift technicians along the Dankuni-Hooghly belt receive 100% NEFT bank wage transfers by the 7th of each month with complete ECR and ESIC challan verification.",
     },
     operationalCapabilities: [
       {
@@ -579,7 +579,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
     region: "Haldia – Kolaghat – Kharagpur Belt",
     heroHeadline: "Hazchem-Trained Industrial Workforce, Pipe Fitters & Port Industrial Muster & Gate Operations for Haldia & Kharagpur",
     description:
-      "Specialized contract manpower, industrial plumbers and pipe fitters, HVAC/utility mechanics, cargo handling helpers, and CLRA & ISO 45001 fire-safety workforce operations across Haldia Dock Complex, Durgachak, Sutahata, Kolaghat Thermal belt, and Vidyasagar Industrial Park (Kharagpur).",
+      "Specialized contract manpower, industrial plumbers and pipe fitters, HVAC/utility mechanics, cargo handling helpers, and CLRA Form-VI & Factories Act fire-safety workforce operations across Haldia Dock Complex, Durgachak, Sutahata, Kolaghat Thermal belt, and Vidyasagar Industrial Park (Kharagpur).",
     strategicImportance:
       "Home to Haldia Petrochemicals, Indian Oil Refinery, edible oil refineries, chemical tank terminals, and Kolkata Port's deep-water dock system—linked inland via Kolaghat and NH-16 to Kharagpur's Vidyasagar Industrial Park and catalyzed by the West Bengal Investment Promotion Policy 2026 (WBIP 2026) coastal chemical, logistics, and green-manufacturing incentives—this corridor demands PPE-disciplined workers trained in ATEX/Hazchem safety, ISPS port protocols, pipe-fitting/MEP maintenance, and continuous 3-shift heavy plant uptime.",
     keyIndustrialZones: [
@@ -631,7 +631,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
           "Certified industrial plumbers, pipeline fitters, TIG/ARC welders, and pump-house attendants for chemical refineries and industrial estates.",
       },
       {
-        title: "Fire Safety Marshals & Hazchem Gate shift techniciansing",
+        title: "Fire Safety Marshals & Hazchem Gate technical shift operations",
         description:
           "shift technicians trained in industrial hydrant operations, breathalyzer screening of tanker drivers, and strict no-spark / contraband gate checks.",
       },
@@ -727,7 +727,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       {
         title: "Weighbridge & Scrap Loss Prevention",
         description:
-          "Armed sentries and dual-custody weighbridge controllers eliminating alloy and billet diversion at dispatch gates.",
+          "Armed shift technicians and dual-custody weighbridge controllers eliminating alloy and billet diversion at dispatch gates.",
       },
     ],
     deploymentMetrics: {
@@ -757,7 +757,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
     region: "Salt Lake Sector V – New Town – Kolkata CBD – Bantala",
     heroHeadline: "IFM, Office Boys, Pantry Staff, HVAC/Electrical Technicians & Corporate workforce operations across Kolkata",
     description:
-      "End-to-end Integrated Facility Management (IFM), commercial HVAC/chiller technicians, HT/LT electricians, commercial plumbers, mechanized housekeeping, office peon/pantry staff, corporate office shifting crews, and CLRA & ISO 45001 concierge workforce operations for Salt Lake Sector V, New Town Rajarhat, Ecospace, Park Street, Camac Street, BBD Bagh, and Bantala IT/Leather zones.",
+      "End-to-end Integrated Facility Management (IFM), commercial HVAC/chiller technicians, HT/LT electricians, commercial plumbers, mechanized housekeeping, office peon/pantry staff, corporate office shifting crews, and CLRA Form-VI & Factories Act concierge workforce operations for Salt Lake Sector V, New Town Rajarhat, Ecospace, Park Street, Camac Street, BBD Bagh, and Bantala IT/Leather zones.",
     strategicImportance:
       "Serving multinational IT/ITES towers in Salt Lake Sector V and New Town, financial headquarters in Park Street–Camac Street–BBD Bagh, wholesale godowns in Burrabazar, and exporters in Bantala Kolkata Leather Complex, Kolkata's commercial core demands groomed, police-verified support staff alongside 24/7 engineering technicians.",
     keyIndustrialZones: [
@@ -795,7 +795,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       clraRequirements: "100% EPFO, ESIC, West Bengal LWF, Professional Tax Form VIII, and Form-V contractor compliance.",
       keyRegulations: [
         "WB Minimum Wages Zone A (Unskilled ₹10,558 / Semi-Skilled ₹11,615 / Skilled ₹12,777 / Highly Skilled ₹14,054 — Jul–Dec 2026)",
-        "ISO 9001:2015 SOP Audits & Green/Diversey Eco-Chemical Housekeeping Standards",
+        "Standardized QA/QC SOP Audits & Green/Diversey Eco-Chemical Housekeeping Standards",
         "CLRA Section 21 Principal Employer Indemnity",
         "Strict Background & Aadhaar/Police Clearance Verification",
       ],
@@ -834,7 +834,7 @@ export const EASTERN_CORRIDORS: CorridorData[] = [
       {
         question: "Can OperateServices manage both corporate housekeeping, office boys, and MEP electricians under one vendor code?",
         answer:
-          "Yes. OperateServices functions as a single-vendor IFM and manpower partner across Sector V, New Town, and Kolkata CBD, consolidating electricians, HVAC techs, plumbers, cleaners, pantry/peon staff, and CLRA & ISO 45001 shift technicians on one compliant invoice.",
+          "Yes. OperateServices functions as a single-vendor IFM and manpower partner across Sector V, New Town, and Kolkata CBD, consolidating electricians, HVAC techs, plumbers, cleaners, pantry/peon staff, and CLRA Form-VI & Factories Act shift technicians on one compliant invoice.",
       },
       {
         question: "Do you handle commercial office shifting in Salt Lake Sector V and Park Street?",
@@ -854,7 +854,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
     tagline: "Automotive, Heavy Engineering & EV Manufacturing Workforce & Industrial Manpower Network",
     state: "Maharashtra",
     region: "Western Maharashtra (Pune Belt)",
-    heroHeadline: "Integrated B2B Industrial Workforce, Technical Manpower & CLRA & ISO 45001 workforce operations for Maharashtra Premier Automotive Hub",
+    heroHeadline: "Integrated B2B Industrial Workforce, Technical Manpower & CLRA Form-VI & Factories Act workforce operations for Maharashtra Premier Automotive Hub",
     description:
       "OperateServices is an Integrated B2B Industrial Workforce & Facility Partner delivering CLRA Form-VI statutory compliant enterprise industrial manpower, automated gate logistics, factory blue-collar assembly workers, licensed HT/LT electricians, and Mathadi-compliant loading gangs across Chakan, Talegaon, Bhosari, and Ranjangaon MIDC.",
     strategicImportance:
@@ -894,7 +894,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
       "Mega Logistics Parks & Grade-A Automated Warehousing",
     ],
     stateComplianceFramework: {
-      clraAndSafetyRule: "Maharashtra Private industrial staffing agencies Rules, 2007 (Home Department Controlling Authority)",
+      clraAndSafetyRule: "Maharashtra Contract Labour (R&A) Act & Mathadi Board Rules (Home Department Controlling Authority Labour Jurisdiction)",
       minimumWageAuthority: "Office of the Labour Commissioner, Government of Maharashtra (Engineering & Shops/Commercial Zone I Notifications)",
       clraRequirements: "Mandatory registration under Contract Labour (Regulation & Abolition) Maharashtra Rules with Unified Portal Form V principal verification.",
       keyRegulations: [
@@ -921,7 +921,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
       {
         title: "24x7 Quick Reaction & Perimeter workforce operations",
         description:
-          "CLRA Form-VI statutory compliant armed sentries, automated boom barrier gate automation, AI-powered CCTV surveillance for PPE compliance, and roving night highway supervisory inspection.",
+          "CLRA Form-VI statutory compliant armed shift technicians, automated boom barrier gate automation, AI-powered CCTV surveillance for PPE compliance, and roving night highway supervisory inspection.",
       },
     ],
     deploymentMetrics: {
@@ -989,7 +989,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
       "Heavy Marine Engineering & Ship Repair Facilities",
     ],
     stateComplianceFramework: {
-      clraAndSafetyRule: "Maharashtra Private industrial staffing agencies Rules, 2007 (Controlling Authority, Mumbai/Thane)",
+      clraAndSafetyRule: "Maharashtra Contract Labour (R&A) Act & Mathadi Board Rules (Controlling Authority, Mumbai/Thane Labour Jurisdiction)",
       minimumWageAuthority: "Labour Commissionerate Maharashtra (Zone I Shops & Establishments and Chemical Schedules)",
       clraRequirements: "Comprehensive CLRA contractor licensing with Form V principal validation and ESIC/EPF sub-codes.",
       keyRegulations: [
@@ -1046,7 +1046,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
     region: "Marathwada / Samruddhi Expressway Belt",
     heroHeadline: "Industrial Manpower Outsourcing & Enterprise Facility Management for AURIC Shendra-Bidkin & Waluj",
     description:
-      "OperateServices delivers integrated blue-collar workforce solutions, precision machine operators, licensed substation electricians, and CLRA & ISO 45001 workforce operations across AURIC (Shendra-Bidkin) and the Waluj auto manufacturing cluster.",
+      "OperateServices delivers integrated blue-collar workforce solutions, precision machine operators, licensed substation electricians, and CLRA Form-VI & Factories Act workforce operations across AURIC (Shendra-Bidkin) and the Waluj auto manufacturing cluster.",
     strategicImportance:
       "As India first greenfield smart industrial city under the Delhi-Mumbai Industrial Corridor (DMIC) spanning 10,000 acres, Chhatrapati Sambhajinagar is a global hub for auto engineering, defense hardware, and pharmaceutical synthesis connected by the Samruddhi Mahamarg.",
     keyIndustrialZones: [
@@ -1084,7 +1084,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
       "Electronics Manufacturing Services (EMS)",
     ],
     stateComplianceFramework: {
-      clraAndSafetyRule: "Maharashtra Private industrial staffing agencies Rules, 2007 (Chhatrapati Sambhajinagar Police Jurisdiction)",
+      clraAndSafetyRule: "Maharashtra Contract Labour (R&A) Act & Mathadi Board Rules (Chhatrapati Sambhajinagar Police Jurisdiction Labour Jurisdiction)",
       minimumWageAuthority: "Deputy Labour Commissioner Office, Aurangabad Division (Engineering Zone I/II Rates)",
       clraRequirements: "Form V principal verification, centralized wage register maintenance, and CLRA statutory licensing.",
       keyRegulations: [
@@ -1173,7 +1173,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
       "Synthetic Textiles & Industrial Packaging",
     ],
     stateComplianceFramework: {
-      clraAndSafetyRule: "Maharashtra Private industrial staffing agencies Rules, 2007 (Nagpur Police Commissionerate)",
+      clraAndSafetyRule: "Maharashtra Contract Labour (R&A) Act & Mathadi Board Rules (Nagpur Police Commissionerate Labour Jurisdiction)",
       minimumWageAuthority: "Additional Labour Commissioner Office, Nagpur Division (Zone I / Group D+ Schedules)",
       clraRequirements: "Full CLRA registration with statutory Form V verification, computerized wage slip delivery.",
       keyRegulations: [
@@ -1192,9 +1192,9 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
           "Deployment of furnace helpers, crane operators, structural fitters, and certified riggers with continuous high-temperature PPE enforcement.",
       },
       {
-        title: "100-Ton Weighbridge & Rail Siding shift techniciansing",
+        title: "100-Ton Weighbridge & Rail-Rake Loading Manpower",
         description:
-          "Strict gross/tare weighbridge inspection, rail-rake loading verification, scrap yard anti-shrinkage sentries, and perimeter drone monitoring.",
+          "Strict gross/tare weighbridge inspection, rail-rake loading verification, scrap yard crane/rigger helpers, and automated batch-loading technicians.",
       },
       {
         title: "Aerospace & Tech Campus Facility Management",
@@ -1212,7 +1212,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
       {
         question: "Do you provide scrap pilferage protection for steel plants in Butibori?",
         answer:
-          "Yes. OperateServices specializes in heavy metallurgy workforce operations across Butibori and Chandrapur, utilizing double-check weighbridge protocols, randomized tare-weight verification, magnet-free gate checks, and 24x7 scrap yard physical sentries backed by BNS Section 303 anti-theft prosecution SOPs.",
+          "Yes. OperateServices specializes in heavy metallurgy technical manpower across Butibori and Chandrapur, deploying certified 6G welders, millwright fitters, overhead crane riggers, and plant utilities technicians under Factories Act PTW compliance.",
       },
       {
         question: "Can OperateServices supply blue-collar labor under MIDC Group D+ incentive schemes in Vidarbha?",
@@ -1229,7 +1229,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
     region: "North Maharashtra (Khandesh Belt)",
     heroHeadline: "Specialized Technical Blue-Collar Contractors & Corporate workforce operations for Ambad, Satpur & Sinnar MIDC",
     description:
-      "OperateServices is an Integrated B2B Industrial Workforce & Facility Partner across North Maharashtra, supplying certified CNC operators, high-voltage electrical switchgear technicians, agricultural processing manpower, and CLRA & ISO 45001 workforce operations.",
+      "OperateServices is an Integrated B2B Industrial Workforce & Facility Partner across North Maharashtra, supplying certified CNC operators, high-voltage electrical switchgear technicians, agricultural processing manpower, and CLRA Form-VI & Factories Act workforce operations.",
     strategicImportance:
       "Nashik is a premier manufacturing triangle hosting Hindustan Aeronautics Limited (HAL Ozar), major defense aerospace suppliers, Bosch, ABB, Schneider Electric, and Mahindra & Mahindra, requiring high-precision technical talent and secure installations.",
     keyIndustrialZones: [
@@ -1262,7 +1262,7 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
       "Winery, Beverage & Modern Agro-Food Processing",
     ],
     stateComplianceFramework: {
-      clraAndSafetyRule: "Maharashtra Private industrial staffing agencies Rules, 2007 (Nashik Police Commissionerate)",
+      clraAndSafetyRule: "Maharashtra Contract Labour (R&A) Act & Mathadi Board Rules (Nashik Police Commissionerate Labour Jurisdiction)",
       minimumWageAuthority: "Deputy Labour Commissioner Office, Nashik Division (Zone I / II Schedules)",
       clraRequirements: "Mandatory Form V principal employer validation, wage register Form B compliance.",
       keyRegulations: [
@@ -1285,14 +1285,14 @@ export const MAHARASHTRA_CORRIDORS: CorridorData[] = [
           "Substation electricians, control panel wirers, and transformer maintenance technicians certified for industrial high-voltage facilities.",
       },
       {
-        title: "Facility workforce operations & Defense-Grade shift techniciansing",
+        title: "Facility workforce operations & Precision CNC & MEP Plant Maintenance",
         description:
           "CLRA Form-VI statutory compliant perimeter shift technicians, access control, material inward/outward gate pass tracking, and 24x7 control room surveillance.",
       },
     ],
     deploymentMetrics: {
       turnaroundHours: "3 Hours (Rapid mobilization across Ambad, Satpur & Sinnar)",
-      benchStrength: "400+ Industrial Technicians & shift techniciansing Personnel",
+      benchStrength: "400+ Industrial Technicians & Maintenance & Fabrication Personnel",
       supervisoryRatio: "1:8 Supervisory Ratio",
       safetyAndOpsSystem: "RFID Checkpoint Logging & Mobile supervisory inspection Units",
     },
@@ -1320,9 +1320,9 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
     tagline: "Machine Tools, CBIC Priority Nodes & Mega Logistics Workforce Shield",
     state: "Karnataka",
     region: "South-Central Karnataka (NH-48 Axis)",
-    heroHeadline: "Integrated B2B Industrial Workforce, Technical MEP & CLRA & ISO 45001 workforce operations for Peenya to Vasanthanarasapura",
+    heroHeadline: "Integrated B2B Industrial Workforce, Technical MEP & CLRA Form-VI & Factories Act workforce operations for Peenya to Vasanthanarasapura",
     description:
-      "OperateServices operates as an Integrated B2B Industrial Workforce & Facility Partner across NH-48, supplying factory assembly labor, licensed HT/LT electricians, container unloading hamali gangs, and CLRA & ISO 45001 workforce operations from Peenya to Tumakuru.",
+      "OperateServices operates as an Integrated B2B Industrial Workforce & Facility Partner across NH-48, supplying factory assembly labor, licensed HT/LT electricians, container unloading hamali gangs, and CLRA Form-VI & Factories Act workforce operations from Peenya to Tumakuru.",
     strategicImportance:
       "The heaviest manufacturing and freight logistics spine in South India connecting Bengaluru to Mumbai along Asian Highway 47. Houses over 12,000 factories across Peenya (South Asia largest MSME estate), Nelamangala logistics parks, and the 8,484-acre CBIC node at Vasanthanarasapura.",
     keyIndustrialZones: [
@@ -1355,7 +1355,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       "Food Processing, Cold Chains & Agricultural Packaging",
     ],
     stateComplianceFramework: {
-      clraAndSafetyRule: "Karnataka Private industrial staffing agencies Rules, 2008 (ADGP Internal workforce operations Division Controlling Authority)",
+      clraAndSafetyRule: "Karnataka Contract Labour (R&A) Rules & Factories Act 1948 Jurisdiction",
       minimumWageAuthority: "Government of Karnataka Labour Department (Notification No. KAE 411 LWA 2023 - May 2026 Consolidated Sched)",
       clraRequirements: "Mandatory registration under Contract Labour (Regulation & Abolition) Karnataka Rules with Form V principal verification.",
       keyRegulations: [
@@ -1380,7 +1380,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
           "Dedicated crews for container stuffing/destuffing, pallet jack movement, godown stacking, and inventory putaway across Nelamangala and Dobbaspet warehouses.",
       },
       {
-        title: "CLRA & ISO 45001 enterprise industrial manpower & Weighbridge Audit",
+        title: "CLRA Form-VI & Factories Act enterprise industrial manpower & Weighbridge Audit",
         description:
           "Licensed deployed industrial workforce, automated boom barrier gate passes, weighbridge gross/tare audit, and roving highway Night-Shift Utility & Safety Oversights.",
       },
@@ -1450,7 +1450,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       "Cleanroom Pharmaceutical Formulations & Medical Devices",
     ],
     stateComplianceFramework: {
-      clraAndSafetyRule: "Karnataka Private industrial staffing agencies Rules, 2008 (ADGP Internal workforce operations Division, Palace Road)",
+      clraAndSafetyRule: "Karnataka Contract Labour (R&A) Rules & KIADB Industrial Area Compliance",
       minimumWageAuthority: "Labour Department Karnataka (Zone 1 Devanahalli / Zone 2 Hoskote & Narasapura Schedules)",
       clraRequirements: "Mandatory Form V principal employer issuance, computerized wage registers, and digital ECRs.",
       keyRegulations: [
@@ -1476,7 +1476,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       {
         title: "Airport-Adjacent High workforce operations & Air Cargo Escorts",
         description:
-          "Armed sentries, biometric turnstile integration, bonded cargo transit escorts, and 24x7 control room CCTV monitoring.",
+          "Biometric shift attendance terminals, LOTO isolation tagging, dock loading coordination, and automated conveyor telemetry support.",
       },
     ],
     deploymentMetrics: {
@@ -1506,7 +1506,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
     region: "Southern Karnataka (Bengaluru-Mysuru Expressway)",
     heroHeadline: "Just-In-Time Assembly Helpers, Wastewater STP/ETP Techs & Plant workforce operations for Bidadi & Mysuru",
     description:
-      "OperateServices operates as an Integrated Industrial Workforce & Facility Partner along the 10-lane expressway, providing Toyota-ecosystem dock labor, biopharma ETP operators, and CLRA & ISO 45001 workforce operations from Bidadi to Nanjangud.",
+      "OperateServices operates as an Integrated Industrial Workforce & Facility Partner along the 10-lane expressway, providing Toyota-ecosystem dock labor, biopharma ETP operators, and CLRA Form-VI & Factories Act workforce operations from Bidadi to Nanjangud.",
     strategicImportance:
       "Home to Toyota Kirloskar Motor (TKM), Bosch, Coca-Cola, specialty plastics in Harohalli, and large pharmaceutical formulation plants in Nanjangud (Jubilant, Nestlé), connected by the high-speed NH-275 expressway.",
     keyIndustrialZones: [
@@ -1539,7 +1539,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       "FMCG Beverage Bottling & Food Processing Plants",
     ],
     stateComplianceFramework: {
-      clraAndSafetyRule: "Karnataka Private industrial staffing agencies Rules, 2008 (Ramanagara / Mysuru Police Commissionerate)",
+      clraAndSafetyRule: "Karnataka Contract Labour (R&A) Rules & Ramanagara/Mysuru Labour Jurisdiction",
       minimumWageAuthority: "Labour Department Karnataka (Zone 2 Mysuru & Ramanagara Municipal Schedules)",
       clraRequirements: "Complete CLRA contractor licensing with Form V principal validation and digital muster rolls.",
       keyRegulations: [
@@ -1563,7 +1563,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
           "Certified environmental technicians managing chemical dosing, clarifiers, filter press dewatering, and KSPCB log compliance for biopharma units in Nanjangud.",
       },
       {
-        title: "Factory Perimeter shift techniciansing & Emergency Rapid Breakdown Team",
+        title: "Plant Maintenance & Emergency Shutdown Technical Crew",
         description:
           "CLRA Form-VI statutory compliant skilled industrial workers, fire safety wardens, vehicle inspection mirrors, and quick reaction motorized supervisory inspection along the expressway.",
       },
@@ -1593,9 +1593,9 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
     tagline: "Commercial Vehicles, Foundries & Precision Hydraulics Industrial Workforce",
     state: "Karnataka",
     region: "North Karnataka (Hubballi-Dharwad & Belagavi)",
-    heroHeadline: "Bulk Blue-Collar Factory Labor, Riggers & Industrial shift techniciansing for Dharwad & Belagavi Foundries",
+    heroHeadline: "Bulk Blue-Collar Factory Labor, Riggers & Heavy Engineering Technicians for Dharwad & Belagavi Foundries",
     description:
-      "OperateServices operates as an Integrated B2B Workforce Partner across North Karnataka, supplying commercial vehicle assembly helpers, foundry molders, heavy machinery riggers, and CLRA & ISO 45001 workforce operations across the 6,042-acre BMIC Dharwad node.",
+      "OperateServices operates as an Integrated B2B Workforce Partner across North Karnataka, supplying commercial vehicle assembly helpers, foundry molders, heavy machinery riggers, and CLRA Form-VI & Factories Act workforce operations across the 6,042-acre BMIC Dharwad node.",
     strategicImportance:
       "A flagship national manufacturing hub under the Bengaluru-Mumbai Industrial Corridor (NICDC/KIADB). Anchored by Tata Motors Commercial Vehicles, Marcopolo bus body building, precision foundries in Belagavi, and multi-modal freight logistics.",
     keyIndustrialZones: [
@@ -1628,7 +1628,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       "Agro-Machinery & Textile Manufacturing",
     ],
     stateComplianceFramework: {
-      clraAndSafetyRule: "Karnataka Private industrial staffing agencies Rules, 2008 (Hubballi-Dharwad Police Commissionerate)",
+      clraAndSafetyRule: "Karnataka Contract Labour (R&A) Rules & Dharwad/Belagavi Labour Jurisdiction",
       minimumWageAuthority: "Labour Department Karnataka (Zone 2 Municipal Corporation Schedules)",
       clraRequirements: "Comprehensive CLRA contractor licensing with Form V principal validation.",
       keyRegulations: [
@@ -1652,9 +1652,9 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
           "Certified riggers, crane operators, and hydraulic jack crews executing safe machinery positioning, press dismantling, and line re-erection.",
       },
       {
-        title: "Industrial Perimeter shift techniciansing & Weighbridge workforce operations",
+        title: "Industrial Plant Operations & Rigging Crew Supply",
         description:
-          "CLRA Form-VI statutory compliant shift technicians, material gate pass verification, weighbridge anti-pilferage sentries, and 24x7 roving motorized supervisory inspection.",
+          "CLRA Form-VI statutory compliant shift technicians, material gate pass verification, certified rigger crews, and multi-shift mechanical maintenance supervision.",
       },
     ],
     deploymentMetrics: {
@@ -1679,12 +1679,12 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
   {
     slug: "ballari-chitradurga-steel-minerals-belt",
     name: "Ballari – Chitradurga Steel, Metallurgy & Mineral Belt (NH-67 / NH-50)",
-    tagline: "Extreme-Environment Integrated Steel shift techniciansing & Rail-Rake Loading Gangs",
+    tagline: "Extreme-Environment Integrated Steel technical shift operations & Rail-Rake Loading Gangs",
     state: "Karnataka",
     region: "Central & Northern Mining Corridor",
     heroHeadline: "High-Temperature Metallurgy Workforce, Weighbridge Audit & workforce operations for Toranagallu JSW & Ballari",
     description:
-      "OperateServices is an Integrated Industrial Workforce Partner across Karnataka mineral belt, supplying high-temperature blast furnace helpers, rail-rake loading gangs, weighbridge workforce operations, and scrap anti-pilferage sentries in Ballari.",
+      "OperateServices is an Integrated Industrial Workforce Partner across Karnataka mineral belt, supplying high-temperature blast furnace helpers, rail-rake loading gangs, weighbridge workforce operations, and scrap anti-pilferage shift technicians in Ballari.",
     strategicImportance:
       "Home to JSW Steel Toranagallu complex (one of the world largest integrated steel plants at 12+ MTPA), major sponge iron clusters, iron ore handling rail yards, and heavy cement manufacturing along NH-67 and NH-50.",
     keyIndustrialZones: [
@@ -1717,13 +1717,13 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       "Cement Manufacturing & Mineral Extraction",
     ],
     stateComplianceFramework: {
-      clraAndSafetyRule: "Karnataka Private industrial staffing agencies Rules, 2008 (Ballari / Vijayanagara District Police)",
+      clraAndSafetyRule: "Karnataka Contract Labour (R&A) Rules & Factories Act (Ballari / Vijayanagara District)",
       minimumWageAuthority: "Labour Department Karnataka (Zone 2 District Headquarters / Metallurgy Schedules)",
       clraRequirements: "Mandatory Form V principal issuance, computerized wage slips, and ESI/WC coverage.",
       keyRegulations: [
         "The Mines Act, 1952 & Factories Act, 1948 High-Temperature Safety Protocols",
-        "Central Motor Vehicles Act (Overloading & Mineral Transport Surveillance)",
-        "Bharatiya Nyaya Sanhita, 2023 — Section 303 Scrap Metal Theft Suppression",
+        "Workmen Compensation Act, 1923 & Heavy Equipment Rigging Safety Norms",
+        "ESIC 3.25% Medical Coverage & Monthly UAN EPF ECR Remittances",
         "Karnataka Labour Welfare Fund (KLWF) Remittance",
       ],
       statutoryAssurance:
@@ -1741,7 +1741,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
           "24x7 heavy cargo labor gangs for box-wagon iron ore destuffing, coal unloading, and finished steel coil lashing onto freight rakes.",
       },
       {
-        title: "Weighbridge Integrity & Scrap Anti-Pilferage Sentries",
+        title: "Weighbridge Integrity & Scrap Anti-Pilferage Shift Technicians",
         description:
           "Randomized tare weighbridge checks, CCTV monitoring of scrap dumping bays, under-vehicle scanning, and anti-shrinkage supervisory inspection.",
       },
@@ -1827,7 +1827,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       turnaroundHours: "48–72 Hours Multi-Trade Gang Mobilization",
       benchStrength: "450+ Pre-Tested Welders, MW Fitters, Riggers & Khalasis",
       supervisoryRatio: "1 Foreman / Safety Officer per 15–18 Workmen",
-      safetyAndOpsSystem: "Digital Biometric Muster + Coupon Test Matrix + ISO 45001 PTW Logs",
+      safetyAndOpsSystem: "Digital Biometric Muster + Coupon Test Matrix + Factories Act OH&S PTW Logs",
     },
     faqs: [
       {
@@ -1872,7 +1872,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       keyRegulations: [
         "OISD Hot-Work Permit, Argon-Purge Confined Space & LOTO Controls",
         "Dock Workers (Safety, Health and Welfare) Regulations",
-        "ASME B31.3 Process Piping & ISO 45001:2018",
+        "ASME B31.3 Process Piping & Factories Act OH&S & PTW",
       ],
       statutoryAssurance:
         "Zero-rework radiography focus (<2% RT fail SLA) paired with transparent Central/State EPF and ESIC challans.",
@@ -1943,7 +1943,7 @@ export const KARNATAKA_CORRIDORS: CorridorData[] = [
       clraRequirements: "Form V Principal Employer registration, ISMW tracking, EPF/ESIC & Form 35 fitness.",
       keyRegulations: [
         "Indian Boiler Regulations (IBR) & Chhattisgarh Factories Rules",
-        "ISO 45001:2018 Height Work, Confined Space & Hot-Work PTW",
+        "Factories Act OH&S & PTW Height Work, Confined Space & Hot-Work PTW",
         "100% EPF, ESIC & Workmen Compensation Policy",
       ],
       statutoryAssurance:

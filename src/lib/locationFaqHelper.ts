@@ -59,10 +59,10 @@ export function generateServiceCityFaqs(ctx: FaqContext): FAQ[] {
   const baseFaqs: FAQ[] = [
     isFabricationOrShutdown ? {
       question: `Are OperateServices ${serviceShortName} personnel in ${cityName} trade-tested & CLRA licensed?`,
-      answer: `Yes. Every welder, millwright fitter, fabricator, rigger, and Khalasi deployed in ${cityName}, ${stateName} undergoes workshop coupon/skill testing, Form 35 medical clearance, and Aadhaar KYC verification. OperateServices operates under valid CLRA Form-VI licenses, ISO 45001:2018 safety protocols, and 100% EPF/ESIC statutory coverage.`
+      answer: `Yes. Every welder, millwright fitter, fabricator, rigger, and Khalasi deployed in ${cityName}, ${stateName} undergoes workshop coupon/skill testing, Form 35 medical clearance, and Aadhaar KYC verification. OperateServices operates under valid CLRA Form-VI licenses, Factories Act OH&S & PTW safety protocols, and 100% EPF/ESIC statutory coverage.`
     } : {
-      question: `Is OperateServices ISO 45001 & ISO 9001 certified for ${serviceName} in ${cityName}?`,
-      answer: `Yes. OperateServices is ISO 45001:2018 and ISO 9001:2015 certified, ensuring that all ${serviceName} delivered in ${cityName}, ${stateName} meet documented industrial quality and safety management standards.`
+      question: `Is OperateServices CLRA Form-VI & Factories Act certified for ${serviceName} in ${cityName}?`,
+      answer: `Yes. OperateServices is CLRA Form-VI and Factories Act compliant, ensuring that all ${serviceName} delivered in ${cityName}, ${stateName} meet documented industrial quality and safety management standards.`
     },
     // FAQ 2 — Deployment speed
     {
@@ -200,8 +200,8 @@ export function generateCityHubFaqs(cityName: string, stateName: string): FAQ[] 
       answer: `In ${cityName}, OperateServices provides dedicated B2B industrial manpower: Trade-Tested MIG/TIG/6G Welders, Millwright & Pipe Fitters, Structural Fabricators, SWL Riggers, Khalasi Crews, Plant Shutdown & Turnaround Squads, Engineer/Diploma/Safety Supervisors, Integrated Facility Management (housekeeping, MEP electrical/plumbing/HVAC), Warehouse Hamali Loaders, and CLRA Statutory Payroll Management across ${stateName}.`
     },
     {
-      question: `How does OperateServices maintain CLRA Form-VI, Factories Act & ISO 45001 compliance in ${stateName}?`,
-      answer: `Across ${stateName}, OperateServices deploys under valid State/Central CLRA Form-VI registration, Factories Act 1948 safety guidelines, BOCW compliance for civil/erection works, and ISO 45001:2018 & ISO 9001:2015 management systems. All workmen carry Aadhaar KYC, Form 35 medical fitness clearances, and PPE safety kits.`
+      question: `How does OperateServices maintain CLRA Form-VI, Factories Act & Factories Act OH&S compliance in ${stateName}?`,
+      answer: `Across ${stateName}, OperateServices deploys under valid State/Central CLRA Form-VI registration, Factories Act 1948 safety guidelines, BOCW compliance for civil/erection works, and documented Factories Act OH&S & QA/QC protocols. All workmen carry Aadhaar KYC, Form 35 medical fitness clearances, and PPE safety kits.`
     },
     {
       question: `What are the minimum wage, EPF, and ESIC statutory contributions in ${cityName}, ${stateName}?`,
@@ -213,7 +213,7 @@ export function generateCityHubFaqs(cityName: string, stateName: string): FAQ[] 
     },
     {
       question: `How does OperateServices execute pre-deployment trade testing and site safety assessments in ${cityName}?`,
-      answer: `Prior to deployment in ${cityName}, OperateServices conducts four verified checks: (1) Workshop 3G/4G/6G coupon testing for welders and blueprint/gauge trials for MW fitters & fabricators, (2) Digital Aadhaar KYC, Police clearance & Form 35 medical screening, (3) ISO 45001 Permit-to-Work (PTW) & LOTO safety inductions, and (4) Biometric attendance linked directly to transparent bank payroll.`
+      answer: `Prior to deployment in ${cityName}, OperateServices conducts four verified checks: (1) Workshop 3G/4G/6G coupon testing for welders and blueprint/gauge trials for MW fitters & fabricators, (2) Digital Aadhaar KYC, Police clearance & Form 35 medical screening, (3) Factories Act Permit-to-Work (PTW) & LOTO safety inductions, and (4) Biometric attendance linked directly to transparent bank payroll.`
     },
     {
       question: `Does OperateServices also provide warehouse loading gangs, MEP technicians, and housekeeping in ${cityName}?`,
@@ -332,7 +332,7 @@ export function getCityRiskAssessment(cityName: string, stateName: string, tier:
     primaryVulnerabilities = [
       "Radiography/UT weld rework and turbine/kiln alignment delays during tight annual turnaround (TAR) windows",
       "High-heat & furnace fatigue causing Monday morning shift deficits among Khalasi & helper squads",
-      "ISO 45001 Permit-to-Work (PTW), confined-space & height-work gaps without DISH/NEBOSH supervision",
+      "Factories Act Permit-to-Work (PTW), confined-space & height-work gaps without DISH/NEBOSH supervision",
       "Incomplete Form 35 medical clearances & KYC files delaying Day-1 plant gate-pass issuance"
     ];
     supervisoryResponseTime = "30–45 Minutes Field Supervisor Mobilization";
@@ -380,7 +380,7 @@ export function getCityRiskAssessment(cityName: string, stateName: string, tier:
     },
     {
       code: "SOP-EHS-02",
-      name: "ISO 45001 Permit-to-Work (PTW) & LOTO Supervision",
+      name: "Factories Act Permit-to-Work (PTW) & LOTO Supervision",
       objective: "Zero lost-time injuries across hot-work welding, height rigging & electrical bays.",
       implementation: `Shift Foremen and DISH/NEBOSH Safety Supervisors lead daily Toolbox Talks (TBT), enforce positive isolation LOTO locks, SWL crane rigging checks, and mandatory FR/harness PPE compliance in ${cityName}.`
     },

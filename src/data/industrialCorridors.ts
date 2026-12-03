@@ -42,7 +42,7 @@ export const INDUSTRIAL_CORRIDORS: IndustrialCorridor[] = [
     primaryHighways: ['NH-19 (Delhi Road)', 'NH-16 Junction', 'Kona Expressway', 'Belghoria Expressway'],
     railheadsAndPorts: ['Dankuni Dedicated Freight Corridor (DFCC) Terminal', 'Shalimar Freight Terminal', 'Syama Prasad Mookerjee Port (Kolkata Dock)'],
     airCargoHubs: ['Netaji Subhas Chandra Bose International Airport (CCU Cargo)'],
-    oshaJurisdiction: 'West Bengal Directorate of Factories & CLRA Form-VI Controlling Authority',
+    oshaJurisdiction: 'West Bengal Directorate of Factories & Labour Commissionerate Jurisdiction',
     prevailingWageLaw: 'WB Minimum Wages Zone A (Unskilled ₹11,648 – Highly Skilled ₹15,526+ Basic) + EPF 13% + ESIC 3.25%',
     activeFacilitiesCount: 184,
     deploymentSlaHours: 12,

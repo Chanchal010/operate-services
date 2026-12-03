@@ -67,13 +67,13 @@ export function buildOrganizationSchema() {
       },
       {
         '@type': 'EducationalOccupationalCredential',
-        credentialCategory: 'ISO 45001:2018 Occupational Health & Safety Certification',
-        recognizedBy: { '@type': 'Organization', name: 'International Organization for Standardization' },
+        credentialCategory: 'Factories Act 1948 & BOCW Statutory Safety Compliance',
+        recognizedBy: { '@type': 'GovernmentOrganization', name: 'Directorate of Industrial Safety & Health (DISH)' },
       },
       {
         '@type': 'EducationalOccupationalCredential',
-        credentialCategory: 'ISO 9001:2015 Quality Management Certification',
-        recognizedBy: { '@type': 'Organization', name: 'International Organization for Standardization' },
+        credentialCategory: 'NCVT / SCVT / PM-SETU Technical Trade Verification',
+        recognizedBy: { '@type': 'GovernmentOrganization', name: 'Directorate General of Training (DGT) & Skill India Aligned Assessments' },
       },
     ],
     knowsAbout: [

@@ -8,7 +8,7 @@ import { LEADERSHIP_DATA } from '@/data/careerPortalData';
 export const metadata: Metadata = {
   title: 'About OperateServices — B2B Industrial Manpower, IFM & Workforce Governance',
   description:
-    'Learn how OperateServices delivers CLRA Form-VI & ISO 45001 compliant industrial manpower, ISO-driven Integrated Facility Management, and statutory CLRA contract manpower across West Bengal & 852+ Indian cities.',
+    'Learn how OperateServices delivers CLRA Form-VI & Factories Act compliant industrial manpower, SLA-driven Integrated Facility Management, and statutory CLRA contract manpower across West Bengal & 852+ Indian cities.',
   alternates: { canonical: `${siteConfig.url}/about` },
 };
 
@@ -21,7 +21,7 @@ export default function AboutPage() {
       ]}
       badge="West Bengal Roots · Pan-India Scale"
       title="About OperateServices Enterprise Workforce & industrial manpower"
-      subtitle="Operating from Salt Lake Sector V, Kolkata across 147+ West Bengal hubs and 852+ Indian cities with 100% statutory compliance in CLRA Form-VI & ISO 45001 compliant, IFM housekeeping, and bulk industrial manpower."
+      subtitle="Operating from Salt Lake Sector V, Kolkata across 147+ West Bengal hubs and 852+ Indian cities with 100% statutory compliance in CLRA Form-VI & Factories Act compliant, IFM housekeeping, and bulk industrial manpower."
       ctaPrimary={{ label: 'View Credentials Vault', href: '/credentials' }}
       ctaSecondary={{ label: 'Explore Services', href: '/services' }}
     >

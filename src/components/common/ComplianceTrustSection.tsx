@@ -29,9 +29,9 @@ export default function ComplianceTrustSection({ className = '', cityName }: Com
     },
     {
       icon: Award,
-      title: 'ISO 45001:2018 & ISO 9001:2015',
-      tag: 'OH&S & Quality Systems',
-      desc: 'Audited SOPs covering 3G/4G/6G welding QA/QC, hot-work & LOTO safety interlocks, SWL rigging checks, and mechanized facility upkeep.',
+      title: 'Factories Act & OSHA-Aligned PTW',
+      tag: 'OH&S & QA/QC Protocol',
+      desc: 'Standardized SOPs covering 3G/4G/6G welding QA/QC, hot-work & LOTO safety interlocks, SWL rigging checks, and mechanized facility upkeep.',
     },
     {
       icon: Building,

@@ -78,7 +78,7 @@ export const ACS_SERVICES: ACSService[] = [
       'Turbine, compressor, pump & gearbox overhauling',
       'Isometric piping fit-up & flange torqueing',
       'Heavy truss, conveyor gallery & tank fabrication',
-      'LOTO isolation & ISO 45001 safety adherence',
+      'LOTO isolation & Factories Act safety adherence',
     ],
     clientTypes: [
       'Captive Power & Cogeneration Plants',
@@ -196,7 +196,7 @@ export const ACS_SERVICES: ACSService[] = [
     ],
     heroImage: '/images/hero_workforce_team_1794749051365.webp',
     metaTitleTemplate: 'Industrial Foremen, HSE Safety & Site Supervisors in [City] | OperateServices',
-    metaDescTemplate: 'Hire Engineer Supervisors, Diploma Supervisors, NEBOSH Safety Officers & Erection Foremen in [City]. Complete QA/QC & ISO 45001 supervision.',
+    metaDescTemplate: 'Hire Engineer Supervisors, Diploma Supervisors, NEBOSH Safety Officers & Erection Foremen in [City]. Complete QA/QC & Factories Act & PTW supervision.',
     h1Template: 'Engineer, Diploma, Safety Supervisors & Foremen in [City]',
     h2Template: 'On-Site QA/QC, Safety & Shift Productivity Supervision in [City]',
   },
@@ -208,7 +208,7 @@ export const ACS_SERVICES: ACSService[] = [
     category: 'facility',
     parentSlug: 'facility-management',
     description: 'ROI-driven Soft Facility Management and mechanized corporate housekeeping protecting IT-park assets, pharma/food clean zones, and audit-ready manufacturing shopfloors.',
-    longDescription: 'OperateServices transforms corporate housekeeping from basic janitorial upkeep into measurable Soft Facility Management ROI — reducing marble, epoxy, and carpet asset depreciation in Grade-A IT parks while keeping manufacturing, cold-storage, and hospital floors audit-ready. Seamlessly bundled with office peon/pantry support and MEP maintenance under ISO 9001:2015 SOPs and 100% EPF/ESIC statutory compliance.',
+    longDescription: 'OperateServices transforms corporate housekeeping from basic janitorial upkeep into measurable Soft Facility Management ROI — reducing marble, epoxy, and carpet asset depreciation in Grade-A IT parks while keeping manufacturing, cold-storage, and hospital floors audit-ready. Seamlessly bundled with office peon/pantry support and MEP maintenance under standardized IFM & QA/QC SOPs and 100% EPF/ESIC statutory compliance.',
     keywords: [
       'soft facility management ROI [City]',
       'mechanized corporate housekeeping [City]',
@@ -237,9 +237,9 @@ export const ACS_SERVICES: ACSService[] = [
     ],
     heroImage: '/images/industry_healthcare_lifesciences_1794754117210.webp',
     metaTitleTemplate: 'Corporate Housekeeping Services in [City] | OperateServices Facility Management',
-    metaDescTemplate: 'Professional corporate housekeeping and office cleaning in [City]. OperateServices provides ISO-certified, trained housekeeping staff for offices, hospitals, and institutions. Request Facility Audit.',
+    metaDescTemplate: 'Professional corporate housekeeping and office cleaning in [City]. OperateServices provides trained, SOP-certified housekeeping staff for offices, hospitals, and institutions. Request Facility Audit.',
     h1Template: 'Professional Corporate Housekeeping Services in [City]',
-    h2Template: 'ISO-Certified Office Cleaning & Sanitation Staff for [City] Businesses',
+    h2Template: 'Audit-Ready Office Cleaning & Sanitation Staff for [City] Businesses',
   },
   {
     slug: 'janitorial',

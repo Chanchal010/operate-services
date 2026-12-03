@@ -33,7 +33,7 @@ const SHIELD_PILLARS = [
     code: 'GeM & PSU Procurement Ready',
     title: 'Audit-Verified Public & Industrial Scale',
     detail:
-      'Structured around GeM SAC 998519/998525, ISO 45001:2018, ISO 9001:2015, and valid CLRA Form-VI licenses with full MSME/Udyam tender documentation.',
+      'Structured around GeM SAC 998519/998525, Factories Act OH&S & PTW, Standardized QA/QC, and valid CLRA Form-VI licenses with full MSME/Udyam tender documentation.',
     href: '/tenders',
   },
   {

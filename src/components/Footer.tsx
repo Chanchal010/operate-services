@@ -17,6 +17,11 @@ export interface FooterProps {
 
 const ENTERPRISE_LINKS = [
   { label: 'About Us', href: '/about' },
+  { label: 'ITI & PM-SETU Technical Manpower', href: '/iti-technical-manpower' },
+  { label: '₹0 Brokerage Direct ITI Hire', href: '/hire/iti-electrician' },
+  { label: 'West Bengal ITI Manpower', href: '/locations/west-bengal/iti-manpower' },
+  { label: 'Karnataka ITI Manpower', href: '/locations/karnataka/iti-manpower' },
+  { label: 'Maharashtra ITI Manpower', href: '/locations/maharashtra/iti-manpower' },
   { label: 'Hire Bulk Workers', href: '/hire-workers' },
   { label: 'For Companies (B2B)', href: '/for-companies' },
   { label: 'For EPC Contractors', href: '/for-contractors' },
@@ -29,7 +34,7 @@ const ENTERPRISE_LINKS = [
   { label: 'GeM & PSU Tender Readiness', href: '/tenders' },
   { label: 'Book Site Compliance Audit', href: '/request-audit' },
   { label: 'Enterprise Case Studies', href: '/case-studies' },
-  { label: 'Regulatory Insights Library', href: '/insights' },
+  { label: 'Regulatory Insights & Reports', href: '/insights' },
   { label: '18 Industry Sectors', href: '/sectors' },
   { label: 'Client Roster', href: '/clients' },
   { label: 'HTML Sitemap Directory', href: '/sitemap' },
@@ -89,7 +94,7 @@ export function Footer({}: FooterProps) {
                   CLRA Form-VI Licensed
                 </span>
                 <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-white/10 text-sky-300 border border-white/15">
-                  ISO 45001:2018 &amp; 9001
+                  NCVT · SCVT · PM-SETU
                 </span>
                 <span className="px-2.5 py-1 rounded text-[11px] font-bold bg-white/10 text-emerald-300 border border-white/15">
                   CLRA · EPF · ESIC Ready

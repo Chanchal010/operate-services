@@ -74,7 +74,7 @@ export const ENTERPRISE_SERVICE_DETAILS: Record<string, EnterpriseServiceDetail>
     ],
     complianceShield: [
       { regulation: 'CLRA Act 1970 (Form-VI)', standard: 'Valid Principal Employer Indemnity', coverage: '100% EPF, ESIC, WC Act & Statutory Bonus coverage' },
-      { regulation: 'ISO 45001:2018 & Factories Act', standard: 'Hot-Work & Welding OH&S Compliance', coverage: 'Full FR PPE, Form 35 medical clearance & incident insurance' },
+      { regulation: 'Factories Act 1948 & BOCW', standard: 'Hot-Work & Welding OH&S Compliance', coverage: 'Full FR PPE, Form 35 medical clearance & incident insurance' },
     ],
     faqs: [
       { question: 'How are MIG, TIG & 6G welders vetted before joining our factory or shutdown site?', answer: 'OperateServices conducts hands-on 3G/4G/6G pipe and structural coupon tests checked visually and under DP/RT standards before issuing gate induction passes.' },
@@ -156,7 +156,7 @@ export const ENTERPRISE_SERVICE_DETAILS: Record<string, EnterpriseServiceDetail>
     trainingStandards: {
       title: 'Turnaround PTW, LOTO & Confined Space Rapid Readiness',
       hours: '48-Hour Shutdown Mobilization Protocol',
-      certification: 'ISO 45001 Permit-to-Work & Form 35 Pre-Cleared Teams',
+      certification: 'Factories Act Permit-to-Work & Form 35 Pre-Cleared Teams',
       modules: ['Permit-to-Work (PTW) shift coordination', 'LOTO & vessel confined-space watch', 'OT fatigue management'],
     },
     gearAndTechnology: ['Full Shutdown PPE Packs (Arc/FR/Harness)', 'Biometric Outage Muster Attendance', 'VHF Coordination Radios'],
@@ -193,7 +193,7 @@ export const ENTERPRISE_SERVICE_DETAILS: Record<string, EnterpriseServiceDetail>
       { tier: 'Reporting', metric: 'Daily Progress & Attendance DPR', target: 'Before 10:00 AM Daily', escalation: 'Engineer Supervisor escalation to client project head' },
     ],
     complianceShield: [
-      { regulation: 'ISO 45001:2018 & Factories Act Sec 40B', standard: 'Qualified Safety Supervision Mandate', coverage: 'Verified statutory payroll + indemnity cover' },
+      { regulation: 'Factories Act 1948 & BOCW Sec 40B', standard: 'Qualified Safety Supervision Mandate', coverage: 'Verified statutory payroll + indemnity cover' },
     ],
     faqs: [
       { question: 'Can we bundle Safety Supervisors, Foremen, and Engineer Supervisors with workmen crews?', answer: 'Yes. Standard OperateServices deployments pair workmen crews directly with ratio-matched Foremen, Safety Supervisors, Diploma Supervisors, and Engineer Supervisors under one unified SLA.' },

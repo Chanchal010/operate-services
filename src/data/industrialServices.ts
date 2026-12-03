@@ -51,7 +51,7 @@ export const INDUSTRIAL_SERVICES: IndustrialService[] = [
     deploymentSlaHours: 48,
     kpisGuaranteed: [
       '99.6% Daily Shift Attendance via Site Supervisor Muster',
-      'ISO 45001 Safety & MSDS Biodegradable Chemical Protocol',
+      'Factories Act Safety & MSDS Biodegradable Chemical Protocol',
       '20%+ Cost Optimization via Soft FM + MEP Consolidation',
     ],
     deliverables: [

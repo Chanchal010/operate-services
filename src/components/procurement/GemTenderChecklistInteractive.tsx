@@ -10,7 +10,7 @@ const GEM_CHECKS = [
   'Valid State CLRA Form-VI compliant Coverage for Target Deployment District',
   'Non-Zero Service Charge Compliance (>= 3.85% GeM Norm / Practical SLA Margin)',
   'Past 12-Month Zero-Default UAN ECR & ESIC Remittance Undertakings',
-  'Active ISO 9001:2015 / ISO 45001 Certificates & CA Audited Turnover',
+  'Active CLRA Form-VI, EPF/ESIC Registrations & CA Audited Turnover',
 ];
 
 export default function GemTenderChecklistInteractive() {

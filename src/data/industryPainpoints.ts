@@ -88,7 +88,7 @@ export const INDUSTRY_RISK_PROFILES: Record<string, IndustryRiskProfile> = {
       'Chiller & AHU uptime degradation impacting server or GMP temperatures',
     ],
     complianceFramework: [
-      'ISO 9001:2015, ISO 14001 & ISO 45001 Integrated Management Systems',
+      'CLRA Form-VI, Factories Act 1948 & EPF/ESIC Statutory Governance',
       'Bio-Medical Waste Management Rules & MSDS Chemical Safety',
       'Shops & Establishments + Fabrication & Shutdowns & ESIC Mandatory Compliance',
     ],
@@ -96,7 +96,7 @@ export const INDUSTRY_RISK_PROFILES: Record<string, IndustryRiskProfile> = {
     mitigationStrategy: 'GMP-trained mechanized housekeeping crews using color-coded HEPA tools, VMS lobby tradesmen, and licensed HVAC/BMS operators.',
     kpisGuaranteed: ['> 98% Monthly SLAs Score', '100% Biodegradable MSDS Chemicals', '24x7 HVAC & DG Log Integrity'],
     procurementChecklist: [
-      'ISO 9001 & ISO 45001 audited certification copies',
+      'CLRA Form-VI, EPF ECR & Factories Act compliance dossiers',
       'Police verification certificates for all trade-tested welders, fitters & Khalasis & night janitors',
       'Equipment deployment list (ride-on scrubbers, single-disc machines)',
       'Comprehensive Public Liability & Employee Compensation coverage',

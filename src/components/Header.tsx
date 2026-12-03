@@ -122,13 +122,13 @@ const MENUS_CONFIG: MenuDefinition[] = [
             id: 'agency-comparison',
             label: 'Agency Comparison Matrix',
             href: '/procurement/agency-comparison',
-            desc: 'CLRA Form-VI, EPF, ESIC & ISO 45001 governance comparison',
+            desc: 'CLRA Form-VI, EPF, ESIC & Factories Act OH&S governance comparison',
           },
           {
             id: 'tenders',
             label: 'GeM & PSU Tender Readiness',
             href: '/tenders',
-            desc: 'Audit-verified SAC 998519/998525 & ISO 9001:2015 bids',
+            desc: 'Audit-verified SAC 998519/998525 & CLRA & GeM technical bids',
           },
           {
             id: 'request-audit',
@@ -151,7 +151,7 @@ const MENUS_CONFIG: MenuDefinition[] = [
             id: 'credentials',
             label: 'Statutory Credentials Vault',
             href: '/credentials',
-            desc: 'CLRA licenses, ISO 45001/9001 certificates & CA turnover docs',
+            desc: 'CLRA licenses, CLRA Form-VI & statutory compliance dossiers & CA turnover docs',
           },
           {
             id: 'wb-hubs',

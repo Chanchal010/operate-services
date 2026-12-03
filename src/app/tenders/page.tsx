@@ -22,7 +22,7 @@ export default function TendersPage() {
       ]}
       badge="Public Sector & Enterprise RFP Desk"
       title="GeM, PSU & Institutional Manpower Tender Readiness"
-      subtitle="Zero-default technical qualification packs built around Central CLC & WB Zone A/B minimum wages, mandatory EPF/ESIC compliance, and CLRA Form-VI & ISO 45001 compliant rules."
+      subtitle="Zero-default technical qualification packs built around Central CLC & WB Zone A/B minimum wages, mandatory EPF/ESIC compliance, and CLRA Form-VI & Factories Act compliant rules."
       ctaPrimary={{ label: 'Estimate Tender CTC', href: '/rate-card-calculator' }}
     >
       <GemTenderChecklistInteractive />

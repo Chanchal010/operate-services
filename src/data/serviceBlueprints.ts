@@ -44,16 +44,16 @@ export const SERVICE_BLUEPRINTS: Record<string, ServiceBlueprint> = {
       },
     ],
     deployedEquipment: [
-      'Garrett-Grade HHMD Metal Detectors & Under-Vehicle Mirrors',
+      'Digital NDT / Dye-Penetrant & AWS Gauge Weld Inspection Kits',
       'GPS / QR Daily Progress DPR & PTW Safety Audits Verification Terminals',
-      'VHF Long-Range Walkie-Talkies & High-Beam Perimeter Torches',
-      'Full Uniform Kit (Crest, Lanyard, Whistle, Safety Boots & Monsoon Gear)',
+      'Full FR PPE Welding Aprons, Auto-Darkening Helmets & LOTO Padlocks',
+      'Safety Harness, Spark Arrestors & Calibration Certificates',
     ],
     personnelProfiles: [
-      'veteran engineering & Retd. Paramilitary Site workforce operations Officers',
-      'CLRA Form-VI compliant Unarmed Male & QC Inspector & Cleanroom Associates',
-      'ASME Sec IX &amp; IBR Certified Pipe Welders for Vaults & Cash Bays',
-      'Certified Industrial Fire-Watch & First-Aid Marshals',
+      'Senior Mechanical Engineers & Site Fabrication Superintendents',
+      'ASME Sec IX & IBR Certified 6G/MIG/TIG Welders',
+      'Millwright & Structural Pipe Fitters with Blueprint Proficiency',
+      'Certified Industrial Fire-Watch, SWL Riggers & First-Aid Marshals',
     ],
     complianceGuarantees: [
       '100% WB & Multi-State CLRA Form-VI Licensing Compliance',

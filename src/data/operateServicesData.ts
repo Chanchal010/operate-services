@@ -232,7 +232,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     id: 'test-1',
     heading: 'Verified 3PL Warehouse Operations',
     quote:
-      '"OperateServices mobilized 65 pre-verified warehouse loaders, pickers, and gate workforce operations sentries for our Dankuni fulfillment hub within 36 hours—complete with monthly EPF ECR and ESIC challans."',
+      '"OperateServices mobilized 65 pre-verified warehouse loaders, pickers, and gate workforce operations shift technicians for our Dankuni fulfillment hub within 36 hours—complete with monthly EPF ECR and ESIC challans."',
     attribution: 'Operations Head · East India Fulfillment Network',
     role: 'Dankuni NH-19 Logistics Cluster, West Bengal',
     image: WAREHOUSE_IMAGE,
@@ -285,7 +285,7 @@ export const SOLUTIONS_TRACKS: SolutionTrack[] = [
     title: 'Integrated Facility Management (IFM) & Housekeeping',
     summary:
       'Mechanized scrubber-drier housekeeping, hospital sanitization, pest control, facade cleaning, and corporate pantry/peon support.',
-    metrics: 'ISO 9001:2015 SOPs protecting Grade-A commercial & plant assets',
+    metrics: 'standardized IFM & QA/QC SOPs protecting Grade-A commercial & plant assets',
   },
   {
     id: 'warehouse-factory-manpower',

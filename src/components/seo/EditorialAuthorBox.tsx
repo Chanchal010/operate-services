@@ -23,7 +23,7 @@ export const DEFAULT_EDITORIAL_REVIEWERS: Record<string, EditorialReviewer> = {
     name: 'Anirban Mukherjee',
     role: 'Principal Head — HSE Safety & CLRA Statutory Payroll',
     credentials: 'Industrial Safety Engineer (NEBOSH IGC / DISH Certified) & CLRA Labour Law Advisor',
-    bio: 'Audits ISO 45001:2018 Permit-to-Work (PTW), LOTO interlocks, Factories Act Form 35 medicals, and zero-default EPF Section 7A / ESIC compliance across industrial corridors.',
+    bio: 'Audits Factories Act OH&S & PTW Permit-to-Work (PTW), LOTO interlocks, Factories Act Form 35 medicals, and zero-default EPF Section 7A / ESIC compliance across industrial corridors.',
     initials: 'AM',
     updatedAt: 'November 2026',
   },

@@ -101,7 +101,7 @@ export const INDUSTRY_PAINPOINTS: Record<string, IndustryRiskProfile> = {
       'Indian Boiler Regulations (IBR) & Central Electricity Authority (CEA) Safety Rules',
       'Central Labour Commissioner (CLC) CLRA Form-VI Licensing',
       'Factories Act Form 35 Medicals (Height, Confined Space & Audiometry)',
-      'ISO 45001:2018 Permit-to-Work (PTW) & Positive Isolation LOTO Standards',
+      'Factories Act OH&S & PTW Permit-to-Work (PTW) & Positive Isolation LOTO Standards',
     ],
     criticalLiabilities: [
       'Costly boiler re-hydrotest failures triggered by root-pass porosity or unskilled tube fit-up',
@@ -281,7 +281,7 @@ export const INDUSTRY_PAINPOINTS: Record<string, IndustryRiskProfile> = {
       'Factories Act 1948 Hazardous Silica/Heat Surveillance (Form 35)',
       'CLRA Act Form-V / Form-VI & Statutory EPF/ESIC Compliance',
       'State Minimum Wages Act & Equal Remuneration Documentation',
-      'ISO 9001 & Export OEM Buyer Social Accountability (SA 8000) Alignment',
+      'CLRA & QA/QC & Export OEM Buyer Social Accountability (SA 8000) Alignment',
     ],
     criticalLiabilities: [
       'Failed European/US buyer social audits over cash-wage sardars & missing PF receipts',
@@ -399,7 +399,7 @@ export const INDUSTRY_PAINPOINTS: Record<string, IndustryRiskProfile> = {
       'Grade-A corporate towers in Salt Lake Sector V, New Town, BKC, Whitefield, and OMR require green-certified Soft IFM, 24x7 HVAC/DG MEP engineers, and unified vendor governance.',
     statutoryRegulations: [
       'Contract Labour (R&A) Act Form-VI & IT-Park Zone-A Statutory Wages',
-      'ISO 9001:2015 IFM SOPs & ISO 14001 ESG Waste Compliance',
+      'Standardized IFM SOPs & Eco-Compliant Waste Segregation',
       'CEA Electrical Safety Licensing for LT/HT Substation Operators',
       '100% Aadhaar KYC, Police Verification & Bank Payroll Evidence',
     ],

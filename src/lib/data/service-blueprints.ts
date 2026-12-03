@@ -82,7 +82,7 @@ export const SERVICE_BLUEPRINTS: Record<string, ServiceBlueprint> = {
     ],
     deployedEquipment: ['Supervisor PPE Gear', 'Digital DPR & Inspection Tablets', 'Checklist & Permit Logs'],
     personnelProfiles: ['B.Tech Engineer Supervisors', 'Diploma Mechanical/Electrical Supervisors', 'NEBOSH/IOSH Safety Supervisors & Site Foremen'],
-    complianceGuarantees: ['ISO 45001:2018 & Factories Act Safety Governance', 'Verified Qualifications & Past Experience Audits', 'EPF, ESIC & Statutory Payroll'],
+    complianceGuarantees: ['Factories Act 1948 & BOCW Safety Governance', 'Verified Qualifications & Past Experience Audits', 'EPF, ESIC & Statutory Payroll'],
     reportingCadence: 'Daily DPR, weekly safety audit scorecard, and monthly BOQ reconciliation.',
   },
   housekeeping: {

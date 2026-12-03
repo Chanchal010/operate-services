@@ -13,9 +13,9 @@ export const siteConfig = {
   shortName: 'OperateServices',
   tagline: 'Reliable Industrial & Manufacturing Manpower, On Demand',
   description:
-    'OperateServices is a CLRA Form-VI licensed, ISO 45001:2018 & ISO 9001:2015 certified B2B Industrial & Manufacturing Manpower Supplier serving West Bengal (Durgapur, Haldia, Howrah, Dankuni, Asansol, Kolkata) and 855+ industrial hubs across India. We deploy trade-tested MIG/TIG/6G Welders, Millwright Fitters, Mechanical & Pipe Fitters, Structural Fabricators, Certified Riggers, Khalasi Gangs, Foremen, Safety/Diploma/Engineer Supervisors, Industrial Electricians, Factory Helpers, Warehouse Loaders, and zero-liability EPF/ESIC Contract Payroll.',
+    'OperateServices is a CLRA Form-VI & Factories Act compliant B2B Industrial, Technical ITI & Manufacturing Manpower Supplier serving West Bengal (Durgapur, Haldia, Howrah, Dankuni, Asansol, Kolkata) and 855+ industrial hubs across India. We deploy trade-tested NCVT/SCVT/PM-SETU technicians, MIG/TIG/6G Welders, Millwright Fitters, Structural Fabricators, Certified Riggers, Khalasi Gangs, Industrial Electricians, EV/PLC/CNC Specialists, Factory Helpers, and zero-liability EPF/ESIC Contract Payroll.',
   foundedYear: 2018,
-  certification: 'ISO 45001:2018 & ISO 9001:2015',
+  certification: 'CLRA Form-VI · Factories Act · NCVT/SCVT Skill Verified',
   founder: 'OperateServices Industrial Operations Leadership',
   gstin: 'Registered Corporate Entity (West Bengal & Pan-India)',
   pan: 'Corporate Entity',

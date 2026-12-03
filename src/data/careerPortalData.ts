@@ -203,7 +203,7 @@ export const SPECIALIZATIONS_DATA: SpecializationDetail[] = [
       'Mechanical &amp; HSE Field Supervisor',
       'B2B Tender & Procurement Specialist',
     ],
-    safetyFocus: 'Leadership accountability across SLAs, ISO 45001 safety audits, and client retention.',
+    safetyFocus: 'Leadership accountability across SLAs, Factories Act safety audits, and client retention.',
     openCount: 28,
   },
 ];
@@ -263,7 +263,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     title: 'How to Audit a Industrial & Fabrication Manpower Supplier Before Signing an Annual Plant Contract',
     readTime: '5 min read',
     date: 'Oct 2026',
-    summary: 'Five mandatory documentary checks—from Controlling Authority Home Dept license validity to Police Character Certificates—that protect factory directors.',
+    summary: 'Five mandatory documentary checks—from CLRA Form-VI Labour License validity to Aadhaar eKYC & Form 35 Medical Certificates—that protect factory directors.',
     body: [
       'The Private workforce operations Agencies (Regulation) Act (CLRA Form-VI), 2005 penalizes both the agency and the contracting client when unlicensed personnel perform gate workforce operations.',
       'Every OperateServices industrial site maintains a physical & QR-digital Audit Dossier at the main gate containing verified Aadhaar KYC, Police PCC, 160-hour training certificates, and live ESIC Pehchan numbers.',
@@ -278,7 +278,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     summary: 'Avoiding GeM SLA deductions by verifying statutory minimum wages, service charge floor norms, and zero-default ESI/PF remittance history.',
     body: [
       'Government, PSU, and university tenders on GeM strictly enforce minimum floor wages plus exact EPF (13%) and ESIC (3.25%) computations alongside Service Charge disclosures.',
-      'OperateServices supplies pre-verified GeM compliance bundles, ISO 9001/45001 certificates, and audited turnover credentials ready for technical bid evaluation.',
+      'OperateServices supplies pre-verified GeM compliance bundles, CLRA Form-VI, EPF & ESIC compliance dossiers, and audited turnover credentials ready for technical bid evaluation.',
     ],
   },
 ];
