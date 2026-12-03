@@ -530,14 +530,14 @@ export const JOBS_DATA: JobListing[] = [
 export const OFFICES_DATA: OfficeLocation[] = [
   {
     id: 'off-wb-kolkata',
-    city: 'Kolkata (Sector V)',
+    city: 'Barrackpore (Mohan Pur HQ)',
     stateOrProvince: 'West Bengal',
     stateCode: 'WB',
     country: 'India',
-    officeName: 'OperateServices Eastern Command HQ — Salt Lake',
-    street: 'EN Block, Plot 14, Sector V, Salt Lake Electronics Complex',
-    suite: 'Suite 402',
-    postalCode: '700091',
+    officeName: 'OperateServices Head Office — Mohan Pur, Barrackpore',
+    street: '357, Mohan Pur, Barrackpore',
+    suite: '',
+    postalCode: '700121',
     phone: '+91 70444 19449',
     hours: 'Mon–Sat · 9:00 AM – 6:30 PM IST (24x7 Rapid Deployment Desk)',
     specializations: [

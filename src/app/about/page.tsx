@@ -21,7 +21,7 @@ export default function AboutPage() {
       ]}
       badge="West Bengal Roots · Pan-India Scale"
       title="About OperateServices Enterprise Workforce & industrial manpower"
-      subtitle="Operating from Salt Lake Sector V, Kolkata across 147+ West Bengal hubs and 852+ Indian cities with 100% statutory compliance in CLRA Form-VI & Factories Act compliant, IFM housekeeping, and bulk industrial manpower."
+      subtitle="Operating from 357, Mohan Pur, Barrackpore across 147+ West Bengal hubs and 852+ Indian cities with 100% statutory compliance in CLRA Form-VI & Factories Act compliant, IFM housekeeping, and bulk industrial manpower."
       ctaPrimary={{ label: 'View Credentials Vault', href: '/credentials' }}
       ctaSecondary={{ label: 'Explore Services', href: '/services' }}
     >

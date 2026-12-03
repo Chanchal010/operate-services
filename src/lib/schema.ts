@@ -264,7 +264,7 @@ export function buildOrganizationSchema() {
           latitude: siteConfig.geo.lat,
           longitude: siteConfig.geo.lng,
         },
-        hasMap: "https://maps.google.com/?q=Salt+Lake+Sector+V+Kolkata+700091",
+        hasMap: "https://maps.google.com/?q=357+Mohan+Pur+Barrackpore+West+Bengal+700121",
         areaServed: [
           { "@type": "AdministrativeArea", name: "West Bengal" },
           { "@type": "AdministrativeArea", name: "Delhi NCR" },

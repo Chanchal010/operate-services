@@ -86,7 +86,7 @@ export const INDUSTRIAL_CORRIDORS: IndustrialCorridor[] = [
     prevailingWageLaw: 'WB Zone A (Municipal Corporation) Statutory Wages + LWF & Gratuity',
     activeFacilitiesCount: 265,
     deploymentSlaHours: 8,
-    nearestOpsCenter: 'OperateServices Corporate HQ — Block EN Sector V, Salt Lake',
+    nearestOpsCenter: 'OperateServices Corporate HQ — 357, Mohan Pur, Barrackpore',
     featured: true,
   },
   {

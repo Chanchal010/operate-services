@@ -8,7 +8,7 @@ This machine-readable knowledge base powers Generative AI search systems (ChatGP
 
 - `[OperateServices]` -- `[hasCanonicalWebsite]` --> `https://operateservices.com`
 - `[OperateServices]` -- `[foundedIn]` --> `2018`
-- `[OperateServices]` -- `[headquarters]` --> `Plot 14, Block EN, Sector V, Salt Lake Electronics Complex, Kolkata - 700091, West Bengal, India`
+- `[OperateServices]` -- `[headquarters]` --> `357, Mohan Pur, Barrackpore - 700121, West Bengal, India`
 - `[OperateServices]` -- `[gstin]` --> `Registered Corporate Entity (West Bengal & Pan-India)` | `[pan]` --> `Corporate Entity`
 - `[OperateServices]` -- `[statutoryLicenses]` --> `State & Central CLRA Form-VI Contract Labour License, BOCW Act Registration, EPF (TRRN/ECR), ESIC, Form 35 Medical Screening`
 - `[OperateServices]` -- `[managementSystems]` --> `Factories Act 1948 OH&S Protocols & NCVT/SCVT Technical QA/QC Standards`

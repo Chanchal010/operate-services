@@ -53,10 +53,10 @@ export function buildOrganizationSchema() {
     ],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Plot 14, Block EN, Sector V, Salt Lake Electronics Complex',
-      addressLocality: 'Kolkata',
-      addressRegion: 'WB',
-      postalCode: '700091',
+      streetAddress: '357, Mohan Pur',
+      addressLocality: 'Barrackpore',
+      addressRegion: 'West Bengal',
+      postalCode: '700121',
       addressCountry: 'IN',
     },
     hasCredential: [

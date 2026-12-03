@@ -32,10 +32,10 @@ export const siteConfig = {
 
   // --- NAP (Name, Address, Phone) ---
   address: {
-    streetAddress: 'Plot 14, Block EN, Sector V, Salt Lake Electronics Complex',
-    addressLocality: 'Kolkata',
+    streetAddress: '357, Mohan Pur',
+    addressLocality: 'Barrackpore',
     addressRegion: 'West Bengal',
-    postalCode: '700091',
+    postalCode: '700121',
     addressCountry: 'IN',
   },
   phone: '+91 70444 19449',

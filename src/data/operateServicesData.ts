@@ -308,10 +308,10 @@ export const SOLUTIONS_TRACKS: SolutionTrack[] = [
 export const OFFICE_LOCATIONS: OfficeLocation[] = [
   {
     id: 'loc-kolkata-hq',
-    city: 'Kolkata (Sector V HQ)',
+    city: 'Barrackpore, Kolkata (HQ)',
     state: 'WB',
     region: 'West Bengal Command',
-    address: 'Salt Lake Electronics Complex, Sector V, Kolkata, WB 700091',
+    address: '357, Mohan Pur, Barrackpore, West Bengal 700121',
     phone: '+91 70444 19449',
     specialties: ['Corporate IFM', 'Fabrication & Shutdowns', 'IT Park & BFSI Support'],
   },

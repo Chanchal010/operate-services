@@ -5,9 +5,9 @@ import { siteConfig } from '@/lib/config';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Contact OperateServices — Kolkata HQ & Pan-India Command Desk',
+  title: 'Contact OperateServices — Barrackpore HQ & Pan-India Desk',
   description:
-    'Contact OperateServices Salt Lake Sector V Kolkata HQ for Certified MIG/TIG Welders & Fitters, Integrated Facility Management (IFM), and bulk B2B staffing proposals across West Bengal & India.',
+    'Contact OperateServices (357, Mohan Pur, Barrackpore, West Bengal 700121) at +91 70444 19449 for Certified Welders & Fitters, ITI technicians, IFM, and bulk B2B staffing.',
   alternates: { canonical: `${siteConfig.url}/contact` },
 };
 
@@ -19,7 +19,7 @@ export default function ContactPage() {
         { name: 'Contact Us', url: '/contact' },
       ]}
       badge="24x7 Command & Enterprise Desk"
-      title="Contact OperateServices Kolkata HQ & Regional Hubs"
+      title="Contact OperateServices Barrackpore HQ & Regional Hubs"
       subtitle="Connect with our B2B fabrication manpower, IFM, and statutory manpower teams for urgent crew relief, bulk loading crews, or annual RFP quotes."
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

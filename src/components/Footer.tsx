@@ -38,7 +38,7 @@ const ENTERPRISE_LINKS = [
   { label: '18 Industry Sectors', href: '/sectors' },
   { label: 'Client Roster', href: '/clients' },
   { label: 'HTML Sitemap Directory', href: '/sitemap' },
-  { label: 'Contact Kolkata HQ', href: '/contact' },
+  { label: 'Contact Barrackpore HQ', href: '/contact' },
 ];
 
 export function Footer({}: FooterProps) {
