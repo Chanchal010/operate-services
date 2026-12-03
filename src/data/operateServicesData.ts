@@ -312,7 +312,7 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
     state: 'WB',
     region: 'West Bengal Command',
     address: 'Salt Lake Electronics Complex, Sector V, Kolkata, WB 700091',
-    phone: '+91 33 4000 8900',
+    phone: '+91 70444 19449',
     specialties: ['Corporate IFM', 'Fabrication & Shutdowns', 'IT Park & BFSI Support'],
   },
   {
@@ -321,7 +321,7 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
     state: 'WB',
     region: 'North 24 Parganas / Nadia',
     address: 'BT Road Industrial Operations Desk, Barrackpore, Kolkata, WB 700120',
-    phone: '+91 33 4000 8901',
+    phone: '+91 70444 19449',
     specialties: ['Govt, PSU & Heavy Steel Contracts', 'Pharma Cold Storage HVAC', 'tradesmen'],
   },
   {
@@ -330,7 +330,7 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
     state: 'WB',
     region: 'Hooghly / Howrah Logistics Belt',
     address: 'NH-19 Freight & Logistics Staging Desk, Dankuni, Hooghly, WB 712311',
-    phone: '+91 33 4000 8902',
+    phone: '+91 70444 19449',
     specialties: ['3PL Hamali Crews', 'Warehouse Staffing', 'Foundry Manpower'],
   },
   {
@@ -339,7 +339,7 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
     state: 'WB',
     region: 'Port & Heavy Steel Belt',
     address: 'City Centre Industrial Coordination Office, Durgapur, WB 713216',
-    phone: '+91 33 4000 8903',
+    phone: '+91 70444 19449',
     specialties: ['Petrochemical workforce operations', 'HT/LT Electricians', 'Factory Welders'],
   },
   {
@@ -348,7 +348,7 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
     state: 'WB',
     region: 'North Bengal & Northeast Gateway',
     address: 'Sevoke Road Logistics & Tea Belt Desk, Siliguri, WB 734001',
-    phone: '+91 33 4000 8904',
+    phone: '+91 70444 19449',
     specialties: ['Cold Chain Logistics', 'Commercial Housekeeping', 'Tea & Trade workforce operations'],
   },
   {
@@ -357,7 +357,7 @@ export const OFFICE_LOCATIONS: OfficeLocation[] = [
     state: 'Pan-India',
     region: 'National Industrial Hubs',
     address: 'Sector 62 Noida / Chakan Pune / Peenya Bengaluru Hub Network',
-    phone: '+91 11 4000 8910',
+    phone: '+91 70444 19449',
     specialties: ['Multi-State IFM', 'Mathadi-Safe Logistics', 'Enterprise Payroll'],
   },
 ];

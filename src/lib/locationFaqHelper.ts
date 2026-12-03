@@ -221,7 +221,7 @@ export function generateCityHubFaqs(cityName: string, stateName: string): FAQ[] 
     },
     {
       question: `How can procurement teams in ${cityName} request a statutory rate card and deployment plan?`,
-      answer: `Enterprise procurement officers in ${cityName} can request a custom trade rate card and site manpower audit by calling +91 33 4000 8900 or emailing contact@operateservices.com. Proposals are delivered within 24–48 hours with zone wage sheets and statutory credential dossiers.`
+      answer: `Enterprise procurement officers in ${cityName} can request a custom trade rate card and site manpower audit by calling +91 70444 19449 or emailing contact@operateservices.com. Proposals are delivered within 24–48 hours with zone wage sheets and statutory credential dossiers.`
     },
   ];
 }
@@ -410,7 +410,7 @@ export function getCityRiskAssessment(cityName: string, stateName: string, tier:
     mobilizationSla: "48–72 Hours for trade-tested crew mobilization",
     supervisoryResponseTime,
     relieverPoolBuffer: "1/6th Dedicated Reliever Reserve ensuring zero shift vacancy",
-    controlRoomSupport: "24×7 Pan-India Operations Desk (+91 33 4000 8900 / +91 33 4000 8901)"
+    controlRoomSupport: "24×7 Pan-India Operations Desk (+91 70444 19449)"
   };
 }
 

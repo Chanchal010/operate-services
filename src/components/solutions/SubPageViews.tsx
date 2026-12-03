@@ -50,12 +50,12 @@ const SAMPLE_JOBS = [
 ];
 
 const OFFICE_LOCATIONS = [
-  { city: 'Kolkata Sector V (HQ)', region: 'West Bengal', phone: '+91 33 4000 8900' },
-  { city: 'Dankuni & Uluberia NH-16/19', region: 'West Bengal', phone: '+91 33 4000 8905' },
-  { city: 'Durgapur & Haldia Steel/Dock', region: 'West Bengal', phone: '+91 343 254 8900' },
-  { city: 'Pune Chakan MIDC & Bhiwandi', region: 'Maharashtra', phone: '+91 20 4800 8900' },
-  { city: 'Bengaluru Peenya & Hoskote', region: 'Karnataka', phone: '+91 80 4700 8900' },
-  { city: 'Delhi NCR / Manesar', region: 'Pan-India', phone: '+91 11 4500 8900' },
+  { city: 'Kolkata Sector V (HQ)', region: 'West Bengal', phone: '+91 70444 19449' },
+  { city: 'Dankuni & Uluberia NH-16/19', region: 'West Bengal', phone: '+91 70444 19449' },
+  { city: 'Durgapur & Haldia Steel/Dock', region: 'West Bengal', phone: '+91 70444 19449' },
+  { city: 'Pune Chakan MIDC & Bhiwandi', region: 'Maharashtra', phone: '+91 70444 19449' },
+  { city: 'Bengaluru Peenya & Hoskote', region: 'Karnataka', phone: '+91 70444 19449' },
+  { city: 'Delhi NCR / Manesar', region: 'Pan-India', phone: '+91 70444 19449' },
 ];
 
 export function SubPageViews({

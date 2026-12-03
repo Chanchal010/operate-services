@@ -41,7 +41,7 @@ export function buildOrganizationSchema() {
     description:
       'Pan-India B2B Industrial & Manufacturing Manpower Supply: coupon-tested MIG/TIG/6G Welders, Millwright & Pipe Fitters, Fabricators, SWL Riggers, Khalasi Crews, Safety Supervisors, Soft IFM, MEP & CLRA Payroll across West Bengal and India.',
     email: 'contact@operateservices.com',
-    telephone: '+91-33-4000-8900',
+    telephone: '+91-70444-19449',
     priceRange: '₹₹',
     openingHoursSpecification: [
       {
@@ -88,14 +88,14 @@ export function buildOrganizationSchema() {
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        telephone: '+91-33-4000-8900',
+        telephone: '+91-70444-19449',
         contactType: 'enterprise B2B procurement',
         areaServed: 'IN',
         availableLanguage: ['English', 'Bengali', 'Hindi'],
       },
       {
         '@type': 'ContactPoint',
-        telephone: '+91-33-4000-8900',
+        telephone: '+91-70444-19449',
         contactType: '24x7 turnaround & trade deployment desk',
         areaServed: 'IN',
         availableLanguage: ['English', 'Bengali', 'Hindi'],

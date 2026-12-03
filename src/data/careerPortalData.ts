@@ -538,7 +538,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     street: 'EN Block, Plot 14, Sector V, Salt Lake Electronics Complex',
     suite: 'Suite 402',
     postalCode: '700091',
-    phone: '+91 33 4000 8900',
+    phone: '+91 70444 19449',
     hours: 'Mon–Sat · 9:00 AM – 6:30 PM IST (24x7 Rapid Deployment Desk)',
     specializations: [
       'Welding, Fabrication & Shutdowns',
@@ -557,7 +557,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     officeName: 'NH-19 & NH-16 Logistics Deployment Desk',
     street: 'Delhi Road Industrial Belt, Opposite Dankuni Freight Yard',
     postalCode: '712311',
-    phone: '+91 33 4000 8905',
+    phone: '+91 70444 19449',
     hours: 'Mon–Sat · 8:00 AM – 7:00 PM IST',
     specializations: [
       'Warehouse & Logistics',
@@ -576,7 +576,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     officeName: 'Durgapur–Asansol Steel & Heavy Industry Hub',
     street: 'City Centre, Shahid Khudiram Sarani, Phase II',
     postalCode: '713216',
-    phone: '+91 343 254 8900',
+    phone: '+91 70444 19449',
     hours: 'Mon–Sat · 9:00 AM – 6:00 PM IST',
     specializations: [
       'Industrial Factory & MEP',
@@ -595,7 +595,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     officeName: 'Haldia Dock & Petrochemical Desk',
     street: 'Durgachak Commercial Complex, Near Haldia Dock Complex',
     postalCode: '721602',
-    phone: '+91 3224 278 900',
+    phone: '+91 70444 19449',
     hours: 'Mon–Sat · 9:00 AM – 6:00 PM IST',
     specializations: [
       'Welding, Fabrication & Shutdowns',
@@ -614,7 +614,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     officeName: 'North Bengal & Chicken Neck Logistics Hub',
     street: 'Sevoke Road, Fulbari Industrial Park Approach',
     postalCode: '734001',
-    phone: '+91 353 264 8900',
+    phone: '+91 70444 19449',
     hours: 'Mon–Sat · 9:00 AM – 6:00 PM IST',
     specializations: [
       'Warehouse & Logistics',
@@ -633,7 +633,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     officeName: 'Western Industrial & Automotive Operations Desk',
     street: 'Chakan Talegaon Road, MIDC Phase II',
     postalCode: '410501',
-    phone: '+91 20 4800 8900',
+    phone: '+91 70444 19449',
     hours: 'Mon–Sat · 9:00 AM – 6:30 PM IST',
     specializations: [
       'Industrial Factory & MEP',
@@ -652,7 +652,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     officeName: 'MMR E-Commerce & Bhiwandi 3PL Hub',
     street: 'Andheri East & Mankoli Logistics Spine',
     postalCode: '400093',
-    phone: '+91 22 4900 8900',
+    phone: '+91 70444 19449',
     hours: 'Mon–Sat · 9:00 AM – 6:30 PM IST',
     specializations: [
       'Warehouse & Logistics',
@@ -671,7 +671,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     officeName: 'Southern Tech Park & Precision Manufacturing Desk',
     street: 'Peenya Industrial Area 2nd Stage & Whitefield Hub',
     postalCode: '560058',
-    phone: '+91 80 4700 8900',
+    phone: '+91 70444 19449',
     hours: 'Mon–Sat · 9:00 AM – 6:30 PM IST',
     specializations: [
       'Facility Management & IFM',
@@ -690,7 +690,7 @@ export const OFFICES_DATA: OfficeLocation[] = [
     officeName: 'Northern NCR Logistics & Corporate IFM Desk',
     street: 'IMT Manesar & Noida Sector 62',
     postalCode: '122051',
-    phone: '+91 11 4500 8900',
+    phone: '+91 70444 19449',
     hours: 'Mon–Sat · 9:00 AM – 6:30 PM IST',
     specializations: [
       'Welding, Fabrication & Shutdowns',

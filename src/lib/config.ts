@@ -38,13 +38,11 @@ export const siteConfig = {
     postalCode: '700091',
     addressCountry: 'IN',
   },
-  phone: '+91 33 4000 8900',
+  phone: '+91 70444 19449',
   phones: [
-    '+91 33 4000 8900',
-    '+91 33 4000 8901',
-    '+91 33 4000 8902',
+    '+91 70444 19449',
   ],
-  phoneDisplay: '+91 33 4000 8900 / +91 33 4000 8901',
+  phoneDisplay: '+91 70444 19449',
   email: 'contact@operateservices.com',
   adminEmail: 'contact@operateservices.com',
 
@@ -54,7 +52,7 @@ export const siteConfig = {
     twitter: '',
     instagram: '',
     youtube: '',
-    whatsapp: '',
+    whatsapp: '+91 70444 19449',
   },
 
   geo: {

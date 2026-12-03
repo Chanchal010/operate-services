@@ -97,21 +97,21 @@ export function buildOrganizationSchema() {
         contactPoint: [
           {
             "@type": "ContactPoint",
-            telephone: "+91 33 4000 8900",
+            telephone: "+91 70444 19449",
             contactType: "customer service",
             areaServed: "IN",
             availableLanguage: ["en", "hi", "bn"],
           },
           {
             "@type": "ContactPoint",
-            telephone: "+91 33 4000 8901",
+            telephone: "+91 70444 19449",
             contactType: "operations support",
             areaServed: "IN",
             availableLanguage: ["en", "hi", "bn"],
           },
           {
             "@type": "ContactPoint",
-            telephone: "+91 33 4000 8902",
+            telephone: "+91 70444 19449",
             contactType: "emergency service",
             areaServed: "IN",
             availableLanguage: ["en", "hi", "bn"],

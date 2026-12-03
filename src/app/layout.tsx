@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Barlow_Condensed, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
+import { TopNavigationProgress } from '@/components/layout/TopNavigationProgress';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -116,7 +117,7 @@ export default function RootLayout({
         logo: `${siteBaseUrl}/images/operateservices_logo.webp`,
         description:
           'Pan-India B2B Industrial & Manufacturing Manpower Supply: MIG/TIG/6G Welders, Millwright Fitters, Fabricators, Riggers, Khalasi Crews, Soft IFM & CLRA staffing across West Bengal & 852+ Indian cities.',
-        telephone: '+91-33-4000-8900',
+        telephone: '+91-70444-19449',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Plot 14, Block EN, Sector V, Salt Lake Electronics Complex',
@@ -151,6 +152,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans bg-white text-[#081C31] antialiased selection:bg-[#F09200]/20 selection:text-[#001C36]">
+        <TopNavigationProgress />
         {children}
       </body>
     </html>
