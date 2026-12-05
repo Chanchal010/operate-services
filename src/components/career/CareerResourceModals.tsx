@@ -15,6 +15,7 @@ import {
 } from '@/data/careerPortalData';
 import { ContactFormValues, SpecializationCategory } from '@/types/career';
 import { validateContactForm } from '@/utils/careerFilters';
+import { submitSheetLead } from '@/lib/leadCapture';
 
 export interface ActiveModalState {
   topic: 'specialization' | 'service' | 'insights' | 'contractor-login' | 'contact' | 'talent-network';
@@ -87,7 +88,7 @@ export const CareerResourceModals: React.FC<CareerResourceModalsProps> = ({
     );
   };
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errors = validateContactForm(contactForm);
     if (Object.keys(errors).length > 0) {
@@ -95,16 +96,28 @@ export const CareerResourceModals: React.FC<CareerResourceModalsProps> = ({
       return;
     }
     setContactErrors({});
+    await submitSheetLead({
+      sheetTab: 'Contact_Inquiries',
+      userType: 'General',
+      workCategory: contactForm.inquiryType,
+      payload: { ...contactForm },
+    });
     setContactSent(true);
   };
 
-  const handleTalentSubmit = (e: React.FormEvent) => {
+  const handleTalentSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!talentForm.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(talentForm.email.trim())) {
       setTalentError('Please enter your full name and a valid email address.');
       return;
     }
     setTalentError(null);
+    await submitSheetLead({
+      sheetTab: 'Worker_Onboarding',
+      userType: 'ITI_Worker_Candidate',
+      workCategory: talentForm.specialization,
+      payload: { ...talentForm },
+    });
     setTalentJoined(true);
   };
 

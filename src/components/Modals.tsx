@@ -15,6 +15,7 @@ import {
   validateSolutionsInquiry,
   type JobPosting,
 } from '../utils/jobs';
+import { submitSheetLead } from '@/lib/leadCapture';
 
 interface JobApplicationModalProps {
   job: JobPosting | null;
@@ -36,7 +37,7 @@ export function JobApplicationModal({
 
   if (!job) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validation = validateApplicationForm({
       fullName,
@@ -49,6 +50,20 @@ export function JobApplicationModal({
       return;
     }
     setErrors({});
+    await submitSheetLead({
+      sheetTab: 'Job_Applications',
+      userType: 'ITI_Worker_Candidate',
+      workCategory: job.category || job.title,
+      payload: {
+        jobId: job.id,
+        jobTitle: job.title,
+        location: job.location,
+        fullName,
+        email,
+        phone,
+        yearsExperience: experienceYears,
+      },
+    });
     setSubmitted(true);
     onSubmitted(job.id);
   };
@@ -228,7 +243,7 @@ export function SolutionsInquiryModal({ open, onClose }: SolutionsInquiryModalPr
 
   if (!open) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validation = validateSolutionsInquiry({
       companyName,
@@ -244,6 +259,20 @@ export function SolutionsInquiryModal({ open, onClose }: SolutionsInquiryModalPr
       return;
     }
     setErrors({});
+    await submitSheetLead({
+      sheetTab: 'Quote_Requests',
+      userType: 'B2B_Enterprise',
+      workCategory: selectedTrack,
+      payload: {
+        companyName,
+        contactName,
+        workEmail,
+        phone,
+        serviceTrack: selectedTrack,
+        headcount,
+        notes,
+      },
+    });
     setSubmitted(true);
   };
 

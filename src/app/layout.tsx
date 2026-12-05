@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Barlow_Condensed, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { TopNavigationProgress } from '@/components/layout/TopNavigationProgress';
+import FloatingActionHub from '@/components/floating/FloatingActionHub';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -154,6 +155,7 @@ export default function RootLayout({
       <body className="font-sans bg-white text-[#081C31] antialiased selection:bg-[#F09200]/20 selection:text-[#001C36]">
         <TopNavigationProgress />
         {children}
+        <FloatingActionHub />
       </body>
     </html>
   );

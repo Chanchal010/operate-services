@@ -3,9 +3,11 @@
 import React, { useState } from 'react';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
+import { submitSheetLead } from '@/lib/leadCapture';
 
 export default function QuotationForm({ defaultService = 'CLRA Form-VI Industrial skilled fabrication & plant trades' }: { defaultService?: string }) {
   const [submitted, setSubmitted] = useState(false);
+  const [refId, setRefId] = useState('');
   const [service, setService] = useState(defaultService);
   const [city, setCity] = useState('Kolkata / Dankuni');
   const [headcount, setHeadcount] = useState('25 Welders, Fitters & Khalasis / 3 Shifts');
@@ -13,10 +15,17 @@ export default function QuotationForm({ defaultService = 'CLRA Form-VI Industria
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !phone.trim() || !email.trim()) return;
     trackEvent('quotation_requested', { service, city });
+    const res = await submitSheetLead({
+      sheetTab: 'Quote_Requests',
+      userType: 'B2B_Enterprise',
+      workCategory: service,
+      payload: { service, city, headcount, name: name.trim(), phone: phone.trim(), email: email.trim() },
+    });
+    setRefId(res.referenceId);
     setSubmitted(true);
   };
 
@@ -24,7 +33,9 @@ export default function QuotationForm({ defaultService = 'CLRA Form-VI Industria
     return (
       <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-8 text-center">
         <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
-        <h3 className="text-xl font-extrabold text-[#001C36]">Custom Rate Card &amp; SLA Proposal Queued</h3>
+        <h3 className="text-xl font-extrabold text-[#001C36]">
+          Custom Rate Card &amp; SLA Proposal Queued {refId ? `(#${refId})` : ''}
+        </h3>
         <p className="mt-2 text-sm text-slate-700">
           Our pricing desk is preparing a statutory compliant quote for <span className="font-bold">{service}</span> in <span className="font-bold">{city}</span>. Expect a PDF cost sheet at <span className="font-bold">{email}</span> within 4 business hours.
         </p>

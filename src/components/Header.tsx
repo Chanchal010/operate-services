@@ -343,7 +343,7 @@ export function Header({
             href="/"
             onClick={() => {
               setOpenMenuId(null);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
+              window.scrollTo({ top: 0, behavior: 'auto' });
             }}
             className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00558C] rounded-sm shrink-0"
             aria-label="OperateServices Home"
@@ -444,6 +444,14 @@ export function Header({
                 className="py-1 text-[13.5px] font-bold tracking-wide uppercase text-[#00558C] hover:text-[#001C36] transition-colors whitespace-nowrap shrink-0"
               >
                 GET QUOTE
+              </Link>
+
+              <Link
+                href="/onboard"
+                onClick={() => setOpenMenuId(null)}
+                className="px-3.5 py-1.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white text-[12px] font-extrabold tracking-wide uppercase transition-colors whitespace-nowrap shrink-0 shadow-xs"
+              >
+                ONBOARD / JOIN
               </Link>
 
               {/* State / Region Globe Dropdown */}
@@ -675,6 +683,14 @@ export function Header({
               className="block w-full text-left py-2.5 text-[15px] font-bold uppercase tracking-wide text-[#00558C] border-b border-slate-100"
             >
               REQUEST B2B QUOTE
+            </Link>
+
+            <Link
+              href="/onboard"
+              onClick={() => setMobileOpen(false)}
+              className="mt-3 block w-full text-center py-3 rounded-xl bg-emerald-700 text-white text-sm font-extrabold uppercase tracking-wide"
+            >
+              ONBOARD &amp; JOIN WHATSAPP GROUP
             </Link>
           </div>
         </div>

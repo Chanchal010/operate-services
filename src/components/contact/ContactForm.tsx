@@ -2,9 +2,12 @@
 
 import React, { useState } from 'react';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { submitSheetLead } from '@/lib/leadCapture';
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [refId, setRefId] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -15,7 +18,9 @@ export default function ContactForm() {
     return (
       <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-8 text-center">
         <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
-        <h3 className="text-xl font-extrabold text-[#001C36]">Message Received by Kolkata Command Desk</h3>
+        <h3 className="text-xl font-extrabold text-[#001C36]">
+          Message Logged by Barrackpore Command Desk {refId ? `(#${refId})` : ''}
+        </h3>
         <p className="mt-2 text-sm text-slate-600">
           Thank you, <span className="font-bold">{name}</span>. A regional operations coordinator will respond shortly.
         </p>
@@ -25,9 +30,19 @@ export default function ContactForm() {
 
   return (
     <form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        if (name.trim() && email.trim() && phone.trim()) setSent(true);
+        if (!name.trim() || !email.trim() || !phone.trim() || submitting) return;
+        setSubmitting(true);
+        const res = await submitSheetLead({
+          sheetTab: 'Contact_Inquiries',
+          userType: 'B2B_Enterprise',
+          workCategory: subject,
+          payload: { name: name.trim(), email: email.trim(), phone: phone.trim(), subject, message: message.trim() },
+        });
+        setRefId(res.referenceId);
+        setSubmitting(false);
+        setSent(true);
       }}
       className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-md space-y-4"
     >
@@ -50,7 +65,7 @@ export default function ContactForm() {
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+91 33 / +91 98..."
+            placeholder="+91 70444 19449"
             className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
           />
         </div>

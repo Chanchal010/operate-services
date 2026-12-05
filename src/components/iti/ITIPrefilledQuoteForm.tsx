@@ -88,6 +88,12 @@ export default function ITIPrefilledQuoteForm({
             >
               View CLRA Form-VI Pack
             </Link>
+            <Link
+              href="/onboard"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#25D366] text-[#001C36] font-extrabold hover:bg-[#1ebe5d]"
+            >
+              Join Trade WhatsApp Group →
+            </Link>
           </div>
         </div>
       </div>

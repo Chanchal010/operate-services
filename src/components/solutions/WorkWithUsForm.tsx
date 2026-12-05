@@ -9,6 +9,7 @@ import {
   type InquiryType,
   type WorkWithUsFormValues,
 } from '@/utils/formValidation';
+import { submitSheetLead } from '@/lib/leadCapture';
 
 const INITIAL_VALUES: WorkWithUsFormValues = {
   inquiryType: '',
@@ -54,7 +55,7 @@ export function WorkWithUsForm() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const validationErrors = validateWorkWithUsForm(values);
     if (Object.keys(validationErrors).length > 0) {
@@ -62,6 +63,22 @@ export function WorkWithUsForm() {
       return;
     }
     setErrors({});
+    await submitSheetLead({
+      sheetTab: 'Quote_Requests',
+      userType: 'B2B_Enterprise',
+      workCategory: `${values.inquiryType} - ${values.areaOfNeed}`,
+      payload: {
+        inquiryType: values.inquiryType,
+        areaOfNeed: values.areaOfNeed,
+        firstName: values.firstName,
+        lastName: values.lastName,
+        company: values.company,
+        postalCode: values.postalCode,
+        businessEmail: values.businessEmail,
+        contactPhone: values.contactPhone,
+        comments: values.comments,
+      },
+    });
     setSubmittedData(values);
   };
 

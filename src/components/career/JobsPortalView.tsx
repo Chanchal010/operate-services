@@ -122,7 +122,7 @@ export const JobsPortalView: React.FC = () => {
     setAppliedJobIds((prev) => (prev.includes(jobId) ? prev : [...prev, jobId]));
   };
 
-  const handleSubmitApplication = (e: React.FormEvent) => {
+  const handleSubmitApplication = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!activeJob) return;
     const errors = validateApplicationForm(formValues);
@@ -132,6 +132,22 @@ export const JobsPortalView: React.FC = () => {
     }
     setFormErrors({});
     handleApplyJob(activeJob.id);
+    const { submitSheetLead } = await import('@/lib/leadCapture');
+    await submitSheetLead({
+      sheetTab: 'Job_Applications',
+      userType: 'ITI_Worker_Candidate',
+      workCategory: activeJob.specialization,
+      payload: {
+        jobId: activeJob.id,
+        jobTitle: activeJob.title,
+        location: `${activeJob.city}, ${activeJob.stateCode}`,
+        fullName: formValues.fullName,
+        email: formValues.email,
+        phone: formValues.phone,
+        postalCode: formValues.postalCode,
+        yearsExperience: formValues.yearsExperience,
+      },
+    });
   };
 
   return (

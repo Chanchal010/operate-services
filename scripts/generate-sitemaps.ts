@@ -164,6 +164,7 @@ async function main() {
     ["/about", "0.9", "monthly"],
     ["/contact", "0.9", "monthly"],
     ["/quote", "0.9", "monthly"],
+    ["/onboard", "0.95", "weekly"],
     ["/services", "0.95", "weekly"],
     ["/services/fabrication-welding-shutdown", "0.95", "weekly"],
     ["/services/facility-management", "0.9", "weekly"],

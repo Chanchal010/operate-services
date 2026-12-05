@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { ShieldCheck, CheckCircle2, ArrowRight } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
+import { submitSheetLead } from '@/lib/leadCapture';
 
 export default function AuditRequestForm({
   presetMode = 'compliance-audit',
@@ -10,6 +11,7 @@ export default function AuditRequestForm({
   presetMode?: 'compliance-audit' | 'bulk-company' | 'contractor';
 }) {
   const [submitted, setSubmitted] = useState(false);
+  const [refId, setRefId] = useState('');
   const [company, setCompany] = useState('');
   const [contactName, setContactName] = useState('');
   const [phone, setPhone] = useState('');
@@ -25,10 +27,27 @@ export default function AuditRequestForm({
   );
   const [notes, setNotes] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!company.trim() || !phone.trim() || !email.trim()) return;
     trackEvent('audit_request_submitted', { mode: presetMode, city, headcount });
+    const res = await submitSheetLead({
+      sheetTab: 'Compliance_Audits',
+      userType: presetMode === 'contractor' ? 'EPC_Contractor' : 'B2B_Enterprise',
+      workCategory: scope,
+      payload: {
+        mode: presetMode,
+        company: company.trim(),
+        contactName: contactName.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        city,
+        headcount,
+        scope,
+        notes: notes.trim(),
+      },
+    });
+    setRefId(res.referenceId);
     setSubmitted(true);
   };
 
@@ -40,7 +59,7 @@ export default function AuditRequestForm({
           Request Logged — Operations Desk Notified
         </h3>
         <p className="mt-2 text-sm text-slate-700 max-w-lg mx-auto">
-          Reference ID <span className="font-mono font-bold">OS-{Math.floor(100000 + Math.random() * 899999)}</span>. Our West Bengal &amp; Pan-India Compliance Lead will contact <span className="font-bold">{contactName || company}</span> at <span className="font-bold">{phone}</span> within 4 business hours.
+          Reference ID <span className="font-mono font-bold">{refId || 'OS-LOGGED'}</span>. Our West Bengal &amp; Pan-India Compliance Lead will contact <span className="font-bold">{contactName || company}</span> at <span className="font-bold">{phone}</span> within 4 business hours.
         </p>
         <button
           type="button"

@@ -17,6 +17,7 @@ export interface FooterProps {
 
 const ENTERPRISE_LINKS = [
   { label: 'About Us', href: '/about' },
+  { label: 'Onboard & Join Trade Groups', href: '/onboard' },
   { label: 'ITI & PM-SETU Technical Manpower', href: '/iti-technical-manpower' },
   { label: '₹0 Brokerage Direct ITI Hire', href: '/hire/iti-electrician' },
   { label: 'West Bengal ITI Manpower', href: '/locations/west-bengal/iti-manpower' },
