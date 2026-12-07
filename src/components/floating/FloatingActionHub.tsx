@@ -411,8 +411,21 @@ export default function FloatingActionHub() {
               </div>
 
               {savedNotice && (
-                <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">
-                  {savedNotice}
+                <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 space-y-2">
+                  <div>{savedNotice}</div>
+                  {modal === 'whatsapp' &&
+                    intent === 'ITI_Worker_Candidate' &&
+                    selectedWork.whatsappGroupUrl && (
+                      <a
+                        href={selectedWork.whatsappGroupUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-[#001C36] font-extrabold transition-colors"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>Join {selectedWork.shortLabel} WhatsApp Group →</span>
+                      </a>
+                    )}
                 </div>
               )}
 

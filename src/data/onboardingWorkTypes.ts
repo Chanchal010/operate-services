@@ -36,7 +36,9 @@ export const ONBOARDING_WORK_TYPES: OnboardingWorkType[] = [
     sampleTrades: ['MIG / CO2 Welder', 'TIG / Argon SS Welder', '6G IBR Pipe Welder', 'SMAW Arc Welder', 'Structural Fabricator'],
     monthlyPayBracket: '₹21,000 – ₹38,000 / mo',
     envVarName: 'NEXT_PUBLIC_WA_GROUP_WELDING',
-    whatsappGroupUrl: process.env.NEXT_PUBLIC_WA_GROUP_WELDING || '',
+    whatsappGroupUrl:
+      process.env.NEXT_PUBLIC_WA_GROUP_WELDING ||
+      'https://chat.whatsapp.com/C6DFl2jixPaB9tm7NiiIy0',
     b2bInquiryHint: 'Coupon-tested 3G/4G/6G, MIG & TIG teams with <2% NDT rework SLA',
     workerJoinHint: 'Daily shutdown welding calls, fabrication yard jobs & EPF/ESIC shifts',
   },
@@ -48,7 +50,9 @@ export const ONBOARDING_WORK_TYPES: OnboardingWorkType[] = [
     sampleTrades: ['Mechanical Fitter', 'Pipe Fitter', 'Millwright Mechanic', 'SWL Certified Rigger', 'Khalasi / Heavy Shifting'],
     monthlyPayBracket: '₹18,500 – ₹42,000 / mo',
     envVarName: 'NEXT_PUBLIC_WA_GROUP_FITTER_RIGGING',
-    whatsappGroupUrl: process.env.NEXT_PUBLIC_WA_GROUP_FITTER_RIGGING || '',
+    whatsappGroupUrl:
+      process.env.NEXT_PUBLIC_WA_GROUP_FITTER_RIGGING ||
+      'https://chat.whatsapp.com/HnXwfVjJHWr2SZpyhLzeyg',
     b2bInquiryHint: 'Annual Turnaround (TAR) shutdown crews, alignment millwrights & rigging gangs',
     workerJoinHint: 'Steel plant, refinery & heavy engineering turnaround alerts pan-India',
   },
@@ -60,7 +64,9 @@ export const ONBOARDING_WORK_TYPES: OnboardingWorkType[] = [
     sampleTrades: ['ITI Electrician', 'CEA Wireman', 'HT/LT Panel Operator', 'DG Set Operator', 'Transformer / Substation Tech'],
     monthlyPayBracket: '₹18,500 – ₹36,000 / mo',
     envVarName: 'NEXT_PUBLIC_WA_GROUP_ELECTRICAL',
-    whatsappGroupUrl: process.env.NEXT_PUBLIC_WA_GROUP_ELECTRICAL || '',
+    whatsappGroupUrl:
+      process.env.NEXT_PUBLIC_WA_GROUP_ELECTRICAL ||
+      'https://chat.whatsapp.com/BYbrbbVlOON789QL4XzPVM',
     b2bInquiryHint: 'LOTO-inducted shift electricians, AMF DG sync & 33kV/11kV switchgear staff',
     workerJoinHint: 'Plant electrical shifts, Wireman license openings & direct SME hires',
   },
@@ -72,7 +78,9 @@ export const ONBOARDING_WORK_TYPES: OnboardingWorkType[] = [
     sampleTrades: ['ITI RAC Technician', 'Chiller Plant Operator', 'Data Center Cooling Tech', 'BMS / IBMS Operator', 'Cleanroom HVAC Tech'],
     monthlyPayBracket: '₹19,000 – ₹42,000 / mo',
     envVarName: 'NEXT_PUBLIC_WA_GROUP_HVAC_BMS',
-    whatsappGroupUrl: process.env.NEXT_PUBLIC_WA_GROUP_HVAC_BMS || '',
+    whatsappGroupUrl:
+      process.env.NEXT_PUBLIC_WA_GROUP_HVAC_BMS ||
+      'https://chat.whatsapp.com/G6ptjUlgjM0Aj5KsPoL4yR',
     b2bInquiryHint: '24x7 Data Center CRAC/chiller shifts, IT park BMS consoles & pharma AHU teams',
     workerJoinHint: 'Data center cooling, chiller operator & VRV/VRF technician jobs',
   },
@@ -84,7 +92,9 @@ export const ONBOARDING_WORK_TYPES: OnboardingWorkType[] = [
     sampleTrades: ['CNC / VMC Setter-Operator', 'ITI Turner', 'ITI Machinist', 'Tool & Die Maker', 'Sheet Metal Press Tech'],
     monthlyPayBracket: '₹19,000 – ₹44,000 / mo',
     envVarName: 'NEXT_PUBLIC_WA_GROUP_CNC_TOOLING',
-    whatsappGroupUrl: process.env.NEXT_PUBLIC_WA_GROUP_CNC_TOOLING || '',
+    whatsappGroupUrl:
+      process.env.NEXT_PUBLIC_WA_GROUP_CNC_TOOLING ||
+      'https://chat.whatsapp.com/IWOZJTsWnRt9wlocGStJj2',
     b2bInquiryHint: 'Fanuc/Siemens CNC setters, gauge-tested turners & press-tool maintenance specialists',
     workerJoinHint: 'Direct machine shop, aerospace & auto CNC shift openings (₹0 fee)',
   },
@@ -96,7 +106,9 @@ export const ONBOARDING_WORK_TYPES: OnboardingWorkType[] = [
     sampleTrades: ['EV Mechanic', 'Battery Pack Assembly Tech', 'Solar PV Technician', 'PLC & SCADA Tech', 'Mechatronics / Semiconductor / Drone'],
     monthlyPayBracket: '₹21,000 – ₹45,000 / mo',
     envVarName: 'NEXT_PUBLIC_WA_GROUP_PM_SETU',
-    whatsappGroupUrl: process.env.NEXT_PUBLIC_WA_GROUP_PM_SETU || '',
+    whatsappGroupUrl:
+      process.env.NEXT_PUBLIC_WA_GROUP_PM_SETU ||
+      'https://chat.whatsapp.com/Eexiqb84i315HmJnSXDU5z',
     b2bInquiryHint: 'PM-SETU / Skill India certified EV HV, PLC, robotics & cleanroom utility teams',
     workerJoinHint: 'EV gigafactory, solar O&M, PLC automation & semiconductor fab drives',
   },
@@ -108,7 +120,9 @@ export const ONBOARDING_WORK_TYPES: OnboardingWorkType[] = [
     sampleTrades: ['ITI Plumber', 'Pump Operator', 'WTP / STP / ZLD Operator', 'IBR Boiler Attendant', 'Plant Fire & Safety Tech (HSE)'],
     monthlyPayBracket: '₹17,500 – ₹36,000 / mo',
     envVarName: 'NEXT_PUBLIC_WA_GROUP_UTILITIES',
-    whatsappGroupUrl: process.env.NEXT_PUBLIC_WA_GROUP_UTILITIES || '',
+    whatsappGroupUrl:
+      process.env.NEXT_PUBLIC_WA_GROUP_UTILITIES ||
+      'https://chat.whatsapp.com/KylpQizfzoRE7lM5C7Mvoa',
     b2bInquiryHint: '24x7 ZLD/STP compliance operators, IBR boiler attendants & PTW hot-work HSE techs',
     workerJoinHint: 'Plant utility, RO/ETP treatment, boiler class I/II & safety watch shifts',
   },
@@ -120,7 +134,9 @@ export const ONBOARDING_WORK_TYPES: OnboardingWorkType[] = [
     sampleTrades: ['Warehouse Loader / Hamali', 'Forklift / Reach-Truck Tech', 'AS/RS Automation Tech', 'Factory Helper', 'Mechanized IFM Housekeeping'],
     monthlyPayBracket: '₹14,500 – ₹34,500 / mo',
     envVarName: 'NEXT_PUBLIC_WA_GROUP_WAREHOUSE_IFM',
-    whatsappGroupUrl: process.env.NEXT_PUBLIC_WA_GROUP_WAREHOUSE_IFM || '',
+    whatsappGroupUrl:
+      process.env.NEXT_PUBLIC_WA_GROUP_WAREHOUSE_IFM ||
+      'https://chat.whatsapp.com/KD0ZGyPdiGjAD0fBeUDcGc',
     b2bInquiryHint: 'Bulk CLRA 3PL dock teams, forklift/reach-truck operators & grade-A IFM squads',
     workerJoinHint: 'Direct warehouse loader, MHE operator, packing & facility crew openings',
   },
