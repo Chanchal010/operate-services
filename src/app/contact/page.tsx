@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { PageShell } from '@/components/layout/PageShell';
 import ContactForm from '@/components/contact/ContactForm';
+import { TrackedPhoneLink, TrackedEmailLink } from '@/components/common/TrackedLinks';
 import { siteConfig } from '@/lib/config';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 
@@ -43,9 +44,13 @@ export default function ContactPage() {
                   <p className="font-bold text-[#001C36]">24x7 Operations Desk</p>
                   {siteConfig.phones.map((p) => (
                     <p key={p}>
-                      <a href={`tel:${p.replace(/[^+\d]/g, '')}`} className="hover:underline font-medium">
+                      <TrackedPhoneLink
+                        href={`tel:${p.replace(/[^+\d]/g, '')}`}
+                        triggerSource="contact_page_phone"
+                        className="hover:underline font-medium"
+                      >
                         {p}
-                      </a>
+                      </TrackedPhoneLink>
                     </p>
                   ))}
                 </div>
@@ -54,9 +59,9 @@ export default function ContactPage() {
                 <Mail className="w-5 h-5 text-[#00558C] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-[#001C36]">Enterprise Proposals &amp; RFPs</p>
-                  <a href={`mailto:${siteConfig.email}`} className="text-[#00558C] font-semibold hover:underline">
+                  <TrackedEmailLink href={`mailto:${siteConfig.email}`} className="text-[#00558C] font-semibold hover:underline">
                     {siteConfig.email}
-                  </a>
+                  </TrackedEmailLink>
                 </div>
               </div>
               <div className="flex items-start gap-3">

@@ -1,6 +1,6 @@
 // ============================================================
-// OperateServices — Unified Lead Capture & Google Sheets Pipeline
-// Routes every form, onboarding flow, WhatsApp modal, Email modal & Call click through /api/leads
+// OperateServices — Unified Lead Capture & Google Sheets + MongoDB Pipeline
+// Routes every form, onboarding flow, group join, WhatsApp/Email modal & Call click through /api/leads
 // ============================================================
 
 import { siteConfig } from './config';
@@ -14,6 +14,7 @@ export type SheetTabName =
   | 'Worker_Onboarding'
   | 'Job_Applications'
   | 'WhatsApp_Leads'
+  | 'WhatsApp_Group_Joins'
   | 'Email_Leads'
   | 'Call_Clicks';
 
@@ -73,6 +74,8 @@ export function buildPreFilledWhatsAppUrl(params: {
 export async function submitSheetLead(entry: SheetLeadSubmission): Promise<{
   ok: boolean;
   referenceId: string;
+  savedToDb?: boolean;
+  forwarded?: boolean;
 }> {
   const referenceId = `OS-${Math.floor(100000 + Math.random() * 899999)}`;
   const sourcePath =
@@ -108,10 +111,21 @@ export async function submitSheetLead(entry: SheetLeadSubmission): Promise<{
         payload: entry.payload,
       }),
     });
-    return { ok: res.ok, referenceId };
+    const json = await res.json().catch(() => ({}));
+    return {
+      ok: res.ok,
+      referenceId: json.referenceId || referenceId,
+      savedToDb: Boolean(json.savedToDb),
+      forwarded: Boolean(json.forwarded),
+    };
   } catch {
     return { ok: false, referenceId };
   }
+}
+
+export function dispatchOpenContactModal(mode: 'whatsapp' | 'email') {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new CustomEvent('os-open-floating-modal', { detail: { mode } }));
 }
 
 export function logCallClick(sourceLabel: string) {

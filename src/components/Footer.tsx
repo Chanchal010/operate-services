@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react';
 import { OperateServicesLogo } from './OperateServicesLogo';
+import { TrackedPhoneLink, TrackedEmailLink } from './common/TrackedLinks';
 import { siteConfig } from '@/lib/config';
 import { ACS_CITIES, ACS_STATES } from '@/lib/cities';
 import { ACS_SERVICES, ACS_SERVICE_CATEGORIES } from '@/lib/services';
@@ -67,20 +68,21 @@ export function Footer({}: FooterProps) {
               </p>
 
               <div className="mt-5 space-y-2.5 text-sm text-slate-300">
-                <a
+                <TrackedPhoneLink
                   href={`tel:${siteConfig.phone.replace(/[^+\d]/g, '')}`}
+                  triggerSource="footer_phone"
                   className="flex items-center gap-2 hover:text-[#F09200] transition-colors"
                 >
                   <Phone className="w-4 h-4 text-[#F09200] shrink-0" />
                   <span>{siteConfig.phone} (24x7 Operations Desk)</span>
-                </a>
-                <a
+                </TrackedPhoneLink>
+                <TrackedEmailLink
                   href={`mailto:${siteConfig.email}`}
                   className="flex items-center gap-2 hover:text-[#F09200] transition-colors"
                 >
                   <Mail className="w-4 h-4 text-[#F09200] shrink-0" />
                   <span>{siteConfig.email}</span>
-                </a>
+                </TrackedEmailLink>
                 <div className="flex items-start gap-2 text-xs text-slate-400">
                   <MapPin className="w-4 h-4 text-[#F09200] shrink-0 mt-0.5" />
                   <span>

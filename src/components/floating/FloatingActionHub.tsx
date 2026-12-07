@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   MessageSquare,
@@ -42,6 +42,20 @@ export default function FloatingActionHub() {
   const [submitting, setSubmitting] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
+  const [joinGroupOptIn, setJoinGroupOptIn] = useState(true);
+
+  useEffect(() => {
+    const handler = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ mode?: ActiveModal }>)?.detail;
+      if (detail?.mode === 'email' || detail?.mode === 'whatsapp') {
+        setSavedNotice(null);
+        setCopiedEmail(false);
+        setModal(detail.mode);
+      }
+    };
+    window.addEventListener('os-open-floating-modal', handler);
+    return () => window.removeEventListener('os-open-floating-modal', handler);
+  }, []);
 
   const selectedWork = getWorkTypeById(workTypeId);
 
@@ -98,6 +112,23 @@ export default function FloatingActionHub() {
         formattedMessage,
       },
     });
+
+    if (intent === 'ITI_Worker_Candidate' && joinGroupOptIn) {
+      await submitSheetLead({
+        sheetTab: 'WhatsApp_Group_Joins',
+        userType: intent,
+        workCategory: selectedWork.title,
+        payload: {
+          onboardingRefId: referenceId,
+          fullName: name.trim(),
+          phone: phone.trim(),
+          city: city.trim(),
+          workTypeId: selectedWork.id,
+          workTypeTitle: selectedWork.title,
+          groupUrl: selectedWork.whatsappGroupUrl || 'floating-modal-dispatch-request',
+        },
+      });
+    }
 
     setSubmitting(false);
     setSavedNotice(`Saved (${referenceId}) — opening WhatsApp...`);
@@ -344,6 +375,18 @@ export default function FloatingActionHub() {
                   className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
+
+              {modal === 'whatsapp' && intent === 'ITI_Worker_Candidate' && (
+                <label className="flex items-center gap-2 text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 cursor-pointer font-semibold">
+                  <input
+                    type="checkbox"
+                    checked={joinGroupOptIn}
+                    onChange={(e) => setJoinGroupOptIn(e.target.checked)}
+                    className="rounded border-emerald-400"
+                  />
+                  <span>Also add me to the {selectedWork.shortLabel} WhatsApp Dispatch Group log</span>
+                </label>
+              )}
 
               {/* Pre-Defined Auto-Formatted Preview */}
               <div className="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1.5">

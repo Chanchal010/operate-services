@@ -12,7 +12,7 @@
  *
  * Automatically creates & routes rows into separate tabs:
  *   Quote_Requests, Contact_Inquiries, Compliance_Audits, ITI_Trade_Leads,
- *   Worker_Onboarding, Job_Applications, WhatsApp_Leads, Email_Leads, Call_Clicks
+ *   Worker_Onboarding, Job_Applications, WhatsApp_Leads, WhatsApp_Group_Joins, Email_Leads, Call_Clicks
  */
 
 function doPost(e) {

@@ -256,6 +256,26 @@ export default function OnboardingPortal({ initialWorkType }: { initialWorkType?
                   href={joinWhatsAppHref}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => {
+                    submitSheetLead({
+                      sheetTab: 'WhatsApp_Group_Joins',
+                      userType: applicantType,
+                      workCategory: selectedWork.title,
+                      payload: {
+                        onboardingRefId: submittedRef,
+                        fullName: fullName.trim(),
+                        phone: phone.trim(),
+                        email: email.trim(),
+                        city: city.trim(),
+                        qualification,
+                        experience,
+                        workTypeId: selectedWork.id,
+                        workTypeTitle: selectedWork.title,
+                        subTrade,
+                        groupUrl: selectedWork.whatsappGroupUrl || 'pre-filled-dispatch-request',
+                      },
+                    });
+                  }}
                   className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-[#001C36] font-extrabold text-sm sm:text-base shadow-lg transition-colors"
                 >
                   <MessageSquare className="w-5 h-5" />

@@ -15,6 +15,7 @@ import {
 import { ACS_INDUSTRIES } from '@/lib/industries';
 import { ENTERPRISE_CLIENT_SECTORS } from '@/lib/clients';
 import { siteConfig } from '@/lib/config';
+import { TrackedPhoneLink } from '@/components/common/TrackedLinks';
 
 const WHY_CHOOSE = [
   {
@@ -288,13 +289,14 @@ export function CorporateTrustSuite() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a
+              <TrackedPhoneLink
                 href={`tel:${siteConfig.phone.replace(/[^+\d]/g, '')}`}
+                triggerSource="homepage_trust_cta"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#001C36] font-bold text-sm hover:bg-slate-100 transition-colors"
               >
                 <Phone className="w-4 h-4" />
                 <span>{siteConfig.phone}</span>
-              </a>
+              </TrackedPhoneLink>
               <Link
                 href="/quote"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#F09200] hover:bg-[#d98300] text-[#001C36] font-bold text-sm transition-colors"
