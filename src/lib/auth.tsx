@@ -27,6 +27,7 @@ interface AuthContextValue {
   token: string | null;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  refreshSession: () => Promise<void>;
   apiRequest: <T = unknown>(path: string, init?: RequestInit) => Promise<T>;
 }
 
@@ -61,11 +62,14 @@ export function AdminAuthProvider({
     setStatus("unauthenticated");
   }, []);
 
-  const refreshSession = useCallback(async () => {
-    if (initialUser) return;
-    setStatus("loading");
+  const refreshSession = useCallback(async (force = false) => {
+    if (initialUser && !force) return;
+    if (!force) setStatus("loading");
     try {
-      const res = await fetch("/api/admin/session", { credentials: "include" });
+      const res = await fetch("/api/admin/session", {
+        credentials: "include",
+        cache: "no-store",
+      });
       if (!res.ok) {
         clearSession();
         return;
@@ -88,9 +92,19 @@ export function AdminAuthProvider({
 
   useEffect(() => {
     if (!initialUser) {
-      void refreshSession();
+      void refreshSession(false);
     }
   }, [initialUser, refreshSession]);
+
+  useEffect(() => {
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        void refreshSession(true);
+      }
+    };
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, [refreshSession]);
 
   const apiRequest = useCallback(
     async <T = unknown>(path: string, init: RequestInit = {}): Promise<T> => {
@@ -160,8 +174,10 @@ export function AdminAuthProvider({
     clearSession();
   }, [clearSession]);
 
+  const forceRefreshSession = useCallback(() => refreshSession(true), [refreshSession]);
+
   return (
-    <AuthContext.Provider value={{ status, user, token, login, logout, apiRequest }}>
+    <AuthContext.Provider value={{ status, user, token, login, logout, refreshSession: forceRefreshSession, apiRequest }}>
       {children}
     </AuthContext.Provider>
   );

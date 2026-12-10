@@ -52,11 +52,26 @@ export function proxy(request: NextRequest) {
     );
   }
 
+  if (pathname === '/admin' || pathname.startsWith('/admin/') || pathname.startsWith('/api/admin/')) {
+    const response = NextResponse.next();
+    response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, private, max-age=0');
+    response.headers.set('Pragma', 'no-cache');
+    response.headers.set('Expires', '0');
+    response.headers.set('X-Frame-Options', 'DENY');
+    response.headers.set('X-Content-Type-Options', 'nosniff');
+    response.headers.set('Referrer-Policy', 'same-origin');
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return response;
+  }
+
   return NextResponse.next();
 }
 
 export const config = {
   matcher: [
+    '/admin',
+    '/admin/:path*',
+    '/api/admin/:path*',
     '/services/:path*',
     '/lp/:path*',
     '/procurement/:path*',
