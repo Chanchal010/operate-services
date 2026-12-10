@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import {
   MessageSquare,
   Phone,
@@ -31,6 +32,7 @@ import {
 type ActiveModal = 'whatsapp' | 'email' | null;
 
 export default function FloatingActionHub() {
+  const pathname = usePathname();
   const [modal, setModal] = useState<ActiveModal>(null);
   const [intent, setIntent] = useState<QuickContactIntent>('B2B_Enterprise');
   const [workTypeId, setWorkTypeId] = useState<OnboardingWorkTypeId>('welding-fabrication');
@@ -188,6 +190,10 @@ export default function FloatingActionHub() {
       // Ignore clipboard failures
     }
   };
+
+  if (pathname?.startsWith('/admin')) {
+    return null;
+  }
 
   return (
     <>
