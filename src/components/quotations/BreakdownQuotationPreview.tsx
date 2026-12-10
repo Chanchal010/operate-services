@@ -110,8 +110,8 @@ export function quotationRecordToBreakdownDraft(
         : "Statutory compliance and manpower service support as applicable."),
     terms: q.terms && q.terms.length > 0 ? q.terms : [],
     closingText: q.closingText || "We look forward to your confirmation.",
-    signatoryOrg: q.signatoryOrg || "For ADVANCE CORPORATE SECURITY",
-    signatoryLine: q.signatoryLine || "Jai Gopal Roy | Proprietor / Authorized Signatory",
+    signatoryOrg: q.signatoryOrg || "For OPERATE SERVICES",
+    signatoryLine: q.signatoryLine || "Authorized Signatory | Operate Services",
     status: q.status || "DRAFT",
     notes: q.notes || "",
   };
@@ -132,7 +132,7 @@ function rowStyleMeta(rowStyle?: QuotationBreakdownRowStyle) {
 
 export function BreakdownQuotationPreview({
   draft,
-  logoSrc = "/images/acs-quotation-header-logo.png",
+  logoSrc = "/images/operateservices_logo.png",
   className = "",
 }: {
   draft: BreakdownQuotationDraft;
@@ -152,38 +152,45 @@ export function BreakdownQuotationPreview({
       className={`mx-auto w-full max-w-[794px] rounded border border-[#C4D3E0] bg-white text-[#263A50] shadow-sm ${className}`}
       style={{ fontFamily: "Arial, Helvetica, sans-serif", padding: "18px 34px 20px" }}
     >
-      {/* Header Banner (word/header1.xml exact replica) */}
+      {/* Header Banner */}
       <div
-        className="grid items-center pb-2"
-        style={{ gridTemplateColumns: "36% 64%", borderBottom: "2px solid #D92E50" }}
+        className="grid items-center pb-2.5"
+        style={{ gridTemplateColumns: "38% 62%", borderBottom: "2px solid #D92E50" }}
       >
-        <div className="flex items-center justify-center">
-          <img src={logoSrc} alt="ACS Logo" className="h-[112px] w-auto object-contain" />
+        <div className="flex flex-col items-center justify-center text-center">
+          <span className="mb-1 inline-block rounded border border-[#C4D3E0] bg-[#EAF2F8] px-2.5 py-0.5 text-[9px] font-extrabold tracking-[0.16em] text-[#00558C] uppercase">
+            CERTIFIED COMPANY
+          </span>
+          <img src={logoSrc} alt="Operate Services Logo" className="h-[68px] w-auto object-contain" />
+          <div className="mt-1 text-[15px] leading-none font-black tracking-[0.06em] uppercase">
+            <span style={{ color: "#001C36" }}>OPERATE</span>{" "}
+            <span style={{ color: "#F09200" }}>SERVICES</span>
+          </div>
         </div>
-        <div className="text-center">
+        <div className="text-right">
           <div
-            className="text-[19px] font-bold tracking-[0.02em]"
-            style={{ color: "#1F497D", fontFamily: "Georgia, 'Times New Roman', serif" }}
+            className="text-[20px] font-bold tracking-[0.03em]"
+            style={{ color: "#001C36", fontFamily: "Georgia, 'Times New Roman', serif" }}
           >
-            ADVANCE CORPORATE SECURITY
+            OPERATE SERVICES
           </div>
           <div
-            className="mt-0.5 text-[9px] font-bold tracking-[0.04em]"
-            style={{ color: "#65758A", fontFamily: "Georgia, 'Times New Roman', serif" }}
+            className="mt-0.5 text-[9.5px] font-bold tracking-[0.04em]"
+            style={{ color: "#00558C", fontFamily: "Georgia, 'Times New Roman', serif" }}
           >
-            SECURITY &nbsp;|&nbsp; FACILITY MANAGEMENT &nbsp;|&nbsp; MANPOWER OUTSOURCING
+            FACILITY MANAGEMENT &nbsp;|&nbsp; MANPOWER OUTSOURCING
           </div>
           <div
             className="mt-0.5 text-[10px] font-bold"
-            style={{ color: "#D92E50", fontFamily: "Georgia, 'Times New Roman', serif" }}
+            style={{ color: "#D98200", fontFamily: "Georgia, 'Times New Roman', serif" }}
           >
-            PSARA Licensed &nbsp;|&nbsp; ISO 9001:2015 Certified
+            Udyam Registered &nbsp;|&nbsp; Trademark Licensed
           </div>
           <div
-            className="text-[9.5px]"
-            style={{ color: "#1F497D", fontFamily: "Georgia, 'Times New Roman', serif" }}
+            className="mt-0.5 text-[10px] font-medium"
+            style={{ color: "#001C36", fontFamily: "Georgia, 'Times New Roman', serif" }}
           >
-            +91 98312 50270 &nbsp;|&nbsp; +91 93399 88999 &nbsp;|&nbsp; www.advancecorporatesecurity.com
+            +91 70444 19449 &nbsp;|&nbsp; www.operateservices.com
           </div>
         </div>
       </div>
@@ -431,10 +438,10 @@ export function BreakdownQuotationPreview({
       {/* Signatory */}
       <div className="mt-9 text-right">
         <div className="text-[12px] font-bold" style={{ color: "#1F497D" }}>
-          {draft.signatoryOrg || "For ADVANCE CORPORATE SECURITY"}
+          {draft.signatoryOrg || "For OPERATE SERVICES"}
         </div>
         <div className="mt-0.5 text-[11px]" style={{ color: "#263A50" }}>
-          {draft.signatoryLine || "Jai Gopal Roy | Proprietor / Authorized Signatory"}
+          {draft.signatoryLine || "Authorized Signatory | Operate Services"}
         </div>
       </div>
 
@@ -461,7 +468,7 @@ export function printBreakdownQuotationPdf(draft: BreakdownQuotationDraft): bool
     draft.roleColumns && draft.roleColumns.length > 0
       ? draft.roleColumns
       : ["HOUSEKEEPING", "HOUSEKEEPING\nSUPERVISOR"];
-  const logoAbsUrl = `${window.location.origin}/images/acs-quotation-header-logo.png`;
+  const logoAbsUrl = `${window.location.origin}/images/operateservices_logo.png`;
 
   const metaRowsHtml = packMetaRows(getEnabledMetaFields(draft.quotationType, draft))
     .map((row, idx) => {
@@ -537,14 +544,17 @@ export function printBreakdownQuotationPdf(draft: BreakdownQuotationDraft): bool
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>${escapeHtml(draft.quotationNo || "ACS-Quotation")}</title>
+  <title>${escapeHtml(draft.quotationNo || "OperateServices-Quotation")}</title>
   <style>
     @page { size: A4; margin: 10mm 14mm 12mm 14mm; }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: #263A50; background: #fff; font-size: 11px; }
-    .hdr { display: grid; grid-template-columns: 36% 64%; align-items: center; padding-bottom: 6px; border-bottom: 2px solid #D92E50; }
-    .hdr img { height: 106px; display: block; margin: 0 auto; }
-    .hdr-right { text-align: center; font-family: Georgia, 'Times New Roman', serif; }
+    .hdr { display: grid; grid-template-columns: 38% 62%; align-items: center; padding-bottom: 8px; border-bottom: 2px solid #D92E50; }
+    .hdr-left { text-align: center; }
+    .cert-badge { display: inline-block; font-size: 7pt; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #00558C; background: #EAF2F8; border: 1px solid #C4D3E0; padding: 2px 7px; border-radius: 3px; margin-bottom: 4px; }
+    .hdr img { height: 64px; display: block; margin: 0 auto; object-fit: contain; }
+    .logo-brand { margin-top: 4px; font-size: 12.5pt; font-weight: 900; letter-spacing: 0.7px; text-transform: uppercase; }
+    .hdr-right { text-align: right; font-family: Georgia, 'Times New Roman', serif; }
     .title { text-align: center; padding: 8px 0 4px; border-bottom: 1.5px solid #D92E50; }
     .t-blue { font-family: Georgia, 'Times New Roman', serif; font-size: 18px; font-weight: 700; color: #1F497D; line-height: 1.18; }
     .t-red { color: #D92E50; font-size: 13px; font-weight: 700; margin-top: 3px; }
@@ -562,12 +572,16 @@ export function printBreakdownQuotationPdf(draft: BreakdownQuotationDraft): bool
 </head>
 <body>
   <div class="hdr">
-    <div><img src="${logoAbsUrl}" alt="ACS Logo" /></div>
+    <div class="hdr-left">
+      <div class="cert-badge">CERTIFIED COMPANY</div>
+      <img src="${logoAbsUrl}" alt="Operate Services Logo" />
+      <div class="logo-brand"><span style="color:#001C36;">OPERATE</span> <span style="color:#F09200;">SERVICES</span></div>
+    </div>
     <div class="hdr-right">
-      <div style="font-size:18px;font-weight:700;color:#1F497D;">ADVANCE CORPORATE SECURITY</div>
-      <div style="font-size:8.5px;font-weight:700;color:#65758A;">SECURITY &nbsp;|&nbsp; FACILITY MANAGEMENT &nbsp;|&nbsp; MANPOWER OUTSOURCING</div>
-      <div style="font-size:9.5px;font-weight:700;color:#D92E50;">PSARA Licensed &nbsp;|&nbsp; ISO 9001:2015 Certified</div>
-      <div style="font-size:9px;color:#1F497D;">+91 98312 50270 &nbsp;|&nbsp; +91 93399 88999 &nbsp;|&nbsp; www.advancecorporatesecurity.com</div>
+      <div style="font-size:18px;font-weight:700;color:#001C36;">OPERATE SERVICES</div>
+      <div style="font-size:9px;font-weight:700;color:#00558C;">FACILITY MANAGEMENT &nbsp;|&nbsp; MANPOWER OUTSOURCING</div>
+      <div style="font-size:9.5px;font-weight:700;color:#D98200;">Udyam Registered &nbsp;|&nbsp; Trademark Licensed</div>
+      <div style="font-size:9.5px;color:#001C36;">+91 70444 19449 &nbsp;|&nbsp; www.operateservices.com</div>
     </div>
   </div>
   <div class="title">
@@ -594,8 +608,8 @@ export function printBreakdownQuotationPdf(draft: BreakdownQuotationDraft): bool
   <ul>${termsHtml}</ul>
   <div style="margin-top:6px;">${escapeHtml(draft.closingText || "We look forward to your confirmation.")}</div>
   <div class="sig">
-    <div style="color:#1F497D;font-weight:700;font-size:12px;">${escapeHtml(draft.signatoryOrg || "For ADVANCE CORPORATE SECURITY")}</div>
-    <div style="margin-top:2px;">${escapeHtml(draft.signatoryLine || "Jai Gopal Roy | Proprietor / Authorized Signatory")}</div>
+    <div style="color:#1F497D;font-weight:700;font-size:12px;">${escapeHtml(draft.signatoryOrg || "For OPERATE SERVICES")}</div>
+    <div style="margin-top:2px;">${escapeHtml(draft.signatoryLine || "Authorized Signatory | Operate Services")}</div>
   </div>
   <div class="ftr">
     <div>${escapeHtml(UNIVERSAL_HEAD_OFFICE_ADDRESS)}</div>

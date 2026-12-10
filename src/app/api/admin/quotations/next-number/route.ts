@@ -15,7 +15,7 @@ export async function GET(request: Request) {
     ? rawDate
     : new Date().toISOString().slice(0, 10);
 
-  const prefix = `ACS/QTN/WB/${isoDate.slice(0, 4)}-${isoDate.slice(5, 7)}${isoDate.slice(8, 10)}-`;
+  const prefix = `OS/QTN/WB/${isoDate.slice(0, 4)}-${isoDate.slice(5, 7)}${isoDate.slice(8, 10)}-`;
   let seq = 1;
 
   const db = await connectOperateServicesDB();

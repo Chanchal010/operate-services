@@ -90,7 +90,7 @@ export function printMonthlyQuotationPdf(q: MonthlyQuotationDraft | QuotationRec
     })
     .join("");
 
-  const logoSrc = `${window.location.origin}/images/acs-quotation-logo.png`;
+  const logoSrc = `${window.location.origin}/images/operateservices_logo.png`;
   const rateRowsHtml = (q.rateItems.length > 0
     ? q.rateItems
     : [
@@ -126,7 +126,7 @@ export function printMonthlyQuotationPdf(q: MonthlyQuotationDraft | QuotationRec
 <html>
 <head>
   <meta charset="utf-8" />
-  <title>${escapeHtml(q.quotationNo || "ACS Monthly Quotation")}</title>
+  <title>${escapeHtml(q.quotationNo || "OperateServices Monthly Quotation")}</title>
   <style>
     @page { size: A4; margin: 10mm 14mm 12mm; }
     * { box-sizing: border-box; }
@@ -149,13 +149,17 @@ export function printMonthlyQuotationPdf(q: MonthlyQuotationDraft | QuotationRec
       justify-content: space-between;
     }
     .hdr-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
-    .hdr-logo { width: 36%; text-align: center; vertical-align: middle; padding: 0; }
-    .hdr-logo img { width: 211px; height: auto; object-fit: contain; }
-    .hdr-org { width: 64%; text-align: right; vertical-align: middle; padding: 0; font-family: "Times New Roman", Times, serif; }
-    .org-title { font-size: 15pt; font-weight: 700; color: #1C4475; letter-spacing: 0.3px; margin: 0 0 2px; }
-    .org-sub { font-size: 7.5pt; font-weight: 700; color: #5C6F82; margin: 0 0 2px; }
-    .org-lic { font-size: 8pt; font-weight: 700; color: #C83B50; margin: 0 0 2px; }
-    .org-contact { font-size: 7.5pt; color: #1C4475; margin: 0; }
+    .hdr-logo { width: 38%; text-align: center; vertical-align: middle; padding: 0; }
+    .cert-badge { display: inline-block; font-size: 7pt; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #00558C; background: #EAF1F7; border: 1px solid #C4D3E0; padding: 2px 7px; border-radius: 3px; margin-bottom: 4px; }
+    .hdr-logo img { width: 112px; height: auto; object-fit: contain; display: block; margin: 0 auto; }
+    .logo-brand { margin-top: 4px; font-size: 12.5pt; font-weight: 900; letter-spacing: 0.7px; text-transform: uppercase; }
+    .logo-brand .op { color: #001C36; }
+    .logo-brand .sv { color: #F09200; }
+    .hdr-org { width: 62%; text-align: right; vertical-align: middle; padding: 0; font-family: "Times New Roman", Times, serif; }
+    .org-title { font-size: 16pt; font-weight: 700; color: #001C36; letter-spacing: 0.4px; margin: 0 0 2px; }
+    .org-sub { font-size: 8pt; font-weight: 700; color: #00558C; margin: 0 0 2px; }
+    .org-lic { font-size: 8.5pt; font-weight: 700; color: #D98200; margin: 0 0 2px; }
+    .org-contact { font-size: 8pt; color: #001C36; margin: 0; }
     .rule-thick { border: 0; border-top: 2px solid #C83B50; margin: 6px 0 8px; }
     .rule-thin { border: 0; border-top: 1.5px solid #C83B50; margin: 6px 0 10px; }
     .title-1 { font-family: "Times New Roman", Times, serif; font-size: 16pt; font-weight: 700; color: #1C4475; text-align: center; margin: 0; }
@@ -190,12 +194,16 @@ export function printMonthlyQuotationPdf(q: MonthlyQuotationDraft | QuotationRec
     <div>
       <table class="hdr-table">
         <tr>
-          <td class="hdr-logo"><img src="${logoSrc}" alt="ACS Logo" /></td>
+          <td class="hdr-logo">
+            <div class="cert-badge">CERTIFIED COMPANY</div>
+            <img src="${logoSrc}" alt="Operate Services Logo" />
+            <div class="logo-brand"><span class="op">OPERATE</span> <span class="sv">SERVICES</span></div>
+          </td>
           <td class="hdr-org">
-            <p class="org-title">ADVANCE CORPORATE SECURITY</p>
-            <p class="org-sub">SECURITY &nbsp;|&nbsp; FACILITY MANAGEMENT &nbsp;|&nbsp; MANPOWER OUTSOURCING</p>
-            <p class="org-lic">PSARA Licensed &nbsp;|&nbsp; ISO 9001:2015 Certified</p>
-            <p class="org-contact">+91 98312 50270 &nbsp;|&nbsp; +91 93399 88999 &nbsp;|&nbsp; www.advancecorporatesecurity.com</p>
+            <p class="org-title">OPERATE SERVICES</p>
+            <p class="org-sub">FACILITY MANAGEMENT &nbsp;|&nbsp; MANPOWER OUTSOURCING</p>
+            <p class="org-lic">Udyam Registered &nbsp;|&nbsp; Trademark Licensed</p>
+            <p class="org-contact">+91 70444 19449 &nbsp;|&nbsp; www.operateservices.com</p>
           </td>
         </tr>
       </table>
@@ -263,28 +271,35 @@ export function MonthlyQuotationPreview({ quotation }: { quotation: MonthlyQuota
     >
       {/* Top Letterhead Table */}
       <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-        <div className="flex w-full shrink-0 justify-center sm:w-[36%]">
+        <div className="flex w-full shrink-0 flex-col items-center justify-center text-center sm:w-[38%]">
+          <span className="mb-1.5 inline-block rounded border border-[#C4D3E0] bg-[#EAF1F7] px-2.5 py-0.5 text-[9px] font-extrabold tracking-[0.16em] text-[#00558C] uppercase">
+            CERTIFIED COMPANY
+          </span>
           <img
-            src="/images/acs-quotation-logo.png"
-            alt="Advance Corporate Security"
-            className="h-[132px] w-auto object-contain"
+            src="/images/operateservices_logo.png"
+            alt="Operate Services"
+            className="h-[72px] w-auto object-contain"
           />
+          <p className="mt-1.5 text-[16px] leading-none font-black tracking-[0.06em] uppercase">
+            <span className="text-[#001C36]">OPERATE</span>{" "}
+            <span className="text-[#F09200]">SERVICES</span>
+          </p>
         </div>
         <div
-          className="w-full text-center sm:w-[64%] sm:text-right"
+          className="w-full text-center sm:w-[62%] sm:text-right"
           style={{ fontFamily: '"Times New Roman", Times, serif' }}
         >
-          <p className="text-[19px] leading-tight font-bold tracking-wide text-[#1C4475]">
-            ADVANCE CORPORATE SECURITY
+          <p className="text-[20px] leading-tight font-bold tracking-wide text-[#001C36]">
+            OPERATE SERVICES
           </p>
-          <p className="mt-0.5 text-[10px] font-bold tracking-wide text-[#5C6F82]">
-            SECURITY &nbsp;|&nbsp; FACILITY MANAGEMENT &nbsp;|&nbsp; MANPOWER OUTSOURCING
+          <p className="mt-0.5 text-[10.5px] font-bold tracking-wide text-[#00558C]">
+            FACILITY MANAGEMENT &nbsp;|&nbsp; MANPOWER OUTSOURCING
           </p>
-          <p className="mt-0.5 text-[10.5px] font-bold text-[#C83B50]">
-            PSARA Licensed &nbsp;|&nbsp; ISO 9001:2015 Certified
+          <p className="mt-0.5 text-[10.5px] font-bold text-[#D98200]">
+            Udyam Registered &nbsp;|&nbsp; Trademark Licensed
           </p>
-          <p className="mt-0.5 text-[10px] text-[#1C4475]">
-            +91 98312 50270 &nbsp;|&nbsp; +91 93399 88999 &nbsp;|&nbsp; www.advancecorporatesecurity.com
+          <p className="mt-0.5 text-[10.5px] font-medium text-[#001C36]">
+            +91 70444 19449 &nbsp;|&nbsp; www.operateservices.com
           </p>
         </div>
       </div>

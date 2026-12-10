@@ -74,7 +74,7 @@ function createDefaultMonthlyDraft(quotationNo = ""): MonthlyQuotationDraft {
   const today = new Date().toISOString().slice(0, 10);
   const base: MonthlyQuotationDraft = {
     quotationType: "MONTHLY",
-    quotationNo: quotationNo || `ACS/QTN/WB/${today.slice(0, 4)}-${today.slice(5, 7)}${today.slice(8, 10)}-01`,
+    quotationNo: quotationNo || `OS/QTN/WB/${today.slice(0, 4)}-${today.slice(5, 7)}${today.slice(8, 10)}-01`,
     quotationDate: today,
     dateLabel: formatQuotationDateLabel(today),
     titleLine1: "MANPOWER SUPPLY QUOTATION",
@@ -89,7 +89,7 @@ function createDefaultMonthlyDraft(quotationNo = ""): MonthlyQuotationDraft {
     dutyBasis: "12 hours/day | 30 days/month",
     salutation: "Dear Mr. Munshi,",
     introText:
-      "Advance Corporate Security (ACS) is pleased to submit our quotation for Security Guard and Security Supervisor manpower deployment at your Mangalam Park site, Behala, Kolkata.",
+      "Operate Services is pleased to submit our quotation for manpower deployment at your Mangalam Park site, Behala, Kolkata.",
     rateItems: [
       {
         serviceName: "Security Guard",
@@ -105,15 +105,15 @@ function createDefaultMonthlyDraft(quotationNo = ""): MonthlyQuotationDraft {
       },
     ],
     gstNote: "Extra as applicable, as per Government rules.",
-    includedNote: "Security compliance and service support as applicable.",
+    includedNote: "Statutory compliance and service support as applicable.",
     terms: [
       "Billing will be based on actual deployed manpower and certified attendance.",
       "The quoted monthly rates cover one Security Guard or one Security Supervisor for 30 days per month, at 12 hours per day.",
       "Payment is due within 30 days against invoice and attendance confirmation.",
     ],
     closingText: "We look forward to your confirmation.",
-    signatoryOrg: "For ADVANCE CORPORATE SECURITY",
-    signatoryLine: "Jai Gopal Roy | Proprietor / Authorized Signatory",
+    signatoryOrg: "For OPERATE SERVICES",
+    signatoryLine: "Authorized Signatory | Operate Services",
     status: "DRAFT",
     notes: "",
   };
@@ -200,7 +200,7 @@ export function MonthlyQuotationBuilder() {
         // Fallback below
       }
     }
-    return `ACS/QTN/WB/${isoDate.slice(0, 4)}-${isoDate.slice(5, 7)}${isoDate.slice(8, 10)}-01`;
+    return `OS/QTN/WB/${isoDate.slice(0, 4)}-${isoDate.slice(5, 7)}${isoDate.slice(8, 10)}-01`;
   };
 
   const openNewQuotation = async () => {
@@ -243,7 +243,7 @@ export function MonthlyQuotationBuilder() {
         {
           ...prev,
           siteId: site.id,
-          introText: `Advance Corporate Security (ACS) is pleased to submit our quotation for ${prev.workType} manpower deployment at your ${site.siteName} site.`,
+          introText: `Operate Services is pleased to submit our quotation for ${prev.workType} manpower deployment at your ${site.siteName} site.`,
         },
         "MONTHLY",
         {
@@ -331,7 +331,7 @@ export function MonthlyQuotationBuilder() {
         throw new Error(errJson?.message || `Export failed (HTTP ${res.status})`);
       }
       const blob = await res.blob();
-      const safeName = (target.quotationNo || "ACS-Quotation").replace(/[^A-Z0-9._-]+/gi, "-");
+      const safeName = (target.quotationNo || "OperateServices-Quotation").replace(/[^A-Z0-9._-]+/gi, "-");
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -340,7 +340,7 @@ export function MonthlyQuotationBuilder() {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      toast.success(`Downloaded ${safeName}.docx (exact ACS Word replica).`);
+      toast.success(`Downloaded ${safeName}.docx (exact Operate Services Word replica).`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to export Word file.");
     } finally {
@@ -922,7 +922,7 @@ export function MonthlyQuotationBuilder() {
               )}
             </DialogTitle>
             <DialogDescription>
-              Exact ACS Manpower Supply Quotation replica ready for MS Word download or PDF printing.
+              Exact Operate Services Manpower Supply Quotation replica ready for MS Word download or PDF printing.
             </DialogDescription>
           </DialogHeader>
           {previewRecord && <MonthlyQuotationPreview quotation={previewRecord} />}

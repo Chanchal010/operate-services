@@ -22,18 +22,10 @@ import {
   UNIVERSAL_HEAD_OFFICE_CONTACT,
 } from "./quotation-meta";
 
-function loadQuotationLogoBuffer(quotationType: string): Buffer | null {
-  const filename =
-    quotationType === "PER_DAY" || quotationType === "SECURITY_GUARD"
-      ? "acs-quotation-header-logo.png"
-      : "acs-quotation-logo.png";
-  const filePath = path.join(process.cwd(), "public", "images", filename);
+function loadQuotationLogoBuffer(): Buffer | null {
+  const filePath = path.join(process.cwd(), "public", "images", "operateservices_logo.png");
   if (fs.existsSync(filePath)) {
     return fs.readFileSync(filePath);
-  }
-  const fallbackPath = path.join(process.cwd(), "public", "images", "acs-quotation-logo.png");
-  if (fs.existsSync(fallbackPath)) {
-    return fs.readFileSync(fallbackPath);
   }
   return null;
 }
@@ -69,7 +61,7 @@ export async function buildQuotationDocxBuffer(input: Partial<QuotationRecord>):
   const qType = input.quotationType || "MONTHLY";
   const isSecurityGuard = qType === "SECURITY_GUARD";
   const isPerDay = qType === "PER_DAY";
-  const logoBuffer = loadQuotationLogoBuffer(qType);
+  const logoBuffer = loadQuotationLogoBuffer();
 
   const letterheadTable = new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
@@ -78,9 +70,21 @@ export async function buildQuotationDocxBuffer(input: Partial<QuotationRecord>):
       new TableRow({
         children: [
           new TableCell({
-            width: { size: 36, type: WidthType.PERCENTAGE },
+            width: { size: 38, type: WidthType.PERCENTAGE },
             borders: NO_BORDERS,
             children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { after: 40 },
+                children: [
+                  new TextRun({
+                    text: "CERTIFIED COMPANY",
+                    bold: true,
+                    size: 14,
+                    color: "00558C",
+                  }),
+                ],
+              }),
               new Paragraph({
                 alignment: AlignmentType.CENTER,
                 children: logoBuffer
@@ -88,32 +92,50 @@ export async function buildQuotationDocxBuffer(input: Partial<QuotationRecord>):
                       new ImageRun({
                         data: logoBuffer,
                         type: "png",
-                        transformation: { width: 150, height: 85 },
+                        transformation: { width: 112, height: 64 },
                       }),
                     ]
                   : [
                       new TextRun({
-                        text: "ACS",
+                        text: "OPERATE SERVICES",
                         bold: true,
-                        size: 36,
-                        color: "1C4475",
+                        size: 28,
+                        color: "001C36",
                       }),
                     ],
+              }),
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 40 },
+                children: [
+                  new TextRun({
+                    text: "OPERATE ",
+                    bold: true,
+                    size: 22,
+                    color: "001C36",
+                  }),
+                  new TextRun({
+                    text: "SERVICES",
+                    bold: true,
+                    size: 22,
+                    color: "F09200",
+                  }),
+                ],
               }),
             ],
           }),
           new TableCell({
-            width: { size: 64, type: WidthType.PERCENTAGE },
+            width: { size: 62, type: WidthType.PERCENTAGE },
             borders: NO_BORDERS,
             children: [
               new Paragraph({
                 alignment: AlignmentType.RIGHT,
                 children: [
                   new TextRun({
-                    text: "ADVANCE CORPORATE SECURITY",
+                    text: "OPERATE SERVICES",
                     bold: true,
-                    size: 28,
-                    color: "1C4475",
+                    size: 30,
+                    color: "001C36",
                     font: "Times New Roman",
                   }),
                 ],
@@ -122,22 +144,10 @@ export async function buildQuotationDocxBuffer(input: Partial<QuotationRecord>):
                 alignment: AlignmentType.RIGHT,
                 children: [
                   new TextRun({
-                    text: "SECURITY  |  FACILITY MANAGEMENT  |  MANPOWER OUTSOURCING",
-                    bold: true,
-                    size: 16,
-                    color: "5C6F82",
-                    font: "Times New Roman",
-                  }),
-                ],
-              }),
-              new Paragraph({
-                alignment: AlignmentType.RIGHT,
-                children: [
-                  new TextRun({
-                    text: "PSARA Licensed  |  ISO 9001:2015 Certified",
+                    text: "FACILITY MANAGEMENT  |  MANPOWER OUTSOURCING",
                     bold: true,
                     size: 17,
-                    color: "C83B50",
+                    color: "00558C",
                     font: "Times New Roman",
                   }),
                 ],
@@ -146,9 +156,21 @@ export async function buildQuotationDocxBuffer(input: Partial<QuotationRecord>):
                 alignment: AlignmentType.RIGHT,
                 children: [
                   new TextRun({
-                    text: "+91 98312 50270  |  +91 93399 88999  |  www.advancecorporatesecurity.com",
-                    size: 16,
-                    color: "1C4475",
+                    text: "Udyam Registered  |  Trademark Licensed",
+                    bold: true,
+                    size: 17,
+                    color: "D98200",
+                    font: "Times New Roman",
+                  }),
+                ],
+              }),
+              new Paragraph({
+                alignment: AlignmentType.RIGHT,
+                children: [
+                  new TextRun({
+                    text: "+91 70444 19449  |  www.operateservices.com",
+                    size: 17,
+                    color: "001C36",
                     font: "Times New Roman",
                   }),
                 ],
@@ -596,7 +618,7 @@ export async function buildQuotationDocxBuffer(input: Partial<QuotationRecord>):
       alignment: AlignmentType.RIGHT,
       children: [
         new TextRun({
-          text: input.signatoryOrg || "For ADVANCE CORPORATE SECURITY",
+          text: input.signatoryOrg || "For OPERATE SERVICES",
           bold: true,
           size: 22,
           color: "1C4475",
@@ -608,7 +630,7 @@ export async function buildQuotationDocxBuffer(input: Partial<QuotationRecord>):
       spacing: { after: 240 },
       children: [
         new TextRun({
-          text: input.signatoryLine || "Jai Gopal Roy | Proprietor / Authorized Signatory",
+          text: input.signatoryLine || "Authorized Signatory | Operate Services",
           size: 20,
           color: "293B50",
         }),

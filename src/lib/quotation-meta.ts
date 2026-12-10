@@ -1,9 +1,9 @@
 import type { QuotationMetaField, QuotationRecord, QuotationType } from "./acs-types";
 
 export const UNIVERSAL_HEAD_OFFICE_ADDRESS =
-  "Head Office: 29/23/A, Ghosh Para Road, Barrackpore, Kolkata - 700120";
+  "Head Office: 357, Mohan Pur, Barrackpore, West Bengal 700121";
 export const UNIVERSAL_HEAD_OFFICE_CONTACT =
-  "www.advancecorporatesecurity.com | advancecorporatesecurityj@gmail.com";
+  "www.operateservices.com | contact@operateservices.com | +91 70444 19449";
 
 export type MetaSource = Partial<
   Pick<

@@ -6,7 +6,12 @@ import {
   verifyAdminCredentials,
   verifyAdminSessionToken,
 } from "../lib/adminAuth";
-import { buildDefaultMetaFields, packMetaRows } from "../lib/quotation-meta";
+import {
+  buildDefaultMetaFields,
+  packMetaRows,
+  UNIVERSAL_HEAD_OFFICE_ADDRESS,
+  UNIVERSAL_HEAD_OFFICE_CONTACT,
+} from "../lib/quotation-meta";
 import { buildQuotationDocxBuffer } from "../lib/quotationDocx";
 
 describe("Admin Auth & Quotation utilities", () => {
@@ -50,6 +55,9 @@ describe("Admin Auth & Quotation utilities", () => {
 
     const packed = packMetaRows(monthlyFields.filter((f) => f.enabled));
     assert.ok(packed.length >= 4);
+    assert.ok(UNIVERSAL_HEAD_OFFICE_ADDRESS.includes("357, Mohan Pur, Barrackpore"));
+    assert.ok(UNIVERSAL_HEAD_OFFICE_CONTACT.includes("www.operateservices.com"));
+    assert.ok(UNIVERSAL_HEAD_OFFICE_CONTACT.includes("+91 70444 19449"));
   });
 
   it("generates non-empty valid DOCX ZIP buffer for Monthly, Per Day, and Security Guard quotations", async () => {

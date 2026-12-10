@@ -122,8 +122,8 @@ const AdminQuotationSchema = new Schema<QuotationDoc>(
     includedNote: { type: String, default: "" },
     terms: { type: [String], default: [] },
     closingText: { type: String, default: "We look forward to your confirmation." },
-    signatoryOrg: { type: String, default: "For ADVANCE CORPORATE SECURITY" },
-    signatoryLine: { type: String, default: "Jai Gopal Roy | Proprietor / Authorized Signatory" },
+    signatoryOrg: { type: String, default: "For OPERATE SERVICES" },
+    signatoryLine: { type: String, default: "Authorized Signatory | Operate Services" },
     status: {
       type: String,
       enum: ["DRAFT", "SENT", "ACCEPTED", "REJECTED"],

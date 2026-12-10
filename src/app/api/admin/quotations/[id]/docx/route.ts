@@ -32,7 +32,7 @@ export async function GET(request: Request, context: RouteContext) {
   try {
     const serialized = serializeQuotation(doc);
     const buffer = await buildQuotationDocxBuffer(serialized);
-    const safeName = (serialized.quotationNo || "ACS-Quotation").replace(/[^A-Z0-9._-]+/gi, "-");
+    const safeName = (serialized.quotationNo || "OperateServices-Quotation").replace(/[^A-Z0-9._-]+/gi, "-");
 
     return new NextResponse(new Uint8Array(buffer), {
       status: 200,

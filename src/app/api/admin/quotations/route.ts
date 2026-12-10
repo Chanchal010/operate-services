@@ -76,7 +76,7 @@ export async function POST(request: Request) {
     const quotationNo =
       typeof body.quotationNo === "string" && body.quotationNo.trim()
         ? body.quotationNo.trim()
-        : `ACS/QTN/WB/${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-01`;
+        : `OS/QTN/WB/${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-01`;
 
     const created = await AdminQuotation.create({
       ...body,

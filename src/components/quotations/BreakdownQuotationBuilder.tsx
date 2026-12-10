@@ -113,7 +113,7 @@ function createDefaultSecurityGuardDraft(quotationNo = ""): BreakdownQuotationDr
     baseDuty: "",
     salutation: "Dear Sir / Madam,",
     introText:
-      "Advance Corporate Security (ACS) is pleased to submit its quotation for the deployment of one Security Guard. The monthly cost details are provided below for the specified duty basis.",
+      "Operate Services is pleased to submit its quotation for the deployment of one Security Guard. The monthly cost details are provided below for the specified duty basis.",
     roleColumns: [],
     breakdownRows: [
       { particulars: "Minimum Wages w.e.f. 01.10.2026", rateOrSlab: "Monthly wage", amountText: "26,624.00", rowStyle: "NORMAL" },
@@ -144,8 +144,8 @@ function createDefaultSecurityGuardDraft(quotationNo = ""): BreakdownQuotationDr
       "Payment is due within 30 days against invoice and attendance confirmation.",
     ],
     closingText: "We look forward to your confirmation.",
-    signatoryOrg: "For ADVANCE CORPORATE SECURITY",
-    signatoryLine: "Jai Gopal Roy | Proprietor / Authorized Signatory",
+    signatoryOrg: "For OPERATE SERVICES",
+    signatoryLine: "Authorized Signatory | Operate Services",
     status: "DRAFT",
     notes: "",
   };
@@ -177,7 +177,7 @@ function createDefaultPerDayDraft(quotationNo = ""): BreakdownQuotationDraft {
     baseDuty: "12 Hrs / 26 Days",
     salutation: "Dear Sir/Madam,",
     introText:
-      "Advance Corporate Security (ACS) is pleased to submit this quotation for Housekeeping and Housekeeping Supervisor services.",
+      "Operate Services is pleased to submit this quotation for Housekeeping and Housekeeping Supervisor services.",
     roleColumns: ["HOUSEKEEPING", "HOUSEKEEPING\nSUPERVISOR"],
     breakdownRows: [
       { particulars: "BASIC CHARGES AS PER GOVT. RULES", values: ["645", "712"], rowStyle: "NORMAL" },
@@ -204,8 +204,8 @@ function createDefaultPerDayDraft(quotationNo = ""): BreakdownQuotationDraft {
       "Payment is due within 30 days against invoice and attendance confirmation.",
     ],
     closingText: "We look forward to your confirmation.",
-    signatoryOrg: "For ADVANCE CORPORATE SECURITY",
-    signatoryLine: "Jai Gopal Roy | Proprietor / Authorized Signatory",
+    signatoryOrg: "For OPERATE SERVICES",
+    signatoryLine: "Authorized Signatory | Operate Services",
     status: "DRAFT",
     notes: "",
   };
@@ -303,7 +303,7 @@ export function BreakdownQuotationBuilder({
       }
       const d = (isoDate || new Date().toISOString().slice(0, 10)).replace(/-/g, "");
       const suffix = isSecurityGuard ? "SG01" : "PD01";
-      return `ACS/QTN/WB/${d.slice(0, 4)}-${d.slice(4, 8)}-${suffix}`;
+      return `OS/QTN/WB/${d.slice(0, 4)}-${d.slice(4, 8)}-${suffix}`;
     },
     [buildHeaders, isSecurityGuard]
   );
@@ -348,7 +348,7 @@ export function BreakdownQuotationBuilder({
           siteId: site.id,
           introText:
             prev.quotationType === "PER_DAY"
-              ? `Advance Corporate Security (ACS) is pleased to submit this quotation to ${clientName} for ${prev.roleColumns.map((c) => c.replace(/\s+/g, " ")).join(" and ")} services.`
+              ? `Operate Services is pleased to submit this quotation to ${clientName} for ${prev.roleColumns.map((c) => c.replace(/\s+/g, " ")).join(" and ")} services.`
               : prev.introText,
         },
         variant,
@@ -695,7 +695,7 @@ export function BreakdownQuotationBuilder({
       const blob = await res.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
-      const cleanName = (targetDraft.quotationNo || "ACS-Quotation").replace(/[^A-Z0-9._-]+/gi, "-");
+      const cleanName = (targetDraft.quotationNo || "OperateServices-Quotation").replace(/[^A-Z0-9._-]+/gi, "-");
       a.href = url;
       a.download = `${cleanName}.docx`;
       document.body.appendChild(a);

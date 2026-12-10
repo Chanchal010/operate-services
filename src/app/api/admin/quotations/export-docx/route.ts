@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     }
 
     const buffer = await buildQuotationDocxBuffer(body);
-    const safeName = (body.quotationNo || "ACS-Quotation").replace(/[^A-Z0-9._-]+/gi, "-");
+    const safeName = (body.quotationNo || "OperateServices-Quotation").replace(/[^A-Z0-9._-]+/gi, "-");
 
     return new NextResponse(new Uint8Array(buffer), {
       status: 200,
